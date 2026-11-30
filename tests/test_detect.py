@@ -93,3 +93,62 @@ def test_score_format_without_signature_columns():
     assert vlmd_detect.score_format({"a"}, {}) == 0.0
     empty = {"detection": {"signature_columns": {"strong": [], "supporting": []}}}
     assert vlmd_detect.score_format({"a"}, empty) == 0.0
+
+
+# --- Choosing among formats ---
+# detect() on a CSV header, with a formats directory of hand-made YAMLs. Only a format that
+# clears its own confidence_threshold can win; one that scores higher but falls short does not
+# hide a format that qualifies.
+
+
+def _formats_dir(tmp_path, **formats):
+    """Write one YAML per format; each is (strong, supporting, threshold)."""
+    fdir = tmp_path / "formats"
+    fdir.mkdir()
+    for name, (strong, supporting, threshold) in formats.items():
+        sig = f"{{strong: {strong}, supporting: {supporting}}}".replace("'", '"')
+        (fdir / f"{name}.yaml").write_text(
+            f"format_name: {name}\nname_column: name\n"
+            f"detection:\n  signature_columns: {sig}\n  confidence_threshold: {threshold}\n",
+            encoding="utf-8",
+        )
+    return str(fdir)
+
+
+def _csv_with_header(tmp_path, *header):
+    path = tmp_path / "in.csv"
+    path.write_text(
+        ",".join(header) + "\n" + ",".join("x" for _ in header) + "\n", encoding="utf-8"
+    )
+    return str(path)
+
+
+def test_a_higher_scoring_format_below_its_own_threshold_does_not_hide_one_that_qualifies(tmp_path):
+    # "study" scores 5/6 = 0.83 but needs 0.9; "wide" scores 3/7 = 0.43 and needs only 0.3.
+    fdir = _formats_dir(
+        tmp_path,
+        study=(["name", "description"], ["type", "section"], 0.9),
+        wide=(["x1", "y1", "y2"], ["name"], 0.3),
+    )
+    path = _csv_with_header(tmp_path, "name", "description", "type", "x1")
+    result = vlmd_detect.detect(path, formats_dir=fdir, llm_fallback=False)
+    assert result["format_name"] == "wide"
+    assert result["method"] == "rule_based"
+    assert not result["ambiguous"]
+
+
+def test_two_qualifying_formats_in_a_close_race_are_ambiguous(tmp_path):
+    fdir = _formats_dir(tmp_path, a=(["c1"], [], 0.5), b=(["c1"], [], 0.5))
+    result = vlmd_detect.detect(
+        _csv_with_header(tmp_path, "c1"), formats_dir=fdir, llm_fallback=False
+    )
+    assert result["format_name"] in ("a", "b")
+    assert result["ambiguous"]
+
+
+def test_no_format_clearing_its_threshold_is_unknown(tmp_path):
+    fdir = _formats_dir(tmp_path, a=(["c1", "c2"], [], 0.9))
+    result = vlmd_detect.detect(
+        _csv_with_header(tmp_path, "c1", "z"), formats_dir=fdir, llm_fallback=False
+    )
+    assert result["format_name"] is None

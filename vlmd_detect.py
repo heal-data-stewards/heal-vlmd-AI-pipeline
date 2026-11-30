@@ -201,12 +201,20 @@ def detect(
     sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     print("  Scores:", {k: f"{v:.2f}" for k, v in sorted_scores[:4]}, flush=True)
 
-    if sorted_scores:
-        top_name, top_score = sorted_scores[0]
-        second_score = sorted_scores[1][1] if len(sorted_scores) > 1 else 0.0
-        threshold = specs[top_name].get("detection", {}).get("confidence_threshold", 0.6)
+    # Only formats that clear their own threshold compete. A format that scores higher but
+    # falls short of its own threshold (a study-specific mapping whose signature is generic
+    # column names, say) must not hide one that qualifies.
+    qualifying = [
+        (name, score)
+        for name, score in sorted_scores
+        if score >= specs[name].get("detection", {}).get("confidence_threshold", 0.6)
+    ]
 
-        if top_score >= threshold and (top_score - second_score) >= AMBIGUITY_GAP:
+    if qualifying:
+        top_name, top_score = qualifying[0]
+        second_score = qualifying[1][1] if len(qualifying) > 1 else 0.0
+
+        if (top_score - second_score) >= AMBIGUITY_GAP:
             return {
                 "format_name": top_name,
                 "confidence": round(top_score, 3),
@@ -222,22 +230,21 @@ def detect(
                 "ambiguous": False,
             }
 
-        if top_score >= threshold:
-            # High score but close race — flag as ambiguous, still propose top
-            return {
-                "format_name": top_name,
-                "confidence": round(top_score, 3),
-                "method": "rule_based",
-                "reasoning": _build_rule_reasoning(top_name, specs[top_name], col_set, top_score),
-                "format_yaml_path": specs[top_name]["_yaml_path"],
-                "row_count": row_count,
-                "column_count": len(columns),
-                "columns": columns,
-                "sample_rows": sample_rows,
-                "scores": dict(sorted_scores),
-                "proposed_mapping": None,
-                "ambiguous": True,
-            }
+        # Close race between formats that both qualify — flag as ambiguous, still propose top
+        return {
+            "format_name": top_name,
+            "confidence": round(top_score, 3),
+            "method": "rule_based",
+            "reasoning": _build_rule_reasoning(top_name, specs[top_name], col_set, top_score),
+            "format_yaml_path": specs[top_name]["_yaml_path"],
+            "row_count": row_count,
+            "column_count": len(columns),
+            "columns": columns,
+            "sample_rows": sample_rows,
+            "scores": dict(sorted_scores),
+            "proposed_mapping": None,
+            "ambiguous": True,
+        }
 
     # Pass 2 — LLM fallback
     if not llm_fallback:
