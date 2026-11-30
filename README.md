@@ -273,11 +273,22 @@ python run_pipeline.py --input file.csv --hdp-id HDP01258 --skip-llm
 
 ---
 
+### CSV input: encoding, delimiter and records
+
+Every stage reads a delimited text file through `table_reader.py`, so detection and conversion agree on the file. Nothing here calls an LLM.
+
+- **Encoding** — a byte-order mark, then UTF-8, then Windows-1252 (cp1252) or Mac Roman, then Latin-1. Mac Roman is chosen only when high bytes look like Mac Roman punctuation (a pair of curly quotes, `it’s`, a spaced dash, a non-breaking space) and nothing looks like Windows-1252 punctuation; a lone `Ñ` or `Ó` can be a real letter, so it decides nothing.
+- **Delimiter** — comma, tab, semicolon or pipe, chosen from the first records: a delimiter qualifies when most of them split into the same number (at least two) of cells. `.csv` prefers comma and `.tab` / `.tsv` prefer tab when that delimiter qualifies; otherwise the one giving the most columns wins.
+- **Rows** — a record is what a CSV parser reads, so a cell containing line breaks is one row. `row_count` in the detection result is the number of data records.
+- **Short rows** — a data row with fewer cells than the header (a file cut off mid-row) is converted with its missing cells empty and flagged `truncated_row` in `vlmd_lint_report.json`. It is for a person to check against the source: the fixup step never sends this issue to the LLM, because nothing can restore text that was never in the file.
+
+---
+
 ### Excel and PDF input
 
 `run_pipeline.py` dispatches on the input file's extension before anything else runs:
 
-- **`.xlsx`** — `vlmd_excel.py` writes one sheet to `work/{hdp-id}/{stem}_extracted.csv`. By default it picks the sheet with the most cells, since most workbooks pair one real dictionary sheet with small notes or legend sheets; pass `--sheet NAME` when that guess is wrong. The extracted CSV can be any known format (REDCap, CDE, a custom study mapping), so format detection runs on it as usual. No LLM call. Legacy `.xls` workbooks are not supported (`openpyxl` can't read them); re-save them as `.xlsx` first.
+- **`.xlsx`** — `vlmd_excel.py` writes one sheet to `work/{hdp-id}/{stem}_extracted.csv`. By default it picks the sheet with the most cells, since most workbooks pair one real dictionary sheet with small notes or legend sheets; pass `--sheet NAME` when that guess is wrong. The extracted CSV can be any known format (REDCap, CDE, a custom study mapping), so format detection runs on it as usual. If the first row of the sheet is blank or holds only a title (a form name, a version line), the header is the first row below it that looks like one: at least two filled cells, no gaps between them, none a number. A sheet whose first row already has two or more filled cells is never searched, and a sheet with no such header row is an error. No LLM call. Legacy `.xls` workbooks are not supported (`openpyxl` can't read them); re-save them as `.xlsx` first.
 - **`.pdf`** — `vlmd_pdf.py` pulls the tables out of each page with `pdfplumber` and asks the LLM to parse them into variable rows, so this step needs credentials. The extracted CSV always uses `generic-csv.yaml` column names (`name`, `label`, `choices`, `section`), so detection is skipped unless `--format` is given.
 
 Both scripts can also be run standalone (`python vlmd_excel.py --help`, `python vlmd_pdf.py --help`) to inspect the intermediate CSV before converting it.
