@@ -33,6 +33,10 @@ python vlmd_lint.py --fields work/x.json --report work/val.json --title "X"
 # Conversational prototype (generator with pause points)
 python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 
+# MCP server (streamable HTTP on :8090/mcp) and its manual smoke test
+python -m mcp_server.server
+python mcp_server/verify.py
+
 # Check Azure deployment names / endpoint shape when LLM calls fail
 python probe_azure.py
 ```
@@ -43,7 +47,7 @@ Tests live in `tests/`. Before adding one, read `tests/AGENTS.md`, which says wh
 
 ## Architecture
 
-**Stage chain.** `run_pipeline.run()` imports and calls each stage's function directly (no subprocesses): (`vlmd_pdf` / `vlmd_excel` →) (`vlmd_lookup` →) `vlmd_detect` → `vlmd_convert` → `vlmd_lint` → (`vlmd_description_triage` →) `vlmd_fixup` → `vlmd_merge`. PDF/Excel extraction runs first, before the lookup, so it can't use the looked-up APPL_ID or title; the lookup runs only when `--hdp-id` is given. State between stages is JSON files in `work/{hdp-id}/` (`work/scratch/` without `--hdp-id`), so any stage can be re-run standalone from the files the previous one left. `chat_pipeline.py` reuses the same stage functions, reordered as a generator that `yield`s `Prompt` objects at checkpoints and resumes via `.send()`; keep pipeline logic in the stage modules, not in either driver.
+**Stage chain.** `run_pipeline.run()` imports and calls each stage's function directly (no subprocesses): (`vlmd_pdf` / `vlmd_excel` →) (`vlmd_lookup` →) `vlmd_detect` → `vlmd_convert` → `vlmd_lint` → (`vlmd_description_triage` →) `vlmd_fixup` → `vlmd_merge`. PDF/Excel extraction runs first, before the lookup, so it can't use the looked-up APPL_ID or title; the lookup runs only when `--hdp-id` is given. State between stages is JSON files in `work/{hdp-id}/` (`work/scratch/` without `--hdp-id`), so any stage can be re-run standalone from the files the previous one left. `chat_pipeline.py` reuses the same stage functions, reordered as a generator that `yield`s `Prompt` objects at checkpoints and resumes via `.send()`. `mcp_server/server.py` exposes them as stateless MCP tools that take file paths in and out; `mcp_server/skill.md` is the agent-facing workflow, so update it when a tool's contract changes. Keep pipeline logic in the stage modules, not in any of these drivers.
 
 **Formats are data, not code.** Each supported input lives in `formats/*.yaml` (column mapping, `levels.format` parser choice, `custom_columns`, `excluded_columns` with reasons, prompt paths, and `detection.signature_columns` with strong/supporting weights). `vlmd_convert.py` interprets the YAML; `vlmd_detect.py` scores every YAML's signature columns against the input header and falls back to an LLM only if nothing clears the threshold. A top score that clears the threshold but is within `AMBIGUITY_GAP` of the runner-up is still returned (with `ambiguous: True`) and `run_pipeline` uses it without further review. Adding a format = adding a YAML (plus optionally a prompt in `prompts/`). `formats/{applid}.yaml` and `formats/HDP*.yaml` files are study-specific mappings saved by `vlmd_interview.py save` after a user confirmed an LLM-proposed mapping; they are legitimate committed artifacts, not clutter.
 
@@ -56,6 +60,10 @@ Tests live in `tests/`. Before adding one, read `tests/AGENTS.md`, which says wh
 **Exit codes are an interface.** Bots drive this pipeline by exit code and by the JSON files it writes: `run_pipeline` returns 0 ok; 1 for a general error, including an unknown format (only then is a proposed mapping written to `work/{hdp-id}/vlmd_proposed_mapping.json`), an unconfirmed study, or `--no-detect` without `--format`; 2 when the final output failed schema validation or the validator couldn't run (VLMD files and the input copy are written to `output/` but not copied to `--dest-dir`); 3 when description review is required. A failing PDF/Excel extraction, convert or fixup stage returns its own non-zero code, which `run` passes through unchanged, so treat any other non-zero code as an error. `vlmd_detect` returns 1 for unknown format (an uncaught exception also exits 1); `vlmd_lint` returns 2 for schema errors and 1 if the validator itself fails. Human-facing "ACTION REQUIRED" blocks come from `cli_ui.print_action_required`; keep machine-readable state in files, not in stdout prose.
 
 **Output layout** mirrors the `heal-data-dictionaries` repo convention: `output/{hdp-id}/vlmd/{hdp-id}_{name}/{hdp-id}_{name}.vlmd.{json,csv}` plus `metadata.yaml`, and `output/{hdp-id}/input/` holds a copy of the input, which for PDF and Excel inputs is the intermediate extracted CSV rather than the original file. Without `--hdp-id`, the prefix and the `{hdp-id}` directory are dropped: `output/vlmd/{name}/{name}.vlmd.{json,csv}` and `output/input/`, and `--dest-dir` is skipped. `--output-dir` replaces `output/{hdp-id}/` as the base. `vlmd_merge` validates before returning, and `run_pipeline` copies to `--dest-dir` only when that check passes.
+
+## Workflow
+
+`DEVELOPMENT.md` is the process: every change starts from an issue on the project board, lives on a `type/issue-N-slug` branch, and goes to `main` in a pull request whose description says `Closes #N`. Its "Working with AI agents" section applies to you: pick up only `agent-ready` issues, open a draft pull request early, and never push to `main`, approve, merge or change repository settings.
 
 ## Documentation
 
