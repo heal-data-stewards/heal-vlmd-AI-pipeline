@@ -97,7 +97,6 @@
     two calc formulas (one multi-line with nested if/sum).
   covers: [redcap-detect, html, calc, descriptive, count-parity]
   xfail:
-    rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
     field:patient_factsheet: "HTML is left in the description"
     field:question: "HTML is left in the description"
     field:exclusion_total: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
@@ -148,7 +147,6 @@
     a custom 1-10 range, plus a calc with a comma-containing formula and two checkbox fields.
   covers: [redcap-detect, slider, calc, count-parity]
   xfail:
-    rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
     field:dh_vas: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
     field:ada_smile_feel: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
     field:age: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
@@ -180,7 +178,6 @@
     fields holding HTML (one is an empty div). Cells contain line breaks.
   covers: [redcap-detect, slider, calc, descriptive, html, short-description, count-parity]
   xfail:
-    rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
     field:mri_vas_pre_i: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
     field:age: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
     field:paindur: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
@@ -390,8 +387,6 @@
   fixture: input.xlsx
   description: ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES).
   covers: [generic-fallback]
-  xfail:
-    rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
   expect:
     format: null
     rows_in: 8
@@ -480,7 +475,6 @@
     space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`.
   covers: [encoding]
   xfail:
-    rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
     "field:empstat_2___1": "the file is decoded as Latin-1, so a Mac Roman non-breaking space becomes Ê"
     "field:PSEQworkScl": "the file is decoded as Latin-1, so Mac Roman curly quotes become Ò and Ó"
     "field:PHQFlngFailrScore": "the file is decoded as Latin-1, so a Mac Roman em dash becomes Ñ"

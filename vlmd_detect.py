@@ -16,22 +16,13 @@ from pathlib import Path
 import yaml
 
 from llm_client import DEFAULT_MODEL, call_llm, parse_json_response
+from table_reader import preview_table
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 SAMPLE_ROWS = 5
 AMBIGUITY_GAP = 0.20  # top score must beat 2nd by this much to be non-ambiguous
 HIGH_CONFIDENCE = 0.65
-
-
-def _detect_encoding(file_path: str) -> str:
-    """Try UTF-8 first, fall back to latin-1 (covers most Windows-encoded CSVs)."""
-    try:
-        with open(file_path, encoding="utf-8") as f:
-            f.read(4096)
-        return "utf-8"
-    except UnicodeDecodeError:
-        return "latin-1"
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -68,22 +59,7 @@ def read_file_preview(file_path: str) -> tuple[list[str], list[dict], int]:
         except ImportError:
             raise ImportError("pyreadstat required for Stata files: pip install pyreadstat")
     else:
-        import pandas as pd
-
-        encoding = _detect_encoding(file_path)
-        df = pd.read_csv(
-            file_path,
-            dtype=str,
-            keep_default_na=False,
-            low_memory=False,
-            nrows=SAMPLE_ROWS + 1,
-            encoding=encoding,
-        )
-        cols = list(df.columns)
-        rows = df.head(SAMPLE_ROWS).to_dict(orient="records")
-        with open(file_path, encoding=encoding, errors="replace") as fh:
-            total = sum(1 for _ in fh) - 1
-        return cols, rows, total
+        return preview_table(file_path, SAMPLE_ROWS)
 
 
 def score_format(columns: set[str], spec: dict) -> float:

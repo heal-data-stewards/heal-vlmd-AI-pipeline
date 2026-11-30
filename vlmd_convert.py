@@ -19,19 +19,7 @@ import pandas as pd
 import yaml
 
 from cli_ui import bold_yellow
-
-
-def _detect_encoding(file_path: str) -> str:
-    # Must check the whole file, not just a sample — a non-UTF-8 byte
-    # anywhere (e.g. after a manual edit in Excel/TextEdit) will otherwise
-    # be missed here and crash pandas partway through the real read.
-    try:
-        with open(file_path, encoding="utf-8") as f:
-            f.read()
-        return "utf-8"
-    except UnicodeDecodeError:
-        return "latin-1"
-
+from table_reader import read_table
 
 # ── Label cleaning strategies ────────────────────────────────────────────────
 
@@ -661,10 +649,7 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     if reader == "stata":
         df = read_stata(input_path)
     else:
-        encoding = _detect_encoding(input_path)
-        df = pd.read_csv(
-            input_path, dtype=str, keep_default_na=False, low_memory=False, encoding=encoding
-        )
+        df = read_table(input_path)
 
     print(f"Reading {input_path} ...", flush=True)
     print(f"  {len(df):,} rows, {len(df.columns)} columns", flush=True)

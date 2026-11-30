@@ -45,10 +45,10 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 |---|---|---|---|
 | `synthetic-redcap-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `count-parity` | Hand-written REDCap dictionary with one of each field type: text with validation, radio, yesno, checkbox, calc, three slider label shapes, descriptive with HTML, notes and a piped field. | 6 of 10 checks xfail |
 | `redcap-slider-minimal/input.csv` | `redcap-detect`, `slider`, `calc`, `short-description`, `count-parity` | A whole small REDCap test project: two sliders (text endpoints with an empty middle label, and three text labels), both with a custom maximum of 6, plus a calc field whose formula contains a comma. | 3 of 9 checks xfail |
-| `redcap-html-checkbox/input.csv` | `redcap-detect`, `html`, `calc`, `descriptive`, `count-parity` | REDCap survey dictionary with rich-text HTML in descriptive fields, two checkbox fields and two calc formulas (one multi-line with nested if/sum). | 5 of 8 checks xfail |
+| `redcap-html-checkbox/input.csv` | `redcap-detect`, `html`, `calc`, `descriptive`, `count-parity` | REDCap survey dictionary with rich-text HTML in descriptive fields, two checkbox fields and two calc formulas (one multi-line with nested if/sum). | 4 of 8 checks xfail |
 | `redcap-slider-formats-a/input.csv` | `redcap-detect`, `slider`, `count-parity` | Nine sliders with two endpoint labels (`None \| Extremely`) and the show-number flag set, next to a few ordinary fields. | 2 of 6 checks xfail |
-| `redcap-slider-formats-b/input.csv` | `redcap-detect`, `slider`, `calc`, `count-parity` | Slider labels with numbers embedded (`0 No Pain \| 50 \| 100 Worst Pain`), and a slider with a custom 1-10 range, plus a calc with a comma-containing formula and two checkbox fields. | 4 of 7 checks xfail |
-| `redcap-all-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `short-description`, `count-parity` | Excerpt with every REDCap field type of a large survey project: notes, dropdown, yesno, checkbox, file uploads, three sliders, calc formulas with piped arguments, and descriptive fields holding HTML (one is an empty div). Cells contain line breaks. | 6 of 11 checks xfail |
+| `redcap-slider-formats-b/input.csv` | `redcap-detect`, `slider`, `calc`, `count-parity` | Slider labels with numbers embedded (`0 No Pain \| 50 \| 100 Worst Pain`), and a slider with a custom 1-10 range, plus a calc with a comma-containing formula and two checkbox fields. | 3 of 7 checks xfail |
+| `redcap-all-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `short-description`, `count-parity` | Excerpt with every REDCap field type of a large survey project: notes, dropdown, yesno, checkbox, file uploads, three sliders, calc formulas with piped arguments, and descriptive fields holding HTML (one is an empty div). Cells contain line breaks. | 5 of 11 checks xfail |
 | `redcap-empty-descriptions/input.csv` | `redcap-detect`, `empty-description`, `short-description`, `calc`, `count-parity` | REDCap fields with an empty label, a one-character label that only repeats a number, and calc fields with very short labels. Missing and unusable descriptions must be flagged for review, never filled in. | 2 of 15 checks xfail |
 | `redcap-named-qualtrics/input.xlsx` | `mislabelled-format`, `redcap-detect`, `count-parity` | Workbook from a study that calls it a "Qualtrics data dictionary": the master sheet has the REDCap column layout but `Variable Name` instead of `Variable / Field Name`, and `string` as the field type. The format must be decided by the columns, not the file name. | 2 of 4 checks xfail |
 | `redcap-messy-workbook/input.xlsx` | `redcap-detect`, `enum-variants`, `count-parity` | Workbook with a REDCap-derived dictionary that has only some of the REDCap columns (no `Field Type`, four empty trailing columns), choices written as `1: Male \| 2: Female`, plus a comparison sheet, a hidden sheet and a leftover empty sheet. The sheet is pinned because the excerpt changes which sheet is "largest". | 4 of 5 checks xfail |
@@ -61,14 +61,14 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 | `header-offset/input.xlsx` | `header-offset` | eClinical form sheet whose header is on row 5, under a title row and blank rows; most descriptions below it are empty. | 1 of 1 checks xfail |
 | `prose-first-sheet/input.xlsx` | `prose-sheet`, `not-a-dictionary` | The notes sheet of a workbook, a paragraph of prose in the first cell and a short list of system variables; the real dictionary is on another sheet. It must not be taken for a known format. | passing |
 | `custom-layout-dataset-variable/input.xlsx` | `generic-fallback` | The dictionary sheet of that workbook: Dataset Name, Variable Name, Description, Data Format and two value columns, with value codes also written into some descriptions. | passing |
-| `icpsr-codebook/input.xlsx` | `generic-fallback` | ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES). | 1 of 3 checks xfail |
+| `icpsr-codebook/input.xlsx` | `generic-fallback` | ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES). | passing |
 | `different-columns-per-sheet/input.xlsx` | `generic-fallback`, `multi-sheet` | Codebook workbook whose sheets have different columns: Question Items (Qualtrics item names, SAS and HPC variable names, values) and Constructed Variables (this entry: the first). | passing |
 | `different-columns-per-sheet-constructed/input.xlsx` | `generic-fallback`, `multi-sheet` | The Constructed Variables sheet of the same workbook. | passing |
 | `wide-custom-columns/input.csv` | `custom-columns`, `odd-names`, `count-parity` | Study-specific layout with 17 columns (sample response, spreadsheet column number, domain, derivation, sensitive-data flag, ...) and names containing dots (`coded.linkage`, `DOC.coded`). Extra columns must be kept under `custom` and names left exactly as written. | passing |
 | `already-heal-csv/input.csv` | `already-heal`, `odd-names` | HEAL VLMD CSV (columns such as constraints.enum and schemaVersion). Names contain spaces and a percent sign (`mouse id`, `% withdrawal`). It should pass through with every HEAL column mapped to its schema property. | 1 of 4 checks xfail |
 | `heal-template/input.csv` | `already-heal` | The HEAL CSV submission template with example rows (module, name, constraints.*, encodings). | 1 of 3 checks xfail |
 | `tab-delimited/input.tab` | `delimiter` | A HEAL-layout dictionary saved tab-separated with a .tab extension. | 1 of 1 checks xfail |
-| `latin1-encoding/input.csv` | `encoding` | CDE-layout CSV saved in Mac Roman (not UTF-8): curly quotes, an em dash and a non-breaking space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`. | 4 of 6 checks xfail |
+| `latin1-encoding/input.csv` | `encoding` | CDE-layout CSV saved in Mac Roman (not UTF-8): curly quotes, an em dash and a non-breaking space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`. | 3 of 6 checks xfail |
 | `not-dict-mapping/input.xlsx` | `not-a-dictionary` | A New/Old column-name mapping sheet, not a data dictionary. | passing |
 | `not-dict-data-file/input.csv` | `not-a-dictionary` | Rows of research data (Group, Rat_ID, Condition, Value) submitted in place of a dictionary. | passing |
 | `pdf-qualtrics-codebook/input.pdf` | `pdf` | Two pages of a Qualtrics-style PDF codebook (text layer; variable names in capitals followed by question text and numbered choices). | tier: llm |
@@ -140,18 +140,15 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 - `redcap-slider-minimal::field:slider_eg`: slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded
 - `redcap-slider-minimal::field:slider_mid_eg`: slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded
 - `redcap-slider-minimal::field:dps`: calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)
-- `redcap-html-checkbox::rows_in`: detect counts physical lines, so cells with line breaks inflate row_count
 - `redcap-html-checkbox::field:patient_factsheet`: HTML is left in the description
 - `redcap-html-checkbox::field:question`: HTML is left in the description
 - `redcap-html-checkbox::field:exclusion_total`: calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)
 - `redcap-html-checkbox::field:nrs_total`: calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)
 - `redcap-slider-formats-a::field:vas01_blfo`: slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded
 - `redcap-slider-formats-a::field:vas03_post`: slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded
-- `redcap-slider-formats-b::rows_in`: detect counts physical lines, so cells with line breaks inflate row_count
 - `redcap-slider-formats-b::field:dh_vas`: slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded
 - `redcap-slider-formats-b::field:ada_smile_feel`: slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded
 - `redcap-slider-formats-b::field:age`: calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)
-- `redcap-all-types::rows_in`: detect counts physical lines, so cells with line breaks inflate row_count
 - `redcap-all-types::field:mri_vas_pre_i`: slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded
 - `redcap-all-types::field:age`: calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)
 - `redcap-all-types::field:paindur`: calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)
@@ -177,11 +174,9 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 - `ndar-csv::format`: NDAR data structures are not supported on main (vlmd_ndar.py is on the ndar-conversion branch); detection reports unknown
 - `ndar-csv::schema_valid`: no fields are produced because the format is not detected
 - `header-offset::columns_include`: the first row (a form title) is read as the header; the real header is on row 5
-- `icpsr-codebook::rows_in`: detect counts physical lines, so cells with line breaks inflate row_count
 - `already-heal-csv::field:model`: HEAL columns (schemaVersion, constraints.enum) are copied into custom instead of being mapped
 - `heal-template::field:race`: constraints.enum and encodings are copied into custom instead of being mapped
 - `tab-delimited::columns_include`: only comma is tried as a delimiter; the whole header is read as one column
-- `latin1-encoding::rows_in`: detect counts physical lines, so cells with line breaks inflate row_count
 - `latin1-encoding::field:empstat_2___1`: the file is decoded as Latin-1, so a Mac Roman non-breaking space becomes Ê
 - `latin1-encoding::field:PSEQworkScl`: the file is decoded as Latin-1, so Mac Roman curly quotes become Ò and Ó
 - `latin1-encoding::field:PHQFlngFailrScore`: the file is decoded as Latin-1, so a Mac Roman em dash becomes Ñ
