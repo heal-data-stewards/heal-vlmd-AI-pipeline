@@ -26,6 +26,8 @@ EXAMPLES_DIR = ROOT / "examples"
     [
         ("hbcd_sample.csv", "hbcd"),
         ("redcap_sample.csv", "redcap"),
+        # A file already in the HEAL CSV layout is recognized by its dotted constraints.* columns.
+        ("heal_sample.csv", "heal-csv"),
         # generic-csv is never auto-detected (confidence_threshold > 1); it is
         # only used when named explicitly, so this falls through to "unknown".
         ("generic_sample.csv", None),

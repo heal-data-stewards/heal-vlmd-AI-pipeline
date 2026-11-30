@@ -1,0 +1,38 @@
+format_name: heal-csv
+description: A CSV already in the HEAL VLMD layout (the columns of the HEAL CSV data dictionary template, such as constraints.enum and enumLabels). Read by healdata_utils' own reader, with no column mapping.
+
+# Not mapped column by column: convert() reads the file with healdata_utils, which also brings
+# a file written to an earlier version of the layout (module, encodings, ordered) up to date.
+input_reader: heal_csv
+
+name_column: name
+description_column: description
+
+fixup_prompt: prompts/generic_fixup_prompt.md
+system_invariants_prompt: prompts/system_invariants_vlmd.md
+
+detection:
+  # The dotted constraints.* columns and enumLabels/encodings are what no other format has.
+  signature_columns:
+    strong: ["constraints.enum", "constraints.maxLength", "constraints.pattern", "enumLabels"]
+    supporting:
+      - name
+      - description
+      - title
+      - type
+      - format
+      - section
+      - schemaVersion
+      - enumOrdered
+      - missingValues
+      - trueValues
+      - falseValues
+      - constraints.required
+      - constraints.minimum
+      - constraints.maximum
+      # Earlier versions of the layout
+      - module
+      - encodings
+      - ordered
+  confidence_threshold: 0.3
+  file_extensions: []

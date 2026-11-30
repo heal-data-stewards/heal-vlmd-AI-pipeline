@@ -271,6 +271,42 @@ def read_stata(file_path: str) -> pd.DataFrame:
 # ── Row converter ─────────────────────────────────────────────────────────────
 
 
+def _drop_empty(value: Any) -> Any:
+    """Recursively drop empty strings, None and empty containers, keeping 0 and False."""
+    empty = ("", None, {}, [])
+    if isinstance(value, dict):
+        cleaned = {k: _drop_empty(v) for k, v in value.items()}
+        return {k: v for k, v in cleaned.items() if v not in empty}
+    if isinstance(value, list):
+        return [v for v in (_drop_empty(v) for v in value) if v not in empty]
+    return value
+
+
+def read_heal_csv(file_path: str) -> list[dict]:
+    """Read a CSV that is already in the HEAL VLMD layout into VLMD fields.
+
+    Uses healdata_utils' own reader for the layout (``csv-version-update``), which also
+    brings a file written to an earlier version of the schema up to the current one
+    (``module`` becomes ``section``, ``encodings`` becomes ``enumLabels``), so nothing is
+    mapped by hand here. Its empty cells are dropped, so a field only carries what the
+    file filled in.
+    """
+    import contextlib
+    import io
+
+    try:
+        from healdata_utils.conversion import choice_fxn
+    except ImportError as e:
+        raise RuntimeError(f"healdata_utils is required to read a HEAL CSV: {e}") from e
+    # healdata_utils prints progress and encoding warnings to stdout.
+    with contextlib.redirect_stdout(io.StringIO()):
+        package = choice_fxn["csv-version-update"](Path(file_path), {})
+    fields = [_drop_empty(f) for f in package["templatejson"]["fields"]]
+    for field in fields:
+        field.setdefault("name", "")  # convert() reports a missing name as an error
+    return fields
+
+
 def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
     """Convert one row dict to a VLMD field dict using pre-resolved column names."""
     field: dict = {}
@@ -669,31 +705,50 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     print(f"Reading {input_path} ...", flush=True)
     print(f"  {len(df):,} rows, {len(df.columns)} columns", flush=True)
 
-    # Pre-resolve column names
-    df_cols = set(df.columns)
-    resolved = resolve_all_columns(spec, df_cols)
+    if reader == "heal_csv":
+        # The file already is VLMD fields; no column mapping, only the checks below.
+        try:
+            heal_fields = read_heal_csv(input_path)
+        except Exception as e:  # noqa: BLE001 — healdata_utils raises whatever its parsers hit
+            print(
+                f"ERROR: healdata_utils could not read {input_path} as a HEAL CSV: "
+                f"{type(e).__name__}: {e}",
+                file=sys.stderr,
+            )
+            return 1
+        source_rows = df.to_dict("records")
+        if len(source_rows) != len(heal_fields):
+            source_rows = [{} for _ in heal_fields]
+        records = zip(source_rows, heal_fields)
+    else:
+        # Pre-resolve column names
+        df_cols = set(df.columns)
+        resolved = resolve_all_columns(spec, df_cols)
 
-    if not resolved.get("name_column"):
-        print(f"ERROR: could not find a name column in {list(df.columns)}", file=sys.stderr)
-        return 1
+        if not resolved.get("name_column"):
+            print(f"ERROR: could not find a name column in {list(df.columns)}", file=sys.stderr)
+            return 1
 
-    print(
-        f"  Column mapping: name={resolved['name_column']!r}, "
-        f"description={resolved['description_column']!r}, "
-        f"type={resolved['type_mapping_column']!r}, "
-        f"section={resolved['section_primary_column']!r}",
-        flush=True,
-    )
+        print(
+            f"  Column mapping: name={resolved['name_column']!r}, "
+            f"description={resolved['description_column']!r}, "
+            f"type={resolved['type_mapping_column']!r}, "
+            f"section={resolved['section_primary_column']!r}",
+            flush=True,
+        )
 
-    check_unaccounted_columns(spec, resolved, df_cols)
+        check_unaccounted_columns(spec, resolved, df_cols)
+
+        records = (
+            (row_dict, row_to_vlmd_field(row_dict, spec, resolved))
+            for row_dict in (row.to_dict() for _, row in df.iterrows())
+        )
 
     fields = []
     lint_records = []
     encoding_fixes = []
 
-    for _, row in df.iterrows():
-        row_dict = row.to_dict()
-        field = row_to_vlmd_field(row_dict, spec, resolved)
+    for row_dict, field in records:
         encoding_fixes.extend(clean_field_encoding(field))
         issues = flag_field(field)
         fields.append(field)

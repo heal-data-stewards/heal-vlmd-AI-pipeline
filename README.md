@@ -499,6 +499,7 @@ formats/
   redcap.yaml       REDCap data dictionary export
   stata.yaml        Stata .dta files (via pyreadstat)
   cde.yaml          HEAL Common Data Element spreadsheets ("CDE Name" / "Variable Name" / "Permissible Values")
+  heal-csv.yaml     A CSV already in the HEAL VLMD layout (constraints.enum, enumLabels, ...); read by healdata_utils, no column mapping
   generic-csv.yaml  Fallback: auto-detects common column names
   {applid}.yaml     Study-specific: saved by the interview flow for unknown formats
   HDP*.yaml, ...    Study-specific mappings saved under other names (same mechanism)
@@ -506,13 +507,19 @@ formats/
 
 The study-specific YAMLs are committed on purpose: each one records a mapping a person confirmed, and its `detection.signature_columns` makes the next file from that study auto-detect.
 
+### Files already in the HEAL CSV layout
+
+`heal-csv.yaml` is the one format with no column mapping. A file whose header has the HEAL CSV columns (`constraints.enum`, `constraints.maxLength`, `enumLabels`, ...) is read by `healdata_utils`' own reader for that layout (`input_reader: heal_csv`), which also brings a file written to an earlier version of the layout (`module`, `encodings`, `ordered`) up to the current one. Empty cells are dropped, so a field carries only what the file filled in. Conversion then runs the same lint, validation and merge as every other format.
+
+What does not carry over: the pipeline writes its own document header, so document-level properties in the file (`schemaVersion`, dotted `custom.*` columns, a `standardsMappings` that applies to the whole dictionary) are dropped. Field-level `custom` (a `key=value|key=value` string) is kept. If `healdata_utils` cannot read the file, conversion stops with `ERROR: healdata_utils could not read ... as a HEAL CSV` and exit 1.
+
 ### Format YAML anatomy
 
 ```yaml
 format_name: myformat
 description: Human-readable description
 
-input_reader: csv          # csv (default) or stata
+input_reader: csv          # csv (default), stata, or heal_csv (see below)
 
 # Column mapping — string for exact name, list to try candidates in order,
 # or {combine: [...], separator: ...} to join multiple columns into one value
@@ -619,15 +626,16 @@ The result is `formats/{applid}.yaml`. Next time a file from this study arrives,
 
 ## Examples
 
-Three synthetic sample dictionaries are included in `examples/` to demonstrate each supported format without real study data or API credentials.
+Four synthetic sample dictionaries are included in `examples/` to demonstrate each supported format without real study data or API credentials.
 
 | File | Format | Columns | What it covers |
 |------|--------|---------|----------------|
 | `examples/hbcd_sample.csv` | HBCD | 25 (full spec) | Continuous, categorical, ordinal, date types; JSON-array levels; branching logic; `url_table` → `relatedConcepts` |
 | `examples/redcap_sample.csv` | REDCap | 18 (standard export) | text, radio, checkbox, yesno, slider, dropdown, date field types; pipe-separated choices |
 | `examples/generic_sample.csv` | generic-csv | 5 | Common column names (`variable_name`, `label`, `data_type`, `options`, `domain`) auto-matched by candidate lists |
+| `examples/heal_sample.csv` | heal-csv | 17 (HEAL layout) | A file already in the HEAL CSV layout: `constraints.*`, `enumLabels`, `missingValues`, `trueValues`/`falseValues`, field-level `custom` |
 
-**Run all three:**
+**Run all of them:**
 
 ```bash
 python examples/run_examples.py
@@ -818,6 +826,7 @@ heal-vlmd-AI-pipeline/
 │   ├── redcap.yaml
 │   ├── stata.yaml
 │   ├── cde.yaml
+│   ├── heal-csv.yaml
 │   ├── generic-csv.yaml
 │   └── {applid}.yaml, HDP*.yaml Study-specific mappings saved by vlmd_interview.py
 │
@@ -838,7 +847,8 @@ heal-vlmd-AI-pipeline/
 │   ├── hbcd_sample.csv          Synthetic HBCD dictionary (8 rows, 25 columns)
 │   ├── redcap_sample.csv        Synthetic REDCap export (8 rows, standard columns)
 │   ├── generic_sample.csv       Generic CSV with common column names (8 rows)
-│   ├── run_examples.py          Runs all three formats, validates output, no credentials needed
+│   ├── heal_sample.csv          A CSV already in the HEAL VLMD layout (4 rows)
+│   ├── run_examples.py          Runs every example format, validates output, no credentials needed
 │   └── output/                  Created by run_examples.py (gitignored)
 │
 ├── work/{hdp-id}/               Intermediate files — gitignored
