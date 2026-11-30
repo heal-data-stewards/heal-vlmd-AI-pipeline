@@ -463,8 +463,6 @@
   fixture: input.tab
   description: A HEAL-layout dictionary saved tab-separated with a .tab extension.
   covers: [delimiter]
-  xfail:
-    columns_include: "only comma is tried as a delimiter; the whole header is read as one column"
   expect:
     columns_include: [name, description, type]
 
