@@ -434,8 +434,10 @@
     fields:
       StudyID: {labels_preserved: [R61-16]}
 
-# A file already in the HEAL CSV layout (schemaVersion, constraints.enum, ...) is matched by a
-# study-specific mapping and its HEAL columns are copied into `custom` instead of being mapped.
+# No format in formats/ recognises a file already in the HEAL CSV layout (schemaVersion,
+# constraints.enum, ...), so detection reports unknown and nothing is converted. These cases
+# used to be matched by formats/HDP01477_WachsLab_edited.yaml, a saved chat-session mapping
+# that copied the HEAL columns into `custom`; 07c87c3 removed it as a test artifact.
 - id: already-heal-csv
   fixture: input.csv
   description: >-
@@ -444,7 +446,9 @@
     column mapped to its schema property.
   covers: [already-heal, odd-names]
   xfail:
-    "field:model": "HEAL columns (schemaVersion, constraints.enum) are copied into custom instead of being mapped"
+    fields_out: "not converted because the format is not detected"
+    names_present: "not converted because the format is not detected"
+    "field:model": "not converted because the format is not detected"
   expect:
     rows_in: 8
     fields_out: 8
@@ -457,7 +461,8 @@
   description: The HEAL CSV submission template with example rows (module, name, constraints.*, encodings).
   covers: [already-heal]
   xfail:
-    "field:race": "constraints.enum and encodings are copied into custom instead of being mapped"
+    fields_out: "not converted because the format is not detected"
+    "field:race": "not converted because the format is not detected"
   expect:
     rows_in: 7
     fields_out: 7
