@@ -24,6 +24,7 @@ Each form is also convertible end-to-end via vlmd_ndar_pipeline (see
 convert_workbook / the --run-pipeline CLI flag), which calls run_pipeline.run()
 once per form with formats/ndar_intermediate.yaml and --no-detect.
 """
+
 import argparse
 import csv
 import re
@@ -33,12 +34,28 @@ from pathlib import Path
 import pandas as pd
 
 NDA_COLUMNS = [
-    "ElementName", "DataType", "Size", "Required", "Condition",
-    "ElementDescription", "ValueRange", "Notes", "Aliases",
+    "ElementName",
+    "DataType",
+    "Size",
+    "Required",
+    "Condition",
+    "ElementDescription",
+    "ValueRange",
+    "Notes",
+    "Aliases",
 ]
 
-OUTPUT_COLUMNS = ["name", "label", "section", "type", "choices", "minimum", "maximum",
-                  "required", "aliases"]
+OUTPUT_COLUMNS = [
+    "name",
+    "label",
+    "section",
+    "type",
+    "choices",
+    "minimum",
+    "maximum",
+    "required",
+    "aliases",
+]
 
 # \W+ (one-or-more non-word chars) collapses straight to a single "_" in one
 # pass — deliberately NOT re.sub(r"\W", "_", ...) followed by a separate
@@ -94,7 +111,7 @@ def _parse_key_equals_label(text: str) -> dict[str, str]:
 
 
 def _parse_bare_list(text: str) -> dict[str, str]:
-    """ 'Male;Female;Other' with no explicit codes -> identity enum."""
+    """'Male;Female;Other' with no explicit codes -> identity enum."""
     items = [p.strip() for p in text.split(";") if p.strip()]
     return {item: item for item in items}
 
@@ -126,8 +143,14 @@ def derive_field(data_type: str, value_range, notes) -> dict:
     The caller appends it to the label as-is; this module never paraphrases
     or invents description text, only combines verbatim source columns.
     """
-    out = {"type": "string", "choices": "", "minimum": "", "maximum": "", "note_suffix": "",
-           "free_text_notes": ""}
+    out = {
+        "type": "string",
+        "choices": "",
+        "minimum": "",
+        "maximum": "",
+        "note_suffix": "",
+        "free_text_notes": "",
+    }
     dt = (data_type or "").strip()
     vr = _clean(value_range)
     nt = _clean(notes)
@@ -284,8 +307,10 @@ def extract_form(form_name: str, df: pd.DataFrame, output_csv: str) -> int:
 
     n_enum = sum(1 for r in records if r["choices"])
     n_range = sum(1 for r in records if r["minimum"] or r["maximum"])
-    print(f"  {form_name}: {len(records)} field(s)  "
-          f"({n_enum} enum, {n_range} range)  -> {out_path}", flush=True)
+    print(
+        f"  {form_name}: {len(records)} field(s)  ({n_enum} enum, {n_range} range)  -> {out_path}",
+        flush=True,
+    )
     return 0
 
 
@@ -348,8 +373,9 @@ def convert_workbook(
             failures.append(form_name)
 
     print(f"\n{'=' * 44}", flush=True)
-    print(f" NDAR conversion: {len(forms) - len(failures)}/{len(forms)} form(s) succeeded",
-          flush=True)
+    print(
+        f" NDAR conversion: {len(forms) - len(failures)}/{len(forms)} form(s) succeeded", flush=True
+    )
     if failures:
         print(f" Failed: {failures}", flush=True)
     print(f"{'=' * 44}", flush=True)
@@ -359,30 +385,50 @@ def convert_workbook(
 def main():
     ap = argparse.ArgumentParser(
         description="Extract NDA data structure definitions to VLMD-shaped intermediate CSV(s), "
-                     "optionally running the full convert/validate/fixup/merge pipeline on each."
+        "optionally running the full convert/validate/fixup/merge pipeline on each."
     )
-    ap.add_argument("--input", required=True,
-                     help="Path to a workbook (.xlsx) or a directory of *_definitions.xlsx files")
-    ap.add_argument("--output-dir", required=True,
-                     help="Extraction-only: directory to write one {form}.ndar_extracted.csv per "
-                          "structure. Full-pipeline: base output dir (see run_pipeline.py).")
-    ap.add_argument("--run-pipeline", action="store_true",
-                     help="Also run each extracted form through convert/validate/fixup/merge, "
-                          "producing real VLMD output under --output-dir/vlmd/.")
+    ap.add_argument(
+        "--input",
+        required=True,
+        help="Path to a workbook (.xlsx) or a directory of *_definitions.xlsx files",
+    )
+    ap.add_argument(
+        "--output-dir",
+        required=True,
+        help="Extraction-only: directory to write one {form}.ndar_extracted.csv per "
+        "structure. Full-pipeline: base output dir (see run_pipeline.py).",
+    )
+    ap.add_argument(
+        "--run-pipeline",
+        action="store_true",
+        help="Also run each extracted form through convert/validate/fixup/merge, "
+        "producing real VLMD output under --output-dir/vlmd/.",
+    )
     ap.add_argument("--hdp-id", default="", help="HEAL Data Platform project ID (e.g. HDP00201)")
     ap.add_argument("--appl-id", default="unknown")
     ap.add_argument("--title", default="HEAL Study Data Dictionary")
     ap.add_argument("--skip-llm", action="store_true")
     ap.add_argument("--model", default="azure-gpt-4.1-mini")
-    ap.add_argument("--dest-dir", default=None,
-                     help="Root of destination repository to copy validated output into")
+    ap.add_argument(
+        "--dest-dir",
+        default=None,
+        help="Root of destination repository to copy validated output into",
+    )
     args = ap.parse_args()
 
     if args.run_pipeline:
-        sys.exit(convert_workbook(
-            args.input, args.hdp_id, args.appl_id, args.title,
-            args.output_dir, args.skip_llm, args.model, args.dest_dir,
-        ))
+        sys.exit(
+            convert_workbook(
+                args.input,
+                args.hdp_id,
+                args.appl_id,
+                args.title,
+                args.output_dir,
+                args.skip_llm,
+                args.model,
+                args.dest_dir,
+            )
+        )
 
     print(f"Extracting NDAR definitions: {args.input}", flush=True)
     results = extract_workbook(args.input, args.output_dir)

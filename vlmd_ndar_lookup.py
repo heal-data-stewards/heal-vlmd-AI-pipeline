@@ -36,6 +36,7 @@ Usage (standalone):
     python vlmd_ndar_lookup.py convert phq01 demographics01 \\
         --hdp-id HDP01494 --appl-id 123 --title "My Study" --output-dir output
 """
+
 from __future__ import annotations
 
 import argparse
@@ -63,7 +64,9 @@ def _get(url: str, timeout: int = 20) -> str:
         return resp.read().decode("utf-8")
 
 
-def fetch_catalog(cache_path: Path | None = None, max_age_seconds: int = CACHE_MAX_AGE_SECONDS) -> list[dict]:
+def fetch_catalog(
+    cache_path: Path | None = None, max_age_seconds: int = CACHE_MAX_AGE_SECONDS
+) -> list[dict]:
     """Return NDA's full data-structure catalog (title + shortName for ~6700
     structures), from a local cache if it's fresh enough, else refetched."""
     cache_path = cache_path or DEFAULT_CACHE_PATH
@@ -89,7 +92,9 @@ def fetch_collection_structures(collection_id: str, timeout: int = 20) -> list[d
     raw = _get(url, timeout=timeout)
     structures = json.loads(raw)
     if not isinstance(structures, list):
-        raise RuntimeError(f"NDA collection data-structures endpoint returned an unexpected shape: {type(structures)}")
+        raise RuntimeError(
+            f"NDA collection data-structures endpoint returned an unexpected shape: {type(structures)}"
+        )
     return structures
 
 
@@ -147,35 +152,63 @@ def resolve_short_names(names: list[str], catalog: list[dict] | None = None) -> 
 
         if key in by_short_name:
             entry = by_short_name[key]
-            results.append({
-                "input": raw_name, "short_name": entry["shortName"], "title": entry.get("title", ""),
-                "status": "short_name", "candidates": [],
-            })
+            results.append(
+                {
+                    "input": raw_name,
+                    "short_name": entry["shortName"],
+                    "title": entry.get("title", ""),
+                    "status": "short_name",
+                    "candidates": [],
+                }
+            )
             continue
 
         if key in by_title:
             entry = by_title[key]
-            results.append({
-                "input": raw_name, "short_name": entry["shortName"], "title": entry.get("title", ""),
-                "status": "exact", "candidates": [],
-            })
+            results.append(
+                {
+                    "input": raw_name,
+                    "short_name": entry["shortName"],
+                    "title": entry.get("title", ""),
+                    "status": "exact",
+                    "candidates": [],
+                }
+            )
             continue
 
-        close = difflib.get_close_matches(key, titles, n=FUZZY_MATCH_COUNT, cutoff=FUZZY_MATCH_CUTOFF)
+        close = difflib.get_close_matches(
+            key, titles, n=FUZZY_MATCH_COUNT, cutoff=FUZZY_MATCH_CUTOFF
+        )
         if close:
             candidates = [
-                {"short_name": by_title[t]["shortName"], "title": by_title[t].get("title", ""),
-                 "score": round(difflib.SequenceMatcher(None, key, t).ratio(), 3)}
+                {
+                    "short_name": by_title[t]["shortName"],
+                    "title": by_title[t].get("title", ""),
+                    "score": round(difflib.SequenceMatcher(None, key, t).ratio(), 3),
+                }
                 for t in close
             ]
             best = candidates[0]
-            results.append({
-                "input": raw_name, "short_name": best["short_name"], "title": best["title"],
-                "status": "fuzzy", "candidates": candidates,
-            })
+            results.append(
+                {
+                    "input": raw_name,
+                    "short_name": best["short_name"],
+                    "title": best["title"],
+                    "status": "fuzzy",
+                    "candidates": candidates,
+                }
+            )
             continue
 
-        results.append({"input": raw_name, "short_name": None, "title": "", "status": "unmatched", "candidates": []})
+        results.append(
+            {
+                "input": raw_name,
+                "short_name": None,
+                "title": "",
+                "status": "unmatched",
+                "candidates": [],
+            }
+        )
 
     return results
 
@@ -203,10 +236,17 @@ def fetch_structures(short_names: list[str], dest_dir: Path) -> list[dict]:
             path = fetch_structure_csv(short_name, dest_dir)
             results.append({"short_name": short_name, "success": True, "path": str(path)})
         except urllib.error.HTTPError as e:
-            results.append({"short_name": short_name, "success": False,
-                             "error": f"HTTP {e.code} — short_name likely doesn't exist on NDA"})
+            results.append(
+                {
+                    "short_name": short_name,
+                    "success": False,
+                    "error": f"HTTP {e.code} — short_name likely doesn't exist on NDA",
+                }
+            )
         except Exception as e:
-            results.append({"short_name": short_name, "success": False, "error": f"{type(e).__name__}: {e}"})
+            results.append(
+                {"short_name": short_name, "success": False, "error": f"{type(e).__name__}: {e}"}
+            )
     return results
 
 
@@ -250,7 +290,14 @@ def fetch_and_convert(
         return {"fetch_results": fetch_results, "converted": [], "failed": []}
 
     rc = convert_workbook(
-        str(fetch_dir), hdp_id, appl_id, title, output_dir, skip_llm, model, dest_dir,
+        str(fetch_dir),
+        hdp_id,
+        appl_id,
+        title,
+        output_dir,
+        skip_llm,
+        model,
+        dest_dir,
     )
     # convert_workbook doesn't report per-form results to a caller today
     # (only prints them) — re-derive success/failure from what it wrote out.
@@ -270,13 +317,17 @@ def fetch_and_convert(
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p_resolve = sub.add_parser("resolve", help="Match names against NDA's public catalog")
     p_resolve.add_argument("names", nargs="+")
 
-    p_collection = sub.add_parser("collection", help="List structures shared for an NDA collection ID")
+    p_collection = sub.add_parser(
+        "collection", help="List structures shared for an NDA collection ID"
+    )
     p_collection.add_argument("collection_id")
 
     p_fetch = sub.add_parser("fetch", help="Download one or more structures' definition CSVs")
@@ -311,8 +362,13 @@ def main():
 
     if args.cmd == "convert":
         result = fetch_and_convert(
-            args.short_names, args.hdp_id, args.appl_id, args.title,
-            args.output_dir, args.skip_llm, dest_dir=args.dest_dir,
+            args.short_names,
+            args.hdp_id,
+            args.appl_id,
+            args.title,
+            args.output_dir,
+            args.skip_llm,
+            dest_dir=args.dest_dir,
         )
         print(json.dumps(result, indent=2))
         sys.exit(0 if not result["failed"] else 1)
