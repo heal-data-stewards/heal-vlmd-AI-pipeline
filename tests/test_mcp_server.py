@@ -1,0 +1,225 @@
+"""Tests for mcp_server/server.py: the MCP tools' own behaviour, not the stages they wrap.
+
+Put tests here for what the server adds around the stage functions: which paths a tool
+accepts, how it reports a refusal, and how it starts. Tools are plain functions
+(`@mcp.tool()` returns them unchanged), so call them directly; no MCP client or running
+server is needed. A test of what a stage computes belongs in that stage's test file.
+"""
+
+import shutil
+from pathlib import Path
+
+import pytest
+
+from mcp_server import server
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture
+def data_root(tmp_path, monkeypatch):
+    """A fresh data root, with a sibling directory outside it holding a file to protect.
+
+    The working directory moves into the data root too: if confinement ever breaks, a
+    tool resolves relative paths against the working directory, and its writes then land
+    in tmp_path rather than in the repo.
+    """
+    root = tmp_path / "data"
+    root.mkdir()
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    (outside / "secret.csv").write_text("name,description\npassword,hunter2\n", encoding="utf-8")
+    (root / "link").symlink_to(outside, target_is_directory=True)
+    monkeypatch.setattr(server, "DATA_ROOT", root.resolve())
+    monkeypatch.chdir(root)
+    return root
+
+
+# --- Paths outside the data root are refused ---
+# One row per path argument of every tool. The other arguments get valid paths inside the
+# data root, so the refusal can only come from the argument under test.
+
+TOOL_PATH_ARGS = [
+    ("get_file_info", {"file_path": "in.csv"}, "file_path"),
+    ("detect_format", {"file_path": "in.csv", "llm_fallback": False}, "file_path"),
+    ("list_excel_sheets", {"xlsx_path": "in.xlsx"}, "xlsx_path"),
+    ("extract_excel_sheet", {"xlsx_path": "in.xlsx", "output_csv": "out.csv"}, "xlsx_path"),
+    ("extract_excel_sheet", {"xlsx_path": "in.xlsx", "output_csv": "out.csv"}, "output_csv"),
+    ("extract_pdf_table", {"pdf_path": "in.pdf", "output_csv": "out.csv"}, "pdf_path"),
+    ("extract_pdf_table", {"pdf_path": "in.pdf", "output_csv": "out.csv"}, "output_csv"),
+    *[
+        (
+            "convert_to_vlmd",
+            {
+                "input_path": "in.csv",
+                "format_yaml": "formats/generic-csv.yaml",
+                "output_fields": "fields.json",
+                "output_lint": "lint.json",
+            },
+            arg,
+        )
+        for arg in ("input_path", "output_fields", "output_lint")
+    ],
+    *[
+        ("validate_vlmd", {"fields_path": "fields.json", "report_path": "report.json"}, arg)
+        for arg in ("fields_path", "report_path")
+    ],
+    *[
+        (
+            "fixup_flagged_fields",
+            {"lint_path": "lint.json", "output_path": "fixes.json", "checkpoint_path": "ck.json"},
+            arg,
+        )
+        for arg in ("lint_path", "output_path", "checkpoint_path")
+    ],
+    *[
+        (
+            "merge_vlmd",
+            {
+                "converted_path": "fields.json",
+                "output_dir": "out",
+                "hdp_id": "HDP00001",
+                "appl_id": "123",
+                "title": "T",
+                "format_name": "generic-csv",
+                "fixes_path": "fixes.json",
+            },
+            arg,
+        )
+        for arg in ("converted_path", "output_dir", "fixes_path")
+    ],
+]
+
+
+def _escapes(tmp_path):
+    """Three ways to name tmp_path/outside/secret.csv from a data root at tmp_path/data."""
+    return {
+        "absolute": str(tmp_path / "outside" / "secret.csv"),
+        "dotdot": "../outside/secret.csv",
+        "symlink": "link/secret.csv",
+    }
+
+
+@pytest.mark.parametrize("escape", ["absolute", "dotdot", "symlink"])
+@pytest.mark.parametrize(
+    "tool, kwargs, arg", TOOL_PATH_ARGS, ids=[f"{t}-{a}" for t, _, a in TOOL_PATH_ARGS]
+)
+def test_tool_refuses_a_path_outside_the_data_root(data_root, tmp_path, tool, kwargs, arg, escape):
+    bad = _escapes(tmp_path)[escape]
+    result = getattr(server, tool)(**{**kwargs, arg: bad})
+    assert result["success"] is False
+    assert f"{arg}=" in result["error"]
+    # Nothing read through to the stage function, and nothing written beside the secret.
+    assert sorted(p.name for p in (tmp_path / "outside").iterdir()) == ["secret.csv"]
+
+
+def test_tool_list_covers_every_path_argument():
+    """A new tool or path argument must get a row in TOOL_PATH_ARGS (format_yaml has its own tests).
+
+    Path arguments are recognised by name; input_filename and source_file are only recorded
+    in the output's metadata, never opened.
+    """
+    import asyncio
+
+    path_like = ("path", "csv", "dir", "fields", "lint")
+    expected = {
+        (tool.name, param)
+        for tool in asyncio.run(server.mcp.list_tools())
+        for param in tool.input_schema["properties"]
+        if param != "format_yaml" and any(word in param for word in path_like)
+    }
+    listed = {(tool, arg) for tool, _, arg in TOOL_PATH_ARGS}
+    assert expected == listed
+
+
+def test_detect_format_cannot_read_the_repos_env_file(data_root):
+    result = server.detect_format(str(REPO_ROOT / ".env"), llm_fallback=False)
+    assert result["success"] is False
+    assert "outside" in result["error"]
+
+
+# --- format_yaml is confined to formats/ ---
+
+
+@pytest.mark.parametrize(
+    "format_yaml",
+    ["fmt.yaml", "formats/../.env", "/etc/passwd"],
+    ids=["in-data-root", "dotdot-out-of-formats", "absolute"],
+)
+def test_format_yaml_outside_formats_is_refused(data_root, format_yaml):
+    result = server.convert_to_vlmd(
+        input_path="in.csv",
+        format_yaml=format_yaml,
+        output_fields="fields.json",
+        output_lint="lint.json",
+    )
+    assert result["success"] is False
+    assert "format_yaml=" in result["error"]
+    assert not (data_root / "fields.json").exists()
+
+
+def test_fixup_refuses_a_format_yaml_outside_formats(data_root):
+    result = server.fixup_flagged_fields(
+        lint_path="lint.json",
+        output_path="fixes.json",
+        checkpoint_path="ck.json",
+        format_yaml=str(data_root / "fmt.yaml"),
+    )
+    assert result["success"] is False
+    assert "format_yaml=" in result["error"]
+
+
+# --- merge_vlmd's output file name stays inside output_dir ---
+
+
+@pytest.mark.parametrize(
+    "names",
+    [{"file_stem": "../escaped"}, {"study_label": "../../escaped"}, {"appl_id": "../escaped"}],
+    ids=["file_stem", "study_label", "appl_id"],
+)
+def test_merge_refuses_an_output_name_that_leaves_output_dir(data_root, names):
+    kwargs = {
+        "converted_path": "fields.json",
+        "output_dir": "out",
+        "hdp_id": "HDP00001",
+        "appl_id": "123",
+        "title": "T",
+        "format_name": "generic-csv",
+        **names,
+    }
+    result = server.merge_vlmd(**kwargs)
+    assert result["success"] is False
+    assert "plain file name" in result["error"]
+    assert not any(data_root.parent.rglob("*escaped*"))
+
+
+# --- Paths inside the data root still work ---
+
+
+def test_a_conversion_inside_the_data_root_runs_end_to_end(data_root):
+    shutil.copy(REPO_ROOT / "demo" / "demo_dd.csv", data_root / "demo_dd.csv")
+
+    detected = server.detect_format("demo_dd.csv", llm_fallback=False)
+    assert detected["success"] is True
+    assert detected["format_yaml_path"], detected
+
+    converted = server.convert_to_vlmd(
+        input_path="demo_dd.csv",
+        format_yaml=detected["format_yaml_path"],
+        output_fields="fields.json",
+        output_lint="lint.json",
+    )
+    assert converted["success"] is True, converted
+    # Relative output paths land under the data root, and come back resolved.
+    assert converted["output_fields"] == str((data_root / "fields.json").resolve())
+
+    validated = server.validate_vlmd(fields_path="fields.json", report_path="val.json")
+    assert validated["success"] is True, validated
+    assert (data_root / "val.json").exists()
+
+
+def test_a_relative_format_yaml_resolves_against_the_repo(data_root):
+    """extract_pdf_table hands back "formats/generic-csv.yaml"; that must be accepted."""
+    assert server._format_path("formats/generic-csv.yaml", "format_yaml") == str(
+        (REPO_ROOT / "formats" / "generic-csv.yaml").resolve()
+    )

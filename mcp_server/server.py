@@ -12,9 +12,14 @@ here — keeps this a reusable toolbox for any future MCP client, not just one
 specific chat product.
 
 Every file-path argument is resolved on THIS server's filesystem, not the
-caller's. In docker-compose that means callers must pass paths under /data
-(the volume this container shares with the ai-pipeline chat agent) — a
-host path like /Users/... simply won't exist here.
+caller's, and must lie under the data root, MCP_DATA_ROOT (default
+work/mcp in the repo; /data in the Docker image, the volume this container
+shares with the ai-pipeline chat agent). A relative path is taken relative to
+the data root. format_yaml arguments are the exception: they must be under
+the repo's formats/ directory, and a relative one is taken relative to the
+repo root (so "formats/generic-csv.yaml" works). Anything else is refused
+with success=False, before any stage function runs, so a caller can't read
+or write files outside those directories (issue #54).
 
 Standalone, networked service (streamable-http), not a stdio subprocess —
 independently addressable (e.g. for local debugging via an MCP client or
@@ -69,6 +74,51 @@ def _fail(error: str, **fields: Any) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Path confinement. Every path a caller passes goes through _data_path or
+# _format_path before it reaches a stage function, so a caller (or a chat
+# agent talked into it by text inside an uploaded file) can't read .env or
+# write outside the data root.
+# ---------------------------------------------------------------------------
+
+# Read at import; tests monkeypatch it. work/ is the pipeline's gitignored
+# scratch space, and unlike the repo root it holds no secrets.
+DATA_ROOT = Path(os.environ.get("MCP_DATA_ROOT") or REPO_ROOT / "work" / "mcp").resolve()
+FORMATS_DIR = (REPO_ROOT / "formats").resolve()
+
+
+class PathNotAllowed(ValueError):
+    """A tool argument named a path outside the directory it is confined to."""
+
+
+def _confine(path: str, arg: str, root: Path, base: Path) -> str:
+    """Resolve `path` (relative to `base`) and return it if it lies under `root`.
+
+    resolve() follows symlinks and collapses `..`, so neither can lead out of
+    `root`. The stage function gets the resolved path, not the caller's string.
+    """
+    p = Path(path).expanduser()
+    if not p.is_absolute():
+        p = base / p
+    resolved = p.resolve()
+    if not resolved.is_relative_to(root):
+        raise PathNotAllowed(
+            f"{arg}={path!r} is outside {root}. This server only reads and writes "
+            f"files under that directory; pass a path inside it."
+        )
+    return str(resolved)
+
+
+def _data_path(path: str, arg: str) -> str:
+    """An input or output file: must be under DATA_ROOT; relative paths are relative to it."""
+    return _confine(path, arg, DATA_ROOT, DATA_ROOT)
+
+
+def _format_path(path: str, arg: str) -> str:
+    """A format YAML: must be under formats/; relative paths are relative to the repo root."""
+    return _confine(path, arg, FORMATS_DIR, REPO_ROOT)
+
+
+# ---------------------------------------------------------------------------
 # File info — the one piece of introspection that genuinely doesn't exist
 # anywhere else in the codebase (confirmed: no os.path.getsize/Path.stat()
 # call anywhere in the vlmd_*.py modules).
@@ -84,6 +134,10 @@ def get_file_info(file_path: str) -> dict:
     counts, column names, or a sample of the data, use detect_format
     instead — it already computes all of that as part of format detection.
     """
+    try:
+        file_path = _data_path(file_path, "file_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     p = Path(file_path)
     if not p.exists():
         return _fail(f"No file at {file_path}")
@@ -128,6 +182,10 @@ def detect_format(file_path: str, llm_fallback: bool = True) -> dict:
     """
     from vlmd_detect import detect
 
+    try:
+        file_path = _data_path(file_path, "file_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     result = detect(file_path, llm_fallback=llm_fallback)
     return _ok(**result)
 
@@ -147,6 +205,10 @@ def list_excel_sheets(xlsx_path: str) -> dict:
     """
     from vlmd_excel import list_sheets
 
+    try:
+        xlsx_path = _data_path(xlsx_path, "xlsx_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     sheets = list_sheets(xlsx_path)
     return _ok(
         sheets=[
@@ -167,6 +229,11 @@ def extract_excel_sheet(xlsx_path: str, output_csv: str, sheet_name: str | None 
     """
     from vlmd_excel import extract
 
+    try:
+        xlsx_path = _data_path(xlsx_path, "xlsx_path")
+        output_csv = _data_path(output_csv, "output_csv")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = extract(xlsx_path, output_csv, sheet_name=sheet_name)
     if rc != 0:
         return _fail(
@@ -195,6 +262,11 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
     """
     from vlmd_pdf import extract
 
+    try:
+        pdf_path = _data_path(pdf_path, "pdf_path")
+        output_csv = _data_path(output_csv, "output_csv")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = extract(pdf_path, output_csv)
     if rc != 0:
         return _fail(
@@ -228,6 +300,13 @@ def convert_to_vlmd(
     """
     from vlmd_convert import convert
 
+    try:
+        input_path = _data_path(input_path, "input_path")
+        format_yaml = _format_path(format_yaml, "format_yaml")
+        output_fields = _data_path(output_fields, "output_fields")
+        output_lint = _data_path(output_lint, "output_lint")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = convert(input_path, format_yaml, output_fields, output_lint)
     if rc != 0:
         return _fail(
@@ -276,6 +355,11 @@ def validate_vlmd(
     from vlmd_lint import lint
     from vlmd_merge import format_validation_error
 
+    try:
+        fields_path = _data_path(fields_path, "fields_path")
+        report_path = _data_path(report_path, "report_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = lint(fields_path, report_path, title)
     if rc == 1:
         # lint() returns 1 without writing report_path when the validator itself
@@ -329,6 +413,16 @@ def fixup_flagged_fields(
     Returns: output_path (fixed field records, ready for merge_vlmd's
     fixes_path argument), fixed_count.
     """
+    # Checked before importing vlmd_fixup, which loads tiktoken (a download on a cold cache).
+    try:
+        lint_path = _data_path(lint_path, "lint_path")
+        output_path = _data_path(output_path, "output_path")
+        checkpoint_path = _data_path(checkpoint_path, "checkpoint_path")
+        if format_yaml:
+            format_yaml = _format_path(format_yaml, "format_yaml")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+
     from llm_client import DEFAULT_MODEL
     from vlmd_fixup import fixup
 
@@ -398,6 +492,22 @@ def merge_vlmd(
     """
     from vlmd_merge import merge, output_stem
 
+    try:
+        converted_path = _data_path(converted_path, "converted_path")
+        output_dir = _data_path(output_dir, "output_dir")
+        if fixes_path:
+            fixes_path = _data_path(fixes_path, "fixes_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+    # merge() names its files {stem}.vlmd.json/.csv in output_dir, and the stem
+    # comes from caller-supplied strings, so a "/" or ".." in them would escape it.
+    stem = output_stem(appl_id, study_label, file_stem)
+    if Path(stem).name != stem or stem in ("", ".", ".."):
+        return _fail(
+            f"The output file name {stem!r} (from appl_id, study_label or file_stem) "
+            "must be a plain file name, without '/' or '..'."
+        )
+
     errors: list[str] = []
     rc = merge(
         converted_path,
@@ -413,7 +523,6 @@ def merge_vlmd(
         input_filename=input_filename,
         errors_out=errors,
     )
-    stem = output_stem(appl_id, study_label, file_stem)
     out = Path(output_dir)
     return _ok(
         valid=(rc == 0),
