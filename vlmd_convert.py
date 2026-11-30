@@ -359,17 +359,22 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
             field.setdefault("constraints", {})["enum"] = enum_values
             field["enumLabels"] = enum_labels
 
-    # constraints.minimum / constraints.maximum
-    min_col = resolved_cols.get("minimum_column")
-    if min_col:
-        v = get_val(row, min_col)
-        if v:
-            field.setdefault("constraints", {})["minimum"] = _to_number(v)
-    max_col = resolved_cols.get("maximum_column")
-    if max_col:
-        v = get_val(row, max_col)
-        if v:
-            field.setdefault("constraints", {})["maximum"] = _to_number(v)
+    # constraints.minimum / constraints.maximum. A bound that isn't a number (a REDCap
+    # date limit, say) is not a valid constraint, so it stays in custom under its source
+    # column name instead; a bound that was mapped is not repeated in custom.
+    mapped_cols: set[str] = set()
+    kept_in_custom: dict[str, str] = {}
+    for key, col_key in (("minimum", "minimum_column"), ("maximum", "maximum_column")):
+        col = resolved_cols.get(col_key)
+        v = get_val(row, col) if col else ""
+        if not v:
+            continue
+        bound = _to_number(v)
+        if isinstance(bound, str):
+            kept_in_custom[col] = v
+        else:
+            field.setdefault("constraints", {})[key] = bound
+            mapped_cols.add(col)
 
     # value_labels_column → enumLabels (overrides identity labels from levels)
     value_labels_col = resolved_cols.get("value_labels_column")
@@ -426,11 +431,13 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
     custom: dict = {}
     explicit_custom = spec.get("custom_columns", [])
     for col in explicit_custom:
-        if col not in row:
+        if col not in row or col in mapped_cols:
             continue
         val = get_val(row, col)
         if val:
             custom[col] = val
+
+    custom.update(kept_in_custom)
 
     # capture_unmapped_as_custom: send everything else to custom
     if spec.get("capture_unmapped_as_custom"):

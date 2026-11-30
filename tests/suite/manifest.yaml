@@ -20,7 +20,6 @@
     piped field.
   covers: [redcap-detect, slider, calc, descriptive, html, count-parity]
   xfail:
-    field:age: "REDCap Text Validation Min/Max are not mapped to constraints.minimum/maximum"
     field:pain_vas_text: "slider labels are parsed as choices and become constraints.enum"
     field:pain_vas_two: "slider labels are parsed as choices and become constraints.enum"
     field:pain_vas_anchor: "slider labels are parsed as choices and become constraints.enum"

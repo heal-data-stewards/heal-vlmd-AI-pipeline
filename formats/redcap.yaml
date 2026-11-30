@@ -7,6 +7,10 @@ name_column: "Variable / Field Name"
 description_column: "Field Label"
 title_column: null
 
+# A text field's validation limits. A limit that isn't a number (a date) stays in custom.
+minimum_column: "Text Validation Min"
+maximum_column: "Text Validation Max"
+
 type_mapping:
   source_column: "Field Type"
   lookup:
@@ -74,7 +78,7 @@ custom_columns:
   - "Section Header"
   - "Field Note"
   - "Text Validation Type OR Show Slider Number"
-  - "Text Validation Min"
+  - "Text Validation Min"   # kept in custom only when the limit is not a number
   - "Text Validation Max"
   - "Identifier?"
   - "Branching Logic (Show field only if...)"

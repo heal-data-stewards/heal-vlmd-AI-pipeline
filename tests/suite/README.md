@@ -43,7 +43,7 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 
 | Fixture | Covers | What it checks | Status |
 |---|---|---|---|
-| `synthetic-redcap-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `count-parity` | Hand-written REDCap dictionary with one of each field type: text with validation, radio, yesno, checkbox, calc, three slider label shapes, descriptive with HTML, notes and a piped field. | 6 of 10 checks xfail |
+| `synthetic-redcap-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `count-parity` | Hand-written REDCap dictionary with one of each field type: text with validation, radio, yesno, checkbox, calc, three slider label shapes, descriptive with HTML, notes and a piped field. | 5 of 10 checks xfail |
 | `redcap-slider-minimal/input.csv` | `redcap-detect`, `slider`, `calc`, `short-description`, `count-parity` | A whole small REDCap test project: two sliders (text endpoints with an empty middle label, and three text labels), both with a custom maximum of 6, plus a calc field whose formula contains a comma. | 3 of 9 checks xfail |
 | `redcap-html-checkbox/input.csv` | `redcap-detect`, `html`, `calc`, `descriptive`, `count-parity` | REDCap survey dictionary with rich-text HTML in descriptive fields, two checkbox fields and two calc formulas (one multi-line with nested if/sum). | 5 of 8 checks xfail |
 | `redcap-slider-formats-a/input.csv` | `redcap-detect`, `slider`, `count-parity` | Nine sliders with two endpoint labels (`None \| Extremely`) and the show-number flag set, next to a few ordinary fields. | 2 of 6 checks xfail |
@@ -131,7 +131,6 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 
 ### Known failures (xfail)
 
-- `synthetic-redcap-types::field:age`: REDCap Text Validation Min/Max are not mapped to constraints.minimum/maximum
 - `synthetic-redcap-types::field:pain_vas_text`: slider labels are parsed as choices and become constraints.enum
 - `synthetic-redcap-types::field:pain_vas_two`: slider labels are parsed as choices and become constraints.enum
 - `synthetic-redcap-types::field:pain_vas_anchor`: slider labels are parsed as choices and become constraints.enum

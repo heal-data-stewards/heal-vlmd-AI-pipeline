@@ -7,9 +7,14 @@ resolve_all_columns), row_to_vlmd_field(), encoding cleanup
 whole input file and runs the pipeline belongs in test_examples.py.
 """
 
-import pytest
+from pathlib import Path
 
-from vlmd_convert import parse_levels
+import pytest
+import yaml
+
+from vlmd_convert import parse_levels, resolve_all_columns, row_to_vlmd_field
+
+ROOT = Path(__file__).parent.parent
 
 JSON_ARRAY = {"format": "json_array", "value_key": "value", "label_key": "label"}
 PIPE = {"format": "pipe_separated", "pair_separator": ",", "choice_separator": "|"}
@@ -59,3 +64,43 @@ def test_blank_input_has_no_levels(raw):
 def test_no_spec_or_unknown_format_has_no_levels():
     assert parse_levels("1, Yes", None) == ([], {})
     assert parse_levels("1, Yes", {"format": "not-a-format"}) == ([], {})
+
+
+# --- Converting one REDCap row ---
+# row_to_vlmd_field() with the real formats/redcap.yaml and a hand-made row, for what the
+# REDCap layout needs beyond a column-to-property mapping.
+
+REDCAP = yaml.safe_load((ROOT / "formats" / "redcap.yaml").read_text(encoding="utf-8"))
+
+
+def redcap_field(columns: dict, spec: dict = REDCAP) -> dict:
+    """Convert one REDCap row. `columns` are the cells that matter; the rest are blank."""
+    row = {"Variable / Field Name": "x", "Field Label": "A field", **columns}
+    return row_to_vlmd_field(row, spec, resolve_all_columns(spec, set(row)))
+
+
+def test_redcap_text_validation_limits_become_constraints():
+    field = redcap_field(
+        {
+            "Field Type": "text",
+            "Text Validation Type OR Show Slider Number": "integer",
+            "Text Validation Min": "18",
+            "Text Validation Max": "99",
+        }
+    )
+    assert field["type"] == "integer"
+    assert field["constraints"] == {"minimum": 18, "maximum": 99}
+    assert "Text Validation Min" not in field.get("custom", {})
+    assert "Text Validation Max" not in field.get("custom", {})
+
+
+def test_redcap_date_limit_is_not_a_numeric_constraint():
+    field = redcap_field(
+        {
+            "Field Type": "text",
+            "Text Validation Type OR Show Slider Number": "date_ymd",
+            "Text Validation Min": "2020-01-01",
+        }
+    )
+    assert "constraints" not in field
+    assert field["custom"]["Text Validation Min"] == "2020-01-01"
