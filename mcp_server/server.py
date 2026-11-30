@@ -33,6 +33,8 @@ reached from other machines, and the MCP SDK's DNS-rebinding protection is on
 (it only turns that on for a loopback host). The Docker image sets 0.0.0.0,
 because the ai-pipeline container has to reach it across the compose or
 cluster network; what keeps it private there is not publishing the port.
+MCP_ALLOWED_HOSTS turns the Host-header checks on for other addresses; see
+_transport_security below.
 """
 
 from __future__ import annotations
@@ -52,6 +54,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 
 mcp = MCPServer(
     name="vlmd-pipeline",
@@ -583,12 +586,47 @@ def vlmd_conversion_skill() -> str:
     return (Path(__file__).parent / "skill.md").read_text(encoding="utf-8")
 
 
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
+def _transport_security(host: str) -> TransportSecuritySettings | None:
+    """Host-header checks (DNS-rebinding protection) from MCP_ALLOWED_HOSTS, if it is set.
+
+    MCP_ALLOWED_HOSTS is a comma-separated list of Host header values, "name:*" meaning
+    any port, e.g. "mcp-server:*,localhost:*". Unset, this returns None and the SDK
+    decides: it checks for localhost on a loopback host and checks nothing otherwise.
+    The Docker image doesn't set it, because the name callers use depends on the
+    deployment (vlmd-app's Helm Service is named after the release).
+    """
+    allowed = [h.strip() for h in os.environ.get("MCP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+    if allowed:
+        # No allowed origins: server-to-server clients send no Origin header, and a
+        # browser page on another site shouldn't be able to call these tools.
+        return TransportSecuritySettings(
+            enable_dns_rebinding_protection=True, allowed_hosts=allowed, allowed_origins=[]
+        )
+    if host not in LOOPBACK_HOSTS:
+        print(
+            f"WARNING: listening on {host} without Host-header checks; set MCP_ALLOWED_HOSTS "
+            "to the host names callers use to turn them on.",
+            file=sys.stderr,
+            flush=True,
+        )
+    return None
+
+
 def main() -> None:
     host = os.environ.get("MCP_SERVER_HOST", "127.0.0.1")
     port = int(os.environ.get("MCP_SERVER_PORT", "8090"))
     DATA_ROOT.mkdir(parents=True, exist_ok=True)
     print(f"Serving files under {DATA_ROOT} on http://{host}:{port}/mcp", flush=True)
-    mcp.run(transport="streamable-http", host=host, port=port, streamable_http_path="/mcp")
+    mcp.run(
+        transport="streamable-http",
+        host=host,
+        port=port,
+        streamable_http_path="/mcp",
+        transport_security=_transport_security(host),
+    )
 
 
 if __name__ == "__main__":

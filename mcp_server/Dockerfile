@@ -15,7 +15,8 @@ COPY . .
 # it private by not publishing the port beyond the host's loopback
 # (docker-compose) and by a ClusterIP Service with no ingress (Helm).
 # /data is the volume this container shares with ai-pipeline; every path a
-# tool is given must be under it.
+# tool is given must be under it. MCP_ALLOWED_HOSTS is deliberately not set
+# here: the name callers use depends on the deployment, so set it there.
 ENV MCP_SERVER_HOST=0.0.0.0 \
     MCP_SERVER_PORT=8090 \
     MCP_DATA_ROOT=/data

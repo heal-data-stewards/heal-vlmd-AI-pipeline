@@ -264,3 +264,28 @@ def test_main_listens_where_mcp_server_host_says(run_calls, monkeypatch):
 def test_main_creates_the_data_root(run_calls):
     server.main()
     assert server.DATA_ROOT.is_dir()
+
+
+def test_main_leaves_host_checks_to_the_sdk_without_mcp_allowed_hosts(run_calls, monkeypatch):
+    monkeypatch.delenv("MCP_ALLOWED_HOSTS", raising=False)
+    server.main()
+    assert run_calls[0]["transport_security"] is None
+
+
+def test_main_warns_when_listening_beyond_loopback_without_host_checks(
+    run_calls, monkeypatch, capsys
+):
+    monkeypatch.delenv("MCP_ALLOWED_HOSTS", raising=False)
+    monkeypatch.setenv("MCP_SERVER_HOST", "0.0.0.0")
+    server.main()
+    assert "MCP_ALLOWED_HOSTS" in capsys.readouterr().err
+
+
+def test_main_checks_host_headers_from_mcp_allowed_hosts(run_calls, monkeypatch):
+    monkeypatch.setenv("MCP_SERVER_HOST", "0.0.0.0")
+    monkeypatch.setenv("MCP_ALLOWED_HOSTS", " mcp-server:*, localhost:* ,")
+    server.main()
+    settings = run_calls[0]["transport_security"]
+    assert settings.enable_dns_rebinding_protection is True
+    assert settings.allowed_hosts == ["mcp-server:*", "localhost:*"]
+    assert settings.allowed_origins == []
