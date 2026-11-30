@@ -557,9 +557,6 @@
     REDCap fields whose label is a placeholder: `TBD`, `N/A`, `see protocol`, `.`, `-`, `?`,
     `to be added`. Each must be flagged for review.
   covers: [placeholder-description, short-description]
-  xfail:
-    "flagged:q_protocol": "only length is checked: a placeholder longer than the minimum length is not flagged"
-    "flagged:q_todo": "only length is checked: a placeholder longer than the minimum length is not flagged"
   expect:
     format: redcap
     rows_in: 9

@@ -2,7 +2,8 @@
 
 You are reviewing data-dictionary variables whose `description` was flagged as
 suspiciously short by an automated heuristic (a low word count, or an exact match
-against a list of common English placeholder strings like "n/a" or "todo"). Not
+against a list of common English placeholder strings and phrasings like "n/a",
+"todo", "see protocol" or "to be added"). Not
 every flagged description is actually broken, and not every broken-looking one
 should be rewritten by guessing — your job is to sort candidates into the right
 bucket, not to fix them yourself.

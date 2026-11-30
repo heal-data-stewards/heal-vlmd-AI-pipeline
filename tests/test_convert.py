@@ -10,7 +10,13 @@ whole input file and runs the pipeline belongs in test_examples.py.
 
 import pytest
 
-from vlmd_convert import clean_field_html, parse_levels, strip_html
+from vlmd_convert import (
+    clean_field_html,
+    flag_field,
+    is_placeholder_description,
+    parse_levels,
+    strip_html,
+)
 
 JSON_ARRAY = {"format": "json_array", "value_key": "value", "label_key": "label"}
 PIPE = {"format": "pipe_separated", "pair_separator": ",", "choice_separator": "|"}
@@ -130,3 +136,54 @@ def test_clean_field_html_ignores_plain_and_missing_descriptions():
         before = dict(field)
         assert clean_field_html(field) == []
         assert field == before
+
+
+# --- Placeholder descriptions ---
+# is_placeholder_description() and flag_field(): a placeholder is flagged
+# `description_too_short` whatever its length. The whole description has to be the
+# placeholder, so a real sentence that starts like one is not flagged.
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "TBD",
+        "N/A.",
+        "(TBD)",
+        "see protocol",
+        "See Protocol.",
+        "See the study protocol",
+        "see  data dictionary",
+        "Refer to codebook for details",
+        "please see attached",
+        "see below",
+        "to be added",
+        "To be determined",
+        "to be filled in later",
+        "To be completed.",
+        "coming soon",
+        "Description TBD",
+        "not yet available",
+        "tba",
+    ],
+)
+def test_placeholder_phrasings_are_detected(desc):
+    assert is_placeholder_description(desc)
+    assert "description_too_short" in flag_field({"description": desc, "type": "string"})
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "Date of visit",
+        "Participant is to be added to the registry after consent",
+        "To be completed by the clinician at the baseline visit",
+        "See Table 3 for the scoring rules",
+        "Pending surgery indicator at admission",
+        "Result of the protocol deviation review",
+        "Number of notes recorded per visit",
+    ],
+)
+def test_real_descriptions_are_not_placeholders(desc):
+    assert not is_placeholder_description(desc)
+    assert flag_field({"description": desc, "type": "string"}) == []

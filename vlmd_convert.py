@@ -665,7 +665,57 @@ PLACEHOLDER_DESCRIPTIONS = {
     "to be determined",
     "not available",
     "not applicable",
+    "tba",
+    "tbc",
+    "nil",
+    "pending",
+    "coming soon",
+    "not provided",
+    "not yet available",
+    "no information",
+    "no description available",
+    "description not available",
 }
+
+# Placeholder phrasings that are a family rather than a fixed string. Each pattern
+# must match the WHOLE description (after _normalize_placeholder), so a real
+# sentence that merely starts with "see" or contains "to be" is never matched:
+# "to be added" is a placeholder, "to be completed by the clinician" is not.
+# Deliberately conservative: a miss costs nothing the existing short-description
+# check wouldn't, a false hit costs a person a look at a good description (and
+# every hit still goes through the triage gate, never straight to a rewrite).
+PLACEHOLDER_PATTERNS = [
+    # "to be added", "to be determined later", "to be filled in soon"
+    re.compile(
+        r"to be (?:added|announced|completed|confirmed|defined|determined|entered|"
+        r"filled in|provided|updated|written)(?: later| soon)?"
+    ),
+    # "see protocol", "see the study protocol", "refer to codebook for details", "see below"
+    re.compile(
+        r"(?:please )?(?:see|refer to) (?:the )?(?:(?:study|data|clinical|trial|original|source) )?"
+        r"(?:protocol|codebook|code book|documentation|manual|data dictionary|dictionary|notes?|"
+        r"attached|above|below|appendix|form|instrument|crf)"
+        r"(?: for (?:more )?(?:details|info|information|description))?"
+    ),
+    # "description tbd", "definition missing"
+    re.compile(r"(?:description|definition) (?:tbd|tba|tbc|pending|missing|needed)"),
+]
+
+
+def _normalize_placeholder(desc: str) -> str:
+    """Lowercase, collapse whitespace and trim punctuation and brackets from both ends,
+    so "N/A.", "(TBD)" and "See  Protocol -" all compare as their bare phrase."""
+    return " ".join(desc.lower().split()).strip(" .,:;!?-_*()[]{}\"'\u2013\u2014")
+
+
+def is_placeholder_description(desc: str) -> bool:
+    """True if the whole description is a known placeholder phrasing ("TBD", "see protocol",
+    "to be added"), whatever its length. Never changes the description."""
+    normalized = _normalize_placeholder(desc)
+    return normalized in PLACEHOLDER_DESCRIPTIONS or any(
+        p.fullmatch(normalized) for p in PLACEHOLDER_PATTERNS
+    )
+
 
 # Descriptions at or below this word count are flagged even if they don't match
 # a known placeholder — real source data has truncated/fragment text (e.g. "not")
@@ -680,8 +730,7 @@ def flag_field(field: dict) -> list[str]:
     if not desc:
         issues.append("missing_description")
     else:
-        normalized = desc.lower().rstrip(".").strip()
-        is_known_placeholder = normalized in PLACEHOLDER_DESCRIPTIONS
+        is_known_placeholder = is_placeholder_description(desc)
         is_suspiciously_short = len(desc.split()) <= DESCRIPTION_REVIEW_MAX_WORDS
         if is_known_placeholder or is_suspiciously_short:
             issues.append("description_too_short")

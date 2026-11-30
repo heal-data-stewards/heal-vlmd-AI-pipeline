@@ -317,7 +317,7 @@ supplied, not just cleaned up.
 
 ### Short/placeholder descriptions: LLM triage proposes, a human approves
 
-The converter flags any description that's a known placeholder (`"n/a"`, `"none"`, `"todo"`, ...) or that's suspiciously 
+The converter flags any description that's a known placeholder (`"n/a"`, `"none"`, `"todo"`, or a phrasing such as `"see protocol"` or `"to be added"`; the lists are `PLACEHOLDER_DESCRIPTIONS` and `PLACEHOLDER_PATTERNS` in `vlmd_convert.py`, and a pattern must match the whole description) or that's suspiciously 
 short (word-count threshold set by `DESCRIPTION_REVIEW_MAX_WORDS` in `vlmd_convert.py`). Whether a flagged description 
 is actually broken needs context a heuristic can't see: `"Header"` or `"Net ID#"` can be a perfectly legitimate short 
 label, and a word that looks like an English placeholder can be a correctly-translated word in another language the 
