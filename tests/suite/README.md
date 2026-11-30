@@ -68,7 +68,7 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 | `already-heal-csv/input.csv` | `already-heal`, `odd-names` | HEAL VLMD CSV (columns such as constraints.enum and schemaVersion). Names contain spaces and a percent sign (`mouse id`, `% withdrawal`). It should pass through with every HEAL column mapped to its schema property. | 1 of 4 checks xfail |
 | `heal-template/input.csv` | `already-heal` | The HEAL CSV submission template with example rows (module, name, constraints.*, encodings). | 1 of 3 checks xfail |
 | `tab-delimited/input.tab` | `delimiter` | A HEAL-layout dictionary saved tab-separated with a .tab extension. | passing |
-| `latin1-encoding/input.csv` | `encoding` | CDE-layout CSV saved in Mac Roman (not UTF-8): curly quotes, an em dash and a non-breaking space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`. | 3 of 6 checks xfail |
+| `latin1-encoding/input.csv` | `encoding` | CDE-layout CSV saved in Mac Roman (not UTF-8): curly quotes, an em dash and a non-breaking space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`. | passing |
 | `not-dict-mapping/input.xlsx` | `not-a-dictionary` | A New/Old column-name mapping sheet, not a data dictionary. | passing |
 | `not-dict-data-file/input.csv` | `not-a-dictionary` | Rows of research data (Group, Rat_ID, Condition, Value) submitted in place of a dictionary. | passing |
 | `pdf-qualtrics-codebook/input.pdf` | `pdf` | Two pages of a Qualtrics-style PDF codebook (text layer; variable names in capitals followed by question text and numbered choices). | tier: llm |
@@ -176,9 +176,6 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 - `header-offset::columns_include`: the first row (a form title) is read as the header; the real header is on row 5
 - `already-heal-csv::field:model`: HEAL columns (schemaVersion, constraints.enum) are copied into custom instead of being mapped
 - `heal-template::field:race`: constraints.enum and encodings are copied into custom instead of being mapped
-- `latin1-encoding::field:empstat_2___1`: the file is decoded as Latin-1, so a Mac Roman non-breaking space becomes Ê
-- `latin1-encoding::field:PSEQworkScl`: the file is decoded as Latin-1, so Mac Roman curly quotes become Ò and Ó
-- `latin1-encoding::field:PHQFlngFailrScore`: the file is decoded as Latin-1, so a Mac Roman em dash becomes Ñ
 - `synthetic-truncated-file::flagged:intro`: a row with fewer cells than the header is accepted without a flag
 - `synthetic-placeholder-descriptions::flagged:q_protocol`: only length is checked: a placeholder longer than the minimum length is not flagged
 - `synthetic-placeholder-descriptions::flagged:q_todo`: only length is checked: a placeholder longer than the minimum length is not flagged

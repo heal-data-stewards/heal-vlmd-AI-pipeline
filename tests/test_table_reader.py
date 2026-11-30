@@ -8,13 +8,74 @@ tests/suite.
 
 import pytest
 
-from table_reader import preview_table, read_table, sniff_delimiter
+from table_reader import detect_encoding_bytes, preview_table, read_table, sniff_delimiter
 
 
 def _write(tmp_path, name, text, encoding="utf-8"):
     path = tmp_path / name
     path.write_bytes(text.encode(encoding))
     return str(path)
+
+
+# --- Choosing the encoding ---
+# UTF-8 first, then Mac Roman only on punctuation that is implausible as the
+# capital letters it would otherwise be, then cp1252.
+
+MAC_QUOTES = b"name,description\nq1,\xd2Quoted\xd3 text\n"
+
+
+def test_utf8_and_ascii():
+    assert detect_encoding_bytes("café".encode()) == "utf-8"
+    assert detect_encoding_bytes(b"plain ascii") == "utf-8"
+
+
+def test_utf8_bom_is_stripped_by_the_codec():
+    assert detect_encoding_bytes(b"\xef\xbb\xbfname,description\n") == "utf-8-sig"
+
+
+def test_utf16_bom():
+    assert detect_encoding_bytes("name".encode("utf-16")) == "utf-16"
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        MAC_QUOTES,  # “Quoted”
+        b"a,it\xd5s here\n",  # it’s
+        b"a,5 \xd0 6 years\n",  # 5 – 6 years
+        b"a,word \xd1 word\n",  # spaced em dash
+        b"a,5\xcamg\n",  # non-breaking space after a digit
+    ],
+)
+def test_mac_roman_punctuation(data):
+    assert detect_encoding_bytes(data) == "mac_roman"
+    data.decode("mac_roman")
+
+
+def test_mac_roman_decodes_to_curly_quotes():
+    enc = detect_encoding_bytes(MAC_QUOTES)
+    assert "“Quoted”" in MAC_QUOTES.decode(enc)
+
+
+def test_cp1252_curly_quotes():
+    data = b"name,description\nq1,\x93Quoted\x94 text\n"
+    assert detect_encoding_bytes(data) == "cp1252"
+    assert "“Quoted”" in data.decode("cp1252")
+
+
+def test_accented_capitals_are_not_mistaken_for_mac_roman():
+    # Ñ and Ó as letters in cp1252 text: no quote pair, no spaced dash.
+    assert detect_encoding_bytes(b"a,NI\xd1O y \xd3SCAR\n") == "cp1252"
+
+
+def test_cp1252_evidence_vetoes_mac_roman():
+    # A cp1252 quote pair next to a pattern that would otherwise look like Mac Roman.
+    data = b"a,\x93x\x94 and \xd2y\xd3\n"
+    assert detect_encoding_bytes(data) == "cp1252"
+
+
+def test_undefined_cp1252_bytes_fall_back_to_latin1():
+    assert detect_encoding_bytes(b"a,\x81\x8d\n") == "latin-1"
 
 
 # --- Choosing the delimiter ---
@@ -74,6 +135,18 @@ def test_record_count_matches_read_table(tmp_path):
 def test_header_only_file(tmp_path):
     columns, rows, total = preview_table(_write(tmp_path, "a.csv", "name,description\n"), 5)
     assert (columns, rows, total) == (["name", "description"], [], 0)
+
+
+def test_read_table_decodes_mac_roman_and_tab(tmp_path):
+    text = "name\tdescription\nq1\t“Quoted” text\n"
+    df = read_table(_write(tmp_path, "a.tab", text, encoding="mac_roman"))
+    assert list(df.columns) == ["name", "description"]
+    assert df.loc[0, "description"] == "“Quoted” text"
+
+
+def test_utf8_bom_does_not_leak_into_the_first_column(tmp_path):
+    df = read_table(_write(tmp_path, "a.csv", "﻿name,description\nx,y\n"))
+    assert list(df.columns) == ["name", "description"]
 
 
 def test_read_table_splits_a_tab_file(tmp_path):

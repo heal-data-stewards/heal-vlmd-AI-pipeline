@@ -5,10 +5,15 @@ encoding, delimiter, header and record count for a file. Everything here is
 deterministic and offline, never decided by a model.
 
 Delimiter: comma, tab, semicolon or pipe, chosen from the first records (`sniff_delimiter`).
+
+Encoding: BOM, then UTF-8, then a choice between Windows-1252 (cp1252) and Mac Roman
+by a conservative heuristic (`_looks_like_mac_roman`), then Latin-1 as the last resort
+(it decodes every byte).
 """
 
 import csv
 import io
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -21,14 +26,57 @@ CONSISTENT_SHARE = 0.8  # share of sampled records that must have the modal widt
 
 # --- Encoding ---
 
+# Mac Roman bytes that are typographic punctuation (curly quotes, dashes, non-breaking space)
+# but decode as capital letters in cp1252/Latin-1 (Ò Ó Ô Õ Ð Ñ Ê). Only patterns where a capital
+# letter would be implausible count as evidence; a lone Ñ or Ó can be a real letter ("NIÑO").
+_MAC_ROMAN_EVIDENCE = [
+    re.compile(rb"\xd2[^\xd2\xd3]{1,400}\xd3"),  # “quoted text”
+    re.compile(rb"\xd4[^\xd4\xd5]{1,400}\xd5"),  # ‘quoted text’
+    re.compile(rb"[a-z]\xd5(?:[a-z]|\s)"),  # don’t, students’
+    re.compile(rb"[\s\d]\xd0[\s\d]"),  # en dash in a range: 5 – 6
+    re.compile(rb"\s\xd1\s"),  # spaced em dash
+    re.compile(rb"(?<=[\s\d.,:;)])\xca|\xca(?=[\s\d(])"),  # non-breaking space
+]
+# The same punctuation in cp1252 is 0x93/0x94 quotes, 0x96/0x97 dashes and 0xA0, which are
+# lowercase accented letters or a dagger in Mac Roman. Any of these vetoes Mac Roman.
+_CP1252_EVIDENCE = [
+    re.compile(rb"\x93[^\x93\x94]{1,400}\x94"),
+    re.compile(rb"\s[\x96\x97]\s"),
+    re.compile(rb"\xa0"),
+]
 
-def detect_encoding(file_path: str) -> str:
-    """UTF-8 if the whole file decodes as UTF-8, else Latin-1 (it decodes every byte)."""
+
+def _looks_like_mac_roman(data: bytes) -> bool:
+    """True when high bytes look like Mac Roman punctuation and not like cp1252 punctuation."""
+    if any(p.search(data) for p in _CP1252_EVIDENCE):
+        return False
+    return any(p.search(data) for p in _MAC_ROMAN_EVIDENCE)
+
+
+def detect_encoding_bytes(data: bytes) -> str:
+    """Name of the encoding to decode `data` with (a Python codec name)."""
+    if data.startswith(b"\xef\xbb\xbf"):
+        return "utf-8-sig"
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return "utf-16"
     try:
-        Path(file_path).read_bytes().decode("utf-8")
+        data.decode("utf-8")
         return "utf-8"
     except UnicodeDecodeError:
-        return "latin-1"
+        pass
+    if _looks_like_mac_roman(data):
+        return "mac_roman"
+    try:
+        data.decode("cp1252")
+        return "cp1252"
+    except UnicodeDecodeError:
+        return "latin-1"  # cp1252 leaves five bytes undefined; Latin-1 decodes anything
+
+
+def detect_encoding(file_path: str) -> str:
+    """Encoding of a whole file; checks every byte, as a bad byte late in the file would
+    otherwise crash the real read."""
+    return detect_encoding_bytes(Path(file_path).read_bytes())
 
 
 # --- Delimiter ---
