@@ -233,3 +233,34 @@ def test_a_relative_format_yaml_resolves_against_the_repo(data_root):
     assert server._format_path("formats/generic-csv.yaml", "format_yaml") == str(
         (REPO_ROOT / "formats" / "generic-csv.yaml").resolve()
     )
+
+
+# --- Starting the server ---
+# main() with mcp.run replaced, so nothing listens.
+
+
+@pytest.fixture
+def run_calls(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(server.mcp, "run", lambda **kwargs: calls.append(kwargs))
+    monkeypatch.setattr(server, "DATA_ROOT", tmp_path / "new-root")
+    for var in ("MCP_SERVER_HOST", "MCP_SERVER_PORT"):
+        monkeypatch.delenv(var, raising=False)
+    return calls
+
+
+def test_main_listens_on_loopback_by_default(run_calls):
+    server.main()
+    assert run_calls[0]["host"] == "127.0.0.1"
+    assert run_calls[0]["port"] == 8090
+
+
+def test_main_listens_where_mcp_server_host_says(run_calls, monkeypatch):
+    monkeypatch.setenv("MCP_SERVER_HOST", "0.0.0.0")
+    server.main()
+    assert run_calls[0]["host"] == "0.0.0.0"
+
+
+def test_main_creates_the_data_root(run_calls):
+    server.main()
+    assert server.DATA_ROOT.is_dir()

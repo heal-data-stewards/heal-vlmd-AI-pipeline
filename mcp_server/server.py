@@ -28,8 +28,11 @@ MCP Inspector), not just from one caller. Run with:
     python -m mcp_server.server
 
 Reads MCP_SERVER_HOST / MCP_SERVER_PORT from the environment (defaults
-0.0.0.0:8090), matching the host/port conventions of the sibling wrapper/
-ai-pipeline services in docker-compose.yml.
+127.0.0.1:8090), so a server started on a laptop or shared host can't be
+reached from other machines, and the MCP SDK's DNS-rebinding protection is on
+(it only turns that on for a loopback host). The Docker image sets 0.0.0.0,
+because the ai-pipeline container has to reach it across the compose or
+cluster network; what keeps it private there is not publishing the port.
 """
 
 from __future__ import annotations
@@ -581,8 +584,10 @@ def vlmd_conversion_skill() -> str:
 
 
 def main() -> None:
-    host = os.environ.get("MCP_SERVER_HOST", "0.0.0.0")
+    host = os.environ.get("MCP_SERVER_HOST", "127.0.0.1")
     port = int(os.environ.get("MCP_SERVER_PORT", "8090"))
+    DATA_ROOT.mkdir(parents=True, exist_ok=True)
+    print(f"Serving files under {DATA_ROOT} on http://{host}:{port}/mcp", flush=True)
     mcp.run(transport="streamable-http", host=host, port=port, streamable_http_path="/mcp")
 
 
