@@ -718,6 +718,12 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
             return 1
         source_rows = df.to_dict("records")
         if len(source_rows) != len(heal_fields):
+            print(
+                f"  WARNING: the file has {len(source_rows)} rows but healdata_utils read "
+                f"{len(heal_fields)} fields; source rows are left empty, so fixup gets no "
+                "source context for this file",
+                flush=True,
+            )
             source_rows = [{} for _ in heal_fields]
         records = zip(source_rows, heal_fields)
     else:

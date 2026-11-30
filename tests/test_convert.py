@@ -161,3 +161,26 @@ def test_convert_a_heal_csv_that_healdata_utils_cannot_read_stops_with_an_error(
     assert rc == 1
     assert "could not read" in capsys.readouterr().err
     assert not (tmp_path / "f.json").exists()
+
+
+def test_convert_a_heal_csv_warns_when_source_rows_cannot_be_matched_to_fields(
+    tmp_path, monkeypatch, capsys
+):
+    """healdata_utils read one field fewer than the file has rows (a blank row, say)."""
+    monkeypatch.setattr(
+        vlmd_convert,
+        "read_heal_csv",
+        lambda path: [{"name": "id", "description": "A participant id"}],
+    )
+    path = _heal_csv(
+        tmp_path,
+        ",id,,A participant identifier assigned at enrollment,string,,,,,,",
+        ",age,,Age of the participant in years,integer,,,,,,",
+    )
+    fields, lint = tmp_path / "fields.json", tmp_path / "lint.json"
+    rc = convert(path, str(ROOT / "formats" / "heal-csv.yaml"), str(fields), str(lint))
+
+    assert rc == 0
+    assert (
+        "WARNING: the file has 2 rows but healdata_utils read 1 fields" in capsys.readouterr().out
+    )
