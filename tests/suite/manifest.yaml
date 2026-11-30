@@ -573,10 +573,6 @@
     no choices. They must be flagged so the codes can be moved out of the description, and a
     radio field with proper choices must not be.
   covers: [enum-in-description]
-  xfail:
-    "flagged:smoking": "value codes inside a description are not detected"
-    "flagged:pain": "value codes inside a description are not detected"
-    "flagged:arm": "value codes inside a description are not detected"
   expect:
     format: redcap
     rows_in: 5

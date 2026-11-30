@@ -3,15 +3,16 @@
 Put tests here for the converter's functions called directly with small
 inline inputs: parse_levels(), column resolution (resolve_column_spec,
 resolve_all_columns), row_to_vlmd_field(), encoding cleanup
-(clean_field_encoding), HTML cleanup (strip_html, clean_field_html) and the lint
-flags (flag_field). A test that needs a
-whole input file and runs the pipeline belongs in test_examples.py.
+(clean_field_encoding), HTML cleanup (strip_html, clean_field_html) and the
+lint flags (flag_field, is_placeholder_description, find_value_codes). A test
+that needs a whole input file and runs the pipeline belongs in test_examples.py.
 """
 
 import pytest
 
 from vlmd_convert import (
     clean_field_html,
+    find_value_codes,
     flag_field,
     is_placeholder_description,
     parse_levels,
@@ -187,3 +188,63 @@ def test_placeholder_phrasings_are_detected(desc):
 def test_real_descriptions_are_not_placeholders(desc):
     assert not is_placeholder_description(desc)
     assert flag_field({"description": desc, "type": "string"}) == []
+
+
+# --- Value codes in descriptions ---
+# find_value_codes() and flag_field(): codes such as "1 = never, 2 = former" written into a
+# description are flagged `enum_in_description` (only if the field has no constraints.enum),
+# so the repair step sees them. Ordinary descriptions that contain digits must not be.
+
+
+@pytest.mark.parametrize(
+    ("desc", "codes"),
+    [
+        ("Smoking status (1 = never, 2 = former, 3 = current)", ["1", "2", "3"]),
+        ("Pain level: 0=none, 10=worst possible", ["0", "10"]),
+        ("Study arm (A: control; B: treatment)", ["A", "B"]),
+        ("Enter 1 = yes, 2 = no", ["1", "2"]),
+        ("Response (-1 = refused; 0 = no; 1 = yes)", ["-1", "0", "1"]),
+        ("Severity (0, 1, 2, 3)", ["0", "1", "2", "3"]),
+        ("Values: 0, 1, 2...", ["0", "1", "2"]),
+    ],
+)
+def test_value_codes_are_found(desc, codes):
+    assert find_value_codes(desc) == codes
+    assert "enum_in_description" in flag_field({"description": desc, "type": "string"})
+
+
+@pytest.mark.parametrize(
+    "desc",
+    [
+        "Sex at birth",
+        "Age in years at the 12 month visit",
+        "Time 1: baseline; Time 2: follow-up",  # a code must start a list item
+        "Part A: demographics",
+        "Duration (h:m:s)",
+        "Date of the visit, e.g. Jan 1, 2020",
+        "Answers to questions 1, 2, 3",
+        "Score from 0-10 where 0 = none",  # a single assignment is not a code list
+        "BMI = weight / height squared",
+        "Ratio of 1:2 dilution",
+        "Total of items 1, 3, 5",  # not consecutive and not at the start of an item
+        "Systolic pressure (mmHg), mean of 3 readings",
+    ],
+)
+def test_ordinary_descriptions_have_no_value_codes(desc):
+    assert find_value_codes(desc) == []
+    assert "enum_in_description" not in flag_field({"description": desc, "type": "string"})
+
+
+def test_value_codes_are_not_flagged_when_the_field_has_an_enum():
+    field = {
+        "description": "Smoking status (1 = never, 2 = former)",
+        "type": "string",
+        "constraints": {"enum": ["1", "2"]},
+    }
+    assert "enum_in_description" not in flag_field(field)
+
+
+def test_flagging_value_codes_does_not_touch_the_description():
+    field = {"description": "Smoking status (1 = never, 2 = former)", "type": "string"}
+    flag_field(field)
+    assert field["description"] == "Smoking status (1 = never, 2 = former)"

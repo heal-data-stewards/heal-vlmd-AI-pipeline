@@ -106,6 +106,15 @@ For REDCap-specific values: `calc` → `number`, `yesno` → `boolean`, `slider`
 
 ---
 
+### `enum_in_description`
+`description` has value codes written into it (for example "1 = never, 2 = former") and the
+field has no `constraints.enum`. This is a flag for a person to review, not something to fix:
+return `field` exactly as given. Do not edit, shorten or rewrite `description`, and do not build
+`constraints.enum` or `enumLabels` from the codes in the description text. Say in `justification`
+that the description contains value codes and needs human review.
+
+---
+
 ### `enum_without_labels`
 Parse labels from `source_row["Choices, Calculations, OR Slider Labels"]`.
 REDCap choices are pipe-separated: `1, Male | 2, Female | 3, Intersex`

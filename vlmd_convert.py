@@ -9,6 +9,7 @@ identical output.
 
 import argparse
 import html
+import itertools
 import json
 import re
 import sys
@@ -717,6 +718,41 @@ def is_placeholder_description(desc: str) -> bool:
     )
 
 
+# Value codes written into a description ("Smoking status (1 = never, 2 = former)")
+# belong in constraints.enum and enumLabels, not in the description. Two shapes are
+# recognised:
+#   code assignments  `1 = never`, `0=none`, `A: control`. A code is 1-3 digits or one
+#                     capital letter and the label must start with a letter. With "=" the
+#                     code may follow a space ("Enter 1 = yes, 2 = no"); with ":" it must
+#                     start a list item (string start, or right after "(", "[", ":", ";",
+#                     "," or "|") and have a space after the colon, so "Time 1: baseline",
+#                     "Part A: intro" and "h:m:s" don't count.
+#   bare code runs    `(0, 1, 2)`, `: 1, 2, 3...`: three or more consecutive integers
+#                     starting a list item, so "Jan 1, 2020" and "Questions 1, 2, 3" don't count.
+# A description is flagged for two or more assignments, or one run. Fields that already
+# have constraints.enum are skipped: they hold their choices properly, and a description
+# that repeats them is a different, milder problem.
+_ITEM_START = r"(?:^|(?<=[(\[:;,|]))\s*"
+_CODE = r"(-?\d{1,3}|[A-Z])"
+_CODE_EQUALS = re.compile(r"(?<![\w.])" + _CODE + r"\s*=\s*(?=[A-Za-z])")
+_CODE_COLON = re.compile(_ITEM_START + _CODE + r":\s+(?=[A-Za-z])")
+_CODE_RUN = re.compile(_ITEM_START + r"(-?\d{1,3}(?:\s*,\s*-?\d{1,3}){2,})(?![\w])")
+
+
+def find_value_codes(desc: str) -> list[str]:
+    """Value codes written into a description, in order of appearance (see above);
+    empty if there are none. Detection only: the description is never changed."""
+    found = [*_CODE_EQUALS.finditer(desc), *_CODE_COLON.finditer(desc)]
+    assignments = [m.group(1) for m in sorted(found, key=lambda m: m.start())]
+    if len(assignments) >= 2:
+        return assignments
+    for m in _CODE_RUN.finditer(desc):
+        nums = [int(n) for n in re.split(r"\s*,\s*", m.group(1))]
+        if all(b - a == 1 for a, b in itertools.pairwise(nums)):
+            return [str(n) for n in nums]
+    return []
+
+
 # Descriptions at or below this word count are flagged even if they don't match
 # a known placeholder — real source data has truncated/fragment text (e.g. "not")
 # that isn't a recognized placeholder string but is still too short to be useful.
@@ -734,6 +770,9 @@ def flag_field(field: dict) -> list[str]:
         is_suspiciously_short = len(desc.split()) <= DESCRIPTION_REVIEW_MAX_WORDS
         if is_known_placeholder or is_suspiciously_short:
             issues.append("description_too_short")
+
+    if desc and not (field.get("constraints") or {}).get("enum") and find_value_codes(desc):
+        issues.append("enum_in_description")
 
     if "�" in desc or "�" in field.get("title", ""):
         issues.append("encoding_corruption")

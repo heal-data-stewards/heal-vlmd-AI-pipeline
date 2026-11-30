@@ -297,6 +297,19 @@ description that was nothing but markup (an empty `<div>`) becomes empty and is 
 
 ---
 
+### Value codes in descriptions: flagged for review, never rewritten
+
+A label like `Smoking status (1 = never, 2 = former, 3 = current)` carries the choices in the
+description instead of `constraints.enum`. The converter flags such a field `enum_in_description`
+so the fixup step and the reviewer see it. It does not move the codes or edit the description.
+Recognised: two or more code assignments (`1 = never`, `0=none`, `A: control`, where a code is 1-3
+digits or one capital letter and `:` only counts at the start of a list item) or a run of three or
+more consecutive integers (`(0, 1, 2, 3)`). Ordinary text with digits (`Time 1: baseline`, `Jan 1,
+2020`, `0 = none` on its own) is not flagged, and neither is a field that already has
+`constraints.enum`. See `find_value_codes` in `vlmd_convert.py`.
+
+---
+
 ### Encoding fixes: local, automatic, no LLM
 
 Mojibake (example: double-encoded UTF-8/Latin-1, e.g. `CafÃ©` → `Café`) and smart-quote/dash

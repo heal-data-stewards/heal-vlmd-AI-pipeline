@@ -125,6 +125,15 @@ The `type` value is not in the VLMD allowed set. Map it to the nearest valid typ
 
 ---
 
+### `enum_in_description`
+`description` has value codes written into it (for example "1 = never, 2 = former") and the
+field has no `constraints.enum`. This is a flag for a person to review, not something to fix:
+return `field` exactly as given. Do not edit, shorten or rewrite `description`, and do not build
+`constraints.enum` or `enumLabels` from the codes in the description text. Say in `justification`
+that the description contains value codes and needs human review.
+
+---
+
 ### `enum_without_labels`
 `constraints.enum` has values but `enumLabels` is empty or missing.
 Reconstruct labels from the source data:
