@@ -339,9 +339,26 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
     if section_val:
         field["section"] = section_val
 
+    # Source columns that went to custom under a different key or were mapped elsewhere.
+    mapped_cols: set[str] = set()
+    kept_in_custom: dict[str, str] = {}
+
+    # levels.by_type: in some formats the levels column holds choices only for some
+    # types (REDCap: a calc formula or slider labels). Those types give no enum; the text
+    # is kept in custom under the key the format names.
+    non_choice: dict | None = None
+    levels_type_col = resolved_cols.get("levels_type_column")
+    if levels_type_col:
+        types = ((spec.get("levels") or {}).get("by_type") or {}).get("types") or {}
+        non_choice = types.get(get_val(row, levels_type_col).lower())
+
     # levels → constraints.enum + enumLabels
     levels_col = resolved_cols.get("levels_column")
-    if levels_col:
+    if levels_col and non_choice:
+        raw_levels = get_val(row, levels_col)
+        if raw_levels:
+            kept_in_custom[non_choice.get("custom_key", levels_col)] = raw_levels
+    elif levels_col:
         raw_levels = get_val(row, levels_col)
         # For stata, levels come from value_labels column
         levels_source = raw_levels
@@ -361,13 +378,15 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
 
     # constraints.minimum / constraints.maximum. A bound that isn't a number (a REDCap
     # date limit, say) is not a valid constraint, so it stays in custom under its source
-    # column name instead; a bound that was mapped is not repeated in custom.
-    mapped_cols: set[str] = set()
-    kept_in_custom: dict[str, str] = {}
+    # column name instead; a bound that was mapped is not repeated in custom. A blank
+    # bound takes the by_type default (a REDCap slider runs 0-100 unless it says otherwise).
     for key, col_key in (("minimum", "minimum_column"), ("maximum", "maximum_column")):
         col = resolved_cols.get(col_key)
         v = get_val(row, col) if col else ""
         if not v:
+            default = (non_choice or {}).get(f"default_{key}")
+            if default is not None:
+                field.setdefault("constraints", {})[key] = default
             continue
         bound = _to_number(v)
         if isinstance(bound, str):
@@ -598,6 +617,9 @@ def resolve_all_columns(spec: dict, df_columns: set[str]) -> dict:
     )
     r["levels_column"] = resolve_column_spec(
         (spec.get("levels") or {}).get("source_column"), df_columns
+    )
+    r["levels_type_column"] = resolve_column_spec(
+        ((spec.get("levels") or {}).get("by_type") or {}).get("source_column"), df_columns
     )
     r["minimum_column"] = resolve_column_spec(spec.get("minimum_column"), df_columns)
     r["maximum_column"] = resolve_column_spec(spec.get("maximum_column"), df_columns)

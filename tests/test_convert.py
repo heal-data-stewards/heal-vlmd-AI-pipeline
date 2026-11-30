@@ -104,3 +104,57 @@ def test_redcap_date_limit_is_not_a_numeric_constraint():
     )
     assert "constraints" not in field
     assert field["custom"]["Text Validation Min"] == "2020-01-01"
+
+
+def test_redcap_calc_formula_is_not_a_choice_list():
+    # Commas and pipes inside a formula must not be read as choice separators.
+    for formula in ('round(datediff([dob],[d],"y"),1)', "if([a]=1,1|2,0)", "[a]+[b]"):
+        field = redcap_field(
+            {"Field Type": "calc", "Choices, Calculations, OR Slider Labels": formula}
+        )
+        assert field["type"] == "number"
+        assert "constraints" not in field
+        assert "enumLabels" not in field
+        assert field["custom"]["Calculation"] == formula
+
+
+@pytest.mark.parametrize(
+    ("minimum", "maximum", "expected"),
+    [
+        ("", "", {"minimum": 0, "maximum": 100}),  # no limits: REDCap's 0-100
+        ("", "6", {"minimum": 0, "maximum": 6}),
+        ("1", "", {"minimum": 1, "maximum": 100}),
+        ("1", "10", {"minimum": 1, "maximum": 10}),
+    ],
+)
+def test_redcap_slider_range(minimum, maximum, expected):
+    field = redcap_field(
+        {
+            "Field Type": "slider",
+            "Choices, Calculations, OR Slider Labels": "No pain |  | Worst pain",
+            "Text Validation Min": minimum,
+            "Text Validation Max": maximum,
+        }
+    )
+    assert field["constraints"] == expected
+    assert "enum" not in field["constraints"]
+    assert field["custom"]["Slider Labels"] == "No pain |  | Worst pain"
+
+
+def test_redcap_choice_types_still_give_an_enum():
+    field = redcap_field(
+        {"Field Type": "radio", "Choices, Calculations, OR Slider Labels": "1, Yes | 0, No"}
+    )
+    assert field["constraints"]["enum"] == ["1", "0"]
+    assert field["enumLabels"] == {"1": "Yes", "0": "No"}
+    assert "Slider Labels" not in field.get("custom", {})
+
+
+def test_levels_by_type_is_ignored_without_its_column():
+    """A header with no Field Type column can't tell a slider from a radio, so it parses choices."""
+    row = {
+        "Variable / Field Name": "x",
+        "Choices, Calculations, OR Slider Labels": "1, Yes | 0, No",
+    }
+    resolved = resolve_all_columns(REDCAP, set(row))
+    assert row_to_vlmd_field(row, REDCAP, resolved)["constraints"]["enum"] == ["1", "0"]

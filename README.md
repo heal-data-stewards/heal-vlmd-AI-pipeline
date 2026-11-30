@@ -536,6 +536,20 @@ levels:
   format: pipe_separated       # json_array | pipe_separated | auto_detect
   pair_separator: ","
   choice_separator: "|"
+  # Optional: the column holds choices only for some values of another column. A listed
+  # type gives no enum; its text is kept in custom[custom_key], and default_minimum /
+  # default_maximum fill constraints.minimum / maximum when minimum_column / maximum_column
+  # are blank (REDCap: a calc's formula, and a slider's labels with its 0-100 range).
+  by_type:
+    source_column: "Field Type"
+    types:
+      calc:   {custom_key: "Calculation"}
+      slider: {custom_key: "Slider Labels", default_minimum: 0, default_maximum: 100}
+
+# Optional: map numeric limits columns to constraints.minimum / constraints.maximum
+# (a value that isn't a number stays in custom under its column name)
+minimum_column: "Minimum"
+maximum_column: "Maximum"
 
 related_concepts:
   - url_column:   "Documentation URL"
