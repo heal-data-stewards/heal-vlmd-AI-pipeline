@@ -22,14 +22,17 @@ import sys
 import urllib.error
 import urllib.request
 
-# GitHub's closing keywords, followed by #N or owner/repo#N. A keyword inside an HTML
-# comment (such as the pull request template's instructions) doesn't count.
+# GitHub's closing keywords, followed by #N or owner/repo#N. Like GitHub, a keyword inside
+# an HTML comment (such as the pull request template's instructions) or in code (a fenced
+# block or an inline `code span`) doesn't count.
 CLOSING_RE = re.compile(
     r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+"
     r"(?:(?P<owner>[\w.-]+)/(?P<repo>[\w.-]+))?#(?P<number>\d+)\b",
     re.IGNORECASE,
 )
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+FENCED_CODE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,}).*?^ {0,3}\1", re.DOTALL | re.MULTILINE)
+INLINE_CODE_RE = re.compile(r"(`+)(?!`).+?(?<!`)\1(?!`)", re.DOTALL)
 
 # Board statuses in workflow order. The automation only moves an issue forward along this
 # list, except that a pull request turned back into a draft returns its issues to In progress.
@@ -40,6 +43,8 @@ def closing_refs(body, default_repo):
     """Return the (owner, repo, number) issues a pull request body closes, in order, without repeats."""
     default_owner, default_name = default_repo.split("/", 1)
     text = HTML_COMMENT_RE.sub("", body or "")
+    text = FENCED_CODE_RE.sub("", text)
+    text = INLINE_CODE_RE.sub("", text)
     refs = []
     for m in CLOSING_RE.finditer(text):
         ref = (
