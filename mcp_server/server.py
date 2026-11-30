@@ -559,7 +559,10 @@ def save_format_mapping(
     """
     from vlmd_interview import save_format
 
-    path = save_format(applid, mapping, hdp_id=hdp_id, source_file=source_file, columns=columns)
+    try:
+        path = save_format(applid, mapping, hdp_id=hdp_id, source_file=source_file, columns=columns)
+    except ValueError as e:  # an applid that isn't a plain file name
+        return _fail(str(e))
     return _ok(format_yaml=path)
 
 

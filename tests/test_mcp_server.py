@@ -193,6 +193,16 @@ def test_merge_refuses_an_output_name_that_leaves_output_dir(data_root, names):
     assert not any(data_root.parent.rglob("*escaped*"))
 
 
+# --- save_format_mapping only writes a plain file name in formats/ ---
+
+
+def test_save_format_mapping_refuses_an_applid_that_leaves_formats(data_root):
+    result = server.save_format_mapping(applid="../escaped", mapping={"name_column": "name"})
+    assert result["success"] is False
+    assert "can't be used as a file name" in result["error"]
+    assert not (REPO_ROOT / "escaped.yaml").exists()
+
+
 # --- Paths inside the data root still work ---
 
 

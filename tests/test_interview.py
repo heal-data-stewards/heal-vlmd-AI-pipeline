@@ -1,0 +1,41 @@
+"""Unit tests for vlmd_interview: saving a confirmed mapping as formats/{applid}.yaml.
+
+Put tests here for save_format() and build_format_yaml(), called with a tmp_path
+formats_dir so nothing is written into the repo's formats/.
+"""
+
+import pytest
+
+from vlmd_interview import save_format
+
+MAPPING = {"name_column": "Variable", "description_column": "Label"}
+
+
+@pytest.mark.parametrize(
+    "applid", ["10154341", "VLMD_06162026", "HDP01477_WachsLab_edited", "Study-A.v1.2"]
+)
+def test_save_format_writes_applid_yaml(tmp_path, applid):
+    path = save_format(applid, MAPPING, formats_dir=tmp_path)
+    assert path == str(tmp_path / f"{applid}.yaml")
+    assert (tmp_path / f"{applid}.yaml").exists()
+
+
+@pytest.mark.parametrize("applid", ["../escaped", "sub/escaped", ".hidden", "", "a b"])
+def test_save_format_refuses_an_applid_that_isnt_a_plain_file_name(tmp_path, applid):
+    formats_dir = tmp_path / "formats"
+    formats_dir.mkdir()
+    with pytest.raises(ValueError, match="can't be used as a file name"):
+        save_format(applid, MAPPING, formats_dir=formats_dir)
+    assert list(tmp_path.rglob("*.yaml")) == []
+
+
+def test_save_format_does_not_back_up_a_file_outside_formats_dir(tmp_path):
+    """A traversal applid used to rename the file it pointed at to .bak before writing."""
+    formats_dir = tmp_path / "formats"
+    formats_dir.mkdir()
+    victim = tmp_path / "victim.yaml"
+    victim.write_text("keep: me\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        save_format("../victim", MAPPING, formats_dir=formats_dir)
+    assert victim.read_text(encoding="utf-8") == "keep: me\n"
+    assert not (tmp_path / "victim.yaml.bak").exists()

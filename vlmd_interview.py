@@ -20,6 +20,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -27,6 +28,10 @@ from pathlib import Path
 import yaml
 
 FORMATS_DIR = Path(__file__).parent / "formats"
+
+# An APPL_ID becomes a file name in formats/, so it may not contain "/" or start with "."
+# ("../x" would write outside formats/, and rename whatever .yaml it pointed at to .bak).
+SAFE_APPLID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
 def build_format_yaml(
@@ -144,6 +149,12 @@ def save_format(
     columns: list[str] | None = None,
     formats_dir: Path = FORMATS_DIR,
 ) -> str:
+    """Write formats/{applid}.yaml, backing up an existing one; raise ValueError for an unsafe applid."""
+    if not SAFE_APPLID.fullmatch(str(applid)):
+        raise ValueError(
+            f"applid {applid!r} can't be used as a file name: use letters, digits, '.', '_' "
+            "and '-', starting with a letter or digit."
+        )
     doc = build_format_yaml(applid, mapping, hdp_id, source_file, columns)
     out_path = formats_dir / f"{applid}.yaml"
 
@@ -199,14 +210,18 @@ def main():
             sys.exit(1)
 
         cols = [c.strip() for c in args.columns.split(",")] if args.columns else None
-        yaml_path = save_format(
-            applid=args.applid,
-            mapping=mapping,
-            hdp_id=args.hdp_id,
-            source_file=args.source_file,
-            columns=cols,
-            formats_dir=Path(args.formats_dir),
-        )
+        try:
+            yaml_path = save_format(
+                applid=args.applid,
+                mapping=mapping,
+                hdp_id=args.hdp_id,
+                source_file=args.source_file,
+                columns=cols,
+                formats_dir=Path(args.formats_dir),
+            )
+        except ValueError as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
         print(json.dumps({"saved_yaml": yaml_path}))
 
     elif args.command == "show":
