@@ -668,7 +668,7 @@ The pipeline is designed from the start to be driven by a conversational interfa
 | `vlmd_detect.py --input FILE --output-json PATH` | Identify the file format | JSON at `PATH` (`run_pipeline.py` uses `work/{hdp-id}/vlmd_detection.json`) |
 | `vlmd_interview.py save` | Save a user-confirmed mapping after conversation | `formats/{applid}.yaml` |
 | `run_pipeline.py` | Run the full conversion once study and format are confirmed | Files in `output/`, exit code (table above) |
-| `chat_pipeline.py` | Prototype of the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`; the basis for the vlmd-app `/chat` endpoints | `Prompt` objects |
+| `chat_pipeline.py` | The earlier conversational prototype: the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`. vlmd-app's frontend no longer uses it (see [MCP server](#mcp-server)) | `Prompt` objects |
 
 ### Conversation state machine
 
@@ -701,7 +701,9 @@ vlmd_detect.py                                                         │
 
 ### Conversational prototype
 
-`chat_pipeline.py` reorders the same stage functions into a generator with pause points (`ingest -> mapping* -> convert -> confirm_llm_columns* -> fixup -> validate -> merge`). It is a prototype for the vlmd-app chat endpoints, not a replacement for `run_pipeline.py`, which stays the batch entry point. Try it in a terminal with:
+`chat_pipeline.py` reorders the same stage functions into a generator with pause points (`ingest -> mapping* -> convert -> confirm_llm_columns* -> fixup -> validate -> merge`). It is not a replacement for `run_pipeline.py`, which stays the batch entry point.
+
+It is no longer what vlmd-app's chat talks to. The frontend calls vlmd-app's `/chat/v2` endpoints, where a tool-calling agent drives the [MCP server](#mcp-server) below. vlmd-app's older `/chat/sessions` endpoints still run this generator, but nothing in the frontend calls them. It still works, and it is a quick way to walk the stages in a terminal:
 
 ```bash
 python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
@@ -796,7 +798,7 @@ heal-vlmd-AI-pipeline/
 ├── .github/workflows/ci.yml     CI: Ruff + pytest on every PR
 │
 ├── run_pipeline.py              One-command orchestrator (pure Python)
-├── chat_pipeline.py             Conversational prototype: same stages as a resumable generator
+├── chat_pipeline.py             Earlier conversational prototype (same stages as a resumable generator); superseded by mcp_server/ for vlmd-app
 ├── mcp_server/                  MCP server exposing the stages as tools (server.py, skill.md, verify.py, Dockerfile)
 │
 ├── vlmd_excel.py                Excel pre-processor — one sheet → CSV (no LLM)
