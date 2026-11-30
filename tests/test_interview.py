@@ -4,8 +4,11 @@ Put tests here for save_format() and build_format_yaml(), called with a tmp_path
 formats_dir so nothing is written into the repo's formats/.
 """
 
+import sys
+
 import pytest
 
+import vlmd_interview
 from vlmd_interview import save_format
 
 MAPPING = {"name_column": "Variable", "description_column": "Label"}
@@ -39,3 +42,25 @@ def test_save_format_does_not_back_up_a_file_outside_formats_dir(tmp_path):
         save_format("../victim", MAPPING, formats_dir=formats_dir)
     assert victim.read_text(encoding="utf-8") == "keep: me\n"
     assert not (tmp_path / "victim.yaml.bak").exists()
+
+
+def test_cli_save_exits_1_for_an_unsafe_applid(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "vlmd_interview.py",
+            "save",
+            "--applid",
+            "../escaped",
+            "--mapping-json",
+            '{"name_column": "Variable"}',
+            "--formats-dir",
+            str(tmp_path),
+        ],
+    )
+    with pytest.raises(SystemExit) as exc:
+        vlmd_interview.main()
+    assert exc.value.code == 1
+    assert "can't be used as a file name" in capsys.readouterr().err
+    assert list(tmp_path.parent.rglob("escaped*")) == []
