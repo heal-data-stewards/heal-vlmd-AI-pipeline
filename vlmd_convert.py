@@ -89,15 +89,29 @@ def _strip_wrapping_quotes(s: str) -> str:
     return s
 
 
+def _split_pair(choice: str, pair_sep: str | list[str]) -> list[str]:
+    """Split a choice into [value, label] at its first pair separator.
+
+    `pair_sep` may be a list: the separator that comes first in the choice wins, so
+    `1, Male` and `1: Male` both split after the 1, and later commas or colons stay in the label.
+    """
+    seps = [pair_sep] if isinstance(pair_sep, str) else pair_sep
+    hits = [(choice.find(sep), sep) for sep in seps if sep in choice]
+    if not hits:
+        return [choice]
+    at, sep = min(hits, key=lambda h: h[0])
+    return [choice[:at], choice[at + len(sep) :]]
+
+
 def _parse_pipe_separated(
-    raw: str, pair_sep: str, choice_sep: str
+    raw: str, pair_sep: str | list[str], choice_sep: str
 ) -> tuple[list[str], dict[str, str]]:
     if not raw or raw.strip() in ("", "nan"):
         return [], {}
     enum_values = []
     enum_labels = {}
     for choice in raw.split(choice_sep):
-        parts = choice.split(pair_sep, 1)
+        parts = _split_pair(choice, pair_sep)
         if len(parts) == 2:
             val = _strip_wrapping_quotes(parts[0].strip())
             lbl = _strip_wrapping_quotes(parts[1].strip())
@@ -372,6 +386,12 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
             enum_values, enum_labels = parse_levels(levels_source, levels_spec_override)
         else:
             enum_values, enum_labels = parse_levels(levels_source, spec.get("levels"))
+            # levels.not_choices_pattern: a cell that is only a placeholder (REDCap sheets
+            # without Field Type: `[mm/dd/yyyy]`, `[##]`) is no choice list. Keep it in custom.
+            not_choices = (spec.get("levels") or {}).get("not_choices_pattern")
+            if enum_values and not_choices and re.fullmatch(not_choices, levels_source.strip()):
+                kept_in_custom[levels_col] = levels_source
+                enum_values, enum_labels = [], {}
         if enum_values:
             field.setdefault("constraints", {})["enum"] = enum_values
             field["enumLabels"] = enum_labels

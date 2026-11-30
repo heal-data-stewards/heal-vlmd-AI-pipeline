@@ -224,11 +224,6 @@
     a comparison sheet, a hidden sheet and a leftover empty sheet. The sheet is pinned because
     the excerpt changes which sheet is "largest".
   covers: [redcap-detect, enum-variants, count-parity]
-  xfail:
-    format: "only some REDCap columns are present (no Field Type), the score is below the detection threshold and the format is reported unknown"
-    fields_out: "not converted because the format is not detected"
-    schema_valid: "not converted because the format is not detected"
-    field:SEX: "not converted because the format is not detected"
   expect:
     format: redcap
     rows_in: 8

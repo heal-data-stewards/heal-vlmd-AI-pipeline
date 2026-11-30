@@ -91,3 +91,41 @@ def test_score_format_without_signature_columns():
     assert vlmd_detect.score_format({"a"}, {}) == 0.0
     empty = {"detection": {"signature_columns": {"strong": [], "supporting": []}}}
     assert vlmd_detect.score_format({"a"}, empty) == 0.0
+
+
+# --- REDCap with columns missing ---
+# Hand-edited REDCap dictionaries often lose columns. Detection must still find them from the
+# columns that are left, without taking ordinary dictionaries for REDCap.
+
+REDCAP_WITHOUT_FIELD_TYPE = [
+    "Form Name",
+    "Variable / Field Name",
+    "Field Label",
+    "Choices, Calculations, OR Slider Labels",
+    "Branching Logic (Show field only if...)",
+]
+
+
+def _detect_header(tmp_path, columns):
+    path = tmp_path / "dict.csv"
+    path.write_text(",".join(f'"{c}"' for c in columns) + "\n", encoding="utf-8")
+    return vlmd_detect.detect(str(path), llm_fallback=False)
+
+
+def test_redcap_without_field_type_is_detected(tmp_path):
+    result = _detect_header(tmp_path, REDCAP_WITHOUT_FIELD_TYPE)
+    assert result["format_name"] == "redcap"
+    assert not result["ambiguous"]
+
+
+@pytest.mark.parametrize(
+    "columns",
+    [
+        ["Variable / Field Name", "Field Label"],
+        ["Form Name", "Field Label", "Description"],
+        ["Field Type", "Field Label", "Description", "Notes"],
+        ["Variable Name", "Description", "Data Format", "Values"],
+    ],
+)
+def test_a_few_redcap_like_columns_are_not_enough(tmp_path, columns):
+    assert _detect_header(tmp_path, columns)["format_name"] is None

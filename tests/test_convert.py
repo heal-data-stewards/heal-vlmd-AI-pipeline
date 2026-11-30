@@ -18,6 +18,7 @@ ROOT = Path(__file__).parent.parent
 
 JSON_ARRAY = {"format": "json_array", "value_key": "value", "label_key": "label"}
 PIPE = {"format": "pipe_separated", "pair_separator": ",", "choice_separator": "|"}
+PIPE_EITHER = {**PIPE, "pair_separator": [",", ":"]}
 
 # --- Parsing each levels.format ---
 # parse_levels() with each `levels.format` value a format YAML can name. A new
@@ -31,6 +32,16 @@ def test_json_array():
 
 def test_pipe_separated():
     assert parse_levels("1, Yes | 0, No", PIPE) == (["1", "0"], {"1": "Yes", "0": "No"})
+
+
+def test_pipe_separated_with_several_pair_separators():
+    # The separator that comes first splits the choice; later ones stay in the label.
+    raw = "1: Male | 2, Female | 3: Other, specify: text | 4"
+    assert parse_levels(raw, PIPE_EITHER) == (
+        ["1", "2", "3", "4"],
+        {"1": "Male", "2": "Female", "3": "Other, specify: text", "4": "4"},
+    )
+    assert parse_levels("1: Male", PIPE) == (["1: Male"], {"1: Male": "1: Male"})
 
 
 def test_comma_separated():
@@ -172,3 +183,20 @@ def test_redcap_standard_name_column_wins_over_the_alias():
     row = {"Variable / Field Name": "a", "Variable Name": "b", "Field Label": "x"}
     field = row_to_vlmd_field(row, REDCAP, resolve_all_columns(REDCAP, set(row)))
     assert field["name"] == "a"
+
+
+@pytest.mark.parametrize("hint", ["[mm/dd/yyyy]", "[##]", " [Open Text] "])
+def test_redcap_bracketed_placeholder_is_not_a_choice_list(hint):
+    row = {"Variable / Field Name": "x", "Choices, Calculations, OR Slider Labels": hint}
+    field = row_to_vlmd_field(row, REDCAP, resolve_all_columns(REDCAP, set(row)))
+    assert "constraints" not in field
+    assert field["custom"]["Choices, Calculations, OR Slider Labels"] == hint.strip()
+
+
+def test_redcap_colon_choices_without_field_type():
+    """A sheet with no Field Type column (hand-edited REDCap) still gives enum and labels."""
+    raw = "1: Male | 2: Female | 3: Unknown | 4: Other, specify: [Open Text]"
+    row = {"Variable / Field Name": "SEX", "Choices, Calculations, OR Slider Labels": raw}
+    field = row_to_vlmd_field(row, REDCAP, resolve_all_columns(REDCAP, set(row)))
+    assert field["constraints"]["enum"] == ["1", "2", "3", "4"]
+    assert field["enumLabels"]["4"] == "Other, specify: [Open Text]"

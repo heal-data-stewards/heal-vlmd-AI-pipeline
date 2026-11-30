@@ -71,8 +71,11 @@ section:
 levels:
   source_column: "Choices, Calculations, OR Slider Labels"
   format: pipe_separated
-  pair_separator: ","
+  pair_separator: [",", ":"]   # `1, Male` (REDCap export) or `1: Male` (hand-edited sheets)
   choice_separator: "|"
+  # A cell that is just one [bracketed] token is an entry hint (`[mm/dd/yyyy]`, `[##]`) or a
+  # field reference, never a choice list; it stays in custom.
+  not_choices_pattern: '\[[^\]|]*\]'
   # The column holds choices only for some Field Types. A calc's formula and a slider's
   # labels are not choices: they stay in custom, and a slider runs 0-100 unless Text
   # Validation Min/Max say otherwise (REDCap's own rule).
@@ -106,5 +109,7 @@ detection:
     strong:     ["Variable / Field Name", "Field Type", "Choices, Calculations, OR Slider Labels"]
     supporting: ["Form Name", "Branching Logic (Show field only if...)", "Field Note",
                  "Text Validation Type OR Show Slider Number", "Required Field?"]
-  confidence_threshold: 0.6
+  # Below the usual 0.6 so a REDCap-derived sheet without Field Type (score 0.55: both
+  # REDCap-only strong columns and two supporting ones) is still recognised.
+  confidence_threshold: 0.5
   file_extensions: []

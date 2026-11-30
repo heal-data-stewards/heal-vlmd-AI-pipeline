@@ -534,8 +534,11 @@ section:
 levels:
   source_column: "Response Options"
   format: pipe_separated       # json_array | pipe_separated | auto_detect
-  pair_separator: ","
+  pair_separator: ","          # or a list, [",", ":"]: whichever comes first in a choice splits it
   choice_separator: "|"
+  # Optional: a regex; a cell matching all of it (REDCap: `[##]`) is no choice list and
+  # stays in custom
+  not_choices_pattern: '\[[^\]|]*\]'
   # Optional: the column holds choices only for some values of another column. A listed
   # type gives no enum; its text is kept in custom[custom_key], and default_minimum /
   # default_maximum fill constraints.minimum / maximum when minimum_column / maximum_column

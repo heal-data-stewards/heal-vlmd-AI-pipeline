@@ -51,7 +51,7 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 | `redcap-all-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `short-description`, `count-parity` | Excerpt with every REDCap field type of a large survey project: notes, dropdown, yesno, checkbox, file uploads, three sliders, calc formulas with piped arguments, and descriptive fields holding HTML (one is an empty div). Cells contain line breaks. | 3 of 11 checks xfail |
 | `redcap-empty-descriptions/input.csv` | `redcap-detect`, `empty-description`, `short-description`, `calc`, `count-parity` | REDCap fields with an empty label, a one-character label that only repeats a number, and calc fields with very short labels. Missing and unusable descriptions must be flagged for review, never filled in. | passing |
 | `redcap-named-qualtrics/input.xlsx` | `mislabelled-format`, `redcap-detect`, `count-parity` | Workbook from a study that calls it a "Qualtrics data dictionary": the master sheet has the REDCap column layout but `Variable Name` instead of `Variable / Field Name`, and `string` as the field type. The format must be decided by the columns, not the file name. | passing |
-| `redcap-messy-workbook/input.xlsx` | `redcap-detect`, `enum-variants`, `count-parity` | Workbook with a REDCap-derived dictionary that has only some of the REDCap columns (no `Field Type`, four empty trailing columns), choices written as `1: Male \| 2: Female`, plus a comparison sheet, a hidden sheet and a leftover empty sheet. The sheet is pinned because the excerpt changes which sheet is "largest". | 4 of 5 checks xfail |
+| `redcap-messy-workbook/input.xlsx` | `redcap-detect`, `enum-variants`, `count-parity` | Workbook with a REDCap-derived dictionary that has only some of the REDCap columns (no `Field Type`, four empty trailing columns), choices written as `1: Male \| 2: Female`, plus a comparison sheet, a hidden sheet and a leftover empty sheet. The sheet is pinned because the excerpt changes which sheet is "largest". | passing |
 | `ndar-single-sheet/input.xlsx` | `ndar-detect` | One NDAR data-structure sheet (ElementName, DataType, Size, Required, ElementDescription, ValueRange, Notes, Aliases). | 2 of 3 checks xfail |
 | `ndar-multi-sheet/input.xlsx` | `ndar-detect`, `multi-sheet` | Workbook with one NDAR data structure per sheet (this entry: ndar_subject01; the next entry reuses the workbook for phq01). Each sheet must be converted as its own instrument. | 2 of 3 checks xfail |
 | `ndar-multi-sheet-phq/input.xlsx` | `ndar-detect`, `multi-sheet` | The phq01 sheet of the same workbook as ndar-multi-sheet. | 2 of 3 checks xfail |
@@ -139,10 +139,6 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 - `redcap-all-types::rows_in`: detect counts physical lines, so cells with line breaks inflate row_count
 - `redcap-all-types::field:econsent_instructions_v5`: HTML is left in the description
 - `redcap-all-types::field:pipe_consent1_v5`: HTML is left in the description
-- `redcap-messy-workbook::format`: only some REDCap columns are present (no Field Type), the score is below the detection threshold and the format is reported unknown
-- `redcap-messy-workbook::fields_out`: not converted because the format is not detected
-- `redcap-messy-workbook::schema_valid`: not converted because the format is not detected
-- `redcap-messy-workbook::field:SEX`: not converted because the format is not detected
 - `ndar-single-sheet::format`: NDAR data structures are not supported on main (vlmd_ndar.py is on the ndar-conversion branch); detection reports unknown
 - `ndar-single-sheet::schema_valid`: no fields are produced because the format is not detected
 - `ndar-multi-sheet::format`: NDAR data structures are not supported on main (vlmd_ndar.py is on the ndar-conversion branch); detection reports unknown
