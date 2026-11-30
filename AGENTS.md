@@ -18,7 +18,7 @@ pytest
 python -m ruff check .
 python -m ruff format .                  # CI runs `ruff format --check .`
 
-# The example conversions with human-readable output. Exit 0 = every example converts and pass schema validation.
+# The example conversions with human-readable output. Exit 0 = every example converts and passes schema validation.
 python examples/run_examples.py
 
 # Full pipeline on a real file
