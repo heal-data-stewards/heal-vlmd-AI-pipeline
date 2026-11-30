@@ -284,6 +284,19 @@ Both scripts can also be run standalone (`python vlmd_excel.py --help`, `python 
 
 ---
 
+### HTML in descriptions: stripped locally, no LLM
+
+REDCap stores rich-text labels as HTML, but a VLMD description is plain text. During conversion
+`vlmd_convert.py` removes the tags from `description`, decodes entities (`&amp;`, `&nbsp;`, `&#8364;`)
+and collapses whitespace. The visible text is kept word for word, link text included (the URL is
+not); block-level tags and `<br>` become a space. A description with no markup is left exactly as it
+was, and text in angle brackets that is not an HTML element (`<name>`, `<5 mg`) is not touched. A
+description that was nothing but markup (an empty `<div>`) becomes empty and is flagged
+`missing_description`. Every change is logged to `work/{hdp-id}/vlmd_html_fixes.json` (each entry has
+`field`, `key`, `before`, `after`).
+
+---
+
 ### Encoding fixes: local, automatic, no LLM
 
 Mojibake (example: double-encoded UTF-8/Latin-1, e.g. `CafÃ©` → `Café`) and smart-quote/dash

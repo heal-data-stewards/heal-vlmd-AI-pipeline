@@ -25,7 +25,6 @@
     field:pain_vas_two: "slider labels are parsed as choices and become constraints.enum"
     field:pain_vas_anchor: "slider labels are parsed as choices and become constraints.enum"
     field:bmi: "calc formula is parsed as a choice and becomes constraints.enum"
-    field:intro: "HTML is left in descriptions"
   expect:
     format: redcap
     rows_in: 14
@@ -98,8 +97,6 @@
   covers: [redcap-detect, html, calc, descriptive, count-parity]
   xfail:
     rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
-    field:patient_factsheet: "HTML is left in the description"
-    field:question: "HTML is left in the description"
     field:exclusion_total: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
     field:nrs_total: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
   expect:
@@ -184,8 +181,6 @@
     field:mri_vas_pre_i: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
     field:age: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
     field:paindur: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
-    field:econsent_instructions_v5: "HTML is left in the description"
-    field:pipe_consent1_v5: "HTML is left in the description"
   expect:
     format: redcap
     rows_in: 27

@@ -8,6 +8,7 @@ identical output.
 """
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -448,6 +449,141 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
     return field
 
 
+# ── HTML cleanup (deterministic, no LLM) ─────────────────────────────────────
+# REDCap (and some other tools) store rich-text labels as HTML. A VLMD description
+# is plain text, so the markup is removed here. This is a text transform, not
+# authoring: the visible text is kept word for word (link text included, the URL
+# is not), only tags are dropped and entities decoded. Descriptions with no markup
+# are returned untouched, so line breaks in plain text survive. Every change is
+# logged to vlmd_html_fixes.json with the before and after text.
+
+# Only these element names count as markup. Anything else in angle brackets
+# ("<name>", "<5 mg>") is text that happens to contain "<" and is left alone.
+_BLOCK_TAGS = frozenset(
+    {
+        "address",
+        "article",
+        "aside",
+        "blockquote",
+        "br",
+        "caption",
+        "dd",
+        "div",
+        "dl",
+        "dt",
+        "figcaption",
+        "figure",
+        "footer",
+        "h1",
+        "h2",
+        "h3",
+        "h4",
+        "h5",
+        "h6",
+        "header",
+        "hr",
+        "img",
+        "li",
+        "ol",
+        "p",
+        "pre",
+        "script",
+        "section",
+        "style",
+        "table",
+        "tbody",
+        "td",
+        "tfoot",
+        "th",
+        "thead",
+        "tr",
+        "ul",
+    }
+)
+_INLINE_TAGS = frozenset(
+    {
+        "a",
+        "abbr",
+        "b",
+        "big",
+        "center",
+        "cite",
+        "code",
+        "del",
+        "em",
+        "font",
+        "i",
+        "ins",
+        "kbd",
+        "mark",
+        "q",
+        "s",
+        "samp",
+        "small",
+        "span",
+        "strike",
+        "strong",
+        "sub",
+        "sup",
+        "tt",
+        "u",
+        "var",
+    }
+)
+_HTML_TAG = re.compile(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>")
+_HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
+_HTML_SCRIPT_STYLE = re.compile(r"<(script|style)\b.*?</\1\s*>", re.DOTALL | re.IGNORECASE)
+# Only entities that end in ";": html.unescape also decodes some without one ("&para"
+# inside "&param"), which would corrupt plain text.
+_HTML_ENTITY = re.compile(r"&(?:#[0-9]+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
+
+
+def _html_tag_sub(m: re.Match) -> str:
+    name = m.group(2).lower()
+    if name in _BLOCK_TAGS:
+        return " "  # a block boundary must not glue the words around it together
+    if name in _INLINE_TAGS:
+        return ""
+    return m.group(0)
+
+
+def strip_html(text: str) -> str:
+    """Return `text` as plain text if it contains HTML markup or entities, else unchanged.
+
+    Tags are removed (block-level ones and <br> become a space, inline ones such as
+    <strong> and <a> vanish and keep their text), entities are decoded, and all
+    whitespace, non-breaking spaces included, is collapsed to single spaces.
+    """
+    if not text:
+        return text
+    known = _BLOCK_TAGS | _INLINE_TAGS
+    has_tag = any(m.group(2).lower() in known for m in _HTML_TAG.finditer(text))
+    if not has_tag and "<!--" not in text and not _HTML_ENTITY.search(text):
+        return text
+    text = _HTML_COMMENT.sub(" ", text)
+    text = _HTML_SCRIPT_STYLE.sub(" ", text)
+    text = _HTML_TAG.sub(_html_tag_sub, text)  # before unescaping, so "&lt;b&gt;" stays text
+    text = _HTML_ENTITY.sub(lambda m: html.unescape(m.group(0)), text)
+    return " ".join(text.split())
+
+
+def clean_field_html(field: dict) -> list[dict]:
+    """Strip HTML from a field's description in place.
+
+    Returns a fix record, {"field", "key", "before", "after"}, if the value changed.
+    """
+    desc = field.get("description")
+    if not desc:
+        return []
+    cleaned = strip_html(desc)
+    if cleaned == desc:
+        return []
+    field["description"] = cleaned
+    return [
+        {"field": field.get("name", ""), "key": "description", "before": desc, "after": cleaned}
+    ]
+
+
 # ── Encoding cleanup (deterministic, no LLM) ─────────────────────────────────
 # Mojibake and smart-quote/dash artifacts are a mechanical encoding problem, not
 # a judgment call — ftfy fixes them the same way every time, so this runs for
@@ -690,10 +826,12 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     fields = []
     lint_records = []
     encoding_fixes = []
+    html_fixes = []
 
     for _, row in df.iterrows():
         row_dict = row.to_dict()
         field = row_to_vlmd_field(row_dict, spec, resolved)
+        html_fixes.extend(clean_field_html(field))  # before encoding: ftfy also unescapes
         encoding_fixes.extend(clean_field_encoding(field))
         issues = flag_field(field)
         fields.append(field)
@@ -713,6 +851,17 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     Path(output_lint).write_text(
         json.dumps(lint_records, indent=2, ensure_ascii=False), encoding="utf-8"
     )
+
+    if html_fixes:
+        html_fixes_path = Path(output_lint).parent / "vlmd_html_fixes.json"
+        html_fixes_path.write_text(
+            json.dumps(html_fixes, indent=2, ensure_ascii=False), encoding="utf-8"
+        )
+        print(
+            f"  HTML stripped from {len(html_fixes)} description(s) "
+            f"(tags removed, text kept — no LLM used). See {html_fixes_path}",
+            flush=True,
+        )
 
     if encoding_fixes:
         repaired = [f for f in encoding_fixes if not f["unrecoverable"]]
