@@ -15,6 +15,7 @@ import yaml
 
 from cli_ui import print_progress
 from llm_client import DEFAULT_MODEL, MODELS, call_llm, parse_json_response
+from vlmd_convert import REVIEW_ONLY_ISSUES
 
 MAX_ROWS_PER_CHUNK = (
     10  # conservative: wrapper format (field+justification+sources) is ~3x bare fields
@@ -146,6 +147,18 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
     return cols
 
 
+def llm_fixable(lint_records: list[dict]) -> list[dict]:
+    """Lint records with the review-only issues (vlmd_convert.REVIEW_ONLY_ISSUES) removed, and
+    the records left with no issue dropped. Those issues stay in the lint report for a person;
+    the LLM is never asked about them."""
+    out = []
+    for rec in lint_records:
+        issues = [i for i in rec["issues"] if i not in REVIEW_ONLY_ISSUES]
+        if issues:
+            out.append({**rec, "issues": issues})
+    return out
+
+
 def fixup(
     lint_path: str,
     output_path: str,
@@ -154,7 +167,7 @@ def fixup(
     model_key: str,
     cleanup_log_path: str | None = None,
 ) -> int:
-    lint_records = json.loads(Path(lint_path).read_text(encoding="utf-8"))
+    lint_records = llm_fixable(json.loads(Path(lint_path).read_text(encoding="utf-8")))
     if not lint_records:
         print("No lint records to fix.", flush=True)
         Path(output_path).write_text("[]", encoding="utf-8")

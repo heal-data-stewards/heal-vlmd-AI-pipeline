@@ -532,8 +532,6 @@
     `... to the stu`), as after an interrupted download. The complete rows must convert and the
     cut-off row must not pass as complete.
   covers: [truncated-file, partial-valid]
-  xfail:
-    "flagged:intro": "a row with fewer cells than the header is accepted without a flag"
   expect:
     format: redcap
     rows_in: 12

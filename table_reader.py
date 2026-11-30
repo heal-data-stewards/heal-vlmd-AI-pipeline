@@ -2,13 +2,14 @@
 
 Import-only helper shared by `vlmd_detect` and `vlmd_convert`, so both see the same
 encoding, delimiter, header and record count for a file. Everything here is
-deterministic and offline, never decided by a model.
-
-Delimiter: comma, tab, semicolon or pipe, chosen from the first records (`sniff_delimiter`).
+deterministic and offline: the encoding and the delimiter are decided from the bytes
+and the file extension, never by a model.
 
 Encoding: BOM, then UTF-8, then a choice between Windows-1252 (cp1252) and Mac Roman
 by a conservative heuristic (`_looks_like_mac_roman`), then Latin-1 as the last resort
 (it decodes every byte).
+
+Delimiter: comma, tab, semicolon or pipe, chosen from the first records (`sniff_delimiter`).
 """
 
 import csv
@@ -163,3 +164,21 @@ def preview_table(file_path: str, sample_rows: int) -> tuple[list[str], list[dic
     if columns is None:  # header only: pandas yields no chunk
         columns = list(pd.read_csv(file_path, nrows=0, **read_options(file_path)).columns)
     return columns, rows, total
+
+
+def short_row_mask(file_path: str, n_records: int) -> list[bool]:
+    """For each record after the header, True if it has fewer cells than the header (as when
+    a file is cut off in the middle of a row).
+
+    pandas can't tell: it fills the missing trailing cells with '' just like empty ones. So
+    the records are counted again with the csv module, whose records line up with pandas'
+    rows (both skip blank lines). If the two disagree on the number of records, nothing is
+    flagged, because the rows can't be matched up.
+    """
+    options = read_options(file_path)
+    with open(file_path, newline="", encoding=options["encoding"]) as fh:
+        records = [r for r in csv.reader(fh, delimiter=options["sep"]) if r]
+    if not records or len(records) - 1 != n_records:
+        return [False] * n_records
+    width = len(records[0])
+    return [len(r) < width for r in records[1:]]

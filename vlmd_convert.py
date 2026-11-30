@@ -19,7 +19,7 @@ import pandas as pd
 import yaml
 
 from cli_ui import bold_yellow
-from table_reader import read_table
+from table_reader import read_table, short_row_mask
 
 # ── Label cleaning strategies ────────────────────────────────────────────────
 
@@ -525,6 +525,14 @@ PLACEHOLDER_DESCRIPTIONS = {
 DESCRIPTION_REVIEW_MAX_WORDS = 1
 
 
+# A row with fewer cells than the header, as in a file cut off mid-row. The cells that are
+# missing are left empty, not filled in, and the row is flagged for a person to check against
+# the source. A review-only issue: vlmd_fixup never sends it to the LLM, because nothing can
+# restore text that was never in the file.
+TRUNCATED_ROW_ISSUE = "truncated_row"
+REVIEW_ONLY_ISSUES = frozenset({TRUNCATED_ROW_ISSUE})
+
+
 def flag_field(field: dict) -> list[str]:
     issues = []
 
@@ -676,11 +684,14 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     lint_records = []
     encoding_fixes = []
 
-    for _, row in df.iterrows():
+    short_rows = short_row_mask(input_path, len(df)) if reader != "stata" else [False] * len(df)
+    for i, (_, row) in enumerate(df.iterrows()):
         row_dict = row.to_dict()
         field = row_to_vlmd_field(row_dict, spec, resolved)
         encoding_fixes.extend(clean_field_encoding(field))
         issues = flag_field(field)
+        if short_rows[i]:
+            issues.append(TRUNCATED_ROW_ISSUE)
         fields.append(field)
         if issues:
             lint_records.append(

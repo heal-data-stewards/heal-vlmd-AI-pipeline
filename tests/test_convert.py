@@ -7,9 +7,12 @@ resolve_all_columns), row_to_vlmd_field(), encoding cleanup
 whole input file and runs the pipeline belongs in test_examples.py.
 """
 
+import json
+from pathlib import Path
+
 import pytest
 
-from vlmd_convert import parse_levels
+from vlmd_convert import convert, parse_levels
 
 JSON_ARRAY = {"format": "json_array", "value_key": "value", "label_key": "label"}
 PIPE = {"format": "pipe_separated", "pair_separator": ",", "choice_separator": "|"}
@@ -59,3 +62,31 @@ def test_blank_input_has_no_levels(raw):
 def test_no_spec_or_unknown_format_has_no_levels():
     assert parse_levels("1, Yes", None) == ([], {})
     assert parse_levels("1, Yes", {"format": "not-a-format"}) == ([], {})
+
+
+# --- Rows shorter than the header ---
+# A file cut off mid-row: the row converts with its missing cells empty, and is flagged
+# `truncated_row` for review rather than padded silently.
+
+
+def test_row_shorter_than_header_is_flagged(tmp_path):
+    root = Path(__file__).parent.parent
+    src = tmp_path / "in.csv"
+    src.write_text(
+        "Variable / Field Name,Form Name,Section Header,Field Type,Field Label,Field Note\n"
+        "age,demo,,text,Age in years,\n"
+        "weight,demo,,text,Weight in kg,\n"
+        "intro,demo,,descriptive,Welcome to the stu",
+        encoding="utf-8",
+    )
+    fields, lint = tmp_path / "fields.json", tmp_path / "lint.json"
+    assert convert(str(src), str(root / "formats" / "redcap.yaml"), str(fields), str(lint)) == 0
+
+    assert [f["name"] for f in json.loads(fields.read_text(encoding="utf-8"))] == [
+        "age",
+        "weight",
+        "intro",
+    ]
+    flagged = {r["name"]: r["issues"] for r in json.loads(lint.read_text(encoding="utf-8"))}
+    assert "truncated_row" in flagged["intro"]
+    assert "age" not in flagged and "weight" not in flagged

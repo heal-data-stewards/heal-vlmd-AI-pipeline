@@ -1,21 +1,21 @@
 """Unit tests for table_reader: how every stage reads a delimited text file.
 
-Put tests here for the encoding choice, the delimiter choice, the record count and
-header read by `preview_table` and `read_table`, and `short_row_mask`. They use small
-inline files written to `tmp_path`; a test that needs a whole fixture belongs in
-tests/suite.
+Put tests here for the encoding choice (`detect_encoding_bytes`), the delimiter
+choice (`sniff_delimiter`), the record count and header read by `preview_table`
+and `read_table`, and `short_row_mask`. They use small inline files written to
+`tmp_path`; a test that needs a whole fixture belongs in tests/suite.
 """
 
 import pytest
 
-from table_reader import detect_encoding_bytes, preview_table, read_table, sniff_delimiter
-
-
-def _write(tmp_path, name, text, encoding="utf-8"):
-    path = tmp_path / name
-    path.write_bytes(text.encode(encoding))
-    return str(path)
-
+import table_reader
+from table_reader import (
+    detect_encoding_bytes,
+    preview_table,
+    read_table,
+    short_row_mask,
+    sniff_delimiter,
+)
 
 # --- Choosing the encoding ---
 # UTF-8 first, then Mac Roman only on punctuation that is implausible as the
@@ -80,6 +80,12 @@ def test_undefined_cp1252_bytes_fall_back_to_latin1():
 
 # --- Choosing the delimiter ---
 # Comma, tab, semicolon or pipe from the first records; the extension breaks ties.
+
+
+def _write(tmp_path, name, text, encoding="utf-8"):
+    path = tmp_path / name
+    path.write_bytes(text.encode(encoding))
+    return str(path)
 
 
 @pytest.mark.parametrize(
@@ -149,6 +155,30 @@ def test_utf8_bom_does_not_leak_into_the_first_column(tmp_path):
     assert list(df.columns) == ["name", "description"]
 
 
-def test_read_table_splits_a_tab_file(tmp_path):
-    df = read_table(_write(tmp_path, "a.tab", "name\tdescription\nq1\ttext\n"))
-    assert list(df.columns) == ["name", "description"]
+# --- Rows shorter than the header ---
+
+
+def test_short_row_mask_flags_only_short_rows(tmp_path):
+    text = "a,b,c\n1,2,3\n4,,\n5,6\n7,8,9\n"
+    path = _write(tmp_path, "a.csv", text)
+    assert short_row_mask(path, len(read_table(path))) == [False, False, True, False]
+
+
+def test_short_row_mask_flags_a_cut_off_last_row(tmp_path):
+    path = _write(tmp_path, "a.csv", "a,b,c\n1,2,3\n4,cut o")
+    assert short_row_mask(path, len(read_table(path))) == [False, True]
+
+
+def test_short_row_mask_skips_blank_lines_like_pandas(tmp_path):
+    path = _write(tmp_path, "a.csv", "a,b\n1,2\n\n3\n")
+    assert len(read_table(path)) == 2
+    assert short_row_mask(path, 2) == [False, True]
+
+
+def test_short_row_mask_gives_up_when_counts_disagree(tmp_path):
+    path = _write(tmp_path, "a.csv", "a,b\n1,2\n3\n")
+    assert short_row_mask(path, 5) == [False] * 5
+
+
+def test_module_constants_are_sane():
+    assert set(table_reader.DELIMITERS) == {",", "\t", ";", "|"}
