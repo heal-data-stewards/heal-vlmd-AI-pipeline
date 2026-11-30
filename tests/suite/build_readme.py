@@ -16,42 +16,72 @@ BEGIN, END = "<!-- BEGIN GENERATED -->", "<!-- END GENERATED -->"
 def _status(case: dict) -> str:
     tier = case.get("tier", "offline")
     if case.get("status") == "xfail":
-        return "xfail (whole case)"
+        return "whole case known to fail"
     n = len(case.get("xfail") or {})
     parts = [] if tier == "offline" else [f"tier: {tier}"]
     if n:
-        parts.append(f"{n} of {len(suite_lib.check_ids(case))} checks xfail")
+        parts.append(f"{n} of {len(suite_lib.check_ids(case))} checks known to fail")
     return "; ".join(parts) or "passing"
+
+
+XFAIL_INTRO = """\
+Some checks describe the *correct* behavior, which the pipeline does not have yet. Rather than
+delete those checks or leave the suite red, each one is marked **xfail** ("expected to fail",
+pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run they show as
+`xfailed`, not as failures.
+
+- The list below is the pipeline's backlog: each row is a defect the suite found.
+- xfail is *strict*: when someone fixes the defect, the check passes, pytest reports it as a
+  failure ("XPASS(strict)"), and the fix is not done until the row is deleted from the manifest.
+  The list can only shrink.
+- A check name is either a property of the whole case (`format`, `rows_in`, `columns_include`,
+  `fields_out`, `names_present`, `schema_valid`) or `field:<name>` / `flagged:<name>`, which is
+  about one variable in the output. The properties are defined in `manifest.yaml`.
+"""
+
+
+def _cell(text: object) -> str:
+    return " ".join(str(text).split()).replace("|", "\\|")
 
 
 def generate() -> str:
     cases = suite_lib.load_manifest()
     modes = suite_lib.load_failure_modes()
-    out = [
-        "### Fixtures",
+
+    out = ["## What failure modes are covered", "", "| Id | Meaning | Fixtures |", "|---|---|---|"]
+    for mid, meaning in modes.items():
+        used = [f"`{c['id']}`" for c in cases if mid in c["covers"]]
+        out.append(
+            f"| `{mid}` | {_cell(meaning)} | {', '.join(used) if used else '**not covered yet**'} |"
+        )
+
+    known = [
+        f"| `{c['id']}` | `{cid}` | {_cell(reason)} |"
+        for c in cases
+        for cid, reason in (c.get("xfail") or {}).items()
+    ] + [
+        f"| `{c['id']}` | (whole case) | {_cell(c['xfail_reason'])} |"
+        for c in cases
+        if c.get("xfail_reason")
+    ]
+    out += ["", "## Known failures", "", XFAIL_INTRO]
+    if known:
+        out += ["| Fixture | Check | Why it fails today |", "|---|---|---|"] + known
+    else:
+        out.append("None.")
+
+    out += [
+        "",
+        "## Fixtures",
         "",
         "| Fixture | Covers | What it checks | Status |",
         "|---|---|---|---|",
     ]
     for c in cases:
         covers = ", ".join(f"`{m}`" for m in c["covers"])
-        desc = " ".join(str(c["description"]).split()).replace("|", "\\|")
-        out.append(f"| `{c['id']}/{c['fixture']}` | {covers} | {desc} | {_status(c)} |")
-
-    out += ["", "### Failure modes", "", "| Id | Meaning | Fixtures |", "|---|---|---|"]
-    for mid, meaning in modes.items():
-        used = [f"`{c['id']}`" for c in cases if mid in c["covers"]]
         out.append(
-            f"| `{mid}` | {meaning} | {', '.join(used) if used else '**not covered yet**'} |"
+            f"| `{c['id']}/{c['fixture']}` | {covers} | {_cell(c['description'])} | {_status(c)} |"
         )
-
-    known = [
-        f"- `{c['id']}::{cid}`: {reason}"
-        for c in cases
-        for cid, reason in (c.get("xfail") or {}).items()
-    ] + [f"- `{c['id']}` (whole case): {c['xfail_reason']}" for c in cases if c.get("xfail_reason")]
-    out += ["", "### Known failures (xfail)", ""]
-    out += known or ["None."]
     return "\n".join(out)
 
 
