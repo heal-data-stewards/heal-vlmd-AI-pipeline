@@ -173,3 +173,42 @@ def test_no_format_clearing_its_threshold_is_unknown(tmp_path):
         _csv_with_header(tmp_path, "c1", "z"), formats_dir=fdir, llm_fallback=False
     )
     assert result["format_name"] is None
+
+
+# --- A format needs one of its strong columns ---
+# Supporting columns alone can reach a low threshold, but they do not identify a format.
+
+
+def test_a_format_needs_at_least_one_strong_column_to_qualify(tmp_path):
+    fdir = _formats_dir(tmp_path, a=(["s1", "s2"], ["p1", "p2", "p3", "p4"], 0.3))
+    # 4 supporting columns score 4/8 = 0.5, over the threshold, with no strong column.
+    path = _csv_with_header(tmp_path, "p1", "p2", "p3", "p4")
+    assert vlmd_detect.detect(path, formats_dir=fdir, llm_fallback=False)["format_name"] is None
+    # One strong column (2) plus one supporting (1) is 3/8 = 0.375, and qualifies.
+    path = _csv_with_header(tmp_path, "s1", "p1")
+    assert vlmd_detect.detect(path, formats_dir=fdir, llm_fallback=False)["format_name"] == "a"
+
+
+def test_a_format_with_no_strong_columns_is_not_held_to_the_rule(tmp_path):
+    fdir = _formats_dir(tmp_path, a=([], ["p1", "p2"], 0.5))
+    path = _csv_with_header(tmp_path, "p1", "p2")
+    assert vlmd_detect.detect(path, formats_dir=fdir, llm_fallback=False)["format_name"] == "a"
+
+
+def test_a_real_header_with_only_supporting_heal_columns_is_not_heal_csv(tmp_path):
+    """Real HEAL field names, but none of the columns only the HEAL layout has."""
+    path = _csv_with_header(
+        tmp_path,
+        *[
+            "name",
+            "description",
+            "title",
+            "type",
+            "format",
+            "section",
+            "missingValues",
+            "trueValues",
+        ],
+    )
+    result = vlmd_detect.detect(path, llm_fallback=False)
+    assert result["format_name"] != "heal-csv"

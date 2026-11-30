@@ -102,6 +102,17 @@ def score_format(columns: set[str], spec: dict) -> float:
     return (2 * strong_matched + supporting_matched) / total_weight
 
 
+def clears_threshold(columns: set[str], spec: dict, score: float) -> bool:
+    """Whether a format qualifies: its score reaches its own threshold, and, if it lists strong
+    columns, at least one of them is in the header. The strong columns are what identify a
+    format, so supporting columns alone cannot qualify it."""
+    detection = spec.get("detection", {})
+    if score < detection.get("confidence_threshold", 0.6):
+        return False
+    strong = detection.get("signature_columns", {}).get("strong", [])
+    return not strong or any(c in columns for c in strong)
+
+
 def check_extension_match(file_path: str, specs: dict) -> tuple[str, dict] | tuple[None, None]:
     """Return (format_name, spec) if file extension is a definitive match."""
     suffix = Path(file_path).suffix.lower()
@@ -201,13 +212,13 @@ def detect(
     sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     print("  Scores:", {k: f"{v:.2f}" for k, v in sorted_scores[:4]}, flush=True)
 
-    # Only formats that clear their own threshold compete. A format that scores higher but
+    # Only formats that qualify compete (see clears_threshold). A format that scores higher but
     # falls short of its own threshold (a study-specific mapping whose signature is generic
     # column names, say) must not hide one that qualifies.
     qualifying = [
         (name, score)
         for name, score in sorted_scores
-        if score >= specs[name].get("detection", {}).get("confidence_threshold", 0.6)
+        if clears_threshold(col_set, specs[name], score)
     ]
 
     if qualifying:
