@@ -92,7 +92,7 @@ def fetch_collection_structures(collection_id: str, timeout: int = 20) -> list[d
     raw = _get(url, timeout=timeout)
     structures = json.loads(raw)
     if not isinstance(structures, list):
-        raise RuntimeError(
+        raise TypeError(
             f"NDA collection data-structures endpoint returned an unexpected shape: {type(structures)}"
         )
     return structures
@@ -243,7 +243,7 @@ def fetch_structures(short_names: list[str], dest_dir: Path) -> list[dict]:
                     "error": f"HTTP {e.code} — short_name likely doesn't exist on NDA",
                 }
             )
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001 — one bad structure must not stop the rest of the batch
             results.append(
                 {"short_name": short_name, "success": False, "error": f"{type(e).__name__}: {e}"}
             )
@@ -274,7 +274,10 @@ def fetch_and_convert(
     of short_name/form names; a short_name that failed to fetch never reaches
     the convert step, so it shows up in fetch_results but not in either list.
     """
-    from vlmd_ndar import convert_workbook
+    from vlmd_ndar import (  # _clean_name: the rule convert_workbook uses
+        _clean_name,
+        convert_workbook,
+    )
 
     fetch_dir = Path(output_dir) / "ndar_fetch" / (hdp_id or "scratch")
     fetch_results = []
@@ -299,16 +302,16 @@ def fetch_and_convert(
         model,
         dest_dir,
     )
-    # convert_workbook doesn't report per-form results to a caller today
-    # (only prints them) — re-derive success/failure from what it wrote out.
-    from vlmd_ndar import _clean_name  # noqa: E501 — reuse the same name-cleaning rule it uses internally
-
+    # convert_workbook returns 0 only when every form succeeded, but when it returns non-zero
+    # it doesn't say which forms failed (it only prints them). Then fall back to what was
+    # written out, which can't tell a form that failed validation from one that passed:
+    # such a form still writes its files.
     converted, failed = [], []
     vlmd_dir = Path(output_dir) / "vlmd"
     for short_name in fetched_ok:
         clean = _clean_name(short_name)
         matches = list(vlmd_dir.glob(f"*{clean}*")) if vlmd_dir.exists() else []
-        ok = bool(matches)
+        ok = rc == 0 or bool(matches)
         (converted if ok else failed).append(short_name)
         if on_progress:
             on_progress("convert", short_name, {"success": ok})

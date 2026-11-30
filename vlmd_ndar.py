@@ -27,6 +27,7 @@ once per form with formats/ndar_intermediate.yaml and --no-detect.
 
 import argparse
 import csv
+import math
 import re
 import sys
 from pathlib import Path
@@ -81,7 +82,11 @@ _RANGE_WITH_EXTRA_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*::\s*(-?\d+(?:\.\d+)
 
 
 def _is_blank(v) -> bool:
-    return v is None or (isinstance(v, float) and v != v) or (isinstance(v, str) and not v.strip())
+    return (
+        v is None
+        or (isinstance(v, float) and math.isnan(v))
+        or (isinstance(v, str) and not v.strip())
+    )
 
 
 def _clean(v) -> str:
@@ -260,23 +265,17 @@ def iter_forms(input_path: str):
             print(f"ERROR: no .xlsx/.csv files found in {path}", file=sys.stderr)
             return
         for f in files:
-            form_name = f.stem
-            if form_name.endswith("_definitions"):
-                form_name = form_name[: -len("_definitions")]
+            form_name = f.stem.removesuffix("_definitions")
             df = _read_definitions_file(f)
             yield form_name, _select_nda_columns(df)
     elif path.suffix.lower() == ".csv":
-        form_name = path.stem
-        if form_name.endswith("_definitions"):
-            form_name = form_name[: -len("_definitions")]
+        form_name = path.stem.removesuffix("_definitions")
         df = _read_definitions_file(path)
         yield form_name, _select_nda_columns(df)
     else:
         sheets = pd.read_excel(path, sheet_name=None, dtype=str)
         for sheet_name, df in sheets.items():
-            form_name = sheet_name
-            if form_name.endswith("_definitions"):
-                form_name = form_name[: -len("_definitions")]
+            form_name = sheet_name.removesuffix("_definitions")
             yield form_name, _select_nda_columns(df)
 
 
