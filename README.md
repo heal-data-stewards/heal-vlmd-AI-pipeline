@@ -519,7 +519,7 @@ What does not carry over: the pipeline writes its own document header, so docume
 format_name: myformat
 description: Human-readable description
 
-input_reader: csv          # csv (default), stata, or heal_csv (see below)
+input_reader: csv          # csv (default), stata, or heal_csv (see "Files already in the HEAL CSV layout" above)
 
 # Column mapping — string for exact name, list to try candidates in order,
 # or {combine: [...], separator: ...} to join multiple columns into one value
