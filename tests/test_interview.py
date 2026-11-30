@@ -15,7 +15,15 @@ MAPPING = {"name_column": "Variable", "description_column": "Label"}
 
 
 @pytest.mark.parametrize(
-    "applid", ["10154341", "VLMD_06162026", "HDP01477_WachsLab_edited", "Study-A.v1.2"]
+    "applid",
+    [
+        "10154341",
+        "VLMD_06162026",
+        "HDP01477_WachsLab_edited",
+        "Study-A.v1.2",
+        # chat_pipeline falls back to the uploaded file's name when the APPL_ID is unknown.
+        "My DD (v2)",
+    ],
 )
 def test_save_format_writes_applid_yaml(tmp_path, applid):
     path = save_format(applid, MAPPING, formats_dir=tmp_path)
@@ -23,7 +31,9 @@ def test_save_format_writes_applid_yaml(tmp_path, applid):
     assert (tmp_path / f"{applid}.yaml").exists()
 
 
-@pytest.mark.parametrize("applid", ["../escaped", "sub/escaped", ".hidden", "", "a b"])
+@pytest.mark.parametrize(
+    "applid", ["../escaped", "sub/escaped", "sub\\escaped", ".hidden", "..", ""]
+)
 def test_save_format_refuses_an_applid_that_isnt_a_plain_file_name(tmp_path, applid):
     formats_dir = tmp_path / "formats"
     formats_dir.mkdir()

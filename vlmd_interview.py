@@ -29,9 +29,11 @@ import yaml
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 
-# An APPL_ID becomes a file name in formats/, so it may not contain "/" or start with "."
-# ("../x" would write outside formats/, and rename whatever .yaml it pointed at to .bak).
-SAFE_APPLID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+# An APPL_ID becomes a file name in formats/, so it may not contain a path separator or
+# start with "." ("../x" would write outside formats/, and rename whatever .yaml it pointed
+# at to .bak). Anything else is allowed: chat_pipeline falls back to the uploaded file's
+# name, which can hold spaces and brackets.
+SAFE_APPLID = re.compile(r"[^/\\\x00.][^/\\\x00]*")
 
 
 def build_format_yaml(
@@ -152,8 +154,8 @@ def save_format(
     """Write formats/{applid}.yaml, backing up an existing one; raise ValueError for an unsafe applid."""
     if not SAFE_APPLID.fullmatch(str(applid)):
         raise ValueError(
-            f"applid {applid!r} can't be used as a file name: use letters, digits, '.', '_' "
-            "and '-', starting with a letter or digit."
+            f"applid {applid!r} can't be used as a file name: it must not be empty, contain "
+            "'/' or '\\', or start with '.'."
         )
     doc = build_format_yaml(applid, mapping, hdp_id, source_file, columns)
     out_path = formats_dir / f"{applid}.yaml"
