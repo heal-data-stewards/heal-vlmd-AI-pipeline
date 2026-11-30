@@ -12,9 +12,10 @@ fixup_prompt: prompts/generic_fixup_prompt.md
 system_invariants_prompt: prompts/system_invariants_vlmd.md
 
 detection:
-  # The dotted constraints.* columns and enumLabels/encodings are what no other format has.
+  # The dotted constraints.* columns, enumLabels and its earlier name encodings are what no
+  # other format has.
   signature_columns:
-    strong: ["constraints.enum", "constraints.maxLength", "constraints.pattern", "enumLabels"]
+    strong: ["constraints.enum", "constraints.maxLength", "constraints.pattern", "enumLabels", "encodings"]
     supporting:
       - name
       - description
@@ -32,7 +33,6 @@ detection:
       - constraints.maximum
       # Earlier versions of the layout
       - module
-      - encodings
       - ordered
   confidence_threshold: 0.3
   file_extensions: []

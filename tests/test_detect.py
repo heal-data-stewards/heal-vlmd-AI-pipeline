@@ -95,6 +95,27 @@ def test_score_format_without_signature_columns():
     assert vlmd_detect.score_format({"a"}, empty) == 0.0
 
 
+# --- Files in the HEAL layout ---
+# A header in the current layout and one in the earlier layout (module, encodings) both reach the
+# heal-csv format, which brings the earlier one up to date.
+
+
+@pytest.mark.parametrize(
+    "header",
+    [
+        ["section", "name", "description", "type", "constraints.enum", "enumLabels"],
+        ["module", "name", "description", "type", "constraints.enum", "encodings"],
+    ],
+    ids=["current layout", "earlier layout"],
+)
+def test_a_heal_layout_header_is_detected_without_the_llm(tmp_path, header):
+    path = tmp_path / "in.csv"
+    path.write_text(",".join(header) + "\nx" + ",x" * (len(header) - 1) + "\n", encoding="utf-8")
+    result = vlmd_detect.detect(str(path), llm_fallback=False)
+    assert result["format_name"] == "heal-csv"
+    assert result["method"] == "rule_based"
+
+
 # --- Choosing among formats ---
 # detect() on a CSV header, with a formats directory of hand-made YAMLs. Only a format that
 # clears its own confidence_threshold can win; one that scores higher but falls short does not
