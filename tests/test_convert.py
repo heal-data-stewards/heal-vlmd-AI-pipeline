@@ -158,3 +158,17 @@ def test_levels_by_type_is_ignored_without_its_column():
     }
     resolved = resolve_all_columns(REDCAP, set(row))
     assert row_to_vlmd_field(row, REDCAP, resolved)["constraints"]["enum"] == ["1", "0"]
+
+
+def test_redcap_variable_name_column_is_the_name():
+    """A REDCap-layout workbook that says `Variable Name` instead of `Variable / Field Name`."""
+    row = {"Variable Name": "age_fc1", "Field Label": "Age", "Field Type": "string"}
+    field = row_to_vlmd_field(row, REDCAP, resolve_all_columns(REDCAP, set(row)))
+    assert field["name"] == "age_fc1"
+    assert field["type"] == "string"
+
+
+def test_redcap_standard_name_column_wins_over_the_alias():
+    row = {"Variable / Field Name": "a", "Variable Name": "b", "Field Label": "x"}
+    field = row_to_vlmd_field(row, REDCAP, resolve_all_columns(REDCAP, set(row)))
+    assert field["name"] == "a"

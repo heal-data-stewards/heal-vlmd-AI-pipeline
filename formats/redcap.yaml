@@ -3,7 +3,8 @@ description: REDCap data dictionary export (standard CSV format)
 
 input_reader: csv
 
-name_column: "Variable / Field Name"
+# Some REDCap-derived workbooks call it `Variable Name`; the first column present is used.
+name_column: ["Variable / Field Name", "Variable Name"]
 description_column: "Field Label"
 title_column: null
 
@@ -28,6 +29,7 @@ type_mapping:
     date:        date
     datetime:    datetime
     any:         string
+    string:      string   # not a REDCap type, but REDCap-derived workbooks use it
 
 # When Field Type is "text", use the Text Validation Type column to pick a
 # more specific VLMD type (integer, number, date, time, datetime).

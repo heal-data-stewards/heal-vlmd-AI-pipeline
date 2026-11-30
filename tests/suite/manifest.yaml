@@ -209,9 +209,6 @@
     REDCap column layout but `Variable Name` instead of `Variable / Field Name`, and `string`
     as the field type. The format must be decided by the columns, not the file name.
   covers: [mislabelled-format, redcap-detect, count-parity]
-  xfail:
-    fields_out: "detect picks redcap (score 0.82) but convert fails: the name column is `Variable Name`, not `Variable / Field Name`"
-    schema_valid: "no fields are produced; see fields_out"
   expect:
     format: redcap
     rows_in: 8
