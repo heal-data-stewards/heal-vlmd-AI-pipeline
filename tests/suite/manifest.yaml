@@ -355,8 +355,6 @@
     eClinical form sheet whose header is on row 5, under a title row and blank rows; most
     descriptions below it are empty.
   covers: [header-offset]
-  xfail:
-    columns_include: "the first row (a form title) is read as the header; the real header is on row 5"
   expect:
     columns_include: [Field_ID, Field_Name, Field_Description, Valid_Values]
 

@@ -58,7 +58,7 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 | `ndar-flat-duplicates/input.xlsx` | `ndar-detect`, `duplicate-names` | One flat sheet holding several NDAR instruments (an Instrument column); `subjectkey` and `src_subject_id` occur once per instrument, so names repeat across instruments. | 3 of 4 checks xfail |
 | `ndar-csv/input.csv` | `ndar-detect` | An NDAR data structure exported as CSV (same columns as the workbook form). | 2 of 3 checks xfail |
 | `cdisc-flat-csv/input.csv` | `generic-fallback` | CDISC Define-XML flattened to CSV (dataset, domain, name, codelist columns); STUDYID, USUBJID and EXTRT repeat in every dataset. | passing |
-| `header-offset/input.xlsx` | `header-offset` | eClinical form sheet whose header is on row 5, under a title row and blank rows; most descriptions below it are empty. | 1 of 1 checks xfail |
+| `header-offset/input.xlsx` | `header-offset` | eClinical form sheet whose header is on row 5, under a title row and blank rows; most descriptions below it are empty. | passing |
 | `prose-first-sheet/input.xlsx` | `prose-sheet`, `not-a-dictionary` | The notes sheet of a workbook, a paragraph of prose in the first cell and a short list of system variables; the real dictionary is on another sheet. It must not be taken for a known format. | passing |
 | `custom-layout-dataset-variable/input.xlsx` | `generic-fallback` | The dictionary sheet of that workbook: Dataset Name, Variable Name, Description, Data Format and two value columns, with value codes also written into some descriptions. | passing |
 | `icpsr-codebook/input.xlsx` | `generic-fallback` | ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES). | passing |
@@ -173,7 +173,6 @@ An excerpt can't reproduce behavior that depends on the size of the original. Sh
 - `ndar-flat-duplicates::schema_valid`: no fields are produced because the format is not detected
 - `ndar-csv::format`: NDAR data structures are not supported on main (vlmd_ndar.py is on the ndar-conversion branch); detection reports unknown
 - `ndar-csv::schema_valid`: no fields are produced because the format is not detected
-- `header-offset::columns_include`: the first row (a form title) is read as the header; the real header is on row 5
 - `already-heal-csv::field:model`: HEAL columns (schemaVersion, constraints.enum) are copied into custom instead of being mapped
 - `heal-template::field:race`: constraints.enum and encodings are copied into custom instead of being mapped
 - `synthetic-truncated-file::flagged:intro`: a row with fewer cells than the header is accepted without a flag
