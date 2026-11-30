@@ -1,12 +1,17 @@
 """Unit tests for vlmd_merge: applying LLM fixes to the converted fields.
 
 Put tests here for merge_fixes() and the steps that shape the final output
-(normalize_fields, fields_to_csv_rows), called directly on small inline field
-lists. A test that needs the output files written to disk belongs in
+(normalize_fields, fields_to_csv_rows, output_stem), called directly on small inline
+field lists. A test that needs the output files written to disk belongs in
 test_examples.py.
 """
 
-from vlmd_merge import merge_fixes
+import pytest
+
+from vlmd_merge import merge_fixes, output_stem
+
+# --- Merging fixes onto fields ---
+# merge_fixes() on small inline field lists.
 
 
 def test_merge_fixes_updates_only_the_keys_in_the_fix():
@@ -25,3 +30,21 @@ def test_merge_fixes_ignores_unknown_or_unnamed_fixes():
     fields = [{"name": "a", "description": "old"}]
     merged = merge_fixes(fields, [{"name": "zzz", "description": "x"}, {"description": "y"}])
     assert merged == [{"name": "a", "description": "old"}]
+
+
+# --- The output filename ---
+# output_stem() is what merge() writes and what merge_vlmd reports, so the two cannot disagree.
+
+
+@pytest.mark.parametrize(
+    ("study_label", "file_stem", "expected"),
+    [
+        ("My Study", None, "123_My_Study"),
+        # An empty label falls back to the default, as the CLI's --study-label does.
+        ("", None, "123_DataDictionary"),
+        ("My Study", "custom_name", "custom_name"),
+        ("", "custom_name", "custom_name"),
+    ],
+)
+def test_output_stem(study_label, file_stem, expected):
+    assert output_stem("123", study_label, file_stem) == expected

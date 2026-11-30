@@ -396,7 +396,7 @@ def merge_vlmd(
     Returns: valid (bool), error_count (int), errors (list of error strings,
     truncated to 10), truncated (bool), output_dir, json_path, csv_path.
     """
-    from vlmd_merge import merge
+    from vlmd_merge import merge, output_stem
 
     errors: list[str] = []
     rc = merge(
@@ -413,7 +413,7 @@ def merge_vlmd(
         input_filename=input_filename,
         errors_out=errors,
     )
-    stem = file_stem or f"{appl_id}_{study_label.replace(' ', '_')}"
+    stem = output_stem(appl_id, study_label, file_stem)
     out = Path(output_dir)
     return _ok(
         valid=(rc == 0),
