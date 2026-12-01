@@ -100,6 +100,10 @@ so get this right in prose:
 - If the reply instead corrects something ("actually, column X should
   map to Y") or is genuinely ambiguous, don't guess — update the mapping
   or ask a clarifying follow-up, whichever the reply calls for.
+- Pass the study's APPL_ID as `applid`. If the tool refuses it (it won't
+  take a name with `/`, one starting with `.`, or the name of a built-in
+  format such as `generic-csv` or `redcap`), tell the user why and ask for
+  the APPL_ID; don't try variations of the name.
 
 ## Where files go
 
