@@ -212,6 +212,14 @@ def validate_output(vlmd_doc: dict, errors_out: list[str] | None = None) -> bool
     return is_valid
 
 
+def output_stem(appl_id: str, study_label: str, file_stem: str | None = None) -> str:
+    """The filename stem merge() writes ({stem}.vlmd.json), so callers can report the real path."""
+    if file_stem:
+        return file_stem
+    label = study_label.replace(" ", "_") if study_label else "DataDictionary"
+    return f"{appl_id}_{label}"
+
+
 def merge(
     converted_path: str,
     fixes_path: str | None,
@@ -254,11 +262,7 @@ def merge(
     out = Path(output_dir)
     out.mkdir(parents=True, exist_ok=True)
 
-    if file_stem:
-        stem = file_stem
-    else:
-        label = study_label.replace(" ", "_") if study_label else "DataDictionary"
-        stem = f"{appl_id}_{label}"
+    stem = output_stem(appl_id, study_label, file_stem)
 
     # Validate before writing — gate output on schema validity
     validation_passed = True
