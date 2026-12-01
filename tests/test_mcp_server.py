@@ -113,6 +113,17 @@ def test_tool_refuses_a_path_outside_the_data_root(data_root, tmp_path, tool, kw
     assert sorted(p.name for p in (tmp_path / "outside").iterdir()) == ["secret.csv"]
 
 
+@pytest.mark.parametrize("bad", ["a\x00b", "~nosuchuser-vlmd/x"], ids=["nul", "unknown-user"])
+@pytest.mark.parametrize(
+    "tool, kwargs, arg", TOOL_PATH_ARGS, ids=[f"{t}-{a}" for t, _, a in TOOL_PATH_ARGS]
+)
+def test_tool_refuses_a_path_that_cant_be_resolved(data_root, tool, kwargs, arg, bad):
+    """Resolving these raises (ValueError, RuntimeError); the tool must still return success=False."""
+    result = getattr(server, tool)(**{**kwargs, arg: bad})
+    assert result["success"] is False
+    assert f"{arg}=" in result["error"]
+
+
 def test_tool_list_covers_every_path_argument():
     """A new tool or path argument must get a row in TOOL_PATH_ARGS (format_yaml has its own tests).
 
@@ -174,8 +185,13 @@ def test_fixup_refuses_a_format_yaml_outside_formats(data_root):
 
 @pytest.mark.parametrize(
     "names",
-    [{"file_stem": "../escaped"}, {"study_label": "../../escaped"}, {"appl_id": "../escaped"}],
-    ids=["file_stem", "study_label", "appl_id"],
+    [
+        {"file_stem": "../escaped"},
+        {"study_label": "../../escaped"},
+        {"appl_id": "../escaped"},
+        {"file_stem": "escaped\x00"},
+    ],
+    ids=["file_stem", "study_label", "appl_id", "nul"],
 )
 def test_merge_refuses_an_output_name_that_leaves_output_dir(data_root, names):
     kwargs = {

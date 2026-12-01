@@ -93,7 +93,7 @@ FORMATS_DIR = (REPO_ROOT / "formats").resolve()
 
 
 class PathNotAllowed(ValueError):
-    """A tool argument named a path outside the directory it is confined to."""
+    """A tool argument named a path outside the directory it is confined to, or no path at all."""
 
 
 def _confine(path: str, arg: str, root: Path, base: Path) -> str:
@@ -101,11 +101,17 @@ def _confine(path: str, arg: str, root: Path, base: Path) -> str:
 
     resolve() follows symlinks and collapses `..`, so neither can lead out of
     `root`. The stage function gets the resolved path, not the caller's string.
+    A path that can't be resolved at all is refused the same way, so the tool
+    still returns success=False rather than raising.
     """
-    p = Path(path).expanduser()
-    if not p.is_absolute():
-        p = base / p
-    resolved = p.resolve()
+    try:
+        p = Path(path).expanduser()
+        if not p.is_absolute():
+            p = base / p
+        resolved = p.resolve()
+    # ValueError: an embedded NUL; RuntimeError: "~nosuchuser"; OSError: e.g. a symlink loop.
+    except (ValueError, RuntimeError, OSError) as e:
+        raise PathNotAllowed(f"{arg}={path!r} isn't a usable path: {e}.") from e
     if not resolved.is_relative_to(root):
         raise PathNotAllowed(
             f"{arg}={path!r} is outside {root}. This server only reads and writes "
@@ -508,10 +514,10 @@ def merge_vlmd(
     # merge() names its files {stem}.vlmd.json/.csv in output_dir, and the stem
     # comes from caller-supplied strings, so a "/" or ".." in them would escape it.
     stem = output_stem(appl_id, study_label, file_stem)
-    if Path(stem).name != stem or stem in ("", ".", ".."):
+    if Path(stem).name != stem or stem in ("", ".", "..") or "\x00" in stem:
         return _fail(
             f"The output file name {stem!r} (from appl_id, study_label or file_stem) "
-            "must be a plain file name, without '/' or '..'."
+            "must be a plain file name, without '/', '..' or a NUL character."
         )
 
     errors: list[str] = []
