@@ -1,13 +1,8 @@
-# Security
+# Security model
 
 This page lists the security risks of the VLMD pipeline, the countermeasures that are in place and must be kept, and the
 risks that are accepted or still open. Read it before changing `mcp_server/`, adding an MCP tool, or adding code that
-parses or loads a file.
-
-## Reporting a vulnerability
-
-Don't open a public issue. Report it privately through the repository's Security tab: **Security → Report a
-vulnerability**. A maintainer will reply there.
+parses or loads a file. To report a vulnerability, see [SECURITY.md](../SECURITY.md) instead.
 
 ## Trust boundaries
 

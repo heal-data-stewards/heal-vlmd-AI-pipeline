@@ -22,7 +22,7 @@ Large pieces of work are **epics** with **sub-issues**. A sub-issue should be sm
 
 **`agent-ready` label.** Add it when an issue is specified well enough for an autonomous agent to pick up and finish without asking questions: the context names the files or behaviour involved, the acceptance criteria are checkable, and any decisions are already made. Remove it if a question comes up.
 
-**`security` label.** Add it to any issue about a security risk, whatever its Phase, so that [docs/SECURITY.md](docs/SECURITY.md) can link to all of them. This is the one kind of grouping done with a label rather than the Phase field, because security cuts across phases.
+**`security` label.** Add it to any issue about a security risk, whatever its Phase, so that [docs/security-model.md](docs/security-model.md) can link to all of them. This is the one kind of grouping done with a label rather than the Phase field, because security cuts across phases.
 
 ## The board
 

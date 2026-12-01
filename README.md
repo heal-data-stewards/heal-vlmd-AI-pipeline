@@ -737,7 +737,7 @@ File paths are resolved on the server's filesystem, and every one must be under 
 
 The server listens on `127.0.0.1` unless `MCP_SERVER_HOST` says otherwise, so other machines can't reach it, and the [MCP SDK's DNS-rebinding protection](https://py.sdk.modelcontextprotocol.io/run/deploy/#before-anything-else-the-host-allowlist) is on. The Docker image sets `0.0.0.0`, because the calling container has to reach it across the container network; keep it private there by not publishing the port beyond the host's loopback, and in Kubernetes by a ClusterIP Service with no ingress. On a non-loopback address the SDK checks no `Host` header unless `MCP_ALLOWED_HOSTS` lists the names callers use (comma-separated, `name:*` for any port, e.g. `mcp-server:*`); other requests then get 421. Browser pages served from one of those names, such as MCP Inspector on `localhost` when `localhost:*` is listed, may call the server; pages on any other site get 403. The image doesn't set it, since the name depends on the deployment, and the server warns at startup when it is missing.
 
-> **Keep the server private.** It has no authentication, so anyone who can reach it can make the LLM-backed tools (`detect_format`'s fallback, `extract_pdf_table`, `fixup_flagged_fields`) run up LLM costs (#109). Run it only where untrusted clients can't reach it. [docs/SECURITY.md](docs/SECURITY.md) lists the server's other risks and the countermeasures that keep it confined.
+> **Keep the server private.** It has no authentication, so anyone who can reach it can make the LLM-backed tools (`detect_format`'s fallback, `extract_pdf_table`, `fixup_flagged_fields`) run up LLM costs (#109). Run it only where untrusted clients can't reach it. [docs/security-model.md](docs/security-model.md) lists the server's other risks and the countermeasures that keep it confined.
 
 ### Calling the pipeline from Python
 
@@ -788,7 +788,8 @@ heal-vlmd-AI-pipeline/
 ├── AGENTS.md                    Orientation for AI coding agents: commands and architecture
 ├── CONTRIBUTING.md              Development setup and what a pull request needs before review
 ├── NDAR_CONVERSION_NOTES.md     Design notes for a future NDAR converter (nothing implemented yet)
-├── docs/SECURITY.md             Security risks, the countermeasures to keep, and how to report a vulnerability
+├── SECURITY.md                  How to report a vulnerability
+├── docs/security-model.md       Security risks, and the countermeasures to keep
 ├── requirements.txt             Python dependencies
 ├── requirements-dev.txt         requirements.txt + pytest + pinned Ruff
 ├── ruff.toml                    Ruff lint and format config
