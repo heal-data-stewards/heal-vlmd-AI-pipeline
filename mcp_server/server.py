@@ -567,7 +567,7 @@ def save_format_mapping(
 
     try:
         path = save_format(applid, mapping, hdp_id=hdp_id, source_file=source_file, columns=columns)
-    except ValueError as e:  # an applid that isn't a plain file name
+    except ValueError as e:  # not a plain file name, or the name of a built-in format
         return _fail(str(e))
     return _ok(format_yaml=path)
 

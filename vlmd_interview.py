@@ -143,6 +143,20 @@ def build_format_yaml(
     return doc
 
 
+def _is_saved_study_format(path: Path) -> bool:
+    """Whether `path` was written by save_format, which alone gives a format a `_source` block.
+
+    Built-in formats (generic-csv, redcap, hbcd, ...) don't set it, so save_format won't
+    replace them: an applid of "generic-csv" would otherwise swap the mapping that every
+    later PDF conversion uses. A file that doesn't parse counts as built-in, so it's kept.
+    """
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        return False
+    return isinstance(doc, dict) and "_source" in doc
+
+
 def save_format(
     applid: str,
     mapping: dict,
@@ -151,7 +165,11 @@ def save_format(
     columns: list[str] | None = None,
     formats_dir: Path = FORMATS_DIR,
 ) -> str:
-    """Write formats/{applid}.yaml, backing up an existing one; raise ValueError for an unsafe applid."""
+    """Write formats/{applid}.yaml, backing up an earlier save for the same applid.
+
+    Raises ValueError for an applid that isn't a plain file name, or whose YAML is a
+    built-in format rather than one this function saved.
+    """
     if not SAFE_APPLID.fullmatch(str(applid)):
         raise ValueError(
             f"applid {applid!r} can't be used as a file name: it must not be empty, contain "
@@ -161,6 +179,11 @@ def save_format(
     out_path = formats_dir / f"{applid}.yaml"
 
     if out_path.exists():
+        if not _is_saved_study_format(out_path):
+            raise ValueError(
+                f"applid {applid!r} would replace {out_path.name}, a built-in format that every "
+                "conversion can use; save this mapping under the study's APPL_ID instead."
+            )
         backup = formats_dir / f"{applid}.yaml.bak"
         out_path.rename(backup)
         print(f"  Existing format backed up to {backup.name}", flush=True)
