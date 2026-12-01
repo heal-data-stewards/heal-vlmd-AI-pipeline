@@ -19,7 +19,9 @@ the data root. format_yaml arguments are the exception: they must be under
 the repo's formats/ directory, and a relative one is taken relative to the
 repo root (so "formats/generic-csv.yaml" works). Anything else is refused
 with success=False, before any stage function runs, so a caller can't read
-or write files outside those directories (issue #54).
+or write files outside those directories (issue #54). The server won't start
+if the data root is the repo or one of its parents, since tools could then
+read .env.
 
 Standalone, networked service (streamable-http), not a stdio subprocess —
 independently addressable (e.g. for local debugging via an MCP client or
@@ -621,9 +623,24 @@ def _transport_security(host: str) -> TransportSecuritySettings | None:
     return None
 
 
+def _check_data_root() -> None:
+    """Refuse to serve a data root that holds the repo, such as "/", "/app" or ".".
+
+    Confinement keeps tools inside DATA_ROOT, so a root at or above the repo would let
+    them read .env (the LLM credentials) and rewrite the code and formats/ again.
+    """
+    if REPO_ROOT.is_relative_to(DATA_ROOT):
+        raise SystemExit(
+            f"ERROR: MCP_DATA_ROOT={DATA_ROOT} contains this repository ({REPO_ROOT}), "
+            "including its .env, so tools could read the credentials. Point it at a "
+            "directory for uploaded files only, such as the default work/mcp."
+        )
+
+
 def main() -> None:
     host = os.environ.get("MCP_SERVER_HOST", "127.0.0.1")
     port = int(os.environ.get("MCP_SERVER_PORT", "8090"))
+    _check_data_root()
     DATA_ROOT.mkdir(parents=True, exist_ok=True)
     print(f"Serving files under {DATA_ROOT} on http://{host}:{port}/mcp", flush=True)
     mcp.run(

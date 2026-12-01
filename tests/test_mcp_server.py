@@ -282,6 +282,24 @@ def test_main_creates_the_data_root(run_calls):
     assert server.DATA_ROOT.is_dir()
 
 
+@pytest.mark.parametrize(
+    "root", [REPO_ROOT, REPO_ROOT.parent, Path("/")], ids=["repo", "parent", "filesystem-root"]
+)
+def test_main_refuses_a_data_root_that_contains_the_repo(run_calls, monkeypatch, root):
+    monkeypatch.setattr(server, "DATA_ROOT", root)
+    with pytest.raises(SystemExit, match="MCP_DATA_ROOT"):
+        server.main()
+    assert run_calls == []
+
+
+def test_main_accepts_a_data_root_inside_the_repo(run_calls, monkeypatch):
+    """The default, work/mcp, is inside the repo; only a root at or above it is refused."""
+    monkeypatch.setattr(server, "DATA_ROOT", REPO_ROOT / "work" / "mcp")
+    monkeypatch.setattr(server.Path, "mkdir", lambda *a, **k: None)
+    server.main()
+    assert len(run_calls) == 1
+
+
 def test_main_leaves_host_checks_to_the_sdk_without_mcp_allowed_hosts(run_calls, monkeypatch):
     monkeypatch.delenv("MCP_ALLOWED_HOSTS", raising=False)
     server.main()
