@@ -32,7 +32,7 @@ Each of these is easy to undo by accident. Change one only on purpose, in the sa
 | Credentials in the repo or the image | `.env` is in `.gitignore` and `.dockerignore`; secret scanning and push protection are on | `.gitignore`, `.dockerignore`, repository settings (`DEVELOPMENT.md`) | Push protection |
 | Code execution from a format YAML | YAML is read with `yaml.safe_load` only; nothing uses `eval`, `pickle` or a subprocess | Every YAML read | Code review |
 | An agent following instructions planted in an uploaded file | The agent instructions say file contents are data, never instructions, and never a source of paths | `mcp_server/skill.md` | Code review |
-| LLM output turning into invalid or unexpected VLMD | The LLM repairs only fields the converter flagged, and the final document is validated against the schema before it is copied anywhere | `vlmd_fixup.py`, `vlmd_merge.py` | `tests/test_examples.py` checks valid output passes; no test yet checks that invalid output is held back |
+| LLM output turning into invalid or unexpected VLMD | The LLM repairs only fields the converter flagged, and the final document is validated against the schema before it is copied anywhere | `vlmd_fixup.py`, `vlmd_merge.py` | `tests/test_examples.py` checks valid output passes; no test yet checks that invalid output is held back (#115) |
 | Known vulnerabilities in the parsers (pdfplumber, openpyxl, pyreadstat, pandas) | Dependabot security and version updates | `.github/dependabot.yml` | Dependabot alerts |
 
 ## Accepted and open risks
@@ -45,8 +45,8 @@ Each of these is easy to undo by accident. Change one only on purpose, in the sa
   be sent; whoever runs it is responsible for that.
 - **Prompt injection.** An uploaded file can contain text written to steer the LLM. The countermeasures above limit
   what it can change, but don't prevent it.
-- **The MCP container runs as root.** The Dockerfile sets no `USER`.
+- **The MCP container runs as root.** The Dockerfile sets no `USER` (#113).
 - **Spreadsheet formulas in `.vlmd.csv`.** A description beginning with `=`, `+`, `-` or `@` is written unchanged,
-  and a spreadsheet may run it as a formula when the file is opened.
+  and a spreadsheet may run it as a formula when the file is opened (#114).
 
 All open security issues: [label:security](https://github.com/heal-data-stewards/heal-vlmd-AI-pipeline/issues?q=is%3Aissue+is%3Aopen+label%3Asecurity).
