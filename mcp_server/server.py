@@ -608,10 +608,12 @@ def _transport_security(host: str) -> TransportSecuritySettings | None:
     """
     allowed = [h.strip() for h in os.environ.get("MCP_ALLOWED_HOSTS", "").split(",") if h.strip()]
     if allowed:
-        # No allowed origins: server-to-server clients send no Origin header, and a
-        # browser page on another site shouldn't be able to call these tools.
+        # Browser pages served from a listed name may call the tools (MCP Inspector at
+        # http://localhost:6274 for "localhost:*"), as the SDK's loopback defaults allow;
+        # pages on any other site get 403. Server-to-server clients send no Origin.
+        origins = [f"{scheme}://{h}" for h in allowed for scheme in ("http", "https")]
         return TransportSecuritySettings(
-            enable_dns_rebinding_protection=True, allowed_hosts=allowed, allowed_origins=[]
+            enable_dns_rebinding_protection=True, allowed_hosts=allowed, allowed_origins=origins
         )
     if host not in LOOPBACK_HOSTS:
         print(

@@ -322,4 +322,28 @@ def test_main_checks_host_headers_from_mcp_allowed_hosts(run_calls, monkeypatch)
     settings = run_calls[0]["transport_security"]
     assert settings.enable_dns_rebinding_protection is True
     assert settings.allowed_hosts == ["mcp-server:*", "localhost:*"]
-    assert settings.allowed_origins == []
+    assert settings.allowed_origins == [
+        "http://mcp-server:*",
+        "https://mcp-server:*",
+        "http://localhost:*",
+        "https://localhost:*",
+    ]
+
+
+@pytest.mark.parametrize(
+    "origin, allowed",
+    [
+        (None, True),
+        ("http://localhost:6274", True),
+        ("https://mcp-server:8443", True),
+        ("http://evil.example", False),
+        ("http://localhost.evil.example:80", False),
+    ],
+)
+def test_mcp_allowed_hosts_lets_pages_on_those_hosts_through(monkeypatch, origin, allowed):
+    """MCP Inspector on localhost still works; a page on another site still doesn't."""
+    from mcp.server.transport_security import TransportSecurityMiddleware
+
+    monkeypatch.setenv("MCP_ALLOWED_HOSTS", "mcp-server:*,localhost:*")
+    middleware = TransportSecurityMiddleware(server._transport_security("0.0.0.0"))
+    assert middleware._validate_origin(origin) is allowed
