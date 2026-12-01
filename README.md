@@ -436,6 +436,10 @@ mapping file itself looks like:
 ```
 
 This writes `formats/12345678.yaml`. Future files from this study are auto-detected.
+`--applid` is optional: without it, the file is named after `--hdp-id` (`formats/HDP01234.yaml`),
+and one of the two is required. The name may contain only letters, digits, `-` and `_`. The
+command also refuses a mapping without `name_column`, or whose `type_mapping`, `levels`,
+`section` or `enum_ordered` isn't an object, and exits 1 with a message saying what to fix.
 
 #### 3. Convert
 
@@ -613,7 +617,7 @@ A bot or developer then:
 - Collects corrections through conversation
 - Runs `vlmd_interview.py save` with the confirmed mapping
 
-The result is `formats/{applid}.yaml`. Next time a file from this study arrives, it scores at the top of detection automatically — the YAML's `detection.signature_columns` is set to the study's known column names.
+The result is `formats/{applid}.yaml` (or `formats/{hdp-id}.yaml` when there's no APPL_ID). Next time a file from this study arrives, it scores at the top of detection automatically — the YAML's `detection.signature_columns` is set to the study's known column names.
 
 ---
 
@@ -666,7 +670,7 @@ The pipeline is designed from the start to be driven by a conversational interfa
 |--------|------------------------|-------------------|
 | `vlmd_lookup.py --json` | Fetch study info and APPL_ID before asking the user anything | stdout JSON |
 | `vlmd_detect.py --input FILE --output-json PATH` | Identify the file format | JSON at `PATH` (`run_pipeline.py` uses `work/{hdp-id}/vlmd_detection.json`) |
-| `vlmd_interview.py save` | Save a user-confirmed mapping after conversation | `formats/{applid}.yaml` |
+| `vlmd_interview.py save` | Save a user-confirmed mapping after conversation | `formats/{applid}.yaml`, or `formats/{hdp-id}.yaml` without an APPL_ID |
 | `run_pipeline.py` | Run the full conversion once study and format are confirmed | Files in `output/`, exit code (table above) |
 | `chat_pipeline.py` | Prototype of the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`; the basis for the vlmd-app `/chat` endpoints | `Prompt` objects |
 
@@ -721,7 +725,7 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 | `validate_vlmd` | `vlmd_lint.lint` | Takes a bare field list (`convert_to_vlmd`'s output), not a merged `.vlmd.json` |
 | `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt |
 | `merge_vlmd` | `vlmd_merge.merge` | Final write; returns `valid`, `error_count` and `errors` |
-| `save_format_mapping` | `vlmd_interview.save_format` | |
+| `save_format_mapping` | `vlmd_interview.save_format` | `applid` is optional; without it the format is named after `hdp_id`. Returns `success: false` with a reason, never a bare tool error |
 
 `validate_vlmd` and `merge_vlmd` return `{valid, error_count, errors, truncated}`. Errors are strings, at most 10, with `truncated` set when there were more. The resource `skill://vlmd-conversion` (`mcp_server/skill.md`) holds the instructions for driving the tools conversationally, including which calls need the user's confirmation first.
 
@@ -804,7 +808,7 @@ heal-vlmd-AI-pipeline/
 ├── vlmd_lookup.py               HEAL platform lookup — fetches APPL_ID, title, PI
 ├── vlmd_detect.py               Format detection (rule-based + LLM fallback)
 ├── vlmd_convert.py              YAML-driven field mapper (no LLM)
-├── vlmd_interview.py            Save unknown format as formats/{applid}.yaml
+├── vlmd_interview.py            Save unknown format as formats/{applid or hdp-id}.yaml
 ├── vlmd_lint.py                 Schema validation via healdata_utils
 ├── vlmd_fixup.py                LLM fixup for flagged rows (chunked, checkpointed)
 ├── vlmd_description_triage.py   LLM triage for short/placeholder descriptions (proposes, doesn't decide)
