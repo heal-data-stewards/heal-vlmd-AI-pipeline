@@ -124,23 +124,48 @@ def test_tool_refuses_a_path_that_cant_be_resolved(data_root, tool, kwargs, arg,
     assert f"{arg}=" in result["error"]
 
 
-def test_tool_list_covers_every_path_argument():
-    """A new tool or path argument must get a row in TOOL_PATH_ARGS (format_yaml has its own tests).
+# Every other argument of every tool, with why it isn't in TOOL_PATH_ARGS.
+NOT_DATA_PATH_ARGS = {
+    ("convert_to_vlmd", "format_yaml"): "confined to formats/; tested below",
+    ("fixup_flagged_fields", "format_yaml"): "confined to formats/; tested below",
+    ("merge_vlmd", "appl_id"): "part of the output file name; tested below",
+    ("merge_vlmd", "study_label"): "part of the output file name; tested below",
+    ("merge_vlmd", "file_stem"): "part of the output file name; tested below",
+    ("save_format_mapping", "applid"): "the formats/ file name; tested below",
+    ("detect_format", "llm_fallback"): "a flag",
+    ("extract_excel_sheet", "sheet_name"): "a sheet inside the workbook",
+    ("fixup_flagged_fields", "excluded_columns"): "column names",
+    ("validate_vlmd", "title"): "text",
+    ("merge_vlmd", "title"): "text",
+    ("merge_vlmd", "hdp_id"): "recorded in metadata.yaml",
+    ("merge_vlmd", "format_name"): "recorded in metadata.yaml",
+    ("merge_vlmd", "input_filename"): "recorded in metadata.yaml, never opened",
+    ("save_format_mapping", "mapping"): "the mapping itself",
+    ("save_format_mapping", "hdp_id"): "recorded in the saved YAML",
+    ("save_format_mapping", "source_file"): "recorded in the saved YAML, never opened",
+    ("save_format_mapping", "columns"): "column names",
+}
 
-    Path arguments are recognised by name; input_filename and source_file are only recorded
-    in the output's metadata, never opened.
+
+def test_every_tool_argument_is_classified():
+    """Each argument of each registered tool is in TOOL_PATH_ARGS or NOT_DATA_PATH_ARGS.
+
+    So a new tool or argument fails here, whatever it is called, until someone decides
+    whether it names a file. One that does gets a TOOL_PATH_ARGS row, and with it every
+    refusal test above.
     """
     import asyncio
 
-    path_like = ("path", "csv", "dir", "fields", "lint")
-    expected = {
+    registered = {
         (tool.name, param)
         for tool in asyncio.run(server.mcp.list_tools())
         for param in tool.input_schema["properties"]
-        if param != "format_yaml" and any(word in param for word in path_like)
     }
-    listed = {(tool, arg) for tool, _, arg in TOOL_PATH_ARGS}
-    assert expected == listed
+    path_args = {(tool, arg) for tool, _, arg in TOOL_PATH_ARGS}
+    assert not path_args & NOT_DATA_PATH_ARGS.keys(), "listed in both tables"
+    classified = path_args | NOT_DATA_PATH_ARGS.keys()
+    assert not registered - classified, "unclassified: add to TOOL_PATH_ARGS or NOT_DATA_PATH_ARGS"
+    assert not classified - registered, "no such tool argument any more"
 
 
 def test_detect_format_cannot_read_the_repos_env_file(data_root):
