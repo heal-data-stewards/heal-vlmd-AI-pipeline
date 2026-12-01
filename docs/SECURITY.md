@@ -12,7 +12,8 @@ vulnerability**. A maintainer will reply there.
 ## Trust boundaries
 
 - **The command-line pipeline** (`run_pipeline.py` and the `vlmd_*.py` scripts) is run by an operator, on files they
-  chose, with their own credentials. It trusts its arguments.
+  chose, with their own credentials. It trusts its arguments, but not the contents of the input file, which may have come
+  from someone else: anything built from it and printed for pasting into a shell must be shell-quoted.
 - **The MCP server** (`mcp_server/server.py`) is where untrusted input arrives: callers it can't authenticate, and
   uploaded files whose contents nobody has checked. Its tools take file paths and names from the caller.
 - **LLM providers** (Azure AI Foundry, Anthropic) receive parts of the input file: column names and a few sample rows for
@@ -48,5 +49,8 @@ Each of these is easy to undo by accident. Change one only on purpose, in the sa
 - **The MCP container runs as root.** The Dockerfile sets no `USER` (#113).
 - **Spreadsheet formulas in `.vlmd.csv`.** A description beginning with `=`, `+`, `-` or `@` is written unchanged,
   and a spreadsheet may run it as a formula when the file is opened (#114).
+- **Commands printed for pasting.** For an unrecognised format, `run_pipeline.py` prints a save command and a re-run
+  command built from the input file's header and name in hand-written quotes, so pasting them can run part of a header
+  as shell (#116; PR #117 quotes them with `shlex.quote`).
 
 All open security issues: [label:security](https://github.com/heal-data-stewards/heal-vlmd-AI-pipeline/issues?q=is%3Aissue+is%3Aopen+label%3Asecurity).
