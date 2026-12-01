@@ -395,7 +395,8 @@ When `format_name` is null and `proposed_mapping` is set, the file is unknown â€
 When `run_pipeline.py` hits an unrecognized format, it writes the LLM's proposed
 mapping to `work/{stem}/vlmd_proposed_mapping.json` and prints a ready-to-run
 `vlmd_interview.py save` command in its `ACTION REQUIRED` block â€” copy/paste it
-as-is. After a user confirms the mapping through conversation (editing the JSON
+as-is. Every value in it is shell-quoted, so a column name or file name holding a
+quote, `;` or `$(...)` is passed through as text rather than run. After a user confirms the mapping through conversation (editing the JSON
 file directly if it needs correcting), run that command, e.g.:
 
 ```bash
