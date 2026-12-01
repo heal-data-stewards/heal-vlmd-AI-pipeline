@@ -68,3 +68,5 @@ Tests live in `tests/`. Before adding one, read `tests/AGENTS.md`, which says wh
 ## Documentation
 
 `CONTRIBUTING.md` lists what a pull request needs before review (Ruff, pytest, README updates); keep it in sync with the commands above. `README.md` is the user manual and should stay in sync with CLI flags, format YAML anatomy, `levels.format` values, the models table, and exit codes. When changing any of those, update the README in the same change.
+
+`docs/SECURITY.md` lists the countermeasures that must be kept, where each lives and what tests it. Read it before changing `mcp_server/` or adding an MCP tool, parser or file loader, and update it in the same change as any countermeasure.
