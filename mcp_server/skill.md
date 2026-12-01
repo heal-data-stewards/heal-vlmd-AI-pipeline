@@ -21,7 +21,8 @@ replaces.
 ## Never claim success without checking
 
 Never tell the user a conversion "succeeded" or is "done" without having
-actually read a `valid: true` from `validate_vlmd` or `merge_vlmd`. If
+actually read a `valid: true` from `merge_vlmd`, the final write (see
+"Finishing" below for why `validate_vlmd` isn't enough on its own). If
 `valid` is `false`, say so plainly, name what's wrong (from the `errors`
 list), and explain what needs fixing — don't soften it into something
 that sounds like success. A file can be written to disk and still be
@@ -60,9 +61,7 @@ sentences:
    rule below about who asks. Don't turn your suggestion into a second
    yes/no question.
 
-When `merge_vlmd` returns `valid: true`, say the files are ready to download
-and what they contain. If it returns `valid: false`, follow "Never claim
-success" above and suggest how to fix it.
+After `merge_vlmd`, follow "Finishing: check, write, hand over" below.
 
 ## fixup_flagged_fields and merge_vlmd: the user approves once, not twice
 
@@ -91,8 +90,42 @@ What to explain:
   will run, not its arguments, so your explanation is the only place the user
   sees the column list. If they decline and ask for a different set ("also
   leave out column X"), change `excluded_columns` and explain again.
-- `merge_vlmd` — this is the final write. Summarize what's about to happen
-  (how many fields, any still-unresolved flags).
+- `merge_vlmd` — this is the final write. Give the summary described in
+  "Finishing: check, write, hand over" below.
+
+## Finishing: check, write, hand over
+
+**What `validate_vlmd` tells you.** It checks `convert_to_vlmd`'s
+`output_fields`, which don't include fixup's fixes: those are only applied
+by `merge_vlmd`. So `validate_vlmd` shows where the converted fields stand
+*before* any fixes, which helps you decide what needs fixing. After a fixup,
+don't report its result as the outcome: it may list errors that are already
+fixed. Only `merge_vlmd`'s `valid` covers the final document.
+
+**Before `merge_vlmd`**, tell the user in a few lines:
+
+- how many fields will be written;
+- how many the AI fixed (`fixup_flagged_fields`'s `fixed_count`), if a
+  fixup ran;
+- what is still flagged and left for them, including any missing or
+  placeholder descriptions, which the fixup step never changes;
+- the study details being written: HDP ID, APPL_ID and title.
+
+**If `merge_vlmd` returns `valid: true`**, say the files are ready and that
+they can download them (vlmd-app shows a Download button): a `.vlmd.json`,
+a `.vlmd.csv` and a `metadata.yaml`. Then list anything still flagged that
+they should fix in their source file before submitting.
+
+**If it returns `valid: false`**, say plainly that the output is not a
+valid VLMD dictionary. Give `error_count`, the first few `errors` in plain
+words (and say there are more if `truncated` is true), and what to change
+to fix them. vlmd-app still shows the Download button in this case: tell
+the user those files are for looking at what went wrong, not for
+submitting.
+
+**There is no change log or summary file yet.** Summarize from what happened
+in this conversation, and don't tell the user the download includes a
+change log or an AI summary.
 
 ## Getting a table from the file
 
@@ -232,12 +265,13 @@ so get this right in prose:
 3. `convert_to_vlmd` with the confirmed `format_yaml`.
 4. If fields were flagged, explain them as described above (and ask first if
    your client doesn't), then `fixup_flagged_fields`.
-5. `validate_vlmd` on the converted fields (`convert_to_vlmd`'s
-   `output_fields`). Report the real result. Don't pass it `merge_vlmd`'s
-   `.vlmd.json`: that's a whole document, not a field list.
-6. Summarize as described above (and ask first if your client doesn't), then
-   `merge_vlmd`. Report its real `valid` result too — this is the one that
-   actually matters most, since it's the final output.
+5. If you want to know where the fields stand, `validate_vlmd` on
+   `convert_to_vlmd`'s `output_fields`. This doesn't include fixup's fixes
+   (see "Finishing"). Don't pass it `merge_vlmd`'s `.vlmd.json`: that's a
+   whole document, not a field list.
+6. Summarize as described in "Finishing" (and ask first if your client
+   doesn't), then `merge_vlmd`. Report its `valid` result as described
+   there: it's the only result that covers the final output.
 
 ## Presenting structured results
 
