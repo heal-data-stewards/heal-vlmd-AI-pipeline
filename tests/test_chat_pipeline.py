@@ -5,6 +5,8 @@ detection and other LLM-backed stages monkeypatched. What a stage computes belon
 that stage's test file.
 """
 
+import shutil
+
 import pytest
 
 import chat_pipeline
@@ -14,8 +16,16 @@ import vlmd_interview
 
 @pytest.fixture
 def unrecognized(tmp_path, monkeypatch):
-    """Detection that finds no format and proposes a mapping; work/ moves into tmp_path."""
+    """Detection that finds no format and proposes a mapping; work/ and formats/ move into tmp_path.
+
+    formats/ gets a copy of the built-in generic-csv.yaml, so a save under that name is
+    still refused, and a save that goes through lands in tmp_path rather than the repo.
+    """
     monkeypatch.setattr(chat_pipeline, "WORK_DIR", tmp_path / "work")
+    formats_dir = tmp_path / "formats"
+    formats_dir.mkdir()
+    shutil.copy(vlmd_interview.FORMATS_DIR / "generic-csv.yaml", formats_dir)
+    monkeypatch.setattr(vlmd_interview, "FORMATS_DIR", formats_dir)
     monkeypatch.setattr(
         vlmd_detect,
         "detect",

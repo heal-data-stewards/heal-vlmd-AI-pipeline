@@ -163,13 +163,25 @@ def save_format(
     hdp_id: str = "",
     source_file: str = "",
     columns: list[str] | None = None,
-    formats_dir: Path = FORMATS_DIR,
+    formats_dir: Path | None = None,
+    replace_saved: bool = True,
 ) -> str:
     """Write formats/{applid}.yaml, backing up an earlier save for the same applid.
 
-    Raises ValueError for an applid that isn't a plain file name, or whose YAML is a
-    built-in format rather than one this function saved.
+    formats_dir defaults to FORMATS_DIR as it is when called, not when this function
+    was defined, so a test can point the module's FORMATS_DIR at a temporary directory.
+
+    replace_saved=False refuses to replace even an earlier save. The MCP server passes
+    it, because a saved study format may be committed and every later detection that
+    picks it uses it, and a chat agent can be steered by text in an uploaded file; a
+    person replaces one with `vlmd_interview.py save` or chat_pipeline instead.
+
+    Raises ValueError for an applid that isn't a plain file name, whose YAML is a
+    built-in format rather than one this function saved, or, with replace_saved=False,
+    whose YAML already exists.
     """
+    if formats_dir is None:
+        formats_dir = FORMATS_DIR
     if not SAFE_APPLID.fullmatch(str(applid)):
         raise ValueError(
             f"applid {applid!r} can't be used as a file name: it must not be empty, contain "
@@ -183,6 +195,12 @@ def save_format(
             raise ValueError(
                 f"applid {applid!r} would replace {out_path.name}, a built-in format that every "
                 "conversion can use; save this mapping under the study's APPL_ID instead."
+            )
+        if not replace_saved:
+            raise ValueError(
+                f"{out_path.name} already holds a saved mapping for applid {applid!r}, and "
+                "this caller may not replace it. Convert with that format if it fits; "
+                "otherwise a maintainer can replace it with `python vlmd_interview.py save`."
             )
         backup = formats_dir / f"{applid}.yaml.bak"
         out_path.rename(backup)

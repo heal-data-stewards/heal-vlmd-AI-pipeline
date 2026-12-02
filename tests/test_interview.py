@@ -43,7 +43,7 @@ def test_save_format_refuses_an_applid_that_isnt_a_plain_file_name(tmp_path, app
 
 
 def test_save_format_does_not_back_up_a_file_outside_formats_dir(tmp_path):
-    """A traversal applid used to rename the file it pointed at to .bak before writing."""
+    """save_format refuses a traversal applid before backing anything up, so the file stays put."""
     formats_dir = tmp_path / "formats"
     formats_dir.mkdir()
     victim = tmp_path / "victim.yaml"
@@ -82,6 +82,20 @@ def test_save_format_replaces_an_earlier_save_for_the_same_applid(tmp_path):
     save_format("10154341", {"name_column": "Var"}, formats_dir=tmp_path)
     assert (tmp_path / "10154341.yaml.bak").exists()
     assert "Var" in (tmp_path / "10154341.yaml").read_text(encoding="utf-8")
+
+
+def test_save_format_without_replace_saved_keeps_an_earlier_save(tmp_path):
+    save_format("10154341", MAPPING, formats_dir=tmp_path)
+    before = (tmp_path / "10154341.yaml").read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match="already holds a saved mapping"):
+        save_format("10154341", {"name_column": "Var"}, formats_dir=tmp_path, replace_saved=False)
+    assert (tmp_path / "10154341.yaml").read_text(encoding="utf-8") == before
+    assert not (tmp_path / "10154341.yaml.bak").exists()
+
+
+def test_save_format_reads_formats_dir_when_called(tmp_path, monkeypatch):
+    monkeypatch.setattr(vlmd_interview, "FORMATS_DIR", tmp_path)
+    assert save_format("10154341", MAPPING) == str(tmp_path / "10154341.yaml")
 
 
 def test_cli_save_exits_1_for_an_unsafe_applid(tmp_path, monkeypatch, capsys):

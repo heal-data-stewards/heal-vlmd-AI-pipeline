@@ -15,13 +15,15 @@ Every file-path argument is resolved on THIS server's filesystem, not the
 caller's, and must lie under the data root, MCP_DATA_ROOT (default
 work/mcp in the repo; /data in the Docker image, the volume this container
 shares with the ai-pipeline chat agent). A relative path is taken relative to
-the data root. format_yaml arguments are the exception: they must be under
+the data root, and only merge_vlmd's output_dir may be the data root itself.
+format_yaml arguments are the exception: they must be under
 the repo's formats/ directory, and a relative one is taken relative to the
 repo root (so "formats/generic-csv.yaml" works). Anything else is refused
 with success=False, before any stage function runs, so a caller can't read
 or write files outside those directories (issue #54). The server won't start
 if the data root is the repo or one of its parents, since tools could then
-read .env.
+read .env, or inside the repo anywhere but work/, since tools could then
+rewrite the code, formats or prompts.
 
 Standalone, networked service (streamable-http), not a stdio subprocess —
 independently addressable (e.g. for local debugging via an MCP client or
@@ -82,10 +84,12 @@ def _fail(error: str, **fields: Any) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Path confinement. Every path a caller passes goes through _data_path or
-# _format_path before it reaches a stage function, so a caller (or a chat
-# agent talked into it by text inside an uploaded file) can't read .env or
-# write outside the data root.
+# Path confinement. Every path a caller passes goes through _data_file,
+# _data_dir or _format_path before it reaches a stage function, so a caller
+# (or a chat agent talked into it by text inside an uploaded file) can't read
+# .env or write outside the data root. Pick by what the argument names, not by
+# whether it is read or written: a file (in or out) takes _data_file, a
+# directory takes _data_dir, and a format YAML takes _format_path.
 # ---------------------------------------------------------------------------
 
 # Read at import; tests monkeypatch it. work/ is the pipeline's gitignored
@@ -98,13 +102,25 @@ class PathNotAllowed(ValueError):
     """A tool argument named a path outside the directory it is confined to, or no path at all."""
 
 
-def _confine(path: str, arg: str, root: Path, base: Path) -> str:
+def _confine(path: str, arg: str, root: Path, base: Path, *, may_be_root: bool = False) -> str:
     """Resolve `path` (relative to `base`) and return it if it lies under `root`.
+
+    `root` is the directory the resolved path must end up inside; `base` is the
+    directory a relative `path` is resolved from. They are the same directory for
+    data paths. For a format YAML, `root` is formats/ but `base` is the repo root,
+    because callers pass "formats/generic-csv.yaml" (what extract_pdf_table returns),
+    which resolved from formats/ would become formats/formats/generic-csv.yaml.
 
     resolve() follows symlinks and collapses `..`, so neither can lead out of
     `root`. The stage function gets the resolved path, not the caller's string.
     A path that can't be resolved at all is refused the same way, so the tool
     still returns success=False rather than raising.
+
+    Only a directory argument (`may_be_root`) may be `root` itself. A file argument
+    must be strictly inside it, because some stages write a sibling of the file they
+    are given (fixup's `{stem}.lint_filtered.json`, convert's
+    `vlmd_encoding_fixes.json` beside output_lint), and a sibling of `root` is
+    outside it.
     """
     try:
         p = Path(path).expanduser()
@@ -114,17 +130,29 @@ def _confine(path: str, arg: str, root: Path, base: Path) -> str:
     # ValueError: an embedded NUL; RuntimeError: "~nosuchuser"; OSError: e.g. a symlink loop.
     except (ValueError, RuntimeError, OSError) as e:
         raise PathNotAllowed(f"{arg}={path!r} isn't a usable path: {e}.") from e
-    if not resolved.is_relative_to(root):
+    if not resolved.is_relative_to(root) or (resolved == root and not may_be_root):
         raise PathNotAllowed(
-            f"{arg}={path!r} is outside {root}. This server only reads and writes "
-            f"files under that directory; pass a path inside it."
+            f"{arg}={path!r} is not inside {root}. This server only reads and writes "
+            f"files under that directory; pass a path to a file inside it."
         )
     return str(resolved)
 
 
-def _data_path(path: str, arg: str) -> str:
-    """An input or output file: must be under DATA_ROOT; relative paths are relative to it."""
+def _data_file(path: str, arg: str) -> str:
+    """A file the tool reads or writes: must be inside DATA_ROOT, never DATA_ROOT itself.
+
+    Relative paths are relative to DATA_ROOT.
+    """
     return _confine(path, arg, DATA_ROOT, DATA_ROOT)
+
+
+def _data_dir(path: str, arg: str) -> str:
+    """A directory: DATA_ROOT itself or a directory under it.
+
+    Unlike _data_file, this accepts DATA_ROOT, since a tool writes files into a
+    directory rather than beside it. Relative paths are relative to DATA_ROOT.
+    """
+    return _confine(path, arg, DATA_ROOT, DATA_ROOT, may_be_root=True)
 
 
 def _format_path(path: str, arg: str) -> str:
@@ -149,7 +177,7 @@ def get_file_info(file_path: str) -> dict:
     instead — it already computes all of that as part of format detection.
     """
     try:
-        file_path = _data_path(file_path, "file_path")
+        file_path = _data_file(file_path, "file_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     p = Path(file_path)
@@ -197,7 +225,7 @@ def detect_format(file_path: str, llm_fallback: bool = True) -> dict:
     from vlmd_detect import detect
 
     try:
-        file_path = _data_path(file_path, "file_path")
+        file_path = _data_file(file_path, "file_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     result = detect(file_path, llm_fallback=llm_fallback)
@@ -220,7 +248,7 @@ def list_excel_sheets(xlsx_path: str) -> dict:
     from vlmd_excel import list_sheets
 
     try:
-        xlsx_path = _data_path(xlsx_path, "xlsx_path")
+        xlsx_path = _data_file(xlsx_path, "xlsx_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     sheets = list_sheets(xlsx_path)
@@ -244,8 +272,8 @@ def extract_excel_sheet(xlsx_path: str, output_csv: str, sheet_name: str | None 
     from vlmd_excel import extract
 
     try:
-        xlsx_path = _data_path(xlsx_path, "xlsx_path")
-        output_csv = _data_path(output_csv, "output_csv")
+        xlsx_path = _data_file(xlsx_path, "xlsx_path")
+        output_csv = _data_file(output_csv, "output_csv")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = extract(xlsx_path, output_csv, sheet_name=sheet_name)
@@ -277,8 +305,8 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
     from vlmd_pdf import extract
 
     try:
-        pdf_path = _data_path(pdf_path, "pdf_path")
-        output_csv = _data_path(output_csv, "output_csv")
+        pdf_path = _data_file(pdf_path, "pdf_path")
+        output_csv = _data_file(output_csv, "output_csv")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = extract(pdf_path, output_csv)
@@ -315,10 +343,10 @@ def convert_to_vlmd(
     from vlmd_convert import convert
 
     try:
-        input_path = _data_path(input_path, "input_path")
+        input_path = _data_file(input_path, "input_path")
         format_yaml = _format_path(format_yaml, "format_yaml")
-        output_fields = _data_path(output_fields, "output_fields")
-        output_lint = _data_path(output_lint, "output_lint")
+        output_fields = _data_file(output_fields, "output_fields")
+        output_lint = _data_file(output_lint, "output_lint")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = convert(input_path, format_yaml, output_fields, output_lint)
@@ -370,8 +398,8 @@ def validate_vlmd(
     from vlmd_merge import format_validation_error
 
     try:
-        fields_path = _data_path(fields_path, "fields_path")
-        report_path = _data_path(report_path, "report_path")
+        fields_path = _data_file(fields_path, "fields_path")
+        report_path = _data_file(report_path, "report_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = lint(fields_path, report_path, title)
@@ -429,9 +457,9 @@ def fixup_flagged_fields(
     """
     # Checked before importing vlmd_fixup, which loads tiktoken (a download on a cold cache).
     try:
-        lint_path = _data_path(lint_path, "lint_path")
-        output_path = _data_path(output_path, "output_path")
-        checkpoint_path = _data_path(checkpoint_path, "checkpoint_path")
+        lint_path = _data_file(lint_path, "lint_path")
+        output_path = _data_file(output_path, "output_path")
+        checkpoint_path = _data_file(checkpoint_path, "checkpoint_path")
         if format_yaml:
             format_yaml = _format_path(format_yaml, "format_yaml")
     except PathNotAllowed as e:
@@ -507,10 +535,10 @@ def merge_vlmd(
     from vlmd_merge import merge, output_stem
 
     try:
-        converted_path = _data_path(converted_path, "converted_path")
-        output_dir = _data_path(output_dir, "output_dir")
+        converted_path = _data_file(converted_path, "converted_path")
+        output_dir = _data_dir(output_dir, "output_dir")
         if fixes_path:
-            fixes_path = _data_path(fixes_path, "fixes_path")
+            fixes_path = _data_file(fixes_path, "fixes_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     # merge() names its files {stem}.vlmd.json/.csv in output_dir, and the stem
@@ -567,15 +595,24 @@ def save_format_mapping(
     so this study's format is recognized automatically next time.
 
     Only call this after the user has explicitly confirmed the proposed
-    mapping is correct — never save an unconfirmed guess.
+    mapping is correct — never save an unconfirmed guess. Refuses an applid
+    that already has a format YAML, built-in or saved: this tool never
+    replaces one.
 
     Returns: format_yaml (the saved path — pass this to convert_to_vlmd).
     """
     from vlmd_interview import save_format
 
     try:
-        path = save_format(applid, mapping, hdp_id=hdp_id, source_file=source_file, columns=columns)
-    except ValueError as e:  # not a plain file name, or the name of a built-in format
+        path = save_format(
+            applid,
+            mapping,
+            hdp_id=hdp_id,
+            source_file=source_file,
+            columns=columns,
+            replace_saved=False,
+        )
+    except ValueError as e:  # not a plain file name, or a format YAML already exists
         return _fail(str(e))
     return _ok(format_yaml=path)
 
@@ -626,16 +663,25 @@ def _transport_security(host: str) -> TransportSecuritySettings | None:
 
 
 def _check_data_root() -> None:
-    """Refuse to serve a data root that holds the repo, such as "/", "/app" or ".".
+    """Refuse a data root that holds the repo or lies in its code, such as "/", "." or "prompts".
 
     Confinement keeps tools inside DATA_ROOT, so a root at or above the repo would let
-    them read .env (the LLM credentials) and rewrite the code and formats/ again.
+    them read .env (the LLM credentials), and a root inside it would let them rewrite
+    what the server runs: the code, the format YAMLs or the LLM prompts. Inside the
+    repo, only work/ is allowed, the pipeline's gitignored scratch space.
     """
     if REPO_ROOT.is_relative_to(DATA_ROOT):
         raise SystemExit(
             f"ERROR: MCP_DATA_ROOT={DATA_ROOT} contains this repository ({REPO_ROOT}), "
             "including its .env, so tools could read the credentials. Point it at a "
             "directory for uploaded files only, such as the default work/mcp."
+        )
+    if DATA_ROOT.is_relative_to(REPO_ROOT) and not DATA_ROOT.is_relative_to(REPO_ROOT / "work"):
+        raise SystemExit(
+            f"ERROR: MCP_DATA_ROOT={DATA_ROOT} is inside this repository ({REPO_ROOT}) "
+            "but not under its work/ directory, so tools could overwrite the code, "
+            "formats or prompts the server uses. Point it at a directory under work/, "
+            "such as the default work/mcp, or outside the repository."
         )
 
 
