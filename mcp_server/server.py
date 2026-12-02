@@ -103,6 +103,12 @@ class PathNotAllowed(ValueError):
 def _confine(path: str, arg: str, root: Path, base: Path, *, may_be_root: bool = False) -> str:
     """Resolve `path` (relative to `base`) and return it if it lies under `root`.
 
+    `root` is the directory the resolved path must end up inside; `base` is the
+    directory a relative `path` is resolved from. They are the same directory for
+    data paths. For a format YAML, `root` is formats/ but `base` is the repo root,
+    because callers pass "formats/generic-csv.yaml" (what extract_pdf_table returns),
+    which resolved from formats/ would become formats/formats/generic-csv.yaml.
+
     resolve() follows symlinks and collapses `..`, so neither can lead out of
     `root`. The stage function gets the resolved path, not the caller's string.
     A path that can't be resolved at all is refused the same way, so the tool
