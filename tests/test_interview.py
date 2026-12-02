@@ -43,7 +43,7 @@ def test_save_format_refuses_an_applid_that_isnt_a_plain_file_name(tmp_path, app
 
 
 def test_save_format_does_not_back_up_a_file_outside_formats_dir(tmp_path):
-    """A traversal applid used to rename the file it pointed at to .bak before writing."""
+    """save_format refuses a traversal applid before backing anything up, so the file stays put."""
     formats_dir = tmp_path / "formats"
     formats_dir.mkdir()
     victim = tmp_path / "victim.yaml"

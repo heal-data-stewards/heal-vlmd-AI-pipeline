@@ -163,13 +163,18 @@ def save_format(
     hdp_id: str = "",
     source_file: str = "",
     columns: list[str] | None = None,
-    formats_dir: Path = FORMATS_DIR,
+    formats_dir: Path | None = None,
 ) -> str:
     """Write formats/{applid}.yaml, backing up an earlier save for the same applid.
+
+    formats_dir defaults to FORMATS_DIR as it is when called, not when this function
+    was defined, so a test can point the module's FORMATS_DIR at a temporary directory.
 
     Raises ValueError for an applid that isn't a plain file name, or whose YAML is a
     built-in format rather than one this function saved.
     """
+    if formats_dir is None:
+        formats_dir = FORMATS_DIR
     if not SAFE_APPLID.fullmatch(str(applid)):
         raise ValueError(
             f"applid {applid!r} can't be used as a file name: it must not be empty, contain "
