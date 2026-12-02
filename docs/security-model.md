@@ -41,6 +41,9 @@ Each of these is easy to undo by accident. Change one only on purpose, in the sa
   be sent; whoever runs it is responsible for that.
 - **Prompt injection.** An uploaded file can contain text written to steer the LLM. The countermeasures above limit
   what it can change, but don't prevent it.
+- **Untrusted files go into parsers.** pdfplumber, openpyxl, pyreadstat and pandas read uploaded files in the same
+  process as the pipeline or the MCP server. Dependabot catches their known flaws, but nothing isolates them from an
+  unknown one, which would run with the server's access, as root in the container (#113).
 - **The MCP container runs as root.** The Dockerfile sets no `USER` (#113).
 - **Spreadsheet formulas in `.vlmd.csv`.** A description beginning with `=`, `+`, `-` or `@` is written unchanged,
   and a spreadsheet may run it as a formula when the file is opened (#114).
