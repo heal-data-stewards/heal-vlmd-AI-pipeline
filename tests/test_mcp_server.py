@@ -270,11 +270,38 @@ def test_merge_refuses_an_output_name_that_leaves_output_dir(data_root, names):
 # --- save_format_mapping only writes a plain file name in formats/ ---
 
 
-def test_save_format_mapping_refuses_an_applid_that_leaves_formats(data_root):
+@pytest.fixture
+def formats_dir(tmp_path, monkeypatch):
+    """vlmd_interview's formats/, moved to tmp_path with copies of one built-in and one study format."""
+    import vlmd_interview
+
+    d = tmp_path / "formats"
+    d.mkdir()
+    for name in ("generic-csv.yaml", "10154341.yaml"):
+        shutil.copy(REPO_ROOT / "formats" / name, d)
+    monkeypatch.setattr(vlmd_interview, "FORMATS_DIR", d)
+    return d
+
+
+def test_save_format_mapping_refuses_an_applid_that_leaves_formats(data_root, formats_dir):
     result = server.save_format_mapping(applid="../escaped", mapping={"name_column": "name"})
     assert result["success"] is False
     assert "can't be used as a file name" in result["error"]
-    assert not (REPO_ROOT / "escaped.yaml").exists()
+    assert not (formats_dir.parent / "escaped.yaml").exists()
+
+
+@pytest.mark.parametrize("applid", ["generic-csv", "10154341"], ids=["built-in", "study"])
+def test_save_format_mapping_never_replaces_an_existing_format(data_root, formats_dir, applid):
+    before = sorted((p.name, p.read_bytes()) for p in formats_dir.iterdir())
+    result = server.save_format_mapping(applid=applid, mapping={"name_column": "x"})
+    assert result["success"] is False
+    assert sorted((p.name, p.read_bytes()) for p in formats_dir.iterdir()) == before
+
+
+def test_save_format_mapping_saves_a_new_applid(data_root, formats_dir):
+    result = server.save_format_mapping(applid="99999999", mapping={"name_column": "name"})
+    assert result["success"] is True
+    assert result["format_yaml"] == str(formats_dir / "99999999.yaml")
 
 
 # --- Paths inside the data root still work ---

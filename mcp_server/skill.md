@@ -104,6 +104,11 @@ so get this right in prose:
   take a name with `/`, one starting with `.`, or the name of a built-in
   format such as `generic-csv` or `redcap`), tell the user why and ask for
   the APPL_ID; don't try variations of the name.
+- If it says that applid already holds a saved mapping, this tool can't
+  replace it. Tell the user, and offer to convert with the existing one
+  (`format_yaml` `formats/{applid}.yaml`) if it fits this file; if it
+  doesn't, a maintainer has to replace it. Don't save under another name
+  to get around it.
 
 ## Where files go
 

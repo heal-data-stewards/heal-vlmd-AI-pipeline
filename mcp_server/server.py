@@ -580,15 +580,24 @@ def save_format_mapping(
     so this study's format is recognized automatically next time.
 
     Only call this after the user has explicitly confirmed the proposed
-    mapping is correct — never save an unconfirmed guess.
+    mapping is correct — never save an unconfirmed guess. Refuses an applid
+    that already has a format YAML, built-in or saved: this tool never
+    replaces one.
 
     Returns: format_yaml (the saved path — pass this to convert_to_vlmd).
     """
     from vlmd_interview import save_format
 
     try:
-        path = save_format(applid, mapping, hdp_id=hdp_id, source_file=source_file, columns=columns)
-    except ValueError as e:  # not a plain file name, or the name of a built-in format
+        path = save_format(
+            applid,
+            mapping,
+            hdp_id=hdp_id,
+            source_file=source_file,
+            columns=columns,
+            replace_saved=False,
+        )
+    except ValueError as e:  # not a plain file name, or a format YAML already exists
         return _fail(str(e))
     return _ok(format_yaml=path)
 
