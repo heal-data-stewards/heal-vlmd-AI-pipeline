@@ -15,7 +15,8 @@ Every file-path argument is resolved on THIS server's filesystem, not the
 caller's, and must lie under the data root, MCP_DATA_ROOT (default
 work/mcp in the repo; /data in the Docker image, the volume this container
 shares with the ai-pipeline chat agent). A relative path is taken relative to
-the data root. format_yaml arguments are the exception: they must be under
+the data root, and only merge_vlmd's output_dir may be the data root itself.
+format_yaml arguments are the exception: they must be under
 the repo's formats/ directory, and a relative one is taken relative to the
 repo root (so "formats/generic-csv.yaml" works). Anything else is refused
 with success=False, before any stage function runs, so a caller can't read
@@ -98,13 +99,19 @@ class PathNotAllowed(ValueError):
     """A tool argument named a path outside the directory it is confined to, or no path at all."""
 
 
-def _confine(path: str, arg: str, root: Path, base: Path) -> str:
+def _confine(path: str, arg: str, root: Path, base: Path, *, may_be_root: bool = False) -> str:
     """Resolve `path` (relative to `base`) and return it if it lies under `root`.
 
     resolve() follows symlinks and collapses `..`, so neither can lead out of
     `root`. The stage function gets the resolved path, not the caller's string.
     A path that can't be resolved at all is refused the same way, so the tool
     still returns success=False rather than raising.
+
+    Only a directory argument (`may_be_root`) may be `root` itself. A file argument
+    must be strictly inside it, because some stages write a sibling of the file they
+    are given (fixup's `{stem}.lint_filtered.json`, convert's
+    `vlmd_encoding_fixes.json` beside output_lint), and a sibling of `root` is
+    outside it.
     """
     try:
         p = Path(path).expanduser()
@@ -114,17 +121,22 @@ def _confine(path: str, arg: str, root: Path, base: Path) -> str:
     # ValueError: an embedded NUL; RuntimeError: "~nosuchuser"; OSError: e.g. a symlink loop.
     except (ValueError, RuntimeError, OSError) as e:
         raise PathNotAllowed(f"{arg}={path!r} isn't a usable path: {e}.") from e
-    if not resolved.is_relative_to(root):
+    if not resolved.is_relative_to(root) or (resolved == root and not may_be_root):
         raise PathNotAllowed(
-            f"{arg}={path!r} is outside {root}. This server only reads and writes "
-            f"files under that directory; pass a path inside it."
+            f"{arg}={path!r} is not inside {root}. This server only reads and writes "
+            f"files under that directory; pass a path to a file inside it."
         )
     return str(resolved)
 
 
 def _data_path(path: str, arg: str) -> str:
-    """An input or output file: must be under DATA_ROOT; relative paths are relative to it."""
+    """An input or output file: must be inside DATA_ROOT; relative paths are relative to it."""
     return _confine(path, arg, DATA_ROOT, DATA_ROOT)
+
+
+def _data_dir(path: str, arg: str) -> str:
+    """An output directory: DATA_ROOT itself or a directory under it."""
+    return _confine(path, arg, DATA_ROOT, DATA_ROOT, may_be_root=True)
 
 
 def _format_path(path: str, arg: str) -> str:
@@ -508,7 +520,7 @@ def merge_vlmd(
 
     try:
         converted_path = _data_path(converted_path, "converted_path")
-        output_dir = _data_path(output_dir, "output_dir")
+        output_dir = _data_dir(output_dir, "output_dir")
         if fixes_path:
             fixes_path = _data_path(fixes_path, "fixes_path")
     except PathNotAllowed as e:

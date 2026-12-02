@@ -124,6 +124,39 @@ def test_tool_refuses_a_path_that_cant_be_resolved(data_root, tool, kwargs, arg,
     assert f"{arg}=" in result["error"]
 
 
+FILE_PATH_ARGS = [row for row in TOOL_PATH_ARGS if row[2] != "output_dir"]
+
+
+@pytest.mark.parametrize("name", ["", ".", "absolute"])
+@pytest.mark.parametrize(
+    "tool, kwargs, arg", FILE_PATH_ARGS, ids=[f"{t}-{a}" for t, _, a in FILE_PATH_ARGS]
+)
+def test_file_argument_refuses_the_data_root_itself(data_root, tmp_path, tool, kwargs, arg, name):
+    """Stages write siblings of the files they're given, and a sibling of the root is outside it."""
+    if (tool, arg, name) == ("merge_vlmd", "fixes_path", ""):
+        pytest.skip("an empty fixes_path means no fixes file, so it names no path")
+    path = str(data_root) if name == "absolute" else name
+    result = getattr(server, tool)(**{**kwargs, arg: path})
+    assert result["success"] is False
+    assert f"{arg}=" in result["error"]
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["data", "outside"]
+
+
+def test_fixup_cannot_write_its_filtered_lint_beside_the_data_root(data_root, tmp_path):
+    (data_root / "lint.json").write_text("[]", encoding="utf-8")
+    result = server.fixup_flagged_fields(
+        lint_path="lint.json", output_path=".", checkpoint_path="ck.json", excluded_columns=["x"]
+    )
+    assert result["success"] is False
+    assert not list(tmp_path.glob("*.lint_filtered.json"))
+
+
+@pytest.mark.parametrize("name", ["", ".", "absolute"])
+def test_merge_output_dir_may_be_the_data_root(data_root, name):
+    path = str(data_root) if name == "absolute" else name
+    assert server._data_dir(path, "output_dir") == str(data_root)
+
+
 # Every other argument of every tool, with why it isn't in TOOL_PATH_ARGS.
 NOT_DATA_PATH_ARGS = {
     ("convert_to_vlmd", "format_yaml"): "confined to formats/; tested below",
@@ -171,7 +204,7 @@ def test_every_tool_argument_is_classified():
 def test_detect_format_cannot_read_the_repos_env_file(data_root):
     result = server.detect_format(str(REPO_ROOT / ".env"), llm_fallback=False)
     assert result["success"] is False
-    assert "outside" in result["error"]
+    assert "is not inside" in result["error"]
 
 
 # --- format_yaml is confined to formats/ ---
