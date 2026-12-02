@@ -22,7 +22,8 @@ repo root (so "formats/generic-csv.yaml" works). Anything else is refused
 with success=False, before any stage function runs, so a caller can't read
 or write files outside those directories (issue #54). The server won't start
 if the data root is the repo or one of its parents, since tools could then
-read .env.
+read .env, or inside the repo anywhere but work/, since tools could then
+rewrite the code, formats or prompts.
 
 Standalone, networked service (streamable-http), not a stdio subprocess —
 independently addressable (e.g. for local debugging via an MCP client or
@@ -638,16 +639,25 @@ def _transport_security(host: str) -> TransportSecuritySettings | None:
 
 
 def _check_data_root() -> None:
-    """Refuse to serve a data root that holds the repo, such as "/", "/app" or ".".
+    """Refuse a data root that holds the repo or lies in its code, such as "/", "." or "prompts".
 
     Confinement keeps tools inside DATA_ROOT, so a root at or above the repo would let
-    them read .env (the LLM credentials) and rewrite the code and formats/ again.
+    them read .env (the LLM credentials), and a root inside it would let them rewrite
+    what the server runs: the code, the format YAMLs or the LLM prompts. Inside the
+    repo, only work/ is allowed, the pipeline's gitignored scratch space.
     """
     if REPO_ROOT.is_relative_to(DATA_ROOT):
         raise SystemExit(
             f"ERROR: MCP_DATA_ROOT={DATA_ROOT} contains this repository ({REPO_ROOT}), "
             "including its .env, so tools could read the credentials. Point it at a "
             "directory for uploaded files only, such as the default work/mcp."
+        )
+    if DATA_ROOT.is_relative_to(REPO_ROOT) and not DATA_ROOT.is_relative_to(REPO_ROOT / "work"):
+        raise SystemExit(
+            f"ERROR: MCP_DATA_ROOT={DATA_ROOT} is inside this repository ({REPO_ROOT}) "
+            "but not under its work/ directory, so tools could overwrite the code, "
+            "formats or prompts the server uses. Point it at a directory under work/, "
+            "such as the default work/mcp, or outside the repository."
         )
 
 

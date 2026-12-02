@@ -350,9 +350,18 @@ def test_main_refuses_a_data_root_that_contains_the_repo(run_calls, monkeypatch,
     assert run_calls == []
 
 
-def test_main_accepts_a_data_root_inside_the_repo(run_calls, monkeypatch):
-    """The default, work/mcp, is inside the repo; only a root at or above it is refused."""
-    monkeypatch.setattr(server, "DATA_ROOT", REPO_ROOT / "work" / "mcp")
+@pytest.mark.parametrize("sub", ["formats", "prompts", "mcp_server", "tests", "new-dir"])
+def test_main_refuses_a_data_root_in_the_repos_code(run_calls, monkeypatch, sub):
+    monkeypatch.setattr(server, "DATA_ROOT", REPO_ROOT / sub)
+    with pytest.raises(SystemExit, match="not under its work/"):
+        server.main()
+    assert run_calls == []
+
+
+@pytest.mark.parametrize("sub", ["work", "work/mcp", "work/other"])
+def test_main_accepts_a_data_root_under_the_repos_work_dir(run_calls, monkeypatch, sub):
+    """The default, work/mcp, is inside the repo, in its gitignored scratch space."""
+    monkeypatch.setattr(server, "DATA_ROOT", REPO_ROOT / sub)
     monkeypatch.setattr(server.Path, "mkdir", lambda *a, **k: None)
     server.main()
     assert len(run_calls) == 1
