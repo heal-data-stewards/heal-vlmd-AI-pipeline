@@ -84,10 +84,12 @@ def _fail(error: str, **fields: Any) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Path confinement. Every path a caller passes goes through _data_path or
-# _format_path before it reaches a stage function, so a caller (or a chat
-# agent talked into it by text inside an uploaded file) can't read .env or
-# write outside the data root.
+# Path confinement. Every path a caller passes goes through _data_file,
+# _data_dir or _format_path before it reaches a stage function, so a caller
+# (or a chat agent talked into it by text inside an uploaded file) can't read
+# .env or write outside the data root. Pick by what the argument names, not by
+# whether it is read or written: a file (in or out) takes _data_file, a
+# directory takes _data_dir, and a format YAML takes _format_path.
 # ---------------------------------------------------------------------------
 
 # Read at import; tests monkeypatch it. work/ is the pipeline's gitignored
@@ -136,13 +138,20 @@ def _confine(path: str, arg: str, root: Path, base: Path, *, may_be_root: bool =
     return str(resolved)
 
 
-def _data_path(path: str, arg: str) -> str:
-    """An input or output file: must be inside DATA_ROOT; relative paths are relative to it."""
+def _data_file(path: str, arg: str) -> str:
+    """A file the tool reads or writes: must be inside DATA_ROOT, never DATA_ROOT itself.
+
+    Relative paths are relative to DATA_ROOT.
+    """
     return _confine(path, arg, DATA_ROOT, DATA_ROOT)
 
 
 def _data_dir(path: str, arg: str) -> str:
-    """An output directory: DATA_ROOT itself or a directory under it."""
+    """A directory: DATA_ROOT itself or a directory under it.
+
+    Unlike _data_file, this accepts DATA_ROOT, since a tool writes files into a
+    directory rather than beside it. Relative paths are relative to DATA_ROOT.
+    """
     return _confine(path, arg, DATA_ROOT, DATA_ROOT, may_be_root=True)
 
 
@@ -168,7 +177,7 @@ def get_file_info(file_path: str) -> dict:
     instead — it already computes all of that as part of format detection.
     """
     try:
-        file_path = _data_path(file_path, "file_path")
+        file_path = _data_file(file_path, "file_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     p = Path(file_path)
@@ -216,7 +225,7 @@ def detect_format(file_path: str, llm_fallback: bool = True) -> dict:
     from vlmd_detect import detect
 
     try:
-        file_path = _data_path(file_path, "file_path")
+        file_path = _data_file(file_path, "file_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     result = detect(file_path, llm_fallback=llm_fallback)
@@ -239,7 +248,7 @@ def list_excel_sheets(xlsx_path: str) -> dict:
     from vlmd_excel import list_sheets
 
     try:
-        xlsx_path = _data_path(xlsx_path, "xlsx_path")
+        xlsx_path = _data_file(xlsx_path, "xlsx_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     sheets = list_sheets(xlsx_path)
@@ -263,8 +272,8 @@ def extract_excel_sheet(xlsx_path: str, output_csv: str, sheet_name: str | None 
     from vlmd_excel import extract
 
     try:
-        xlsx_path = _data_path(xlsx_path, "xlsx_path")
-        output_csv = _data_path(output_csv, "output_csv")
+        xlsx_path = _data_file(xlsx_path, "xlsx_path")
+        output_csv = _data_file(output_csv, "output_csv")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = extract(xlsx_path, output_csv, sheet_name=sheet_name)
@@ -296,8 +305,8 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
     from vlmd_pdf import extract
 
     try:
-        pdf_path = _data_path(pdf_path, "pdf_path")
-        output_csv = _data_path(output_csv, "output_csv")
+        pdf_path = _data_file(pdf_path, "pdf_path")
+        output_csv = _data_file(output_csv, "output_csv")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = extract(pdf_path, output_csv)
@@ -334,10 +343,10 @@ def convert_to_vlmd(
     from vlmd_convert import convert
 
     try:
-        input_path = _data_path(input_path, "input_path")
+        input_path = _data_file(input_path, "input_path")
         format_yaml = _format_path(format_yaml, "format_yaml")
-        output_fields = _data_path(output_fields, "output_fields")
-        output_lint = _data_path(output_lint, "output_lint")
+        output_fields = _data_file(output_fields, "output_fields")
+        output_lint = _data_file(output_lint, "output_lint")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = convert(input_path, format_yaml, output_fields, output_lint)
@@ -389,8 +398,8 @@ def validate_vlmd(
     from vlmd_merge import format_validation_error
 
     try:
-        fields_path = _data_path(fields_path, "fields_path")
-        report_path = _data_path(report_path, "report_path")
+        fields_path = _data_file(fields_path, "fields_path")
+        report_path = _data_file(report_path, "report_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     rc = lint(fields_path, report_path, title)
@@ -448,9 +457,9 @@ def fixup_flagged_fields(
     """
     # Checked before importing vlmd_fixup, which loads tiktoken (a download on a cold cache).
     try:
-        lint_path = _data_path(lint_path, "lint_path")
-        output_path = _data_path(output_path, "output_path")
-        checkpoint_path = _data_path(checkpoint_path, "checkpoint_path")
+        lint_path = _data_file(lint_path, "lint_path")
+        output_path = _data_file(output_path, "output_path")
+        checkpoint_path = _data_file(checkpoint_path, "checkpoint_path")
         if format_yaml:
             format_yaml = _format_path(format_yaml, "format_yaml")
     except PathNotAllowed as e:
@@ -526,10 +535,10 @@ def merge_vlmd(
     from vlmd_merge import merge, output_stem
 
     try:
-        converted_path = _data_path(converted_path, "converted_path")
+        converted_path = _data_file(converted_path, "converted_path")
         output_dir = _data_dir(output_dir, "output_dir")
         if fixes_path:
-            fixes_path = _data_path(fixes_path, "fixes_path")
+            fixes_path = _data_file(fixes_path, "fixes_path")
     except PathNotAllowed as e:
         return _fail(str(e))
     # merge() names its files {stem}.vlmd.json/.csv in output_dir, and the stem
