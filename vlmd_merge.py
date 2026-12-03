@@ -233,6 +233,7 @@ def merge(
     file_stem: str | None = None,
     input_filename: str | None = None,
     errors_out: list[str] | None = None,
+    project_title: str | None = None,
 ) -> int:
     """Merge fixes, write the VLMD files, and return 0, or 2 if validation failed.
 
@@ -282,7 +283,15 @@ def merge(
             writer.writerows(rows)
         print(f"  CSV  → {csv_path}", flush=True)
 
-    write_metadata_yaml(out, hdp_id, appl_id, stem, title, format_name, input_filename)
+    write_metadata_yaml(
+        out,
+        hdp_id,
+        appl_id,
+        stem,
+        project_title if project_title is not None else title,
+        format_name,
+        input_filename,
+    )
     print(f"\nDone. {len(fields):,} fields written.", flush=True)
 
     if validate and not validation_passed:
