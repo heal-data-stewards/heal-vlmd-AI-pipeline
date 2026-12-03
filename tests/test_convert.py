@@ -157,6 +157,25 @@ def test_read_heal_csv_keeps_each_rows_own_dotted_custom_values(tmp_path):
     assert "custom" not in c
 
 
+def test_read_heal_csv_keeps_a_constraint_that_is_not_a_whole_number_as_written(tmp_path, capsys):
+    """healdata_utils would cut 1.5 down to 1, and fail the whole file on a date."""
+    header = "name,description,type,constraints.minimum,constraints.maximum"
+    path = _heal_csv(
+        tmp_path,
+        "dose,Dose in mg,number,0.5,10.0",
+        "visit,Visit date,date,,2020-12-31",
+        "age,Age in years,integer,0,120",
+        header=header,
+    )
+    dose, visit, age = read_heal_csv(path)
+    assert dose["constraints"] == {"minimum": 0.5, "maximum": 10}
+    assert visit["constraints"] == {"maximum": "2020-12-31"}
+    assert age["constraints"] == {"minimum": 0, "maximum": 120}
+    out = capsys.readouterr().out
+    assert "WARNING: 2 constraint value(s) are not whole numbers" in out
+    assert "dose constraints.minimum='0.5'" in out
+
+
 @pytest.mark.parametrize("value", [0, False, "0"])
 def test_dropping_empty_values_keeps_zero_and_false(value):
     assert vlmd_convert._drop_empty({"a": value, "b": "", "c": {}, "d": [], "e": None}) == {

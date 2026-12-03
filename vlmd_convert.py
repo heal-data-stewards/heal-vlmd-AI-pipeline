@@ -300,6 +300,19 @@ def _drop_empty(value: Any) -> Any:
 HEAL_FIELD_PROPS_MOVED_TO_ROOT = ("custom", "standardsMappings")
 
 
+# Columns healdata_utils converts with int(float(cell)), as the schema types them integer: that
+# cuts 1.5 down to 1 and raises on a date, failing the whole file. read_heal_csv() keeps such
+# cells away from it and puts them back as written, for schema validation to report.
+HEAL_INTEGER_COLUMNS = ("constraints.maxLength", "constraints.minimum", "constraints.maximum")
+
+
+def _is_whole_number(raw: str) -> bool:
+    try:
+        return float(raw).is_integer()
+    except ValueError:
+        return False
+
+
 def _dotted_custom(row: dict) -> dict:
     """The nested custom properties of one row's ``custom.*`` cells: ``custom.a.b`` → {a: {b}}."""
     custom: dict = {}
@@ -346,6 +359,10 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
     merged together; those columns are parsed here instead. And it moves a property that
     every field shares up to the document root, which a one-row file always triggers;
     ``custom`` and ``standardsMappings`` are put back on each field.
+
+    A ``constraints.maxLength``, ``minimum`` or ``maximum`` that isn't a whole number (1.5, a
+    date) is kept as written, with a warning, rather than truncated by healdata_utils or
+    failing the file; schema validation then reports it.
     """
     import contextlib
     import io
@@ -358,6 +375,12 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
     dotted_columns = [c for c in table.columns if c.startswith("custom.")]
     dotted_custom = [_dotted_custom(row) for row in table[dotted_columns].to_dict("records")]
     table = table.drop(columns=dotted_columns)
+    not_whole: list[dict] = [{} for _ in range(len(table))]
+    for column in (c for c in HEAL_INTEGER_COLUMNS if c in table.columns):
+        for i, raw in enumerate(table[column]):
+            if raw.strip() and not _is_whole_number(raw):
+                not_whole[i][column.removeprefix("constraints.")] = raw
+                table.iloc[i, table.columns.get_loc(column)] = ""
     # healdata_utils prints progress and encoding warnings to stdout.
     with contextlib.redirect_stdout(io.StringIO()):
         package = choice_fxn["csv-version-update"](table, {})
@@ -365,7 +388,8 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
     moved = {k: document[k] for k in HEAL_FIELD_PROPS_MOVED_TO_ROOT if k in document}
 
     fields = []
-    for read, custom in zip(document["fields"], dotted_custom, strict=True):
+    kept_as_written = []
+    for read, custom, held in zip(document["fields"], dotted_custom, not_whole, strict=True):
         field = dict(read)
         for key, value in moved.items():
             field.setdefault(key, copy.deepcopy(value))
@@ -376,7 +400,18 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
             )
         field = _drop_empty(field)
         field.setdefault("name", "")  # convert() reports a missing name as an error
+        for key, raw in held.items():
+            field.setdefault("constraints", {})[key] = _to_number(raw)
+            kept_as_written.append(f"{field['name']} constraints.{key}={raw!r}")
         fields.append(field)
+    if kept_as_written:
+        shown = ", ".join(kept_as_written[:5])
+        more = f" and {len(kept_as_written) - 5} more" if len(kept_as_written) > 5 else ""
+        print(
+            f"  WARNING: {len(kept_as_written)} constraint value(s) are not whole numbers, which "
+            f"the schema requires; kept as written for validation to report: {shown}{more}",
+            flush=True,
+        )
     return fields
 
 
