@@ -565,11 +565,13 @@ system_invariants_prompt: prompts/system_invariants_vlmd.md
 
 detection:
   signature_columns:
-    strong:     [unique_col_1, unique_col_2]   # weighted 2x in scoring
+    strong:     [unique_col_1, unique_col_2]   # weighted 2x; if any are listed, one must be in the header
     supporting: [common_col_1, common_col_2]   # weighted 1x
   confidence_threshold: 0.6
   file_extensions: []   # [.dta] for Stata — extension alone is definitive
 ```
+
+Detection scores each format as (2 × strong columns found + supporting columns found) / (2 × strong listed + supporting listed). A format can win only if it *qualifies*: its score reaches its own `confidence_threshold`, and, if it lists any strong columns, at least one of them is in the header. Supporting columns alone never identify a format, however many match. Among the formats that qualify, the highest score wins.
 
 ### Adding a new format
 
