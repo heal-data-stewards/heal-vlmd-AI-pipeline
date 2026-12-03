@@ -337,6 +337,7 @@ def convert_workbook(
     skip_llm: bool,
     model: str,
     dest_dir: str | None = None,
+    description_review_decisions: str | None = None,
 ) -> int:
     """Extract every form at input_path, then run each through the normal
     convert -> validate -> fixup -> merge pipeline (formats/ndar_intermediate.yaml,
@@ -358,7 +359,16 @@ def convert_workbook(
             format_yaml=format_yaml,
             appl_id=appl_id,
             hdp_id=hdp_id,
-            title=title,
+            # Per-form, not just `title` verbatim: every form in a batch
+            # would otherwise share one title, and scripts/submit_vlmds.py
+            # in heal-data-dictionaries keys its study<->dictionary lookup
+            # on this exact field — identical titles silently overwrite
+            # each other there, leaving only the last form linked to the
+            # study. Confirmed live on HDP01069/A2CPS (PR #754 review).
+            title=f"{title} - {form_name}",
+            # metadata.yaml's ProjectTitle stays the plain shared title —
+            # only the VLMD doc's own `title` (above) needs to be distinct.
+            project_title=title,
             study_label="DataDictionary",
             name=form_name,
             model=model,
@@ -367,6 +377,7 @@ def convert_workbook(
             output_dir=Path(output_dir),
             no_confirm=True,
             dest_dir=Path(dest_dir) if dest_dir else None,
+            description_review_decisions=description_review_decisions,
         )
         if rc != 0:
             failures.append(form_name)
@@ -413,6 +424,15 @@ def main():
         default=None,
         help="Root of destination repository to copy validated output into",
     )
+    ap.add_argument(
+        "--description-review-decisions",
+        default=None,
+        help="Same meaning as run_pipeline.py's own flag: a reviewed "
+        "vlmd_description_review.json to apply, for short/placeholder "
+        "descriptions flagged during conversion. Without it, a form with any "
+        "such field pauses (ACTION REQUIRED) rather than failing silently — "
+        "the pipeline does not skip human review on its own.",
+    )
     args = ap.parse_args()
 
     if args.run_pipeline:
@@ -426,6 +446,7 @@ def main():
                 args.skip_llm,
                 args.model,
                 args.dest_dir,
+                args.description_review_decisions,
             )
         )
 
