@@ -33,6 +33,17 @@ def _detect_encoding(file_path: str) -> str:
         return "latin-1"
 
 
+def read_csv(file_path: str) -> pd.DataFrame:
+    """Read a delimited input as all-string columns, keeping empty cells as "" (not NaN)."""
+    return pd.read_csv(
+        file_path,
+        dtype=str,
+        keep_default_na=False,
+        low_memory=False,
+        encoding=_detect_encoding(file_path),
+    )
+
+
 # ── Label cleaning strategies ────────────────────────────────────────────────
 
 
@@ -282,14 +293,20 @@ def _drop_empty(value: Any) -> Any:
     return value
 
 
-def read_heal_csv(file_path: str) -> list[dict]:
-    """Read a CSV that is already in the HEAL VLMD layout into VLMD fields.
+def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
+    """Read a table that is already in the HEAL VLMD layout into VLMD fields, one per row.
 
+    ``source`` is a path, read with read_csv(), or the table convert() has already read.
     Uses healdata_utils' own reader for the layout (``csv-version-update``), which also
     brings a file written to an earlier version of the schema up to the current one
     (``module`` becomes ``section``, ``encodings`` becomes ``enumLabels``), so nothing is
     mapped by hand here. Its empty cells are dropped, so a field only carries what the
     file filled in.
+
+    healdata_utils gets the table, never the path: given a path, it picks the separator
+    from the file extension, case-sensitively, and fails on anything but ``.csv`` and
+    ``.tsv`` (``dict.CSV``, ``dict.txt``). Handing it the table convert() read also keeps
+    the fields in step with the source rows convert() pairs them with.
     """
     import contextlib
     import io
@@ -298,9 +315,10 @@ def read_heal_csv(file_path: str) -> list[dict]:
         from healdata_utils.conversion import choice_fxn
     except ImportError as e:
         raise RuntimeError(f"healdata_utils is required to read a HEAL CSV: {e}") from e
+    table = source.copy() if isinstance(source, pd.DataFrame) else read_csv(str(source))
     # healdata_utils prints progress and encoding warnings to stdout.
     with contextlib.redirect_stdout(io.StringIO()):
-        package = choice_fxn["csv-version-update"](Path(file_path), {})
+        package = choice_fxn["csv-version-update"](table, {})
     fields = [_drop_empty(f) for f in package["templatejson"]["fields"]]
     for field in fields:
         field.setdefault("name", "")  # convert() reports a missing name as an error
@@ -697,10 +715,7 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     if reader == "stata":
         df = read_stata(input_path)
     else:
-        encoding = _detect_encoding(input_path)
-        df = pd.read_csv(
-            input_path, dtype=str, keep_default_na=False, low_memory=False, encoding=encoding
-        )
+        df = read_csv(input_path)
 
     print(f"Reading {input_path} ...", flush=True)
     print(f"  {len(df):,} rows, {len(df.columns)} columns", flush=True)
@@ -708,7 +723,7 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     if reader == "heal_csv":
         # The file already is VLMD fields; no column mapping, only the checks below.
         try:
-            heal_fields = read_heal_csv(input_path)
+            heal_fields = read_heal_csv(df)
         except Exception as e:  # noqa: BLE001 — healdata_utils raises whatever its parsers hit
             print(
                 f"ERROR: healdata_utils could not read {input_path} as a HEAL CSV: "

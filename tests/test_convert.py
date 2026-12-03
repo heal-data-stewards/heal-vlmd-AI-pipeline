@@ -78,8 +78,8 @@ HEAL_HEADER = (
 )
 
 
-def _heal_csv(tmp_path, *rows, header=HEAL_HEADER):
-    path = tmp_path / "heal.csv"
+def _heal_csv(tmp_path, *rows, header=HEAL_HEADER, filename="heal.csv"):
+    path = tmp_path / filename
     path.write_text("\n".join([header, *rows]) + "\n", encoding="utf-8")
     return str(path)
 
@@ -141,6 +141,21 @@ def test_convert_a_heal_csv_writes_the_fields_and_flags_a_missing_description(tm
     assert [f["name"] for f in json.loads(fields.read_text(encoding="utf-8"))] == ["id", "age"]
     flagged = {r["name"]: r["issues"] for r in json.loads(lint.read_text(encoding="utf-8"))}
     assert flagged == {"age": ["missing_description"]}
+
+
+@pytest.mark.parametrize("filename", ["heal.CSV", "heal.txt", "heal"])
+def test_convert_a_heal_csv_does_not_depend_on_the_file_extension(tmp_path, filename):
+    """Given a path, healdata_utils picks the separator from a lowercase .csv or .tsv only."""
+    path = _heal_csv(
+        tmp_path,
+        ",id,,A participant identifier assigned at enrollment,string,,,,,,",
+        filename=filename,
+    )
+    fields, lint = tmp_path / "fields.json", tmp_path / "lint.json"
+    rc = convert(path, str(ROOT / "formats" / "heal-csv.yaml"), str(fields), str(lint))
+
+    assert rc == 0
+    assert [f["name"] for f in json.loads(fields.read_text(encoding="utf-8"))] == ["id"]
 
 
 def test_convert_a_heal_csv_that_healdata_utils_cannot_read_stops_with_an_error(
