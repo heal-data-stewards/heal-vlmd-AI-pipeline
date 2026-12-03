@@ -567,7 +567,7 @@ detection:
   signature_columns:
     strong:     [unique_col_1, unique_col_2]   # weighted 2x; if any are listed, one must be in the header
     supporting: [common_col_1, common_col_2]   # weighted 1x
-  confidence_threshold: 0.6
+  confidence_threshold: 0.6   # the default when left out
   file_extensions: []   # [.dta] for Stata — extension alone is definitive
 ```
 

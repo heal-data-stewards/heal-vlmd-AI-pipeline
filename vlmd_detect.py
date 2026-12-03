@@ -22,6 +22,7 @@ PROMPTS_DIR = Path(__file__).parent / "prompts"
 SAMPLE_ROWS = 5
 AMBIGUITY_GAP = 0.20  # top score must beat 2nd by this much to be non-ambiguous
 HIGH_CONFIDENCE = 0.65
+DEFAULT_CONFIDENCE_THRESHOLD = 0.6  # for a format YAML that sets no confidence_threshold
 
 
 def _detect_encoding(file_path: str) -> str:
@@ -107,7 +108,7 @@ def clears_threshold(columns: set[str], spec: dict, score: float) -> bool:
     columns, at least one of them is in the header. The strong columns are what identify a
     format, so supporting columns alone cannot qualify it."""
     detection = spec.get("detection", {})
-    if score < detection.get("confidence_threshold", 0.6):
+    if score < detection.get("confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD):
         return False
     strong = detection.get("signature_columns", {}).get("strong", [])
     return not strong or any(c in columns for c in strong)
@@ -204,7 +205,9 @@ def detect(
     # Pass 1 — rule-based scoring
     scores = {}
     for name, spec in specs.items():
-        threshold = spec.get("detection", {}).get("confidence_threshold", 0.7)
+        threshold = spec.get("detection", {}).get(
+            "confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD
+        )
         if threshold > 1.0:
             continue  # generic-csv: skip scoring, it's the explicit fallback
         scores[name] = score_format(col_set, spec)
