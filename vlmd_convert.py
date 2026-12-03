@@ -8,6 +8,7 @@ identical output.
 """
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -293,6 +294,38 @@ def _drop_empty(value: Any) -> Any:
     return value
 
 
+# Properties healdata_utils moves from the fields up to the document root when every field has
+# the same value (refactor_field_props). They describe fields, so read_heal_csv() puts them back;
+# the other one it moves, schemaVersion, is dropped, because the pipeline writes its own.
+HEAL_FIELD_PROPS_MOVED_TO_ROOT = ("custom", "standardsMappings")
+
+
+def _dotted_custom(row: dict) -> dict:
+    """The nested custom properties of one row's ``custom.*`` cells: ``custom.a.b`` → {a: {b}}."""
+    custom: dict = {}
+    for column, value in row.items():
+        if not value:
+            continue
+        *parents, key = column.split(".")[1:]
+        node = custom
+        for part in parents:
+            if not isinstance(node.get(part), dict):
+                node[part] = {}
+            node = node[part]
+        node[key] = value
+    return custom
+
+
+def _merge_into(base: dict, extra: dict) -> dict:
+    """Merge nested dict ``extra`` into ``base`` in place, ``extra`` winning on a clash."""
+    for key, value in extra.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            _merge_into(base[key], value)
+        else:
+            base[key] = value
+    return base
+
+
 def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
     """Read a table that is already in the HEAL VLMD layout into VLMD fields, one per row.
 
@@ -307,6 +340,12 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
     from the file extension, case-sensitively, and fails on anything but ``.csv`` and
     ``.tsv`` (``dict.CSV``, ``dict.txt``). Handing it the table convert() read also keeps
     the fields in step with the source rows convert() pairs them with.
+
+    Two things healdata_utils gets wrong are put right here. It fills dotted ``custom.*``
+    columns into one dict shared by every row, so each row would get every row's values
+    merged together; those columns are parsed here instead. And it moves a property that
+    every field shares up to the document root, which a one-row file always triggers;
+    ``custom`` and ``standardsMappings`` are put back on each field.
     """
     import contextlib
     import io
@@ -316,12 +355,28 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
     except ImportError as e:
         raise RuntimeError(f"healdata_utils is required to read a HEAL CSV: {e}") from e
     table = source.copy() if isinstance(source, pd.DataFrame) else read_csv(str(source))
+    dotted_columns = [c for c in table.columns if c.startswith("custom.")]
+    dotted_custom = [_dotted_custom(row) for row in table[dotted_columns].to_dict("records")]
+    table = table.drop(columns=dotted_columns)
     # healdata_utils prints progress and encoding warnings to stdout.
     with contextlib.redirect_stdout(io.StringIO()):
         package = choice_fxn["csv-version-update"](table, {})
-    fields = [_drop_empty(f) for f in package["templatejson"]["fields"]]
-    for field in fields:
+    document = package["templatejson"]
+    moved = {k: document[k] for k in HEAL_FIELD_PROPS_MOVED_TO_ROOT if k in document}
+
+    fields = []
+    for read, custom in zip(document["fields"], dotted_custom, strict=True):
+        field = dict(read)
+        for key, value in moved.items():
+            field.setdefault(key, copy.deepcopy(value))
+        if custom:
+            existing = field.get("custom")
+            field["custom"] = _merge_into(
+                copy.deepcopy(existing) if isinstance(existing, dict) else {}, custom
+            )
+        field = _drop_empty(field)
         field.setdefault("name", "")  # convert() reports a missing name as an error
+        fields.append(field)
     return fields
 
 

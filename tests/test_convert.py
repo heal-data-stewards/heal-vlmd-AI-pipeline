@@ -121,6 +121,42 @@ def test_read_heal_csv_brings_an_earlier_layout_up_to_date(tmp_path):
     assert "module" not in field and "encodings" not in field
 
 
+def test_read_heal_csv_keeps_the_custom_of_a_one_row_file(tmp_path):
+    """healdata_utils moves a value every field shares to the document root; it is put back."""
+    (field,) = read_heal_csv(_heal_csv(tmp_path, ",id,,An identifier,string,,,,,,unit=y"))
+    assert field["custom"] == {"unit": "y"}
+
+
+def test_read_heal_csv_keeps_properties_every_row_shares_on_each_field(tmp_path):
+    header = "name,description,type,custom,standardsMappings[0].instrument.url,schemaVersion"
+    path = _heal_csv(
+        tmp_path,
+        "a,Field A,integer,source=REDCap,https://example.org/i,0.2.0",
+        "b,Field B,string,source=REDCap,https://example.org/i,0.2.0",
+        header=header,
+    )
+    for field in read_heal_csv(path):
+        assert field["custom"] == {"source": "REDCap"}
+        assert field["standardsMappings"] == [{"instrument": {"url": "https://example.org/i"}}]
+        assert "schemaVersion" not in field  # the pipeline writes its own
+
+
+def test_read_heal_csv_keeps_each_rows_own_dotted_custom_values(tmp_path):
+    """healdata_utils would give every row one shared dict, holding the last row's values."""
+    header = "name,description,type,custom,custom.unit,custom.source.system"
+    path = _heal_csv(
+        tmp_path,
+        "a,Field A,integer,note=x,kg,REDCap",
+        "b,Field B,integer,,cm,",
+        "c,Field C,string,,,",
+        header=header,
+    )
+    a, b, c = read_heal_csv(path)
+    assert a["custom"] == {"note": "x", "unit": "kg", "source": {"system": "REDCap"}}
+    assert b["custom"] == {"unit": "cm"}
+    assert "custom" not in c
+
+
 @pytest.mark.parametrize("value", [0, False, "0"])
 def test_dropping_empty_values_keeps_zero_and_false(value):
     assert vlmd_convert._drop_empty({"a": value, "b": "", "c": {}, "d": [], "e": None}) == {

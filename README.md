@@ -511,7 +511,7 @@ The study-specific YAMLs are committed on purpose: each one records a mapping a 
 
 `heal-csv.yaml` is the one format with no column mapping. A file whose header has the HEAL CSV columns (`constraints.enum`, `constraints.maxLength`, `enumLabels`, ...) is read by `healdata_utils`' own reader for that layout (`input_reader: heal_csv`), which also brings a file written to an earlier version of the layout (`module`, `encodings`, `ordered`) up to the current one. Empty cells are dropped, so a field carries only what the file filled in. Conversion then runs the same lint, validation and merge as every other format.
 
-What does not carry over: the pipeline writes its own document header, so document-level properties in the file (`schemaVersion`, dotted `custom.*` columns, a `standardsMappings` that applies to the whole dictionary) are dropped. Field-level `custom` (a `key=value|key=value` string) is kept. If `healdata_utils` cannot read the file, conversion stops with `ERROR: healdata_utils could not read ... as a HEAL CSV` and exit 1.
+Each row is one field, and its `custom` and `standardsMappings` stay on that field, even when every row has the same value (which `healdata_utils` on its own would move up to the document and lose). `custom` can be a `key=value|key=value` string, dotted `custom.*` columns (`custom.unit` becomes `"custom": {"unit": ...}`, `custom.a.b` nests), or both, merged. What does not carry over: the pipeline writes its own document header, so a `schemaVersion` column is dropped. If `healdata_utils` cannot read the file, conversion stops with `ERROR: healdata_utils could not read ... as a HEAL CSV` and exit 1.
 
 ### Format YAML anatomy
 
