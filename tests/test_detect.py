@@ -97,7 +97,9 @@ def test_score_format_without_signature_columns():
 
 # --- Files in the HEAL layout ---
 # A header in the current layout and one in the earlier layout (module, encodings) both reach the
-# heal-csv format, which brings the earlier one up to date.
+# heal-csv format, which brings the earlier one up to date. heal-csv's threshold (0.25, #133) sits
+# between the last two groups below: one strong column with three supporting columns qualifies,
+# one strong column with only name and description does not.
 
 
 @pytest.mark.parametrize(
@@ -105,8 +107,19 @@ def test_score_format_without_signature_columns():
     [
         ["section", "name", "description", "type", "constraints.enum", "enumLabels"],
         ["module", "name", "description", "type", "constraints.enum", "encodings"],
+        # 7/26 = 0.27: few of the optional columns filled in.
+        ["name", "description", "type", "constraints.enum", "enumLabels"],
+        ["module", "name", "type", "constraints.enum", "encodings"],
+        # healdata-utils' data/input/adult-demographics-sample-old-schema.csv
+        ["module", "name", "title", "description", "type", "encoding", "constraints.enum"],
     ],
-    ids=["current layout", "earlier layout"],
+    ids=[
+        "current layout",
+        "earlier layout",
+        "few columns",
+        "earlier layout without description",
+        "healdata-utils old-schema sample",
+    ],
 )
 def test_a_heal_layout_header_is_detected_without_the_llm(tmp_path, header):
     path = tmp_path / "in.csv"
@@ -114,6 +127,19 @@ def test_a_heal_layout_header_is_detected_without_the_llm(tmp_path, header):
     result = vlmd_detect.detect(str(path), llm_fallback=False)
     assert result["format_name"] == "heal-csv"
     assert result["method"] == "rule_based"
+
+
+def test_a_cdisc_header_with_an_encodings_column_is_not_heal_csv(tmp_path):
+    """The #86 suite's cdisc-flat-csv: encodings is a strong heal-csv column, but with only name
+    and description besides it scores 4/26 = 0.15, under the threshold."""
+    path = tmp_path / "in.csv"
+    header = (
+        "dataset,domain,dataset_description,dataset_structure,order_number,oid,name,"
+        "sas_field_name,data_type,length,display_format,description,mandatory,role,"
+        "key_sequence,codelist_oid,codelist_name,cl_type,encodings,enum_values"
+    )
+    path.write_text(header + "\n" + ",".join("x" * 20) + "\n", encoding="utf-8")
+    assert vlmd_detect.detect(str(path), llm_fallback=False)["format_name"] != "heal-csv"
 
 
 # --- Choosing among formats ---
