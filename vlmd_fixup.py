@@ -129,22 +129,25 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
         return None
     spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8"))
     cols: set[str] = set(spec.get("custom_columns") or [])
-    for key in ("name_column", "description_column", "title_column"):
-        v = spec.get(key)
+
+    # Any column setting may be one name or a list of candidate names, as in
+    # generic-csv.yaml; name, description and title may also combine columns.
+    def add(v) -> None:
         if isinstance(v, str):
             cols.add(v)
         elif isinstance(v, dict) and "combine" in v:
             cols.update(v["combine"])
         elif isinstance(v, list):
-            cols.update(c for c in v if c)
+            cols.update(c for c in v if isinstance(c, str) and c)
+
+    for key in ("name_column", "description_column", "title_column"):
+        add(spec.get(key))
     for section, key in (
         ("type_mapping", "source_column"),
         ("levels", "source_column"),
         ("section", "primary_column"),
     ):
-        v = (spec.get(section) or {}).get(key)
-        if v:
-            cols.add(v)
+        add((spec.get(section) or {}).get(key))
     return cols
 
 
