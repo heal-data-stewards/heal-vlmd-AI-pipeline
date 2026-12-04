@@ -29,6 +29,91 @@ import yaml
 FORMATS_DIR = Path(__file__).parent / "formats"
 
 
+# The mapping shape build_format_yaml reads: detection's proposed_mapping
+# (prompts/detect_format_prompt.md). check_mapping rejects anything else,
+# because build_format_yaml would drop it without a word or crash on it.
+COLUMN_KEYS = (
+    "name_column",
+    "description_column",
+    "title_column",
+    "minimum_column",
+    "maximum_column",
+    "value_labels_column",
+)
+NESTED_KEYS = {
+    "type_mapping": {"source_column": "column", "lookup": "dict"},
+    "enum_ordered": {"source_column": "column", "trigger_values": "list"},
+    "section": {"primary_column": "column", "fallback_column": "column"},
+    "levels": {
+        "source_column": "column",
+        "format": "str",
+        "pair_separator": "str",
+        "choice_separator": "str",
+    },
+}
+OTHER_KEYS = {
+    "input_reader": "str",
+    "related_concepts": "list",
+    "custom_columns": "list",
+    "capture_unmapped_as_custom": "bool",
+}
+_KINDS = {"str": str, "list": list, "dict": dict, "bool": bool}
+
+
+def check_mapping(mapping: dict, columns: list[str] | None = None) -> list[str]:
+    """Return every problem with `mapping`, or [] if build_format_yaml can use all of it.
+
+    Checks for keys it doesn't know (at the top level and inside type_mapping,
+    enum_ordered, section and levels), values of the wrong shape, and, when
+    `columns` is given, column names the file doesn't have. Each message says
+    what is expected, so an agent can correct the mapping and try again.
+    """
+    if not isinstance(mapping, dict):
+        return [f"the mapping must be an object, not {type(mapping).__name__}"]
+    problems: list[str] = []
+    known = set(COLUMN_KEYS) | set(NESTED_KEYS) | set(OTHER_KEYS)
+    for key in sorted(set(mapping) - known):
+        problems.append(f"unknown key {key!r}; the keys are: {', '.join(sorted(known))}")
+
+    def check_column(where: str, value) -> None:
+        if value is None:
+            return
+        if not isinstance(value, str):
+            problems.append(f"{where} must be a column name or null, not {value!r}")
+        elif columns is not None and value not in columns:
+            problems.append(f"{where} names {value!r}, which is not a column of the file")
+
+    if not mapping.get("name_column"):
+        problems.append("name_column is required: the column holding each variable's name")
+    for key in COLUMN_KEYS:
+        check_column(key, mapping.get(key))
+
+    for key, fields in NESTED_KEYS.items():
+        value = mapping.get(key)
+        if value is None:
+            continue
+        if not isinstance(value, dict):
+            shape = ", ".join(f'"{f}": ...' for f in fields)
+            problems.append(f"{key} must be an object like {{{shape}}}, not {value!r}")
+            continue
+        for sub in sorted(set(value) - set(fields)):
+            problems.append(f"unknown key {sub!r} in {key}; its keys are: {', '.join(fields)}")
+        for sub, kind in fields.items():
+            if kind == "column":
+                check_column(f"{key}.{sub}", value.get(sub))
+            elif value.get(sub) is not None and not isinstance(value[sub], _KINDS[kind]):
+                problems.append(f"{key}.{sub} must be a {kind}, not {value[sub]!r}")
+
+    for key, kind in OTHER_KEYS.items():
+        value = mapping.get(key)
+        if value is not None and not isinstance(value, _KINDS[kind]):
+            problems.append(f"{key} must be a {kind}, not {value!r}")
+    if isinstance(mapping.get("custom_columns"), list):
+        for i, col in enumerate(mapping["custom_columns"]):
+            check_column(f"custom_columns[{i}]", col)
+    return problems
+
+
 def build_format_yaml(
     applid: str,
     mapping: dict,
@@ -144,6 +229,18 @@ def save_format(
     columns: list[str] | None = None,
     formats_dir: Path = FORMATS_DIR,
 ) -> str:
+    """Write `mapping` as formats_dir/{applid}.yaml and return its path.
+
+    Raises ValueError, listing every problem, if check_mapping finds any;
+    nothing is written then. The problems are also printed to stderr, so a
+    rejected mapping shows up in the MCP server's log.
+    """
+    problems = check_mapping(mapping, columns)
+    if problems:
+        print(f"  Rejected format mapping for {applid}:", file=sys.stderr, flush=True)
+        for problem in problems:
+            print(f"    - {problem}", file=sys.stderr, flush=True)
+        raise ValueError("The mapping was not saved:\n" + "\n".join(f"- {p}" for p in problems))
     doc = build_format_yaml(applid, mapping, hdp_id, source_file, columns)
     out_path = formats_dir / f"{applid}.yaml"
 
@@ -199,14 +296,17 @@ def main():
             sys.exit(1)
 
         cols = [c.strip() for c in args.columns.split(",")] if args.columns else None
-        yaml_path = save_format(
-            applid=args.applid,
-            mapping=mapping,
-            hdp_id=args.hdp_id,
-            source_file=args.source_file,
-            columns=cols,
-            formats_dir=Path(args.formats_dir),
-        )
+        try:
+            yaml_path = save_format(
+                applid=args.applid,
+                mapping=mapping,
+                hdp_id=args.hdp_id,
+                source_file=args.source_file,
+                columns=cols,
+                formats_dir=Path(args.formats_dir),
+            )
+        except ValueError:
+            sys.exit(1)  # save_format has printed the problems to stderr
         print(json.dumps({"saved_yaml": yaml_path}))
 
     elif args.command == "show":

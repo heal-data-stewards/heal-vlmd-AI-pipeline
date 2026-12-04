@@ -44,6 +44,10 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from mcp.server.mcpserver import MCPServer
+from pydantic import ConfigDict, with_config
+
+# typing.TypedDict can't carry pydantic config before Python 3.12; CI runs 3.11.
+from typing_extensions import TypedDict
 
 mcp = MCPServer(
     name="vlmd-pipeline",
@@ -431,10 +435,64 @@ def merge_vlmd(
 # ---------------------------------------------------------------------------
 
 
+# The shape of save_format_mapping's `mapping`: detection's proposed_mapping,
+# as vlmd_interview.check_mapping accepts it. Typed so that the tool's input
+# schema shows the model the shape instead of an untyped object. extra="forbid"
+# because pydantic would otherwise drop an unknown key before
+# check_mapping could reject it, the silent loss #144 is about.
+_FORBID = ConfigDict(extra="forbid")
+
+
+@with_config(_FORBID)
+class _TypeMapping(TypedDict, total=False):
+    source_column: str | None
+    lookup: dict[str, str]
+
+
+@with_config(_FORBID)
+class _EnumOrdered(TypedDict, total=False):
+    source_column: str | None
+    trigger_values: list[str]
+
+
+@with_config(_FORBID)
+class _Section(TypedDict, total=False):
+    primary_column: str | None
+    fallback_column: str | None
+
+
+@with_config(_FORBID)
+class _Levels(TypedDict, total=False):
+    source_column: str | None
+    format: str
+    pair_separator: str
+    choice_separator: str
+
+
+@with_config(_FORBID)
+class FormatMapping(TypedDict, total=False):
+    """Which source column feeds each VLMD property: detect_format's proposed_mapping."""
+
+    name_column: str
+    description_column: str | None
+    title_column: str | None
+    type_mapping: _TypeMapping | None
+    enum_ordered: _EnumOrdered | None
+    section: _Section | None
+    levels: _Levels | None
+    minimum_column: str | None
+    maximum_column: str | None
+    value_labels_column: str | None
+    related_concepts: list[Any]
+    custom_columns: list[str]
+    capture_unmapped_as_custom: bool
+    input_reader: str
+
+
 @mcp.tool()
 def save_format_mapping(
     applid: str,
-    mapping: dict,
+    mapping: FormatMapping,
     hdp_id: str = "",
     source_file: str = "",
     columns: list[str] | None = None,
@@ -446,11 +504,24 @@ def save_format_mapping(
     Only call this after the user has explicitly confirmed the proposed
     mapping is correct — never save an unconfirmed guess.
 
+    Pass the mapping in exactly proposed_mapping's shape: nested settings
+    (type_mapping, section, levels, enum_ordered) are objects, not column
+    names, and every key the user confirmed must be in it. Pass `columns` (the
+    file's column names, from detect_format) so a misspelled column is caught.
+    A mapping with a problem is not saved: the error lists every problem, so
+    correct the mapping and call again rather than falling back to another
+    format.
+
     Returns: format_yaml (the saved path — pass this to convert_to_vlmd).
     """
     from vlmd_interview import save_format
 
-    path = save_format(applid, mapping, hdp_id=hdp_id, source_file=source_file, columns=columns)
+    try:
+        path = save_format(
+            applid, dict(mapping), hdp_id=hdp_id, source_file=source_file, columns=columns
+        )
+    except ValueError as exc:
+        return _fail(str(exc))
     return _ok(format_yaml=path)
 
 
