@@ -24,7 +24,28 @@ import openpyxl
 def list_sheets(xlsx_path: str) -> list[tuple[str, int, int]]:
     """Return (sheet_name, row_count, col_count) for every sheet in the workbook."""
     wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
-    return [(name, wb[name].max_row or 0, wb[name].max_column or 0) for name in wb.sheetnames]
+    return [(name, *_sheet_size(wb[name])) for name in wb.sheetnames]
+
+
+def _sheet_size(ws) -> tuple[int, int]:
+    """Return (row_count, col_count) for a read-only sheet, counting its cells if need be.
+
+    In read-only mode openpyxl takes the size from the sheet's <dimension> element,
+    and returns None when the file has none, as in Google Sheets exports. Counting
+    is one pass over the rows, which extract() makes anyway. openpyxl's own
+    calculate_dimension(force=True) would do the same, but raises UnboundLocalError
+    on a sheet with no cells.
+    """
+    if ws.max_row is not None and ws.max_column is not None:
+        return ws.max_row, ws.max_column
+    rows = cols = 0
+    for row in ws.iter_rows():
+        # Read-only rows are padded with empty cells on the left only, so the
+        # last cell is a real one, carrying its own row and column.
+        if row:
+            rows = row[-1].row
+            cols = max(cols, row[-1].column)
+    return rows, cols
 
 
 def _pick_sheet(sheets: list[tuple[str, int, int]]) -> str:
