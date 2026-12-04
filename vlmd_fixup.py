@@ -8,6 +8,7 @@ import argparse
 import json
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import tiktoken
@@ -155,7 +156,15 @@ def fixup(
     format_yaml: str | None,
     model_key: str,
     cleanup_log_path: str | None = None,
+    on_progress: Callable[[int, int], None] | None = None,
 ) -> int:
+    """Fix the lint-flagged fields with the LLM, in checkpointed batches.
+
+    on_progress, if given, is called after each batch, including one restored
+    from the checkpoint, with the number of fields done so far and the number
+    sent to the LLM in all, so a caller can show progress during a run that may
+    take many minutes (the MCP server passes it on as progress notifications).
+    """
     lint_records = json.loads(Path(lint_path).read_text(encoding="utf-8"))
     if not lint_records:
         print("No lint records to fix.", flush=True)
@@ -212,11 +221,15 @@ def fixup(
     # all_wrapped: list of {field, justification, sources} dicts
     all_wrapped = []
     t_start = time.time()
+    fields_done = 0
     for i, chunk in enumerate(chunks):
         chunk_key = str(i)
         if chunk_key in checkpoint:
             all_wrapped.extend(checkpoint[chunk_key])
             print_progress(i + 1, len(chunks), time.time() - t_start, label="Fixup")
+            fields_done += len(chunk)
+            if on_progress:
+                on_progress(fields_done, len(items_for_llm))
             continue
 
         try:
@@ -235,6 +248,9 @@ def fixup(
         )
         all_wrapped.extend(wrapped)
         print_progress(i + 1, len(chunks), time.time() - t_start, label="Fixup")
+        fields_done += len(chunk)
+        if on_progress:
+            on_progress(fields_done, len(items_for_llm))
     print(flush=True)
 
     # Print a capped preview of LLM decisions — the full reasoning for every
