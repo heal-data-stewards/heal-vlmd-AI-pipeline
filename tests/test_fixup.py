@@ -14,6 +14,9 @@ import vlmd_fixup
 
 FORMATS_DIR = Path(__file__).parent.parent / "formats"
 
+# --- Retrying an unparseable reply ---
+# process_chunk() when the model's reply isn't valid JSON.
+
 
 def test_retry_after_unparseable_reply_keeps_the_token_limit(monkeypatch):
     # The usual reason a reply doesn't parse is that it was cut off at the limit, so a
