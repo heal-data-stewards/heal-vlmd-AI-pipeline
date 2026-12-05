@@ -165,3 +165,19 @@ def test_tool_returns_the_problems_instead_of_saving(tmp_path, monkeypatch):
     assert result["success"] is False
     assert "'Choice', which is not a column of the file" in result["error"]
     assert list(tmp_path.iterdir()) == []
+
+
+def test_tool_schema_and_check_mapping_know_the_same_keys():
+    from mcp_server import server
+
+    schema = TypeAdapter(server.FormatMapping).json_schema()
+    known = (
+        set(vlmd_interview.COLUMN_KEYS)
+        | set(vlmd_interview.NESTED_KEYS)
+        | set(vlmd_interview.OTHER_KEYS)
+    )
+    assert set(schema["properties"]) == known
+    # Each nested setting is anyOf [a $ref to its object, null].
+    for key, fields in vlmd_interview.NESTED_KEYS.items():
+        ref = next(o["$ref"] for o in schema["properties"][key]["anyOf"] if "$ref" in o)
+        assert set(schema["$defs"][ref.split("/")[-1]]["properties"]) == set(fields), key

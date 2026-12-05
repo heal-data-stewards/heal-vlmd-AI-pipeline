@@ -32,6 +32,10 @@ FORMATS_DIR = Path(__file__).parent / "formats"
 # The mapping shape build_format_yaml reads: detection's proposed_mapping
 # (prompts/detect_format_prompt.md). check_mapping rejects anything else,
 # because build_format_yaml would drop it without a word or crash on it.
+# A new mapping key goes in four places: build_format_yaml, these lists,
+# FormatMapping in mcp_server/server.py (the MCP tool's input schema) and the
+# detection prompt. tests/test_interview.py checks that the lists agree with
+# FormatMapping.
 COLUMN_KEYS = (
     "name_column",
     "description_column",
