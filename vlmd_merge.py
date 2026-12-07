@@ -15,10 +15,19 @@ import yaml
 
 from cli_ui import bold_red
 
+# Keys the LLM may never set: description and title text is source content, which only a
+# person may change (#91). vlmd_fixup drops them from the model's replies and vlmd_review
+# drops them again from whatever fixes file it is given.
+PROTECTED_KEYS = ("description", "title")
+
+# A fix lists under this key the properties to delete from its field. Only vlmd_review
+# writes it, from a person's edits; vlmd_fixup drops it from the model's replies.
+REMOVE_KEY = "_remove"
+
 
 def merge_fixes(fields: list, fixes: list) -> list:
     """
-    Apply LLM fixup results onto the converted fields.
+    Apply fixes (from LLM fixup, or from a person's review) onto the converted fields.
 
     Fixup responses only include the keys the LLM was asked to address, so
     this merges onto the existing field rather than replacing it outright —
@@ -29,7 +38,11 @@ def merge_fixes(fields: list, fixes: list) -> list:
     for fix in fixes:
         name = fix.get("name")
         if name and name in index:
-            fields[index[name]].update(fix)
+            field = fields[index[name]]
+            field.update({k: v for k, v in fix.items() if k != REMOVE_KEY})
+            for key in fix.get(REMOVE_KEY) or []:
+                if key not in ("name", "description"):
+                    field.pop(key, None)
     return fields
 
 
@@ -244,7 +257,7 @@ def merge(
     if fixes_path and Path(fixes_path).exists():
         fixes = json.loads(Path(fixes_path).read_text(encoding="utf-8"))
         if fixes:
-            print(f"Applying {len(fixes)} LLM fixes ...", flush=True)
+            print(f"Applying {len(fixes)} fixes ...", flush=True)
             fields = merge_fixes(fields, fixes)
 
     fields = normalize_fields(fields)

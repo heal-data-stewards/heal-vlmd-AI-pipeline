@@ -132,6 +132,14 @@ def test_fix_cannot_change_description_or_title(tmp_path, monkeypatch):
     assert log[0]["after"] == {"name": "a", "type": "integer"}
 
 
+def test_fix_cannot_ask_for_a_property_to_be_removed(tmp_path, monkeypatch):
+    # Removal is how a person's emptied box reaches merge_fixes; a model may not use it.
+    reply = {"field": {"name": "age", "type": "integer", "_remove": ["section"]}}
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", lambda *a, **k: [reply])
+    fixes, _ = _run_fixup(tmp_path, [_lint_record("age", ["missing_type"])])
+    assert fixes == [{"name": "age", "type": "integer"}]
+
+
 # --- Which source columns are sent as context ---
 
 
