@@ -7,11 +7,17 @@ treated as success like the old chat_pipeline.py code path did).
 Usage:
     python -m mcp_server.server &
     python mcp_server/verify.py
+
+The server only reads and writes under its data root, so this copies the
+demo files into <data root>/_mcp_verify first. It finds the data root the
+same way the server does (MCP_DATA_ROOT, default work/mcp), so run both
+with the same MCP_DATA_ROOT, on the same machine.
 """
 
 import asyncio
 import json
 import os
+import shutil
 from pathlib import Path
 
 from mcp import ClientSession
@@ -19,6 +25,7 @@ from mcp.client.streamable_http import streamable_http_client
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 URL = os.environ.get("MCP_URL", "http://localhost:8090/mcp")
+DATA_ROOT = Path(os.environ.get("MCP_DATA_ROOT") or REPO_ROOT / "work" / "mcp").resolve()
 
 
 async def main() -> None:
@@ -53,8 +60,19 @@ async def main() -> None:
             text = call_tool_result.content[0].text
             return json.loads(text)
 
+        work = DATA_ROOT / "_mcp_verify"
+        work.mkdir(parents=True, exist_ok=True)
+        for demo in ("demo_dd.csv", "demo_dd_flagged.csv"):
+            shutil.copy(REPO_ROOT / "demo" / demo, work / demo)
+
+        # ── a path outside the data root is refused ────────────────
+        r = await session.call_tool("get_file_info", {"file_path": str(REPO_ROOT / ".env")})
+        refused = result_json(r)
+        print("get_file_info (.env, outside the data root):", refused)
+        assert refused["success"] is False, f"Expected .env to be refused, got: {refused}"
+
         # ── get_file_info ──────────────────────────────────────────
-        clean_csv = REPO_ROOT / "demo" / "demo_dd.csv"
+        clean_csv = work / "demo_dd.csv"
         r = await session.call_tool("get_file_info", {"file_path": str(clean_csv)})
         info = result_json(r)
         print("get_file_info:", info)
@@ -73,8 +91,6 @@ async def main() -> None:
         format_yaml = str(REPO_ROOT / "formats" / "redcap.yaml")
 
         # ── convert_to_vlmd + validate_vlmd: CLEAN file ────────────
-        work = REPO_ROOT / "work" / "_mcp_verify"
-        work.mkdir(parents=True, exist_ok=True)
         out_fields = str(work / "clean_fields.json")
         out_lint = str(work / "clean_lint.json")
         r = await session.call_tool(
@@ -100,7 +116,7 @@ async def main() -> None:
 
         # ── convert_to_vlmd + validate_vlmd: FLAGGED file (regression
         #    test for the actual bug being fixed) ────────────────────
-        flagged_csv = REPO_ROOT / "demo" / "demo_dd_flagged.csv"
+        flagged_csv = work / "demo_dd_flagged.csv"
         out_fields2 = str(work / "flagged_fields.json")
         out_lint2 = str(work / "flagged_lint.json")
         r = await session.call_tool(
