@@ -8,6 +8,7 @@ identical output.
 """
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -31,6 +32,17 @@ def _detect_encoding(file_path: str) -> str:
         return "utf-8"
     except UnicodeDecodeError:
         return "latin-1"
+
+
+def read_csv(file_path: str) -> pd.DataFrame:
+    """Read a delimited input as all-string columns, keeping empty cells as "" (not NaN)."""
+    return pd.read_csv(
+        file_path,
+        dtype=str,
+        keep_default_na=False,
+        low_memory=False,
+        encoding=_detect_encoding(file_path),
+    )
 
 
 # ── Label cleaning strategies ────────────────────────────────────────────────
@@ -269,6 +281,143 @@ def read_stata(file_path: str) -> pd.DataFrame:
 
 
 # ── Row converter ─────────────────────────────────────────────────────────────
+
+
+def _drop_empty(value: Any) -> Any:
+    """Recursively drop empty strings, None and empty containers, keeping 0 and False."""
+    empty = ("", None, {}, [])
+    if isinstance(value, dict):
+        cleaned = {k: _drop_empty(v) for k, v in value.items()}
+        return {k: v for k, v in cleaned.items() if v not in empty}
+    if isinstance(value, list):
+        return [v for v in (_drop_empty(v) for v in value) if v not in empty]
+    return value
+
+
+# Properties healdata_utils moves from the fields up to the document root when every field has
+# the same value (refactor_field_props). They describe fields, so read_heal_csv() puts them back;
+# the other one it moves, schemaVersion, is dropped, because the pipeline writes its own.
+HEAL_FIELD_PROPS_MOVED_TO_ROOT = ("custom", "standardsMappings")
+
+
+# Columns healdata_utils converts with int(float(cell)), because its copy of the v0.3.2 schema types
+# them integer. That cuts 1.5 down to 1 and raises on a date, failing the whole file. The HEAL
+# platform's copy (uc-cdis/heal-platform-sdk) allows a decimal minimum or maximum, so a decimal there
+# can be real data. read_heal_csv() keeps such cells away from healdata_utils and puts them back as
+# written. The pipeline validates with healdata_utils' copy, which then rejects every one of them,
+# including the decimals the platform accepts (#136).
+HEAL_INTEGER_COLUMNS = ("constraints.maxLength", "constraints.minimum", "constraints.maximum")
+
+
+def _is_whole_number(raw: str) -> bool:
+    try:
+        return float(raw).is_integer()
+    except ValueError:
+        return False
+
+
+def _dotted_custom(row: dict) -> dict:
+    """The nested custom properties of one row's ``custom.*`` cells: ``custom.a.b`` → {a: {b}}."""
+    custom: dict = {}
+    for column, value in row.items():
+        if not value:
+            continue
+        *parents, key = column.split(".")[1:]
+        node = custom
+        for part in parents:
+            if not isinstance(node.get(part), dict):
+                node[part] = {}
+            node = node[part]
+        node[key] = value
+    return custom
+
+
+def _merge_into(base: dict, extra: dict) -> dict:
+    """Merge nested dict ``extra`` into ``base`` in place, ``extra`` winning on a clash."""
+    for key, value in extra.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            _merge_into(base[key], value)
+        else:
+            base[key] = value
+    return base
+
+
+def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
+    """Read a table that is already in the HEAL VLMD layout into VLMD fields, one per row.
+
+    ``source`` is a path, read with read_csv(), or the table convert() has already read.
+    Uses healdata_utils' own reader for the layout (``csv-version-update``), which also
+    brings a file written to an earlier version of the schema up to the current one
+    (``module`` becomes ``section``, ``encodings`` becomes ``enumLabels``), so nothing is
+    mapped by hand here. Its empty cells are dropped, so a field only carries what the
+    file filled in.
+
+    healdata_utils gets the table, never the path: given a path, it picks the separator
+    from the file extension, case-sensitively, and fails on anything but ``.csv`` and
+    ``.tsv`` (``dict.CSV``, ``dict.txt``). Handing it the table convert() read also keeps
+    the fields in step with the source rows convert() pairs them with.
+
+    Two things healdata_utils gets wrong are put right here. It fills dotted ``custom.*``
+    columns into one dict shared by every row, so each row would get every row's values
+    merged together; those columns are parsed here instead. And it moves a property that
+    every field shares up to the document root, which a one-row file always triggers;
+    ``custom`` and ``standardsMappings`` are put back on each field.
+
+    A ``constraints.maxLength``, ``minimum`` or ``maximum`` that isn't a whole number (1.5, a
+    date) is kept as written, with a warning, rather than truncated by healdata_utils or
+    failing the file (see HEAL_INTEGER_COLUMNS).
+    """
+    import contextlib
+    import io
+
+    try:
+        from healdata_utils.conversion import choice_fxn
+    except ImportError as e:
+        raise RuntimeError(f"healdata_utils is required to read a HEAL CSV: {e}") from e
+    table = source.copy() if isinstance(source, pd.DataFrame) else read_csv(str(source))
+    dotted_columns = [c for c in table.columns if c.startswith("custom.")]
+    dotted_custom = [_dotted_custom(row) for row in table[dotted_columns].to_dict("records")]
+    table = table.drop(columns=dotted_columns)
+    not_whole: list[dict] = [{} for _ in range(len(table))]
+    for column in (c for c in HEAL_INTEGER_COLUMNS if c in table.columns):
+        for i, raw in enumerate(table[column]):
+            if raw.strip() and not _is_whole_number(raw):
+                not_whole[i][column.removeprefix("constraints.")] = raw
+                table.iloc[i, table.columns.get_loc(column)] = ""
+    # healdata_utils prints progress and encoding warnings to stdout.
+    with contextlib.redirect_stdout(io.StringIO()):
+        package = choice_fxn["csv-version-update"](table, {})
+    document = package["templatejson"]
+    moved = {k: document[k] for k in HEAL_FIELD_PROPS_MOVED_TO_ROOT if k in document}
+
+    fields = []
+    kept_as_written = []
+    for read, custom, held in zip(document["fields"], dotted_custom, not_whole, strict=True):
+        field = dict(read)
+        for key, value in moved.items():
+            field.setdefault(key, copy.deepcopy(value))
+        if custom:
+            existing = field.get("custom")
+            field["custom"] = _merge_into(
+                copy.deepcopy(existing) if isinstance(existing, dict) else {}, custom
+            )
+        field = _drop_empty(field)
+        field.setdefault("name", "")  # convert() reports a missing name as an error
+        for key, raw in held.items():
+            field.setdefault("constraints", {})[key] = _to_number(raw)
+            kept_as_written.append(f"{field['name']} constraints.{key}={raw!r}")
+        fields.append(field)
+    if kept_as_written:
+        shown = ", ".join(kept_as_written[:5])
+        more = f" and {len(kept_as_written) - 5} more" if len(kept_as_written) > 5 else ""
+        print(
+            f"  WARNING: {len(kept_as_written)} constraint value(s) are not whole numbers, kept "
+            f"as written: {shown}{more}. The pipeline's validator (healdata_utils' copy of the "
+            "schema) rejects them all; the HEAL platform's schema accepts a decimal minimum or "
+            "maximum.",
+            flush=True,
+        )
+    return fields
 
 
 def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
@@ -661,39 +810,61 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
     if reader == "stata":
         df = read_stata(input_path)
     else:
-        encoding = _detect_encoding(input_path)
-        df = pd.read_csv(
-            input_path, dtype=str, keep_default_na=False, low_memory=False, encoding=encoding
-        )
+        df = read_csv(input_path)
 
     print(f"Reading {input_path} ...", flush=True)
     print(f"  {len(df):,} rows, {len(df.columns)} columns", flush=True)
 
-    # Pre-resolve column names
-    df_cols = set(df.columns)
-    resolved = resolve_all_columns(spec, df_cols)
+    if reader == "heal_csv":
+        # The file already is VLMD fields; no column mapping, only the checks below.
+        try:
+            heal_fields = read_heal_csv(df)
+        except Exception as e:  # noqa: BLE001 — healdata_utils raises whatever its parsers hit
+            print(
+                f"ERROR: healdata_utils could not read {input_path} as a HEAL CSV: "
+                f"{type(e).__name__}: {e}",
+                file=sys.stderr,
+            )
+            return 1
+        source_rows = df.to_dict("records")
+        if len(source_rows) != len(heal_fields):
+            print(
+                f"  WARNING: the file has {len(source_rows)} rows but healdata_utils read "
+                f"{len(heal_fields)} fields; source rows are left empty, so fixup gets no "
+                "source context for this file",
+                flush=True,
+            )
+            source_rows = [{} for _ in heal_fields]
+        records = zip(source_rows, heal_fields)
+    else:
+        # Pre-resolve column names
+        df_cols = set(df.columns)
+        resolved = resolve_all_columns(spec, df_cols)
 
-    if not resolved.get("name_column"):
-        print(f"ERROR: could not find a name column in {list(df.columns)}", file=sys.stderr)
-        return 1
+        if not resolved.get("name_column"):
+            print(f"ERROR: could not find a name column in {list(df.columns)}", file=sys.stderr)
+            return 1
 
-    print(
-        f"  Column mapping: name={resolved['name_column']!r}, "
-        f"description={resolved['description_column']!r}, "
-        f"type={resolved['type_mapping_column']!r}, "
-        f"section={resolved['section_primary_column']!r}",
-        flush=True,
-    )
+        print(
+            f"  Column mapping: name={resolved['name_column']!r}, "
+            f"description={resolved['description_column']!r}, "
+            f"type={resolved['type_mapping_column']!r}, "
+            f"section={resolved['section_primary_column']!r}",
+            flush=True,
+        )
 
-    check_unaccounted_columns(spec, resolved, df_cols)
+        check_unaccounted_columns(spec, resolved, df_cols)
+
+        records = (
+            (row_dict, row_to_vlmd_field(row_dict, spec, resolved))
+            for row_dict in (row.to_dict() for _, row in df.iterrows())
+        )
 
     fields = []
     lint_records = []
     encoding_fixes = []
 
-    for _, row in df.iterrows():
-        row_dict = row.to_dict()
-        field = row_to_vlmd_field(row_dict, spec, resolved)
+    for row_dict, field in records:
         encoding_fixes.extend(clean_field_encoding(field))
         issues = flag_field(field)
         fields.append(field)
