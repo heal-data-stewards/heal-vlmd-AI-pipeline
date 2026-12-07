@@ -20,6 +20,7 @@ Usage:
 
 import argparse
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -28,16 +29,63 @@ import yaml
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 
+# A saved format's file name is formats/{name}.yaml, so the name must not be empty or
+# contain a path separator, which could write outside formats/.
+SAFE_NAME = re.compile(r"[A-Za-z0-9_-]+")
+
+# Parts of a proposed mapping that must be objects (dicts) when present.
+MAPPING_OBJECT_KEYS = ("type_mapping", "levels", "section", "enum_ordered")
+
+
+def format_name_for(applid: str | int | None, hdp_id: str = "") -> str:
+    """Name for the saved format: the APPL_ID if given, else the HDP ID.
+
+    Raises ValueError, with a message meant for the user, if neither is usable.
+    """
+    name = str(applid).strip() if applid not in (None, "") else (hdp_id or "").strip()
+    if not name:
+        raise ValueError("Give an APPL_ID or an HDP ID: the saved format is named after one.")
+    if not SAFE_NAME.fullmatch(name):
+        raise ValueError(
+            f"Can't name a format {name!r}: use only letters, digits, '-' and '_' "
+            "(an APPL_ID such as 12345678 or an HDP ID such as HDP01234)."
+        )
+    return name
+
+
+def validate_mapping(mapping: dict) -> None:
+    """Raise ValueError or TypeError, with a message meant for the user, if the mapping
+    can't be saved."""
+    if not isinstance(mapping, dict):
+        raise TypeError(f"The mapping must be an object, not {type(mapping).__name__}.")
+    if not mapping.get("name_column"):
+        raise ValueError(
+            "The mapping has no name_column: say which column holds the variable names."
+        )
+    for key in MAPPING_OBJECT_KEYS:
+        value = mapping.get(key)
+        if value is not None and not isinstance(value, dict):
+            raise TypeError(
+                f"mapping[{key!r}] must be an object (as in detect_format's proposed_mapping), "
+                f"not {type(value).__name__} {value!r}."
+            )
+
 
 def build_format_yaml(
-    applid: str,
+    applid: str | int | None,
     mapping: dict,
     hdp_id: str = "",
     source_file: str = "",
     columns: list[str] | None = None,
 ) -> dict:
-    """Convert a proposed_mapping dict to a full format YAML structure."""
+    """Convert a proposed_mapping dict to a full format YAML structure.
+
+    The format is named after the APPL_ID, or after the HDP ID when there is no APPL_ID.
+    """
     today = date.today().isoformat()
+    name = format_name_for(applid, hdp_id)
+    appl_id = "" if applid in (None, "") else str(applid).strip()
+    named_for = f"APPL_ID {appl_id}" if appl_id else f"study {name}"
 
     # Derive signature columns for future detection from the mapped columns
     strong_cols = [
@@ -62,10 +110,10 @@ def build_format_yaml(
     ]
 
     doc: dict = {
-        "format_name": str(applid),
-        "description": f"Custom format for APPL_ID {applid}",
+        "format_name": name,
+        "description": f"Custom format for {named_for}",
         "_source": {
-            "appl_id": str(applid),
+            "appl_id": appl_id,
             "hdp_id": hdp_id or "",
             "created": today,
             "source_file": source_file or "",
@@ -130,22 +178,29 @@ def build_format_yaml(
         },
         "confidence_threshold": 0.6,
         "file_extensions": [],
-        "source_study_appl_id": str(applid),
+        "source_study_appl_id": appl_id,
     }
 
     return doc
 
 
 def save_format(
-    applid: str,
+    applid: str | int | None,
     mapping: dict,
     hdp_id: str = "",
     source_file: str = "",
     columns: list[str] | None = None,
     formats_dir: Path = FORMATS_DIR,
 ) -> str:
+    """Save the mapping as formats_dir/{name}.yaml and return that path.
+
+    {name} is the APPL_ID, or the HDP ID when there is no APPL_ID. Raises ValueError or
+    TypeError, with a message meant for the user, if neither is usable or the mapping
+    can't be saved.
+    """
+    validate_mapping(mapping)
     doc = build_format_yaml(applid, mapping, hdp_id, source_file, columns)
-    out_path = formats_dir / f"{applid}.yaml"
+    out_path = formats_dir / f"{doc['format_name']}.yaml"
 
     if out_path.exists():
         backup = formats_dir / f"{applid}.yaml.bak"
@@ -171,8 +226,10 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="command")
 
-    save_p = sub.add_parser("save", help="Save a confirmed mapping as {applid}.yaml")
-    save_p.add_argument("--applid", required=True)
+    save_p = sub.add_parser(
+        "save", help="Save a confirmed mapping as {applid}.yaml, or {hdp-id}.yaml without one"
+    )
+    save_p.add_argument("--applid", default="", help="APPL_ID; without it, --hdp-id names the file")
     save_p.add_argument(
         "--mapping-json", required=True, help="JSON string of the confirmed proposed_mapping dict"
     )
@@ -199,14 +256,18 @@ def main():
             sys.exit(1)
 
         cols = [c.strip() for c in args.columns.split(",")] if args.columns else None
-        yaml_path = save_format(
-            applid=args.applid,
-            mapping=mapping,
-            hdp_id=args.hdp_id,
-            source_file=args.source_file,
-            columns=cols,
-            formats_dir=Path(args.formats_dir),
-        )
+        try:
+            yaml_path = save_format(
+                applid=args.applid,
+                mapping=mapping,
+                hdp_id=args.hdp_id,
+                source_file=args.source_file,
+                columns=cols,
+                formats_dir=Path(args.formats_dir),
+            )
+        except (TypeError, ValueError) as e:
+            print(f"ERROR: {e}", file=sys.stderr)
+            sys.exit(1)
         print(json.dumps({"saved_yaml": yaml_path}))
 
     elif args.command == "show":
