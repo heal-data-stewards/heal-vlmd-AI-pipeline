@@ -284,6 +284,24 @@ Both scripts can also be run standalone (`python vlmd_excel.py --help`, `python 
 
 ---
 
+### Cleanup before conversion: no LLM
+
+`vlmd_clean.py` writes a cleaned copy of a CSV dictionary, with the same columns, and lists every change. It is a separate step: run it first and convert the copy.
+
+```bash
+python vlmd_clean.py --input dd.csv --output dd.cleaned.csv --changes dd.changes.json
+```
+
+| Kind | What it changes |
+|------|-----------------|
+| `html` | Removes tags and decodes entities; a tag that ends a line or block becomes a line break. Only unmistakable tags are removed, so `age < 18`, `<name>` and branching logic stay |
+| `encoding` | Mojibake and smart quotes, with `ftfy` |
+| `enum` | In the choices column: rewrites `1: Male \| 2: Female`, `0=No; 1=Yes` or one choice per line with the format's own separators, and drops an exactly repeated choice. Not applied to `calc`, `slider`, `sql` or `descriptive` fields |
+
+No word is changed, and the variable name column is left alone. The name, type and choices columns are taken from the matching format YAML, falling back to `generic-csv`'s column names, so in a file with other names there is no choice cleanup and `field_name` is empty. Exit code 0, or 1 if the file can't be read (Excel, PDF and Stata files must be CSV first). A Mac Roman file is still read as Latin-1, which this doesn't repair.
+
+---
+
 ### Encoding fixes: local, automatic, no LLM
 
 Mojibake (example: double-encoded UTF-8/Latin-1, e.g. `CafÃ©` → `Café`) and smart-quote/dash
@@ -719,16 +737,31 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 | Tool | Wraps | Notes |
 |------|-------|-------|
 | `get_file_info` | — | Size and extension of a file |
-| `detect_format` | `vlmd_detect.detect` | Also returns row/column counts, column names and sample rows |
+| `detect_format` | `vlmd_detect.detect` | Also returns row/column counts, column names, sample rows and `mapping` |
 | `list_excel_sheets` / `extract_excel_sheet` | `vlmd_excel` | |
 | `extract_pdf_table` | `vlmd_pdf.extract` | Uses the LLM |
-| `convert_to_vlmd` | `vlmd_convert.convert` | |
+| `clean_rows` | `vlmd_clean.clean_rows` | HTML, encoding and choice-list cleanup of a CSV; no LLM |
+| `convert_to_vlmd` | `vlmd_convert.convert` | Optional `column_overrides` |
 | `validate_vlmd` | `vlmd_lint.lint` | Takes a bare field list (`convert_to_vlmd`'s output), not a merged `.vlmd.json` |
 | `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt |
+| `list_flagged_fields` | `vlmd_review.list_flagged_fields` | Flagged fields with what fixup proposes |
+| `apply_corrections` | `vlmd_review.apply_corrections` | For the client application, not the model |
 | `merge_vlmd` | `vlmd_merge.merge` | Final write; returns `valid`, `error_count` and `errors` |
 | `save_format_mapping` | `vlmd_interview.save_format` | |
 
 `validate_vlmd` and `merge_vlmd` return `{valid, error_count, errors, truncated}`. Errors are strings, at most 10, with `truncated` set when there were more. The resource `skill://vlmd-conversion` (`mcp_server/skill.md`) holds the instructions for driving the tools conversationally, including which calls need the user's confirmation first.
+
+#### Reviewing a conversion
+
+These support a client that shows the user a mapping screen and a field screen.
+
+- `detect_format` returns `mapping`, `{name, description, title, type, section}`, each the source column a conversion would read or `null`. It comes from the matched format YAML; without one, from the LLM's proposed mapping; without that, from what `generic-csv` recognizes. It is all `null` for Stata files.
+- `convert_to_vlmd` takes `column_overrides`, any of those five keys with a column name or `null`, applied on top of the format YAML for that call only. No YAML is written. A value equal to what `mapping` reported changes nothing, so a whole reviewed mapping can be sent back. A column that loses its job is kept in `custom`. An unknown key or column fails the call. For an unrecognized file, pass `formats/generic-csv.yaml` plus the overrides; choices, minimum, maximum and value-label columns can't be set this way, only by saving a format.
+- `clean_rows(input_path, output_path)` returns `output_path`, `counts` (`encoding`, `html`, `enum`), `changes` (`{row, field_name, column, kind, before, after}`, `row` being the 1-based data row), `truncated` and `changes_path`. The reply holds at most 50 changes with long text cut off; `changes_path` (`{output stem}.changes.json`) holds them all. See [Cleanup before conversion](#cleanup-before-conversion-no-llm).
+- `list_flagged_fields(lint_path, fixes_path=None)` returns `fields`, each `{name, issues, current, proposed}`, `proposed` being `{property: {before, after}}`.
+- `apply_corrections(converted_path, output_path, corrections, fixes_path=None)` takes `[{name, action: "accept"|"reject"|"edit", values}]` and writes a fixes file for `merge_vlmd`'s `fixes_path`: accepted AI fixes plus the person's edits, which win. A proposal with no `accept` or `edit` is left out, and each call replaces the file, so send every correction. An emptied value removes the property (`description` stays, as `""`). It returns `output_path`, `applied` (`{name, key, before, after, stage}`), `rejected` (`{name, reason}`: corrections it couldn't use, such as an unknown name or one shared by several rows), `valid`, `error_count`, `errors`, `truncated` and `log_path`.
+
+`apply_corrections` is the one tool that can change a description or title, so only what a person typed may be passed to it. A client that hands this server's tools to a model must leave it out (#91).
 
 Run it from the repo root (it serves streamable HTTP at `/mcp`; needs `mcp>=2.0`, in `requirements.txt`):
 
@@ -810,11 +843,13 @@ heal-vlmd-AI-pipeline/
 ├── vlmd_pdf.py                  PDF pre-processor — pdfplumber + LLM → generic-csv CSV
 ├── vlmd_lookup.py               HEAL platform lookup — fetches APPL_ID, title, PI
 ├── vlmd_detect.py               Format detection (rule-based + LLM fallback)
+├── vlmd_clean.py                HTML, encoding and choice-list cleanup of a CSV (no LLM)
 ├── vlmd_convert.py              YAML-driven field mapper (no LLM)
 ├── vlmd_interview.py            Save unknown format as formats/{applid}.yaml
 ├── vlmd_lint.py                 Schema validation via healdata_utils
 ├── vlmd_fixup.py                LLM fixup for flagged rows (chunked, checkpointed)
 ├── vlmd_description_triage.py   LLM triage for short/placeholder descriptions (proposes, doesn't decide)
+├── vlmd_review.py               List flagged fields; apply a person's accept/reject/edit (no LLM)
 ├── vlmd_merge.py                Write VLMD JSON + CSV + metadata.yaml; gates copy on validation
 ├── llm_client.py                Azure / Anthropic model registry
 ├── cli_ui.py                    Shared terminal styling: progress bars, ACTION REQUIRED blocks
