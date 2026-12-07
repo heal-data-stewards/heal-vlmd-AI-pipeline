@@ -2,9 +2,13 @@
 
 Unlike run_pipeline.py (which stays the non-interactive batch entry point),
 this is a Python generator that pauses at defined checkpoints and resumes via
-.send(answer) — the foundation for the vlmd-app /chat endpoints. It imports
-the same step functions run_pipeline.py uses; no pipeline logic is
-duplicated here, only reordered with yield points.
+.send(answer). It imports the same step functions run_pipeline.py uses; no
+pipeline logic is duplicated here, only reordered with yield points.
+
+This is the earlier conversational prototype, not what vlmd-app's chat uses:
+the frontend goes through a tool-calling agent that drives the MCP server
+(mcp_server/). Only vlmd-app's legacy /chat/sessions endpoints, which nothing
+in its frontend calls, still run this generator.
 
 State machine:
 
@@ -155,23 +159,13 @@ def run_conversational(
                 return
             from vlmd_interview import save_format
 
-            try:
-                format_yaml = save_format(
-                    applid=appl_id if appl_id != "unknown" else file_stem,
-                    mapping=proposed,
-                    hdp_id=hdp_id,
-                    source_file=Path(input_file).name,
-                    columns=detection.get("columns"),
-                )
-            except ValueError as e:
-                # Without an APPL_ID the file's name becomes the format's name, and
-                # save_format refuses one like ".dd" or "redcap" (a built-in format).
-                yield Prompt(
-                    kind="error",
-                    message=f"I couldn't save this mapping: {e} "
-                    "Start again with the study's APPL_ID, or rename the file.",
-                )
-                return
+            format_yaml = save_format(
+                applid=appl_id if appl_id != "unknown" else file_stem,
+                mapping=proposed,
+                hdp_id=hdp_id,
+                source_file=Path(input_file).name,
+                columns=detection.get("columns"),
+            )
         else:
             format_yaml = detection["format_yaml_path"]
 

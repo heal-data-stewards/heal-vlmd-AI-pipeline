@@ -31,8 +31,9 @@ FORMATS_DIR = Path(__file__).parent / "formats"
 
 # An APPL_ID becomes a file name in formats/, so it may not contain a path separator or
 # start with "." ("../x" would write outside formats/, and rename whatever .yaml it pointed
-# at to .bak). Anything else is allowed: chat_pipeline falls back to the uploaded file's
-# name, which can hold spaces and brackets.
+# at to .bak). Anything else is allowed, rather than digits only: chat_pipeline falls back
+# to the uploaded file's name, which can hold spaces and brackets, and some saved formats
+# are named for something other than an APPL_ID (formats/VLMD_06162026.yaml, HDP01372).
 SAFE_APPLID = re.compile(r"[^/\\\x00.][^/\\\x00]*")
 
 
