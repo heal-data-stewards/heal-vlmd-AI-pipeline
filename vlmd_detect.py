@@ -22,6 +22,7 @@ PROMPTS_DIR = Path(__file__).parent / "prompts"
 SAMPLE_ROWS = 5
 AMBIGUITY_GAP = 0.20  # top score must beat 2nd by this much to be non-ambiguous
 HIGH_CONFIDENCE = 0.65
+DEFAULT_CONFIDENCE_THRESHOLD = 0.6  # for a format YAML that sets no confidence_threshold
 
 
 def _detect_encoding(file_path: str) -> str:
@@ -100,6 +101,17 @@ def score_format(columns: set[str], spec: dict) -> float:
     if total_weight == 0:
         return 0.0
     return (2 * strong_matched + supporting_matched) / total_weight
+
+
+def clears_threshold(columns: set[str], spec: dict, score: float) -> bool:
+    """Whether a format qualifies: its score reaches its own threshold, and, if it lists strong
+    columns, at least one of them is in the header. The strong columns are what identify a
+    format, so supporting columns alone cannot qualify it."""
+    detection = spec.get("detection", {})
+    if score < detection.get("confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD):
+        return False
+    strong = detection.get("signature_columns", {}).get("strong", [])
+    return not strong or any(c in columns for c in strong)
 
 
 def check_extension_match(file_path: str, specs: dict) -> tuple[str, dict] | tuple[None, None]:
@@ -193,7 +205,9 @@ def detect(
     # Pass 1 — rule-based scoring
     scores = {}
     for name, spec in specs.items():
-        threshold = spec.get("detection", {}).get("confidence_threshold", 0.7)
+        threshold = spec.get("detection", {}).get(
+            "confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD
+        )
         if threshold > 1.0:
             continue  # generic-csv: skip scoring, it's the explicit fallback
         scores[name] = score_format(col_set, spec)
@@ -201,12 +215,20 @@ def detect(
     sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
     print("  Scores:", {k: f"{v:.2f}" for k, v in sorted_scores[:4]}, flush=True)
 
-    if sorted_scores:
-        top_name, top_score = sorted_scores[0]
-        second_score = sorted_scores[1][1] if len(sorted_scores) > 1 else 0.0
-        threshold = specs[top_name].get("detection", {}).get("confidence_threshold", 0.6)
+    # Only formats that qualify compete (see clears_threshold). A format that scores higher but
+    # falls short of its own threshold (a study-specific mapping whose signature is generic
+    # column names, say) must not hide one that qualifies.
+    qualifying = [
+        (name, score)
+        for name, score in sorted_scores
+        if clears_threshold(col_set, specs[name], score)
+    ]
 
-        if top_score >= threshold and (top_score - second_score) >= AMBIGUITY_GAP:
+    if qualifying:
+        top_name, top_score = qualifying[0]
+        second_score = qualifying[1][1] if len(qualifying) > 1 else 0.0
+
+        if (top_score - second_score) >= AMBIGUITY_GAP:
             return {
                 "format_name": top_name,
                 "confidence": round(top_score, 3),
@@ -222,22 +244,21 @@ def detect(
                 "ambiguous": False,
             }
 
-        if top_score >= threshold:
-            # High score but close race — flag as ambiguous, still propose top
-            return {
-                "format_name": top_name,
-                "confidence": round(top_score, 3),
-                "method": "rule_based",
-                "reasoning": _build_rule_reasoning(top_name, specs[top_name], col_set, top_score),
-                "format_yaml_path": specs[top_name]["_yaml_path"],
-                "row_count": row_count,
-                "column_count": len(columns),
-                "columns": columns,
-                "sample_rows": sample_rows,
-                "scores": dict(sorted_scores),
-                "proposed_mapping": None,
-                "ambiguous": True,
-            }
+        # Close race between formats that both qualify — flag as ambiguous, still propose top
+        return {
+            "format_name": top_name,
+            "confidence": round(top_score, 3),
+            "method": "rule_based",
+            "reasoning": _build_rule_reasoning(top_name, specs[top_name], col_set, top_score),
+            "format_yaml_path": specs[top_name]["_yaml_path"],
+            "row_count": row_count,
+            "column_count": len(columns),
+            "columns": columns,
+            "sample_rows": sample_rows,
+            "scores": dict(sorted_scores),
+            "proposed_mapping": None,
+            "ambiguous": True,
+        }
 
     # Pass 2 — LLM fallback
     if not llm_fallback:
