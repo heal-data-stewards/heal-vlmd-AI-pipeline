@@ -37,7 +37,7 @@ GitHub Actions (`.github/workflows/ci.yml`) runs the first two steps on every pu
    pytest
    ```
 
-   The tests run offline and need no credentials. They include the example conversions in `examples/`, which convert three synthetic dictionaries and validate the output against the VLMD schema. `python examples/run_examples.py` runs the same conversions with readable output. Add tests for what you change; a test that calls `run_pipeline.run()` must pass `output_dir=tmp_path / ...` so nothing is written into the repository. If you changed an LLM step, which the tests don't call, also run the pipeline on a file that exercises that step, and say in the pull request what you ran.
+   The tests run offline and need no credentials. They include the example conversions in `examples/`, which convert the synthetic dictionaries and validate the output against the VLMD schema. `python examples/run_examples.py` runs the same conversions with readable output. Add tests for what you change; a test that calls `run_pipeline.run()` must pass `output_dir=tmp_path / ...` so nothing is written into the repository. If you changed an LLM step, which the tests don't call, also run the pipeline on a file that exercises that step, and say in the pull request what you ran.
 
 3. **Check the problem-dictionary suite** if you changed detection, conversion, linting or a format YAML. `pytest` already runs it; this runs it on its own:
 
