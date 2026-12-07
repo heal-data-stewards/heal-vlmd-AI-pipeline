@@ -159,23 +159,13 @@ def run_conversational(
                 return
             from vlmd_interview import save_format
 
-            try:
-                format_yaml = save_format(
-                    applid=appl_id if appl_id != "unknown" else file_stem,
-                    mapping=proposed,
-                    hdp_id=hdp_id,
-                    source_file=Path(input_file).name,
-                    columns=detection.get("columns"),
-                )
-            except ValueError as e:
-                # Without an APPL_ID the file's name becomes the format's name, and
-                # save_format refuses one like ".dd" or "redcap" (a built-in format).
-                yield Prompt(
-                    kind="error",
-                    message=f"I couldn't save this mapping: {e} "
-                    "Start again with the study's APPL_ID, or rename the file.",
-                )
-                return
+            format_yaml = save_format(
+                applid=appl_id if appl_id != "unknown" else file_stem,
+                mapping=proposed,
+                hdp_id=hdp_id,
+                source_file=Path(input_file).name,
+                columns=detection.get("columns"),
+            )
         else:
             format_yaml = detection["format_yaml_path"]
 
