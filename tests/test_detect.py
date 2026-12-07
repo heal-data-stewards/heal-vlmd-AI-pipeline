@@ -2,8 +2,9 @@
 
 Put tests here for rule-based detection (scoring a header against each
 format's signature columns), and for checks that every YAML in formats/ is
-usable by detection. Tests never call the LLM fallback: pass
-llm_fallback=False.
+usable by detection, and for the column mapping offered for review. Tests
+never call the LLM fallback: pass llm_fallback=False, or monkeypatch
+llm_detect.
 """
 
 from pathlib import Path
@@ -91,3 +92,51 @@ def test_score_format_without_signature_columns():
     assert vlmd_detect.score_format({"a"}, {}) == 0.0
     empty = {"detection": {"signature_columns": {"strong": [], "supporting": []}}}
     assert vlmd_detect.score_format({"a"}, empty) == 0.0
+
+
+# --- The mapping offered for review ---
+
+
+def test_mapping_comes_from_the_matched_format():
+    result = vlmd_detect.detect(str(EXAMPLES_DIR / "redcap_sample.csv"), llm_fallback=False)
+    assert result["mapping"] == {
+        "name": "Variable / Field Name",
+        "description": "Field Label",
+        "title": None,
+        "type": "Field Type",
+        "section": "Form Name",
+    }
+
+
+def test_mapping_for_an_unrecognized_file_is_what_generic_csv_would_read(tmp_path):
+    (tmp_path / "in.csv").write_text("variable,Wording,type\na,b,c\n", encoding="utf-8")
+    result = vlmd_detect.detect(str(tmp_path / "in.csv"), llm_fallback=False)
+    assert result["format_name"] is None
+    assert result["mapping"] == {
+        "name": "variable",
+        "description": None,
+        "title": None,
+        "type": "type",
+        "section": None,
+    }
+
+
+def test_mapping_comes_from_the_llm_proposal_when_there_is_no_format(tmp_path, monkeypatch):
+    (tmp_path / "in.csv").write_text("Item,Wording\na,b\n", encoding="utf-8")
+    proposal = {
+        "name_column": "Item",
+        "description_column": "Wording",
+        # A column the model made up, and a block of the wrong shape.
+        "title_column": "Short title",
+        "type_mapping": "none",
+        "section": {"primary_column": None},
+    }
+    monkeypatch.setattr(vlmd_detect, "llm_detect", lambda *a, **k: {"proposed_mapping": proposal})
+    result = vlmd_detect.detect(str(tmp_path / "in.csv"))
+    assert result["mapping"] == {
+        "name": "Item",
+        "description": "Wording",
+        "title": None,
+        "type": None,
+        "section": None,
+    }

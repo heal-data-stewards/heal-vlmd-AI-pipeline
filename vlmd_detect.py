@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from llm_client import DEFAULT_MODEL, call_llm, parse_json_response
+from vlmd_convert import MAPPING_KEYS, column_mapping
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 PROMPTS_DIR = Path(__file__).parent / "prompts"
@@ -137,6 +138,29 @@ def llm_detect(columns: list[str], sample_rows: list[dict], model_key: str = DEF
         raise RuntimeError(f"LLM returned invalid JSON: {e}\n\nRaw output:\n{raw[:500]}")
 
 
+# ── mapping for review ───────────────────────────────────────────────────────
+
+
+def review_mapping(result: dict, formats_dir: Path = FORMATS_DIR) -> dict[str, str | None]:
+    """The columns a conversion would read for name, description, title, type and section.
+
+    From the matched format YAML; without one, from the LLM's proposed mapping;
+    without that either, from generic-csv, which is what converts an unrecognized
+    file.
+    """
+    path = result.get("format_yaml_path")
+    spec = None if path else result.get("proposed_mapping")
+    if not isinstance(spec, dict) or not spec:
+        path = Path(path) if path else formats_dir / "generic-csv.yaml"
+        if not path.exists():
+            path = FORMATS_DIR / "generic-csv.yaml"
+        spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+    # A .dta file's columns are the study's variables, not dictionary columns to choose from.
+    if spec.get("input_reader") == "stata":
+        return dict.fromkeys(MAPPING_KEYS)
+    return column_mapping(spec, result["columns"])
+
+
 # ── main detection function ───────────────────────────────────────────────────
 
 
@@ -160,10 +184,17 @@ def detect(
         sample_rows:       list[dict],
         scores:            dict[str, float],
         proposed_mapping:  dict | None,   # set for unknown/llm-inferred formats
+        mapping:           dict,          # see review_mapping()
         ambiguous:         bool,
     }
     """
     fdir = Path(formats_dir) if formats_dir else FORMATS_DIR
+    result = _detect(file_path, fdir, model_key, llm_fallback)
+    result["mapping"] = review_mapping(result, fdir)
+    return result
+
+
+def _detect(file_path: str, fdir: Path, model_key: str, llm_fallback: bool) -> dict:
     specs = load_all_formats(fdir)
 
     print(f"Reading {file_path} ...", flush=True)
