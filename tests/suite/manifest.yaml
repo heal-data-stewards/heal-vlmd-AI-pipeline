@@ -434,10 +434,9 @@
     fields:
       StudyID: {labels_preserved: [R61-16]}
 
-# No format in formats/ recognises a file already in the HEAL CSV layout (schemaVersion,
-# constraints.enum, ...), so detection reports unknown and nothing is converted. These cases
-# used to be matched by formats/HDP01477_WachsLab_edited.yaml, a saved chat-session mapping
-# that copied the HEAL columns into `custom`; 07c87c3 removed it as a test artifact.
+# A file already in the HEAL CSV layout (schemaVersion, constraints.enum, ...) is detected as
+# heal-csv and read by healdata_utils, so its HEAL columns map to schema properties rather
+# than landing in `custom`.
 - id: already-heal-csv
   fixture: input.csv
   description: >-
@@ -445,11 +444,8 @@
     and a percent sign (`mouse id`, `% withdrawal`). It should pass through with every HEAL
     column mapped to its schema property.
   covers: [already-heal, odd-names]
-  xfail:
-    fields_out: "not converted because the format is not detected"
-    names_present: "not converted because the format is not detected"
-    "field:model": "not converted because the format is not detected"
   expect:
+    format: heal-csv
     rows_in: 8
     fields_out: 8
     names_present: ["mouse id", "% withdrawal"]
@@ -460,10 +456,8 @@
   fixture: input.csv
   description: The HEAL CSV submission template with example rows (module, name, constraints.*, encodings).
   covers: [already-heal]
-  xfail:
-    fields_out: "not converted because the format is not detected"
-    "field:race": "not converted because the format is not detected"
   expect:
+    format: heal-csv
     rows_in: 7
     fields_out: 7
     fields:

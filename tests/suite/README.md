@@ -158,11 +158,6 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `ndar-csv` | `schema_valid` | no fields are produced because the format is not detected |
 | `header-offset` | `columns_include` | the first row (a form title) is read as the header; the real header is on row 5 |
 | `icpsr-codebook` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
-| `already-heal-csv` | `fields_out` | not converted because the format is not detected |
-| `already-heal-csv` | `names_present` | not converted because the format is not detected |
-| `already-heal-csv` | `field:model` | not converted because the format is not detected |
-| `heal-template` | `fields_out` | not converted because the format is not detected |
-| `heal-template` | `field:race` | not converted because the format is not detected |
 | `tab-delimited` | `columns_include` | only comma is tried as a delimiter; the whole header is read as one column |
 | `latin1-encoding` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `latin1-encoding` | `field:empstat_2___1` | the file is decoded as Latin-1, so a Mac Roman non-breaking space becomes Ê |
@@ -202,8 +197,8 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `different-columns-per-sheet/input.xlsx` | `generic-fallback`, `multi-sheet` | Codebook workbook whose sheets have different columns: Question Items (Qualtrics item names, SAS and HPC variable names, values) and Constructed Variables (this entry: the first). | passing |
 | `different-columns-per-sheet-constructed/input.xlsx` | `generic-fallback`, `multi-sheet` | The Constructed Variables sheet of the same workbook. | passing |
 | `wide-custom-columns/input.csv` | `custom-columns`, `odd-names`, `count-parity` | Study-specific layout with 17 columns (sample response, spreadsheet column number, domain, derivation, sensitive-data flag, ...) and names containing dots (`coded.linkage`, `DOC.coded`). Extra columns must be kept under `custom` and names left exactly as written. | passing |
-| `already-heal-csv/input.csv` | `already-heal`, `odd-names` | HEAL VLMD CSV (columns such as constraints.enum and schemaVersion). Names contain spaces and a percent sign (`mouse id`, `% withdrawal`). It should pass through with every HEAL column mapped to its schema property. | 3 of 4 checks known to fail |
-| `heal-template/input.csv` | `already-heal` | The HEAL CSV submission template with example rows (module, name, constraints.*, encodings). | 2 of 3 checks known to fail |
+| `already-heal-csv/input.csv` | `already-heal`, `odd-names` | HEAL VLMD CSV (columns such as constraints.enum and schemaVersion). Names contain spaces and a percent sign (`mouse id`, `% withdrawal`). It should pass through with every HEAL column mapped to its schema property. | passing |
+| `heal-template/input.csv` | `already-heal` | The HEAL CSV submission template with example rows (module, name, constraints.*, encodings). | passing |
 | `tab-delimited/input.tab` | `delimiter` | A HEAL-layout dictionary saved tab-separated with a .tab extension. | 1 of 1 checks known to fail |
 | `latin1-encoding/input.csv` | `encoding` | CDE-layout CSV saved in Mac Roman (not UTF-8): curly quotes, an em dash and a non-breaking space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`. | 4 of 6 checks known to fail |
 | `not-dict-mapping/input.xlsx` | `not-a-dictionary` | A New/Old column-name mapping sheet, not a data dictionary. | passing |
