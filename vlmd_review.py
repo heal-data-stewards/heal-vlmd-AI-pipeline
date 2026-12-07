@@ -150,9 +150,9 @@ def apply_corrections(
     if not isinstance(corrections, list):
         # Reported like every other unusable input.
         raise ValueError("corrections must be a list.")  # noqa: TRY004
-    for other in (converted_path, fixes_path):
-        if other and Path(other).resolve() == Path(output_path).resolve():
-            raise ValueError("output_path must not be one of the input files.")
+    inputs = {Path(p).resolve() for p in (converted_path, fixes_path) if p}
+    if any(p and Path(p).resolve() in inputs for p in (output_path, log_path)):
+        raise ValueError("output_path must not be one of the input files.")
     fields = _load_list(converted_path, "converted fields file")
     ai_fixes = _ai_fixes(fixes_path)
     by_name = {f.get("name"): f for f in fields}

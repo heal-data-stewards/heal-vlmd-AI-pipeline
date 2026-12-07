@@ -295,7 +295,7 @@ def clean_rows(input_path: str, output_path: str, changes_path: str | None = Non
             f"Cleanup reads comma-separated files, not {source.suffix}. "
             "Extract a PDF or Excel file to CSV first."
         )
-    if Path(output_path).resolve() == source.resolve():
+    if any(p and Path(p).resolve() == source.resolve() for p in (output_path, changes_path)):
         raise ValueError("The output must be a different file, so the original is kept.")
 
     encoding = _detect_encoding(input_path)

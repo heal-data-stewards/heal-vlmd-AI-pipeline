@@ -6,6 +6,7 @@ accepts, how it reports a refusal, and how it starts. Tools are plain functions
 server is needed. A test of what a stage computes belongs in that stage's test file.
 """
 
+import json
 import shutil
 from pathlib import Path
 
@@ -59,6 +60,27 @@ TOOL_PATH_ARGS = [
             arg,
         )
         for arg in ("input_path", "output_fields", "output_lint")
+    ],
+    *[
+        ("clean_rows", {"input_path": "in.csv", "output_path": "out.csv"}, arg)
+        for arg in ("input_path", "output_path")
+    ],
+    *[
+        ("list_flagged_fields", {"lint_path": "lint.json", "fixes_path": "fixes.json"}, arg)
+        for arg in ("lint_path", "fixes_path")
+    ],
+    *[
+        (
+            "apply_corrections",
+            {
+                "converted_path": "fields.json",
+                "output_path": "reviewed.json",
+                "corrections": [],
+                "fixes_path": "fixes.json",
+            },
+            arg,
+        )
+        for arg in ("converted_path", "output_path", "fixes_path")
     ],
     *[
         ("validate_vlmd", {"fields_path": "fields.json", "report_path": "report.json"}, arg)
@@ -133,7 +155,7 @@ FILE_PATH_ARGS = [row for row in TOOL_PATH_ARGS if row[2] != "output_dir"]
 )
 def test_file_argument_refuses_the_data_root_itself(data_root, tmp_path, tool, kwargs, arg, name):
     """Stages write siblings of the files they're given, and a sibling of the root is outside it."""
-    if (tool, arg, name) == ("merge_vlmd", "fixes_path", ""):
+    if (arg, name) == ("fixes_path", ""):
         pytest.skip("an empty fixes_path means no fixes file, so it names no path")
     path = str(data_root) if name == "absolute" else name
     result = getattr(server, tool)(**{**kwargs, arg: path})
@@ -160,6 +182,8 @@ def test_merge_output_dir_may_be_the_data_root(data_root, name):
 # Every other argument of every tool, with why it isn't in TOOL_PATH_ARGS.
 NOT_DATA_PATH_ARGS = {
     ("convert_to_vlmd", "format_yaml"): "confined to formats/; tested below",
+    ("convert_to_vlmd", "column_overrides"): "column names",
+    ("apply_corrections", "corrections"): "field names and values",
     ("fixup_flagged_fields", "format_yaml"): "confined to formats/; tested below",
     ("merge_vlmd", "appl_id"): "part of the output file name; tested below",
     ("merge_vlmd", "study_label"): "part of the output file name; tested below",
@@ -334,6 +358,100 @@ def test_a_relative_format_yaml_resolves_against_the_repo(data_root):
     assert server._format_path("formats/generic-csv.yaml", "format_yaml") == str(
         (REPO_ROOT / "formats" / "generic-csv.yaml").resolve()
     )
+
+
+# --- The review tools' replies ---
+# What the wrappers add to vlmd_clean and vlmd_review: the shape a client reads, the files
+# written beside the output, and errors as success=False.
+
+
+def test_review_flow_from_cleanup_to_merge(data_root):
+    (data_root / "in.csv").write_text("Item,Wording\nage,<b>Age</b> in years\n", encoding="utf-8")
+    cleaned = server.clean_rows("in.csv", "clean.csv")
+    assert cleaned["success"] is True
+    assert cleaned["counts"] == {"html": 1, "encoding": 0, "enum": 0}
+    assert cleaned["truncated"] is False
+    assert Path(cleaned["changes_path"]) == data_root / "clean.changes.json"
+    assert json.loads(Path(cleaned["changes_path"]).read_text("utf-8")) == cleaned["changes"]
+
+    converted = server.convert_to_vlmd(
+        "clean.csv",
+        "formats/generic-csv.yaml",
+        "fields.json",
+        "lint.json",
+        column_overrides={"name": "Item", "description": "Wording"},
+    )
+    assert converted["success"] is True
+    flagged = server.list_flagged_fields("lint.json")
+    assert [(f["name"], f["issues"], f["proposed"]) for f in flagged["fields"]] == [
+        ("age", ["missing_type"], {})
+    ]
+
+    applied = server.apply_corrections(
+        "fields.json",
+        "reviewed.json",
+        [
+            {"name": "age", "action": "edit", "values": {"type": "integer"}},
+            {"name": "ghost", "action": "accept"},
+        ],
+    )
+    assert applied["success"] is True
+    assert applied["valid"] is True
+    assert applied["error_count"] == 0
+    assert [a["key"] for a in applied["applied"]] == ["type"]
+    assert [r["name"] for r in applied["rejected"]] == ["ghost"]
+    assert Path(applied["log_path"]) == data_root / "reviewed.log.json"
+
+    merged = server.merge_vlmd(
+        "fields.json", "out", "HDP00001", "123", "T", "generic-csv", fixes_path="reviewed.json"
+    )
+    assert merged["valid"] is True
+    fields = json.loads(Path(merged["json_path"]).read_text("utf-8"))["fields"]
+    assert fields[0]["type"] == "integer"
+    assert fields[0]["description"] == "Age in years"
+
+
+def test_clean_rows_shows_a_clipped_sample_and_writes_everything(data_root):
+    long = "<p>" + "word " * 200 + "</p>"
+    rows = "".join(f"v{i},{long}\n" for i in range(server.CHANGES_SHOWN + 1))
+    (data_root / "in.csv").write_text("name,description\n" + rows, encoding="utf-8")
+    result = server.clean_rows("in.csv", "clean.csv")
+    assert result["truncated"] is True
+    assert len(result["changes"]) == server.CHANGES_SHOWN
+    assert len(result["changes"][0]["before"]) == server.CHARS_SHOWN + 3
+    everything = json.loads(Path(result["changes_path"]).read_text("utf-8"))
+    assert len(everything) == server.CHANGES_SHOWN + 1
+    assert everything[0]["before"] == long
+
+
+@pytest.mark.parametrize(
+    "tool, kwargs",
+    [
+        ("clean_rows", {"input_path": "missing.csv", "output_path": "out.csv"}),
+        ("list_flagged_fields", {"lint_path": "missing.json"}),
+        (
+            "apply_corrections",
+            {"converted_path": "missing.json", "output_path": "o.json", "corrections": []},
+        ),
+    ],
+)
+def test_a_review_tool_reports_a_missing_input_as_a_failure(data_root, tool, kwargs):
+    result = getattr(server, tool)(**kwargs)
+    assert result["success"] is False
+    assert result["error"]
+
+
+def test_convert_reports_a_bad_column_override(data_root):
+    (data_root / "in.csv").write_text("name\nage\n", encoding="utf-8")
+    result = server.convert_to_vlmd(
+        "in.csv",
+        "formats/generic-csv.yaml",
+        "fields.json",
+        "lint.json",
+        column_overrides={"description": "nope"},
+    )
+    assert result["success"] is False
+    assert "isn't a column" in result["error"]
 
 
 # --- Starting the server ---
