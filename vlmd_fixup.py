@@ -155,8 +155,11 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
         ("section", "primary_column"),
     ):
         v = (spec.get(section) or {}).get(key)
-        if v:
+        # generic-csv gives a list of candidate names here, as it does above.
+        if isinstance(v, str):
             cols.add(v)
+        elif isinstance(v, list):
+            cols.update(c for c in v if c)
     return cols
 
 

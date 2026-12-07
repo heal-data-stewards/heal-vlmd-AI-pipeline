@@ -6,10 +6,13 @@ what fixup does with the model's replies, not the prompts.
 """
 
 import json
+from pathlib import Path
 
 import pytest
 
 import vlmd_fixup
+
+FORMATS = Path(__file__).resolve().parent.parent / "formats"
 
 # --- Retrying an unparseable reply ---
 # process_chunk() with a fake call_llm, so the retry rules are tested without a model.
@@ -127,3 +130,14 @@ def test_fix_cannot_change_description_or_title(tmp_path, monkeypatch):
     assert fixes == [{"name": "a", "type": "integer"}]
     assert log[0]["rejected_keys"] == ["description", "title"]
     assert log[0]["after"] == {"name": "a", "type": "integer"}
+
+
+# --- Which source columns are sent as context ---
+
+
+@pytest.mark.parametrize("format_yaml", sorted(FORMATS.glob("*.yaml")), ids=lambda p: p.stem)
+def test_context_columns_load_for_every_format(format_yaml):
+    # generic-csv lists candidate names where other formats give one string, which used
+    # to raise "unhashable type: 'list'" and crash fixup for every PDF or unknown file.
+    columns = vlmd_fixup.allowed_context_columns(str(format_yaml))
+    assert all(isinstance(c, str) for c in columns)
