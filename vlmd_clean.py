@@ -216,19 +216,15 @@ def _column_roles(header: list[str]) -> dict:
     """
     specs = load_all_formats()
     columns = set(header)
-    scored = sorted(
-        (
-            (score_format(columns, spec), name)
-            for name, spec in specs.items()
-            if spec.get("detection", {}).get("confidence_threshold", 0.7) <= 1.0
-        ),
-        reverse=True,
-    )
-    spec = specs["generic-csv"]
-    if scored:
-        score, name = scored[0]
-        if score >= specs[name].get("detection", {}).get("confidence_threshold", 0.6):
-            spec = specs[name]
+    scored = [
+        (score_format(columns, spec), spec)
+        for spec in specs.values()
+        if spec.get("detection", {}).get("confidence_threshold", 0.7) <= 1.0
+    ]
+    # max() takes the first of a tie, as detection's stable sort does.
+    score, spec = max(scored, key=lambda s: s[0], default=(0.0, None))
+    if spec is None or score < spec.get("detection", {}).get("confidence_threshold", 0.6):
+        spec = specs["generic-csv"]
     resolved = resolve_all_columns(spec, columns)
     if not resolved.get("name_column"):
         resolved["name_column"] = resolve_all_columns(specs["generic-csv"], columns)["name_column"]
