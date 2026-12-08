@@ -7,11 +7,14 @@ never call the LLM fallback: pass llm_fallback=False, or monkeypatch
 llm_detect.
 """
 
+import csv
+import json
 from pathlib import Path
 
 import pytest
 
 import vlmd_detect
+from vlmd_convert import convert
 
 ROOT = Path(__file__).parent.parent
 EXAMPLES_DIR = ROOT / "examples"
@@ -261,3 +264,59 @@ def test_a_real_header_with_only_supporting_heal_columns_is_not_heal_csv(tmp_pat
     )
     result = vlmd_detect.detect(path, llm_fallback=False)
     assert result["format_name"] != "heal-csv"
+
+
+# --- Where the other columns go ---
+# column_roles is what the review screen tells a person, so it's checked against what
+# a conversion actually writes.
+
+
+def _roles_and_field(tmp_path, header, row):
+    source = tmp_path / "in.csv"
+    with source.open("w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([header, row])
+    result = vlmd_detect.detect(str(source), llm_fallback=False)
+    yaml_path = result["format_yaml_path"] or str(vlmd_detect.FORMATS_DIR / "generic-csv.yaml")
+    overrides = None if result["format_yaml_path"] else result["mapping"]
+    out = tmp_path / "fields.json"
+    convert(
+        str(source), yaml_path, str(out), str(tmp_path / "lint.json"), column_overrides=overrides
+    )
+    return result["column_roles"], json.loads(out.read_text(encoding="utf-8"))[0]
+
+
+def test_column_roles_for_a_redcap_export_match_the_conversion(tmp_path):
+    header = [
+        "Variable / Field Name",
+        "Form Name",
+        "Field Type",
+        "Field Label",
+        "Choices, Calculations, OR Slider Labels",
+        "Text Validation Min",
+        "Field Annotation",
+    ]
+    roles, field = _roles_and_field(
+        tmp_path, header, ["sex", "demo", "radio", "Sex at birth", "1, Male | 2, Female", "0", "@X"]
+    )
+    assert roles == {
+        "Choices, Calculations, OR Slider Labels": "choices",
+        "Text Validation Min": "kept",
+        "Field Annotation": "not_carried",
+    }
+    assert field["constraints"]["enum"] == ["1", "2"]
+    assert field["custom"] == {"Text Validation Min": "0"}
+    assert "@X" not in json.dumps(field)
+
+
+def test_column_roles_for_an_unrecognized_file_match_the_conversion(tmp_path):
+    roles, field = _roles_and_field(
+        tmp_path, ["variable", "type", "values", "owner"], ["a", "int", "1, Yes | 0, No", "lab"]
+    )
+    assert roles == {"values": "choices", "owner": "kept"}
+    assert field["constraints"]["enum"] == ["1", "0"]
+    assert field["custom"] == {"owner": "lab"}
+
+
+def test_column_roles_are_empty_when_there_are_no_columns_to_choose():
+    result = vlmd_detect.detect(str(EXAMPLES_DIR / "heal_sample.csv"), llm_fallback=False)
+    assert result["column_roles"] == {}

@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 from llm_client import DEFAULT_MODEL, call_llm, parse_json_response
-from vlmd_convert import MAPPING_KEYS, column_mapping
+from vlmd_convert import MAPPING_KEYS, apply_column_overrides, column_mapping, column_roles
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 PROMPTS_DIR = Path(__file__).parent / "prompts"
@@ -173,6 +173,27 @@ def review_mapping(result: dict, formats_dir: Path = FORMATS_DIR) -> dict[str, s
     return column_mapping(spec, result["columns"])
 
 
+def review_roles(result: dict, mapping: dict, formats_dir: Path = FORMATS_DIR) -> dict[str, str]:
+    """column_roles() for the conversion the reviewed mapping would run.
+
+    A matched format converts as it is; an unrecognized file converts with generic-csv
+    and the mapping as column_overrides. Empty when there are no columns to choose
+    between (Stata, HEAL CSV).
+    """
+    path = result.get("format_yaml_path")
+    chosen = Path(path) if path else formats_dir / "generic-csv.yaml"
+    if not chosen.exists():
+        chosen = FORMATS_DIR / "generic-csv.yaml"
+    spec = yaml.safe_load(chosen.read_text(encoding="utf-8"))
+    if spec.get("input_reader") in ("stata", "heal_csv"):
+        return {}
+    if not path:
+        # A null name can't be overridden; every other null means "no column".
+        overrides = {k: v for k, v in mapping.items() if v or k != "name"}
+        spec = apply_column_overrides(spec, overrides, result["columns"])
+    return column_roles(spec, result["columns"])
+
+
 # ── main detection function ───────────────────────────────────────────────────
 
 
@@ -197,12 +218,14 @@ def detect(
         scores:            dict[str, float],
         proposed_mapping:  dict | None,   # set for unknown/llm-inferred formats
         mapping:           dict,          # see review_mapping()
+        column_roles:      dict,          # see review_roles()
         ambiguous:         bool,
     }
     """
     fdir = Path(formats_dir) if formats_dir else FORMATS_DIR
     result = _detect(file_path, fdir, model_key, llm_fallback)
     result["mapping"] = review_mapping(result, fdir)
+    result["column_roles"] = review_roles(result, result["mapping"], fdir)
     return result
 
 

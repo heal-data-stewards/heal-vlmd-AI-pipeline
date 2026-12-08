@@ -842,6 +842,63 @@ def _used_columns(resolved: dict) -> set[str]:
     return used
 
 
+# What else a column can be read for, beyond MAPPING_KEYS. The first match names its role.
+_OTHER_ROLES = (
+    ("levels_column", "choices"),
+    ("value_labels_column", "choices"),
+    ("minimum_column", "minimum"),
+    ("maximum_column", "maximum"),
+    ("type_override_column", "type_detail"),
+    ("enum_ordered_column", "ordering"),
+)
+
+
+def column_roles(spec: dict, df_columns: list[str]) -> dict[str, str]:
+    """Where convert() puts each source column that column_mapping() doesn't report.
+
+    "choices", "minimum", "maximum", "type_detail", "ordering", "link", "kept" (carried
+    under custom), "not_carried" (left out of the output), or "also:<key>" for a further
+    column joined into, or standing in for, one of MAPPING_KEYS.
+    """
+    resolved = resolve_all_columns(spec, set(df_columns))
+    main = column_mapping(spec, df_columns)
+    also: dict[str, str] = {}
+    for key, resolved_keys in (
+        ("name", ("name_column",)),
+        ("description", ("description_column",)),
+        ("title", ("title_column",)),
+        ("section", ("section_primary_column", "section_fallback_column")),
+    ):
+        for resolved_key in resolved_keys:
+            value = resolved.get(resolved_key)
+            for column in value["combine"] if isinstance(value, dict) else [value]:
+                if column:
+                    also.setdefault(column, f"also:{key}")
+    links = {
+        rc.get(key)
+        for rc in spec.get("related_concepts") or []
+        for key in ("url_column", "title_column")
+    }
+    custom = set(spec.get("custom_columns") or [])
+
+    roles = {}
+    for column in df_columns:
+        if column in main.values():
+            continue
+        role = also.get(column) or next(
+            (role for key, role in _OTHER_ROLES if resolved.get(key) == column), None
+        )
+        if role is None:
+            if column in links:
+                role = "link"
+            elif column in custom or spec.get("capture_unmapped_as_custom"):
+                role = "kept"
+            else:
+                role = "not_carried"
+        roles[column] = role
+    return roles
+
+
 def apply_column_overrides(spec: dict, overrides: dict, df_columns: list[str]) -> dict:
     """Return a copy of a format spec with the person's column choices applied.
 

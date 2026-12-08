@@ -226,6 +226,10 @@ def detect_format(file_path: str, llm_fallback: bool = True) -> dict:
     column a conversion would read, or null: from the matched format, else
     from the proposed mapping, else from what generic-csv recognizes. All
     null for a Stata file.
+
+    column_roles says where each other column goes: "choices", "minimum",
+    "maximum", "type_detail", "ordering", "link", "kept" (under custom),
+    "not_carried" (left out of the output) or "also:<key>".
     """
     from vlmd_detect import detect
 
