@@ -686,6 +686,33 @@ PLACEHOLDER_DESCRIPTIONS = {
 DESCRIPTION_REVIEW_MAX_WORDS = 1
 
 
+# A choices cell punctuated in a way parse_levels doesn't know still "parses": into one value
+# holding the whole list, or into values that still carry their labels. Both pass schema
+# validation, so they're flagged for a person to check. Nothing here guesses the split.
+_CODED_PAIR = re.compile(r"(?:^|[;,|/\s])\s*-?\d+\s*[=:)](?!\d)")
+_NEXT_CHOICE = re.compile(r"[;\n]\s*-?\d+\s*[,=:)]")
+_UNSPLIT_PAIR = re.compile(r"^-?\d+\s*[=:]\s*[^\d\s]")
+
+
+def has_unparsed_choices(field: dict) -> bool:
+    values = (field.get("constraints") or {}).get("enum") or []
+    labels = field.get("enumLabels") or {}
+    if not values:
+        return False
+    if len(values) > 1:
+        return all(labels.get(v, v) == v and _UNSPLIT_PAIR.match(str(v)) for v in values)
+    value = str(values[0])
+    label = str(labels.get(values[0], value))
+    if label == value:
+        return ";" in value or "\n" in value or len(_CODED_PAIR.findall(value)) > 1
+    # A lone "1, I agree" is a real one-choice checkbox; "Never, Former, Current" is not.
+    return (
+        len(_CODED_PAIR.findall(f"{value}, {label}")) > 1
+        or bool(_NEXT_CHOICE.search(label))
+        or ("," in label and not value.lstrip("-").isdigit() and len(value.split()) == 1)
+    )
+
+
 def flag_field(field: dict) -> list[str]:
     issues = []
 
@@ -707,6 +734,9 @@ def flag_field(field: dict) -> list[str]:
         issues.append("missing_type")
     elif ftype not in VALID_VLMD_TYPES:
         issues.append("type_not_in_schema")
+
+    if has_unparsed_choices(field):
+        issues.append("unparsed_choices")
 
     return issues
 

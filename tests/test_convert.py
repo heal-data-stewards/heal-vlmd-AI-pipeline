@@ -3,7 +3,7 @@
 Put tests here for the converter's functions called directly with small
 inline inputs: parse_levels(), column resolution (resolve_column_spec,
 resolve_all_columns), row_to_vlmd_field(), encoding cleanup
-(clean_field_encoding), the lint flags (flag_field) and reading a CSV already in
+(clean_field_encoding), the lint flags (flag_field, has_unparsed_choices) and reading a CSV already in
 the HEAL layout (read_heal_csv). A test that needs a whole input file and runs the
 pipeline belongs in test_examples.py.
 """
@@ -254,3 +254,68 @@ def test_convert_a_heal_csv_warns_when_source_rows_cannot_be_matched_to_fields(
     assert (
         "WARNING: the file has 2 rows but healdata_utils read 1 fields" in capsys.readouterr().out
     )
+
+
+# --- Choice lists that weren't split ---
+# A cell punctuated in a way parse_levels doesn't know is flagged, not guessed at.
+
+AUTO = {"format": "auto_detect"}
+
+
+def _levels_issues(cell, levels_spec=AUTO):
+    values, labels = parse_levels(cell, levels_spec)
+    field = {"name": "x", "description": "Smoking status of the participant", "type": "string"}
+    field["constraints"] = {"enum": values}
+    if any(k != v for k, v in labels.items()):
+        field["enumLabels"] = labels
+    return vlmd_convert.flag_field(field)
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "1: Never; 2: Former; 3: Current",
+        "1=Never, 2=Former, 3=Current",
+        "1, Never; 2, Former; 3, Current",
+        "1: Never | 2: Former | 3: Current",
+        "1) Never 2) Former 3) Current",
+        "Never; Former; Current",
+        "Never, Former, Current",
+        "1: Never\n2: Former",
+    ],
+)
+def test_unsplit_choice_list_is_flagged(cell):
+    assert _levels_issues(cell) == ["unparsed_choices"]
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "1, Never | 2, Former | 3, Current",
+        "1, I agree",
+        "1, I have read; I agree",
+        "1, Yes, with limits",
+        "Yes",
+        "yes | no | unknown",
+        "1, Before 10:30 | 2, After 10:30",
+        '[{"value": "1", "label": "Never"}, {"value": "2", "label": "Former"}]',
+    ],
+)
+def test_split_choice_list_is_not_flagged(cell):
+    assert _levels_issues(cell) == []
+
+
+def test_unsplit_choices_are_flagged_by_a_conversion(tmp_path):
+    source = tmp_path / "choices.csv"
+    source.write_text(
+        "name,description,type,choices\n"
+        'smoker,Smoking status of the participant,integer,"1: Never; 2: Former; 3: Current"\n',
+        encoding="utf-8",
+    )
+    lint = tmp_path / "lint.json"
+    convert(
+        str(source), str(ROOT / "formats" / "generic-csv.yaml"), str(tmp_path / "f.json"), str(lint)
+    )
+    assert [r["issues"] for r in json.loads(lint.read_text(encoding="utf-8"))] == [
+        ["unparsed_choices"]
+    ]

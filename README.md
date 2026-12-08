@@ -302,6 +302,14 @@ supplied, not just cleaned up.
 
 ---
 
+### Choice lists that weren't split: flagged, not guessed
+
+A choices cell punctuated in a way the converter doesn't know (example: `1: Never; 2: Former`) would otherwise become a
+single allowed value, which passes schema validation. Such a field is flagged `unparsed_choices`. Fixup may propose the
+split, with the labels copied word for word.
+
+---
+
 ### Short/placeholder descriptions: LLM triage proposes, a human approves
 
 The converter flags any description that's a known placeholder (`"n/a"`, `"none"`, `"todo"`, ...) or that's suspiciously 

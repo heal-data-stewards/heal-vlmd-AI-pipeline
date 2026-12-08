@@ -85,6 +85,12 @@ The `type` value is not in the VLMD allowed set. Replace it with the correct val
 | bool, logical, binary, yesno | `boolean` |
 | datetime, timestamp, posixct | `datetime` |
 
+### `unparsed_choices`
+The list of choices wasn't split into values and labels: `constraints.enum` holds the whole
+list in one value, or values that still carry their labels. Return `constraints` (keeping
+its other keys) with `enum` set to the codes, and `enumLabels` mapping each code to its
+label, copied word for word. If you can't tell the codes from the labels, change nothing.
+
 ---
 
 ### `enum_without_labels`

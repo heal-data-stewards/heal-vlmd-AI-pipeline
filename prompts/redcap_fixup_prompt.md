@@ -104,6 +104,12 @@ Also check `source_row["Text Validation Type OR Show Slider Number"]` for text f
 Map the invalid type value to the nearest valid VLMD type using the system invariants reference.
 For REDCap-specific values: `calc` → `number`, `yesno` → `boolean`, `slider` → `integer`.
 
+### `unparsed_choices`
+The list of choices wasn't split into values and labels: `constraints.enum` holds the whole
+list in one value, or values that still carry their labels. Return `constraints` (keeping
+its other keys) with `enum` set to the codes, and `enumLabels` mapping each code to its
+label, copied word for word. If you can't tell the codes from the labels, change nothing.
+
 ---
 
 ### `enum_without_labels`
