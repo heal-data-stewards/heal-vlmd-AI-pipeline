@@ -105,8 +105,9 @@ fixed. Only `merge_vlmd`'s `valid` covers the final document.
 **Before `merge_vlmd`**, tell the user in a few lines:
 
 - how many fields will be written;
-- how many the AI fixed (`fixup_flagged_fields`'s `fixed_count`), if a
-  fixup ran;
+- how many fields went through the AI fix step, if a fixup ran.
+  `fixup_flagged_fields`'s `fixed_count` includes fields that came back
+  unchanged, so don't report it as the number fixed;
 - what is still flagged and left for them, including any missing or
   placeholder descriptions, which the fixup step never changes;
 - the study details being written: HDP ID, APPL_ID and title.
