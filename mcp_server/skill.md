@@ -117,8 +117,10 @@ extension):
   for their answer: any ordinary yes means go ahead. If they say no,
   suggest they export the table from the PDF's source as CSV or Excel
   instead. To see what came out, run `detect_format` on its `output_csv`
-  with `llm_fallback: false`. That makes no LLM call, and it should come
-  back as `generic-csv`.
+  with `llm_fallback: false`. That makes no LLM call. Use its `columns`,
+  `sample_rows` and `row_count`. It will report the format as unrecognized,
+  which is expected because `generic-csv` is never auto-detected: don't ask
+  the user about a mapping, and convert with `formats/generic-csv.yaml`.
 - **Anything else** can't be read yet: SPSS (`.sav`), SAS (`.sas7bdat`,
   `.xpt`), JSON (including a VLMD `.vlmd.json` they already have), Word,
   XML, Qualtrics `.qsf` and plain-text codebooks. Say so, and ask the user
