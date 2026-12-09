@@ -99,14 +99,16 @@ What to explain:
 After `detect_format`, tell the user what kind of file you think this is
 before converting anything. What to say depends on the result:
 
-- **Recognized** (`format_name` set, `ambiguous` false): name the format in
-  plain words ("a REDCap data dictionary export", not `redcap`), say in one
-  line what gave it away (the matching columns in `reasoning`), and suggest
-  converting it.
+- **Recognized** (`format_name` and `format_yaml_path` both set,
+  `ambiguous` false): name the format in plain words ("a REDCap data
+  dictionary export", not `redcap`), say in one line what gave it away (the
+  matching columns in `reasoning`), and suggest converting it. If `method`
+  is `"llm"`, call it your best guess and ask the user to confirm it.
 - **Close call** (`ambiguous` true): the best match only narrowly beat the
   next one in `scores`. Name both, say what tells them apart if you can see
   it in the columns, and ask which is right. Don't pick one silently.
-- **Not recognized, mapping proposed** (`method` is `"llm"`): say plainly
+- **Not recognized, mapping proposed** (`method` is `"llm"` and
+  `format_yaml_path` is null, whatever `format_name` says): say plainly
   that this isn't a format the tool knows, and that you've worked out how
   its columns could map. Show `proposed_mapping` as a table, one row per
   source column:
@@ -119,8 +121,8 @@ before converting anything. What to say depends on the result:
   a line each, the columns that will be kept as extra information
   (`custom`) and any that will be left out. Ask whether it looks right (see
   `save_format_mapping` below).
-- **Not recognized, no proposal** (`format_name` is null and there is no
-  `proposed_mapping`): say so, show the columns you found, and ask the user
+- **Not recognized, no proposal** (`format_yaml_path` is null and there is
+  no `proposed_mapping`): say so, show the columns you found, and ask the user
   which column holds the variable names and which holds the descriptions.
 
 If a description seems split across two columns (for example a short label
