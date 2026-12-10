@@ -247,16 +247,24 @@ def restore_excluded_custom(fix: dict, draft: dict, excluded: set[str]) -> dict:
     drop them from the output. Leaving a column out of the model's context mustn't take it
     out of the data dictionary. A value the model put at an excluded path is replaced by
     the draft's, or removed if the draft had none there: the model never saw it.
+
+    A `custom` that isn't a dict (the model answering `"custom": null` for a draft sent
+    without one, because every column in it was excluded) is treated as empty, so the
+    excluded values still come back; it is left as the model gave it only when there is
+    nothing excluded to restore.
     """
-    if not excluded or not isinstance(fix.get("custom"), dict):
+    if not excluded or "custom" not in fix:
         return fix
+    returned = fix["custom"]
     original = draft.get("custom") if isinstance(draft.get("custom"), dict) else {}
     paths = [p for c in excluded for p in _custom_paths(c)]
-    custom = _without_paths(fix["custom"], paths)
+    custom = _without_paths(returned, paths) if isinstance(returned, dict) else {}
     for path in paths:
         value = _lookup(original, path)
         if value is not _MISSING:
             _set_path(custom, path, value)
+    if not custom and not isinstance(returned, dict):
+        return fix
     return {**fix, "custom": custom}
 
 

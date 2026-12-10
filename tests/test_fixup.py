@@ -268,14 +268,21 @@ def _record_with_custom(custom, source_row=None):
     }
 
 
-def _run_excluding(tmp_path, monkeypatch, record, excluded, reply_custom=None):
-    """Run fixup on one record; return what the model was sent and the fix written."""
+_NO_CUSTOM = object()
+
+
+def _run_excluding(tmp_path, monkeypatch, record, excluded, reply_custom=_NO_CUSTOM):
+    """Run fixup on one record; return what the model was sent and the fix written.
+
+    The fake model answers with reply_custom as the fix's `custom`, None included, or
+    with no `custom` at all when it isn't given.
+    """
     sent = []
 
     def fake_process_chunk(system, base_prompt, chunk, model_key):
         sent.extend(chunk)
         field = {"name": "age", "type": "integer"}
-        if reply_custom is not None:
+        if reply_custom is not _NO_CUSTOM:
             field["custom"] = reply_custom
         return [{"field": field, "justification": "", "sources": []}]
 
@@ -330,6 +337,20 @@ def test_a_value_the_model_puts_at_an_excluded_column_is_replaced(tmp_path, monk
         reply_custom={"participant_email": "x"},
     )
     assert fix["custom"] == {"participant_email": "someone@example.org"}
+
+
+def test_a_null_custom_in_the_fix_gets_the_excluded_values_back(tmp_path, monkeypatch):
+    """A draft whose custom held only excluded columns goes out without one; a model that
+    answers `"custom": null` must not have merge_fixes blank the field's real custom."""
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _, fix = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"], reply_custom=None)
+    assert fix["custom"] == {"participant_email": "someone@example.org"}
+
+
+def test_a_null_custom_with_nothing_excluded_to_restore_is_left_as_given(tmp_path, monkeypatch):
+    record = _record_with_custom({"units": "years"})
+    _, fix = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"], reply_custom=None)
+    assert fix["custom"] is None
 
 
 def test_a_fix_without_custom_is_left_without_one(tmp_path, monkeypatch):
