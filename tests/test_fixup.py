@@ -135,10 +135,12 @@ def test_fix_cannot_change_description_or_title(tmp_path, monkeypatch):
 
 
 def _lint_records(n):
+    # missing_type, not a description issue: fixup never sends a field flagged only for its
+    # description to the model, so such records would never reach a batch.
     return [
         {
             "name": f"f{i}",
-            "issues": ["missing_description"],
+            "issues": ["missing_type"],
             "source_row": {},
             "vlmd_field_draft": {"name": f"f{i}"},
         }
