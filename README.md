@@ -214,7 +214,7 @@ work/HDP01258/
 | `--yes` | off | Non-interactive: default any undecided short/placeholder description to `leave_as_is` instead of stopping with exit 3 (see below) |
 | `--sheet NAME` | largest sheet | Which sheet to use for `.xlsx` input (default: the sheet with the most cells) |
 | `--study-label TEXT` | `DataDictionary` | Legacy, no effect: output naming uses `--name`. Kept for backwards-compatible invocations |
-| `--skip-llm` | off | Skip LLM fixup even if validation or converter flags errors |
+| `--skip-llm` | off | Make no LLM calls: skip LLM fixup even if validation or converter flags errors, and don't fall back to the LLM in format detection (an unrecognized format exits 1 with no proposed mapping) |
 | `--no-detect` | off | Skip format detection (requires `--format`) |
 | `--description-review-decisions PATH` | _(none)_ | Decisions file for short/placeholder descriptions (see below) |
 
@@ -511,7 +511,7 @@ The study-specific YAMLs are committed on purpose: each one records a mapping a 
 
 `heal-csv.yaml` is the one format with no column mapping. A file whose header has the HEAL CSV columns (`constraints.enum`, `constraints.maxLength`, `enumLabels`, ...) is read by `healdata_utils`' own reader for that layout (`input_reader: heal_csv`), which also brings a file written to an earlier version of the layout (`module`, `encodings`, `ordered`) up to the current one. Empty cells are dropped, so a field carries only what the file filled in. Conversion then runs the same lint, validation and merge as every other format.
 
-Each row is one field, and its `custom` and `standardsMappings` stay on that field, even when every row has the same value (which `healdata_utils` on its own would move up to the document and lose). `custom` can be a `key=value|key=value` string, dotted `custom.*` columns (`custom.unit` becomes `"custom": {"unit": ...}`, `custom.a.b` nests), or both, merged. What does not carry over: the pipeline writes its own document header, so a `schemaVersion` column is dropped. The schema types `constraints.maxLength`, `constraints.minimum` and `constraints.maximum` as integers; a value that isn't a whole number (`1.5`, a date) is kept as written with a `WARNING`, so schema validation reports it (exit 2) instead of it being cut down to an integer or stopping the conversion. If `healdata_utils` cannot read the file, conversion stops with `ERROR: healdata_utils could not read ... as a HEAL CSV` and exit 1.
+Each row is one field, and its `custom` and `standardsMappings` stay on that field, even when every row has the same value (which `healdata_utils` on its own would move up to the document and lose). `custom` can be a `key=value|key=value` string, dotted `custom.*` columns (`custom.unit` becomes `"custom": {"unit": ...}`, `custom.a.b` nests), or both, merged. What does not carry over: the pipeline writes its own document header, so a `schemaVersion` column is dropped. A `constraints.maxLength`, `constraints.minimum` or `constraints.maximum` that isn't a whole number (`1.5`, a date) is kept as written with a `WARNING`, instead of being cut down to an integer or stopping the conversion. The pipeline validates with `healdata_utils`' copy of the v0.3.2 schema, which types all three as integers, so each such value fails validation (exit 2). The HEAL platform's copy, in heal-platform-sdk, allows a decimal `minimum` or `maximum`, so that failure can be a false one ([#136](https://github.com/heal-data-stewards/heal-vlmd-AI-pipeline/issues/136)). If `healdata_utils` cannot read the file, conversion stops with `ERROR: healdata_utils could not read ... as a HEAL CSV` and exit 1.
 
 ### Format YAML anatomy
 
@@ -678,7 +678,7 @@ The pipeline is designed from the start to be driven by a conversational interfa
 | `vlmd_detect.py --input FILE --output-json PATH` | Identify the file format | JSON at `PATH` (`run_pipeline.py` uses `work/{hdp-id}/vlmd_detection.json`) |
 | `vlmd_interview.py save` | Save a user-confirmed mapping after conversation | `formats/{applid}.yaml` |
 | `run_pipeline.py` | Run the full conversion once study and format are confirmed | Files in `output/`, exit code (table above) |
-| `chat_pipeline.py` | Prototype of the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`; the basis for the vlmd-app `/chat` endpoints | `Prompt` objects |
+| `chat_pipeline.py` | The earlier conversational prototype: the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`. vlmd-app's frontend no longer uses it (see [MCP server](#mcp-server)) | `Prompt` objects |
 
 ### Conversation state machine
 
@@ -711,7 +711,9 @@ vlmd_detect.py                                                         │
 
 ### Conversational prototype
 
-`chat_pipeline.py` reorders the same stage functions into a generator with pause points (`ingest -> mapping* -> convert -> confirm_llm_columns* -> fixup -> validate -> merge`). It is a prototype for the vlmd-app chat endpoints, not a replacement for `run_pipeline.py`, which stays the batch entry point. Try it in a terminal with:
+`chat_pipeline.py` reorders the same stage functions into a generator with pause points (`ingest -> mapping* -> convert -> confirm_llm_columns* -> fixup -> validate -> merge`). It is not a replacement for `run_pipeline.py`, which stays the batch entry point.
+
+It is no longer what vlmd-app's chat talks to. The frontend calls vlmd-app's `/chat/v2` endpoints, where a tool-calling agent drives the [MCP server](#mcp-server) below. vlmd-app's older `/chat/sessions` endpoints still run this generator, but nothing in the frontend calls them. It still works, and it is a quick way to walk the stages in a terminal:
 
 ```bash
 python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
@@ -738,14 +740,16 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 Run it from the repo root (it serves streamable HTTP at `/mcp`; needs `mcp>=2.0`, in `requirements.txt`):
 
 ```bash
-python -m mcp_server.server                      # MCP_SERVER_HOST / MCP_SERVER_PORT, default 0.0.0.0:8090
+python -m mcp_server.server                      # MCP_SERVER_HOST / MCP_SERVER_PORT, default 127.0.0.1:8090
 python mcp_server/verify.py                      # manual smoke test against a running server (MCP_URL)
 docker build -f mcp_server/Dockerfile .          # build context is the repo root
 ```
 
-File paths are resolved on the server's filesystem, so in a container callers must pass paths under the volume they share with it. LLM tools read credentials from the server's `.env` or environment.
+File paths are resolved on the server's filesystem, and every one must be under the data root, `MCP_DATA_ROOT` (default `work/mcp`, created at startup; `/data` in the Docker image, the volume it shares with vlmd-app's `ai-pipeline`). A relative path is taken relative to the data root. A file argument must name something inside the data root rather than the data root itself; only `merge_vlmd`'s `output_dir` may be the data root. The server refuses to start if the data root is the repo or a directory above it, since tools could then read `.env`, or a directory inside the repo other than `work/` or one under it, since tools could then rewrite the code, formats or prompts. `format_yaml` arguments must instead be under the repo's `formats/`, and a relative one is taken relative to the repo root, so `formats/generic-csv.yaml` works. A tool given any other path returns `success: false` without reading or writing anything. `save_format_mapping` refuses an `applid` that isn't a plain file name or that already has a format YAML, whether a built-in one such as `generic-csv` or a saved study format such as `10154341` (`python vlmd_interview.py save` replaces a saved one, keeping the old one as `.bak`), and `merge_vlmd` refuses an `appl_id`, `study_label` or `file_stem` that would put its output outside `output_dir`. LLM tools read credentials from the server's `.env` or environment.
 
-> **Keep the server private.** It has no authentication and doesn't yet restrict which paths a tool may read or write (#54). Run it only where untrusted clients can't reach it.
+The server listens on `127.0.0.1` unless `MCP_SERVER_HOST` says otherwise, so other machines can't reach it, and the [MCP SDK's DNS-rebinding protection](https://py.sdk.modelcontextprotocol.io/run/deploy/#before-anything-else-the-host-allowlist) is on. The Docker image sets `0.0.0.0`, because the calling container has to reach it across the container network; keep it private there by not publishing the port beyond the host's loopback, and in Kubernetes by a ClusterIP Service with no ingress. On a non-loopback address the SDK checks no `Host` header unless `MCP_ALLOWED_HOSTS` lists the names callers use (comma-separated, `name:*` for any port, e.g. `mcp-server:*`); other requests then get 421. Browser pages served from one of those names, such as MCP Inspector on `localhost` when `localhost:*` is listed, may call the server; pages on any other site get 403. The image doesn't set it, since the name depends on the deployment, and the server warns at startup when it is missing.
+
+> **Keep the server private.** It has no authentication, so anyone who can reach it can make the LLM-backed tools (`detect_format`'s fallback, `extract_pdf_table`, `fixup_flagged_fields`) run up LLM costs (#109). Run it only where untrusted clients can't reach it.
 
 ### Calling the pipeline from Python
 
@@ -806,7 +810,7 @@ heal-vlmd-AI-pipeline/
 ├── .github/workflows/ci.yml     CI: Ruff + pytest on every PR
 │
 ├── run_pipeline.py              One-command orchestrator (pure Python)
-├── chat_pipeline.py             Conversational prototype: same stages as a resumable generator
+├── chat_pipeline.py             Earlier conversational prototype (same stages as a resumable generator); superseded by mcp_server/ for vlmd-app
 ├── mcp_server/                  MCP server exposing the stages as tools (server.py, skill.md, verify.py, Dockerfile)
 │
 ├── vlmd_excel.py                Excel pre-processor — one sheet → CSV (no LLM)

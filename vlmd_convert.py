@@ -300,9 +300,12 @@ def _drop_empty(value: Any) -> Any:
 HEAL_FIELD_PROPS_MOVED_TO_ROOT = ("custom", "standardsMappings")
 
 
-# Columns healdata_utils converts with int(float(cell)), as the schema types them integer: that
-# cuts 1.5 down to 1 and raises on a date, failing the whole file. read_heal_csv() keeps such
-# cells away from it and puts them back as written, for schema validation to report.
+# Columns healdata_utils converts with int(float(cell)), because its copy of the v0.3.2 schema types
+# them integer. That cuts 1.5 down to 1 and raises on a date, failing the whole file. The HEAL
+# platform's copy (uc-cdis/heal-platform-sdk) allows a decimal minimum or maximum, so a decimal there
+# can be real data. read_heal_csv() keeps such cells away from healdata_utils and puts them back as
+# written. The pipeline validates with healdata_utils' copy, which then rejects every one of them,
+# including the decimals the platform accepts (#136).
 HEAL_INTEGER_COLUMNS = ("constraints.maxLength", "constraints.minimum", "constraints.maximum")
 
 
@@ -362,7 +365,7 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
 
     A ``constraints.maxLength``, ``minimum`` or ``maximum`` that isn't a whole number (1.5, a
     date) is kept as written, with a warning, rather than truncated by healdata_utils or
-    failing the file; schema validation then reports it.
+    failing the file (see HEAL_INTEGER_COLUMNS).
     """
     import contextlib
     import io
@@ -408,8 +411,10 @@ def read_heal_csv(source: str | Path | pd.DataFrame) -> list[dict]:
         shown = ", ".join(kept_as_written[:5])
         more = f" and {len(kept_as_written) - 5} more" if len(kept_as_written) > 5 else ""
         print(
-            f"  WARNING: {len(kept_as_written)} constraint value(s) are not whole numbers, which "
-            f"the schema requires; kept as written for validation to report: {shown}{more}",
+            f"  WARNING: {len(kept_as_written)} constraint value(s) are not whole numbers, kept "
+            f"as written: {shown}{more}. The pipeline's validator (healdata_utils' copy of the "
+            "schema) rejects them all; the HEAL platform's schema accepts a decimal minimum or "
+            "maximum.",
             flush=True,
         )
     return fields
