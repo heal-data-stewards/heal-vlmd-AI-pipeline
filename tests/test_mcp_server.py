@@ -3,7 +3,10 @@
 Put tests here for what the server adds around the stage functions: which paths a tool
 accepts, how it reports a refusal, and how it starts. Tools are plain functions
 (`@mcp.tool()` returns them unchanged), so call them directly; no MCP client or running
-server is needed. A test of what a stage computes belongs in that stage's test file.
+server is needed. The exception is anything a tool does through its `ctx` (such as
+progress notifications), which only exists in a real request: test that through an
+in-process `mcp.Client`, as the progress group does. A test of what a stage computes
+belongs in that stage's test file.
 """
 
 import shutil
@@ -334,6 +337,55 @@ def test_a_relative_format_yaml_resolves_against_the_repo(data_root):
     assert server._format_path("formats/generic-csv.yaml", "format_yaml") == str(
         (REPO_ROOT / "formats" / "generic-csv.yaml").resolve()
     )
+
+
+# --- fixup_flagged_fields reports progress ---
+# Through an in-process MCP client, so the tool gets a real request context and its
+# callback really crosses from the worker thread the SDK runs a sync tool in to the event
+# loop. Calling the tool directly passes ctx=None and skips all of that. The LLM step is
+# faked; what's under test is the path from fixup()'s on_progress to the client.
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("mode", ["auto", "legacy"])
+async def test_fixup_progress_reaches_the_client(data_root, monkeypatch, mode):
+    import json
+
+    from mcp import Client
+
+    import vlmd_fixup
+
+    def fake_process_chunk(system, base_prompt, chunk, model_key):
+        return [{"field": {"name": i["name"]}, "justification": "", "sources": []} for i in chunk]
+
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", fake_process_chunk)
+    monkeypatch.setattr(vlmd_fixup, "MAX_ROWS_PER_CHUNK", 10)
+    records = [
+        {"name": f"f{i}", "issues": ["missing_type"], "source_row": {}, "vlmd_field_draft": {}}
+        for i in range(25)
+    ]
+    (data_root / "lint.json").write_text(json.dumps(records), encoding="utf-8")
+    progress = []
+
+    async def on_progress(done, total, message):
+        progress.append((done, total, message))
+
+    # "legacy" goes through the initialize handshake and JSON-RPC framing; "auto"
+    # dispatches to an in-process server directly. A tool has to work under both.
+    async with Client(server.mcp, mode=mode) as client:
+        result = await client.call_tool(
+            "fixup_flagged_fields",
+            {"lint_path": "lint.json", "output_path": "fixes.json", "checkpoint_path": "ck.json"},
+            progress_callback=on_progress,
+        )
+
+    assert not result.is_error, result
+    # The tool returns a plain dict, which reaches the client as JSON text.
+    payload = json.loads(result.content[0].text)
+    assert payload["success"] is True
+    assert payload["fixed_count"] == 25
+    assert [(d, t) for d, t, _ in progress] == [(10, 25), (20, 25), (25, 25)]
+    assert progress[0][2] == "10 of 25 fields fixed"
 
 
 # --- Starting the server ---
