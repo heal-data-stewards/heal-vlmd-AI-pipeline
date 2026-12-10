@@ -156,7 +156,6 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `ndar-flat-duplicates` | `schema_valid` | no fields are produced because the format is not detected |
 | `ndar-csv` | `format` | NDAR data structures are not supported on main (vlmd_ndar.py is on the ndar-conversion branch); detection reports unknown |
 | `ndar-csv` | `schema_valid` | no fields are produced because the format is not detected |
-| `header-offset` | `columns_include` | the first row (a form title) is read as the header; the real header is on row 5 |
 | `icpsr-codebook` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `tab-delimited` | `columns_include` | only comma is tried as a delimiter; the whole header is read as one column |
 | `latin1-encoding` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
@@ -190,7 +189,7 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `ndar-flat-duplicates/input.xlsx` | `ndar-detect`, `duplicate-names` | One flat sheet holding several NDAR instruments (an Instrument column); `subjectkey` and `src_subject_id` occur once per instrument, so names repeat across instruments. | 3 of 4 checks known to fail |
 | `ndar-csv/input.csv` | `ndar-detect` | An NDAR data structure exported as CSV (same columns as the workbook form). | 2 of 3 checks known to fail |
 | `cdisc-flat-csv/input.csv` | `generic-fallback` | CDISC Define-XML flattened to CSV (dataset, domain, name, codelist columns); STUDYID, USUBJID and EXTRT repeat in every dataset. | passing |
-| `header-offset/input.xlsx` | `header-offset` | eClinical form sheet whose header is on row 5, under a title row and blank rows; most descriptions below it are empty. | 1 of 1 checks known to fail |
+| `header-offset/input.xlsx` | `header-offset` | eClinical form sheet whose header is on row 5, under a title row and blank rows; most descriptions below it are empty. | passing |
 | `prose-first-sheet/input.xlsx` | `prose-sheet`, `not-a-dictionary` | The notes sheet of a workbook, a paragraph of prose in the first cell and a short list of system variables; the real dictionary is on another sheet. It must not be taken for a known format. | passing |
 | `custom-layout-dataset-variable/input.xlsx` | `generic-fallback` | The dictionary sheet of that workbook: Dataset Name, Variable Name, Description, Data Format and two value columns, with value codes also written into some descriptions. | passing |
 | `icpsr-codebook/input.xlsx` | `generic-fallback` | ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES). | 1 of 3 checks known to fail |
