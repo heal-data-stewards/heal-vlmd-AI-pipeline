@@ -98,7 +98,7 @@ def test_score_format_without_signature_columns():
 # --- Files in the HEAL layout ---
 # A header in the current layout and one in the earlier layout (module, encodings) both reach the
 # heal-csv format, which brings the earlier one up to date. Only the constraints.* columns and
-# enumLabels are strong (#159), so a header needs one of them; encodings alone doesn't qualify.
+# enumLabels are strong (#159), so a header needs one of them; an encodings column alone doesn't qualify.
 
 
 @pytest.mark.parametrize(
@@ -148,12 +148,12 @@ def test_a_cdisc_header_with_an_encodings_column_is_not_heal_csv(tmp_path):
     "header",
     [
         ["name", "description", "type", "format", "title", "encodings"],
-        # The cost of #159: an earlier-layout file with encodings but no constraints.* column.
+        # The cost of #159: an earlier-layout file with an encodings column but no constraints.* column.
         ["module", "name", "description", "type", "encodings"],
     ],
     ids=["generic header", "earlier layout without constraints"],
 )
-def test_encodings_alone_does_not_make_a_header_heal_csv(tmp_path, header):
+def test_an_encodings_column_alone_does_not_make_a_header_heal_csv(tmp_path, header):
     """encodings is a common column name, so it is a supporting column (#159): a header whose only
     other columns are common names is not detected, however many of them it has."""
     path = tmp_path / "in.csv"

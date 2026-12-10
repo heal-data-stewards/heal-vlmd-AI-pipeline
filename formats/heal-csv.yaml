@@ -16,7 +16,7 @@ detection:
   # earlier name of enumLabels, is only supporting: it is a common column name (the #86 suite's
   # CDISC Define-XML CSV has one), and as a strong column it let a header with nothing else
   # specific to HEAL qualify (#159). So an earlier-layout file is detected through its
-  # constraints.* columns, and one with encodings but none of those is not detected.
+  # constraints.* columns, and one with an encodings column but none of those is not detected.
   signature_columns:
     strong: ["constraints.enum", "constraints.maxLength", "constraints.pattern", "enumLabels"]
     supporting:
