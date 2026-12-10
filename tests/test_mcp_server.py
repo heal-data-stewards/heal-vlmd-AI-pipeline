@@ -145,15 +145,6 @@ def test_file_argument_refuses_the_data_root_itself(data_root, tmp_path, tool, k
     assert sorted(p.name for p in tmp_path.iterdir()) == ["data", "outside"]
 
 
-def test_fixup_cannot_write_its_filtered_lint_beside_the_data_root(data_root, tmp_path):
-    (data_root / "lint.json").write_text("[]", encoding="utf-8")
-    result = server.fixup_flagged_fields(
-        lint_path="lint.json", output_path=".", checkpoint_path="ck.json", excluded_columns=["x"]
-    )
-    assert result["success"] is False
-    assert not list(tmp_path.glob("*.lint_filtered.json"))
-
-
 @pytest.mark.parametrize("name", ["", ".", "absolute"])
 def test_merge_output_dir_may_be_the_data_root(data_root, name):
     path = str(data_root) if name == "absolute" else name
@@ -386,6 +377,80 @@ async def test_fixup_progress_reaches_the_client(data_root, monkeypatch, mode):
     assert payload["fixed_count"] == 25
     assert [(d, t) for d, t, _ in progress] == [(10, 25), (20, 25), (25, 25)]
     assert progress[0][2] == "10 of 25 fields fixed"
+
+
+# --- fixup_flagged_fields leaves excluded columns out ---
+# The tool called directly, with the LLM step faked. An excluded column must not reach the
+# model through the draft's custom either, and must still be in the fix written out (#170).
+
+
+def test_fixup_excluded_column_does_not_reach_the_llm(data_root, monkeypatch):
+    import json
+
+    import vlmd_fixup
+
+    sent = []
+
+    def fake_process_chunk(system, base_prompt, chunk, model_key):
+        sent.extend(chunk)
+        return [{"field": dict(i["vlmd_field_draft"]), "sources": []} for i in chunk]
+
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", fake_process_chunk)
+    custom = {"participant_email": "someone@example.org", "units": "years"}
+    record = {
+        "name": "age",
+        "issues": ["missing_type"],
+        "source_row": {"variable": "age", **custom},
+        "vlmd_field_draft": {"name": "age", "custom": custom},
+    }
+    (data_root / "lint.json").write_text(json.dumps([record]), encoding="utf-8")
+
+    result = server.fixup_flagged_fields(
+        lint_path="lint.json",
+        output_path="fixes.json",
+        checkpoint_path="ck.json",
+        excluded_columns=["participant_email"],
+    )
+
+    assert result["success"] is True, result
+    assert "someone@example.org" not in json.dumps(sent)
+    (fix,) = json.loads((data_root / "fixes.json").read_text(encoding="utf-8"))
+    assert fix["custom"] == custom
+    assert json.loads((data_root / "lint.json").read_text(encoding="utf-8")) == [record]
+    assert result["excluded_but_sent"] == []
+
+
+def test_fixup_names_an_excluded_column_the_format_maps_to_a_property(data_root, monkeypatch):
+    """heal-csv.yaml's columns are VLMD properties, so an excluded `section` is still sent."""
+    import json
+
+    import vlmd_fixup
+
+    monkeypatch.setattr(
+        vlmd_fixup,
+        "process_chunk",
+        lambda system, base_prompt, chunk, model_key: [
+            {"field": dict(i["vlmd_field_draft"]), "sources": []} for i in chunk
+        ],
+    )
+    record = {
+        "name": "age",
+        "issues": ["missing_type"],
+        "source_row": {"name": "age", "section": "Site 4, Dr Smith"},
+        "vlmd_field_draft": {"name": "age", "section": "Site 4, Dr Smith"},
+    }
+    (data_root / "lint.json").write_text(json.dumps([record]), encoding="utf-8")
+
+    result = server.fixup_flagged_fields(
+        lint_path="lint.json",
+        output_path="fixes.json",
+        checkpoint_path="ck.json",
+        format_yaml="formats/heal-csv.yaml",
+        excluded_columns=["section"],
+    )
+
+    assert result["success"] is True, result
+    assert result["excluded_but_sent"] == ["section"]
 
 
 # --- Starting the server ---

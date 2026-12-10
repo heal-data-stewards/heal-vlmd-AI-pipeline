@@ -714,37 +714,59 @@ def flag_field(field: dict) -> list[str]:
 # ── Column resolution (pre-compute once per file) ────────────────────────────
 
 
+# The format YAML settings that name source columns, as (key in resolve_all_columns' result,
+# the YAML section holding the setting or None for the top level, the setting). The converter
+# maps the value of every one of them into a VLMD property other than custom, and so do the
+# related_concepts url_column and title_column, which are a list and are read separately.
+PROPERTY_COLUMN_SETTINGS = (
+    ("name_column", None, "name_column"),
+    ("description_column", None, "description_column"),
+    ("title_column", None, "title_column"),
+    ("type_mapping_column", "type_mapping", "source_column"),
+    ("type_override_column", "type_override", "source_column"),
+    ("boolean_values_column", "boolean_values", "source_column"),
+    ("enum_ordered_column", "enum_ordered", "source_column"),
+    ("section_primary_column", "section", "primary_column"),
+    ("section_fallback_column", "section", "fallback_column"),
+    ("levels_column", "levels", "source_column"),
+    ("minimum_column", None, "minimum_column"),
+    ("maximum_column", None, "maximum_column"),
+    ("value_labels_column", None, "value_labels_column"),
+)
+
+
+def _column_setting(spec: dict, section: str | None, setting: str) -> Any:
+    return (spec if section is None else spec.get(section) or {}).get(setting)
+
+
 def resolve_all_columns(spec: dict, df_columns: set[str]) -> dict:
     """Resolve all column specs from the format YAML to actual column names."""
-    r: dict[str, str | None] = {}
-    r["name_column"] = resolve_column_spec(spec.get("name_column"), df_columns)
-    r["description_column"] = resolve_column_spec(spec.get("description_column"), df_columns)
-    r["title_column"] = resolve_column_spec(spec.get("title_column"), df_columns)
-    r["type_mapping_column"] = resolve_column_spec(
-        spec.get("type_mapping", {}).get("source_column"), df_columns
-    )
-    r["type_override_column"] = resolve_column_spec(
-        (spec.get("type_override") or {}).get("source_column"), df_columns
-    )
-    r["boolean_values_column"] = resolve_column_spec(
-        (spec.get("boolean_values") or {}).get("source_column"), df_columns
-    )
-    r["enum_ordered_column"] = resolve_column_spec(
-        (spec.get("enum_ordered") or {}).get("source_column"), df_columns
-    )
-    r["section_primary_column"] = resolve_column_spec(
-        (spec.get("section") or {}).get("primary_column"), df_columns
-    )
-    r["section_fallback_column"] = resolve_column_spec(
-        (spec.get("section") or {}).get("fallback_column"), df_columns
-    )
-    r["levels_column"] = resolve_column_spec(
-        (spec.get("levels") or {}).get("source_column"), df_columns
-    )
-    r["minimum_column"] = resolve_column_spec(spec.get("minimum_column"), df_columns)
-    r["maximum_column"] = resolve_column_spec(spec.get("maximum_column"), df_columns)
-    r["value_labels_column"] = resolve_column_spec(spec.get("value_labels_column"), df_columns)
-    return r
+    return {
+        key: resolve_column_spec(_column_setting(spec, section, setting), df_columns)
+        for key, section, setting in PROPERTY_COLUMN_SETTINGS
+    }
+
+
+def property_columns(spec: dict) -> set[str]:
+    """Every source column the format may map into a VLMD property other than custom.
+
+    Unlike resolve_all_columns, which picks the candidate a given file has, this takes
+    every candidate of a list setting and every column a combine setting joins, so it
+    holds whichever of them a file turns out to have.
+    """
+    cols: set[str] = set()
+    settings = [_column_setting(spec, sec, name) for _, sec, name in PROPERTY_COLUMN_SETTINGS]
+    for rc_spec in spec.get("related_concepts") or []:
+        settings += [rc_spec.get("url_column"), rc_spec.get("title_column")]
+    for value in settings:
+        if isinstance(value, str):
+            cols.add(value)
+        elif isinstance(value, list):
+            cols.update(c for c in value if isinstance(c, str))
+        elif isinstance(value, dict) and "combine" in value:
+            cols.update(c for c in value["combine"] if isinstance(c, str))
+    cols.discard("")
+    return cols
 
 
 def _accounted_columns(spec: dict, resolved: dict) -> set[str]:

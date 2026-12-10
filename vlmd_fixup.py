@@ -8,7 +8,7 @@ import argparse
 import json
 import sys
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 
 import tiktoken
@@ -16,6 +16,7 @@ import yaml
 
 from cli_ui import print_progress
 from llm_client import DEFAULT_MODEL, MODELS, call_llm, parse_json_response
+from vlmd_convert import property_columns
 
 MAX_ROWS_PER_CHUNK = (
     10  # conservative: wrapper format (field+justification+sources) is ~3x bare fields
@@ -175,6 +176,116 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
     return cols
 
 
+# --- Keeping excluded columns away from the model ---
+# The converter copies source columns into a field's `custom` under their own names: every
+# custom_columns entry, and every unmapped column when a format sets
+# capture_unmapped_as_custom. A HEAL CSV's dotted `custom.a.b` column becomes custom.a.b.
+# So a column left out of source_row would still reach the model in the draft unless it's
+# taken out of `custom` as well. Only `custom` is cleaned: a column the format maps into any
+# other VLMD property (section, constraints, enumLabels, relatedConcepts and the rest) is part
+# of the field the model is fixing, so excluded_in_properties() names those for a warning.
+
+
+def excluded_in_properties(excluded: Iterable[str], format_yaml: str | None) -> list[str]:
+    """The excluded columns that still reach the model, in a VLMD property other than custom.
+
+    A HEAL CSV's columns are VLMD properties themselves, so there every column but the
+    dotted custom.* ones is one. Returns [] when format_yaml can't be read: then there is
+    nothing to say which columns are mapped.
+    """
+    if not format_yaml or not Path(format_yaml).exists():
+        return []
+    spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8")) or {}
+    if spec.get("input_reader") == "heal_csv":
+        return sorted(c for c in excluded if not c.startswith("custom."))
+    return sorted(set(excluded) & property_columns(spec))
+
+
+def _custom_paths(column: str) -> list[tuple[str, ...]]:
+    """Where a source column's value may sit in a field's `custom`."""
+    paths = [(column,)]
+    if column.startswith("custom.") and len(column) > len("custom."):
+        paths.append(tuple(column.removeprefix("custom.").split(".")))
+    return paths
+
+
+_MISSING = object()
+
+
+def _lookup(tree: dict, path: tuple[str, ...]):
+    """The value at path in nested dicts, or _MISSING."""
+    node = tree
+    for key in path:
+        if not isinstance(node, dict) or key not in node:
+            return _MISSING
+        node = node[key]
+    return node
+
+
+def _without_paths(tree: dict, paths: list[tuple[str, ...]]) -> dict:
+    """A copy of nested dicts with each path removed, and any dict that empties dropped."""
+    out = {}
+    for key, value in tree.items():
+        here = [p[1:] for p in paths if p[0] == key]
+        if () in here:
+            continue
+        if here and isinstance(value, dict):
+            value = _without_paths(value, here)
+            if not value:
+                continue
+        out[key] = value
+    return out
+
+
+def _set_path(tree: dict, path: tuple[str, ...], value) -> None:
+    node = tree
+    for key in path[:-1]:
+        if not isinstance(node.get(key), dict):
+            node[key] = {}
+        node = node[key]
+    node[path[-1]] = value
+
+
+def draft_without_columns(draft: dict, excluded: set[str]) -> dict:
+    """The field draft as the model may see it: excluded columns taken out of `custom`."""
+    custom = draft.get("custom")
+    if not excluded or not isinstance(custom, dict):
+        return draft
+    paths = [p for c in excluded for p in _custom_paths(c)]
+    kept = _without_paths(custom, paths)
+    rest = {k: v for k, v in draft.items() if k != "custom"}
+    return {**rest, "custom": kept} if kept else rest
+
+
+def restore_excluded_custom(fix: dict, draft: dict, excluded: set[str]) -> dict:
+    """Put the draft's excluded `custom` values back into a fix that carries a `custom`.
+
+    vlmd_merge.merge_fixes replaces each top-level key a fix carries, so a `custom` the
+    model echoed back, built from a draft without the excluded columns, would otherwise
+    drop them from the output. Leaving a column out of the model's context mustn't take it
+    out of the data dictionary. A value the model put at an excluded path is replaced by
+    the draft's, or removed if the draft had none there: the model never saw it.
+
+    A `custom` that isn't a dict (the model answering `"custom": null` for a draft sent
+    without one, because every column in it was excluded) is treated as empty, so the
+    excluded values still come back; it is left as the model gave it only when there is
+    nothing excluded to restore.
+    """
+    if not excluded or "custom" not in fix:
+        return fix
+    returned = fix["custom"]
+    original = draft.get("custom") if isinstance(draft.get("custom"), dict) else {}
+    paths = [p for c in excluded for p in _custom_paths(c)]
+    custom = _without_paths(returned, paths) if isinstance(returned, dict) else {}
+    for path in paths:
+        value = _lookup(original, path)
+        if value is not _MISSING:
+            _set_path(custom, path, value)
+    if not custom and not isinstance(returned, dict):
+        return fix
+    return {**fix, "custom": custom}
+
+
 def fixup(
     lint_path: str,
     output_path: str,
@@ -183,8 +294,19 @@ def fixup(
     model_key: str,
     cleanup_log_path: str | None = None,
     on_progress: Callable[[int, int], None] | None = None,
+    excluded_columns: Iterable[str] | None = None,
 ) -> int:
     """Fix the lint-flagged fields with the LLM, in checkpointed batches.
+
+    excluded_columns names source columns (for instance ones holding personal
+    information) whose values must not reach the model. They are removed from each
+    record's source_row and from its draft's `custom`, and put back into any `custom` a
+    fix returns, so the output still carries them. A column the format maps into any
+    other VLMD property (name, description, type, section, constraints, enumLabels,
+    relatedConcepts and so on) still reaches the model through that property, because
+    the draft is what the model is fixing; a warning names any such column (see
+    excluded_in_properties). The lint file isn't changed, so a later run can exclude a
+    different set.
 
     on_progress, if given, is called after each batch, including one restored
     from the checkpoint, with the number of fields done so far and the number
@@ -227,6 +349,16 @@ def fixup(
         return 0
 
     allowed_cols = allowed_context_columns(format_yaml)
+    excluded = set(excluded_columns or ())
+    if excluded:
+        print(f"  Leaving out of the LLM's context: {', '.join(sorted(excluded))}", flush=True)
+        still_sent = excluded_in_properties(excluded, format_yaml)
+        if still_sent:
+            print(
+                f"  WARNING: the format maps {', '.join(still_sent)} into VLMD properties "
+                "other than custom, so the LLM still sees their values in the field draft.",
+                flush=True,
+            )
     items_for_llm = [
         {
             "name": rec["name"],
@@ -234,9 +366,9 @@ def fixup(
             "source_row": {
                 k: v
                 for k, v in (rec.get("source_row") or rec.get("hbcd_row", {})).items()
-                if allowed_cols is None or k in allowed_cols
+                if (allowed_cols is None or k in allowed_cols) and k not in excluded
             },
-            "vlmd_field_draft": rec["vlmd_field_draft"],
+            "vlmd_field_draft": draft_without_columns(rec["vlmd_field_draft"], excluded),
         }
         for rec in fixable_records
     ]
@@ -331,7 +463,8 @@ def fixup(
         tried = [k for k in PROTECTED_KEYS if k in field and field[k] != draft.get(k)]
         if tried:
             rejected[field.get("name")] = tried
-        item["field"] = {k: v for k, v in field.items() if k not in PROTECTED_KEYS}
+        field = {k: v for k, v in field.items() if k not in PROTECTED_KEYS}
+        item["field"] = restore_excluded_custom(field, draft, excluded)
     if rejected:
         print(
             f"  Ignored description/title changes the LLM proposed for {len(rejected)} "

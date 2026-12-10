@@ -216,7 +216,7 @@ def run_conversational(
     # ── convert phase pause — confirm what goes to the LLM ─────────────────
     fixes_path = None
     if lint_records:
-        from vlmd_fixup import allowed_context_columns, fixup
+        from vlmd_fixup import allowed_context_columns, excluded_in_properties, fixup
 
         allowed_cols = allowed_context_columns(format_yaml)
         cols_seen: set[str] = set()
@@ -244,20 +244,18 @@ def run_conversational(
             excluded = {c.strip() for c in str(answer).split(",") if c.strip()}
 
         if excluded:
-            for rec in lint_records:
-                sr = rec.get("source_row") or {}
-                rec["source_row"] = {k: v for k, v in sr.items() if k not in excluded}
-            Path(lint_path).write_text(
-                json.dumps(lint_records, indent=2, ensure_ascii=False), encoding="utf-8"
-            )
-            yield Prompt(
-                kind="info",
-                message=f"Excluding {sorted(excluded)} from LLM context. Continuing ...",
-            )
+            message = f"Excluding {sorted(excluded)} from LLM context."
+            still_sent = excluded_in_properties(excluded, format_yaml)
+            if still_sent:
+                message += (
+                    f" The format maps {still_sent} into VLMD properties other than custom,"
+                    " so the LLM still sees their values in the field draft."
+                )
+            yield Prompt(kind="info", message=message + " Continuing ...")
 
         fixes_path = str(work_subdir / f"{file_stem}_chat_fixes.json")
         checkpoint_path = str(work_subdir / f"{file_stem}_chat_fixes.checkpoint.json")
-        fixup(lint_path, fixes_path, checkpoint_path, format_yaml, model)
+        fixup(lint_path, fixes_path, checkpoint_path, format_yaml, model, excluded_columns=excluded)
 
     # ── validate ────────────────────────────────────────────────────────────
     from vlmd_lint import lint

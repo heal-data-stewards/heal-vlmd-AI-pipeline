@@ -736,7 +736,7 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 | `extract_pdf_table` | `vlmd_pdf.extract` | Uses the LLM |
 | `convert_to_vlmd` | `vlmd_convert.convert` | |
 | `validate_vlmd` | `vlmd_lint.lint` | Takes a bare field list (`convert_to_vlmd`'s output), not a merged `.vlmd.json` |
-| `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt |
+| `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt (unless the format maps them into a VLMD property other than `custom`, which the result lists as `excluded_but_sent`) and in the output |
 | `merge_vlmd` | `vlmd_merge.merge` | Final write; returns `valid`, `error_count` and `errors` |
 | `save_format_mapping` | `vlmd_interview.save_format` | |
 

@@ -251,3 +251,191 @@ def test_a_failing_on_progress_does_not_stop_the_run(tmp_path, monkeypatch, caps
     # Reported once, then left alone: a client that has gone away stays gone.
     assert calls == [(10, 25)]
     assert "client went away" in capsys.readouterr().err
+
+
+# --- Keeping excluded columns away from the model ---
+# fixup(excluded_columns=...) with process_chunk faked. An excluded column is taken out of
+# both source_row and the draft's `custom`, where the converter copies source columns under
+# their own names, and the output still carries it (#170).
+
+
+def _record_with_custom(custom, source_row=None):
+    return {
+        "name": "age",
+        "issues": ["missing_type"],
+        "source_row": source_row or {"variable": "age", **{k: str(v) for k, v in custom.items()}},
+        "vlmd_field_draft": {"name": "age", "description": "Age in years.", "custom": custom},
+    }
+
+
+_NO_CUSTOM = object()
+
+
+def _run_excluding(
+    tmp_path, monkeypatch, record, excluded, reply_custom=_NO_CUSTOM, format_yaml=None
+):
+    """Run fixup on one record; return what the model was sent and the fix written.
+
+    The fake model answers with reply_custom as the fix's `custom`, None included, or
+    with no `custom` at all when it isn't given.
+    """
+    sent = []
+
+    def fake_process_chunk(system, base_prompt, chunk, model_key):
+        sent.extend(chunk)
+        field = {"name": "age", "type": "integer"}
+        if reply_custom is not _NO_CUSTOM:
+            field["custom"] = reply_custom
+        return [{"field": field, "justification": "", "sources": []}]
+
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", fake_process_chunk)
+    lint = tmp_path / "lint.json"
+    lint.write_text(json.dumps([record]), encoding="utf-8")
+    out = tmp_path / "fixes.json"
+    rc = vlmd_fixup.fixup(
+        str(lint),
+        str(out),
+        str(tmp_path / "ck.json"),
+        format_yaml,
+        "test-model",
+        excluded_columns=excluded,
+    )
+    assert rc == 0
+    (fix,) = json.loads(out.read_text(encoding="utf-8"))
+    return sent, fix
+
+
+def test_excluded_column_is_not_sent_in_source_row_or_custom(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org", "units": "years"})
+    sent, _ = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+
+    assert "someone@example.org" not in json.dumps(sent)
+    assert sent[0]["vlmd_field_draft"]["custom"] == {"units": "years"}
+    assert "units" in sent[0]["source_row"]
+
+
+def test_custom_left_empty_by_an_exclusion_is_not_sent(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    sent, _ = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+    assert "custom" not in sent[0]["vlmd_field_draft"]
+
+
+def test_excluded_column_is_kept_when_the_fix_echoes_custom(tmp_path, monkeypatch):
+    """merge_fixes replaces a fix's top-level keys, so an echoed custom must carry it back."""
+    record = _record_with_custom({"participant_email": "someone@example.org", "units": "years"})
+    _, fix = _run_excluding(
+        tmp_path, monkeypatch, record, ["participant_email"], reply_custom={"units": "yrs"}
+    )
+    assert fix["custom"] == {"units": "yrs", "participant_email": "someone@example.org"}
+
+
+def test_a_value_the_model_puts_at_an_excluded_column_is_replaced(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _, fix = _run_excluding(
+        tmp_path,
+        monkeypatch,
+        record,
+        ["participant_email"],
+        reply_custom={"participant_email": "x"},
+    )
+    assert fix["custom"] == {"participant_email": "someone@example.org"}
+
+
+def test_a_null_custom_in_the_fix_gets_the_excluded_values_back(tmp_path, monkeypatch):
+    """A draft whose custom held only excluded columns goes out without one; a model that
+    answers `"custom": null` must not have merge_fixes blank the field's real custom."""
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _, fix = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"], reply_custom=None)
+    assert fix["custom"] == {"participant_email": "someone@example.org"}
+
+
+def test_a_null_custom_with_nothing_excluded_to_restore_is_left_as_given(tmp_path, monkeypatch):
+    record = _record_with_custom({"units": "years"})
+    _, fix = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"], reply_custom=None)
+    assert fix["custom"] is None
+
+
+def test_a_fix_without_custom_is_left_without_one(tmp_path, monkeypatch):
+    """merge_fixes then keeps the converted field's custom as it was."""
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _, fix = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+    assert "custom" not in fix
+
+
+def test_dotted_heal_csv_column_is_excluded_from_nested_custom(tmp_path, monkeypatch):
+    """A HEAL CSV's custom.contact.email column is custom["contact"]["email"] in the draft."""
+    custom = {"contact": {"email": "someone@example.org", "role": "PI"}}
+    record = _record_with_custom(
+        custom, source_row={"name": "age", "custom.contact.email": "someone@example.org"}
+    )
+    sent, fix = _run_excluding(
+        tmp_path,
+        monkeypatch,
+        record,
+        ["custom.contact.email"],
+        reply_custom={"contact": {"role": "PI"}},
+    )
+    assert "someone@example.org" not in json.dumps(sent)
+    assert sent[0]["vlmd_field_draft"]["custom"] == {"contact": {"role": "PI"}}
+    assert fix["custom"] == custom
+
+
+# --- Naming excluded columns that still reach the model ---
+# Only `custom` is cleaned of excluded columns. excluded_in_properties() names those the
+# format maps into any other VLMD property, which the model sees in the draft it is fixing.
+
+
+def _format(tmp_path, spec):
+    path = tmp_path / "fmt.yaml"
+    path.write_text(yaml.safe_dump(spec), encoding="utf-8")
+    return str(path)
+
+
+def test_excluded_in_properties_names_columns_mapped_beyond_name_type_and_levels(tmp_path):
+    fmt = _format(
+        tmp_path,
+        {
+            "name_column": "variable",
+            "section": {"primary_column": "site_contact"},
+            "minimum_column": ["min", "lowest"],
+            "description_column": {"combine": ["label", "notes"]},
+            "related_concepts": [{"url_column": "link", "title_column": "link_title"}],
+            "custom_columns": ["participant_email"],
+        },
+    )
+    excluded = ["site_contact", "lowest", "notes", "link_title", "participant_email"]
+    assert vlmd_fixup.excluded_in_properties(excluded, fmt) == [
+        "link_title",
+        "lowest",
+        "notes",
+        "site_contact",
+    ]
+
+
+def test_excluded_in_properties_in_a_heal_csv_is_every_column_but_custom(tmp_path):
+    fmt = str(Path(__file__).resolve().parent.parent / "formats" / "heal-csv.yaml")
+    excluded = ["standardsMappings.url", "section", "custom.contact.email"]
+    assert vlmd_fixup.excluded_in_properties(excluded, fmt) == [
+        "section",
+        "standardsMappings.url",
+    ]
+
+
+def test_excluded_in_properties_without_a_format_names_none():
+    assert vlmd_fixup.excluded_in_properties(["section"], None) == []
+
+
+def test_fixup_warns_about_an_excluded_column_the_format_maps_to_section(
+    tmp_path, monkeypatch, capsys
+):
+    fmt = _format(tmp_path, {"name_column": "variable", "section": {"primary_column": "site"}})
+    record = _record_with_custom({"units": "years"})
+    _run_excluding(tmp_path, monkeypatch, record, ["site"], format_yaml=fmt)
+    out = capsys.readouterr().out
+    assert "WARNING: the format maps site into VLMD properties other than custom" in out
+
+
+def test_exclusion_does_not_change_the_lint_file(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+    assert json.loads((tmp_path / "lint.json").read_text(encoding="utf-8")) == [record]
