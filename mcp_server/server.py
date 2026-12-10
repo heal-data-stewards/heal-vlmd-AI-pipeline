@@ -12,9 +12,18 @@ here — keeps this a reusable toolbox for any future MCP client, not just one
 specific chat product.
 
 Every file-path argument is resolved on THIS server's filesystem, not the
-caller's. In docker-compose that means callers must pass paths under /data
-(the volume this container shares with the ai-pipeline chat agent) — a
-host path like /Users/... simply won't exist here.
+caller's, and must lie under the data root, MCP_DATA_ROOT (default
+work/mcp in the repo; /data in the Docker image, the volume this container
+shares with the ai-pipeline chat agent). A relative path is taken relative to
+the data root, and only merge_vlmd's output_dir may be the data root itself.
+format_yaml arguments are the exception: they must be under
+the repo's formats/ directory, and a relative one is taken relative to the
+repo root (so "formats/generic-csv.yaml" works). Anything else is refused
+with success=False, before any stage function runs, so a caller can't read
+or write files outside those directories (issue #54). The server won't start
+if the data root is the repo or one of its parents, since tools could then
+read .env, or inside the repo anywhere but work/, since tools could then
+rewrite the code, formats or prompts.
 
 Standalone, networked service (streamable-http), not a stdio subprocess —
 independently addressable (e.g. for local debugging via an MCP client or
@@ -23,8 +32,13 @@ MCP Inspector), not just from one caller. Run with:
     python -m mcp_server.server
 
 Reads MCP_SERVER_HOST / MCP_SERVER_PORT from the environment (defaults
-0.0.0.0:8090), matching the host/port conventions of the sibling wrapper/
-ai-pipeline services in docker-compose.yml.
+127.0.0.1:8090), so a server started on a laptop or shared host can't be
+reached from other machines, and the MCP SDK's DNS-rebinding protection is on
+(it only turns that on for a loopback host). The Docker image sets 0.0.0.0,
+because the ai-pipeline container has to reach it across the compose or
+cluster network; what keeps it private there is not publishing the port.
+MCP_ALLOWED_HOSTS turns the Host-header checks on for other addresses; see
+_transport_security below.
 """
 
 from __future__ import annotations
@@ -44,6 +58,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 
 mcp = MCPServer(
     name="vlmd-pipeline",
@@ -69,6 +84,83 @@ def _fail(error: str, **fields: Any) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Path confinement. Every path a caller passes goes through _data_file,
+# _data_dir or _format_path before it reaches a stage function, so a caller
+# (or a chat agent talked into it by text inside an uploaded file) can't read
+# .env or write outside the data root. Pick by what the argument names, not by
+# whether it is read or written: a file (in or out) takes _data_file, a
+# directory takes _data_dir, and a format YAML takes _format_path.
+# ---------------------------------------------------------------------------
+
+# Read at import; tests monkeypatch it. work/ is the pipeline's gitignored
+# scratch space, and unlike the repo root it holds no secrets.
+DATA_ROOT = Path(os.environ.get("MCP_DATA_ROOT") or REPO_ROOT / "work" / "mcp").resolve()
+FORMATS_DIR = (REPO_ROOT / "formats").resolve()
+
+
+class PathNotAllowed(ValueError):
+    """A tool argument named a path outside the directory it is confined to, or no path at all."""
+
+
+def _confine(path: str, arg: str, root: Path, base: Path, *, may_be_root: bool = False) -> str:
+    """Resolve `path` (relative to `base`) and return it if it lies under `root`.
+
+    `root` is the directory the resolved path must end up inside; `base` is the
+    directory a relative `path` is resolved from. They are the same directory for
+    data paths. For a format YAML, `root` is formats/ but `base` is the repo root,
+    because callers pass "formats/generic-csv.yaml" (what extract_pdf_table returns),
+    which resolved from formats/ would become formats/formats/generic-csv.yaml.
+
+    resolve() follows symlinks and collapses `..`, so neither can lead out of
+    `root`. The stage function gets the resolved path, not the caller's string.
+    A path that can't be resolved at all is refused the same way, so the tool
+    still returns success=False rather than raising.
+
+    Only a directory argument (`may_be_root`) may be `root` itself. A file argument
+    must be strictly inside it, because some stages write a sibling of the file they
+    are given (fixup's `{stem}.lint_filtered.json`, convert's
+    `vlmd_encoding_fixes.json` beside output_lint), and a sibling of `root` is
+    outside it.
+    """
+    try:
+        p = Path(path).expanduser()
+        if not p.is_absolute():
+            p = base / p
+        resolved = p.resolve()
+    # ValueError: an embedded NUL; RuntimeError: "~nosuchuser"; OSError: e.g. a symlink loop.
+    except (ValueError, RuntimeError, OSError) as e:
+        raise PathNotAllowed(f"{arg}={path!r} isn't a usable path: {e}.") from e
+    if not resolved.is_relative_to(root) or (resolved == root and not may_be_root):
+        raise PathNotAllowed(
+            f"{arg}={path!r} is not inside {root}. This server only reads and writes "
+            f"files under that directory; pass a path to a file inside it."
+        )
+    return str(resolved)
+
+
+def _data_file(path: str, arg: str) -> str:
+    """A file the tool reads or writes: must be inside DATA_ROOT, never DATA_ROOT itself.
+
+    Relative paths are relative to DATA_ROOT.
+    """
+    return _confine(path, arg, DATA_ROOT, DATA_ROOT)
+
+
+def _data_dir(path: str, arg: str) -> str:
+    """A directory: DATA_ROOT itself or a directory under it.
+
+    Unlike _data_file, this accepts DATA_ROOT, since a tool writes files into a
+    directory rather than beside it. Relative paths are relative to DATA_ROOT.
+    """
+    return _confine(path, arg, DATA_ROOT, DATA_ROOT, may_be_root=True)
+
+
+def _format_path(path: str, arg: str) -> str:
+    """A format YAML: must be under formats/; relative paths are relative to the repo root."""
+    return _confine(path, arg, FORMATS_DIR, REPO_ROOT)
+
+
+# ---------------------------------------------------------------------------
 # File info — the one piece of introspection that genuinely doesn't exist
 # anywhere else in the codebase (confirmed: no os.path.getsize/Path.stat()
 # call anywhere in the vlmd_*.py modules).
@@ -84,6 +176,10 @@ def get_file_info(file_path: str) -> dict:
     counts, column names, or a sample of the data, use detect_format
     instead — it already computes all of that as part of format detection.
     """
+    try:
+        file_path = _data_file(file_path, "file_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     p = Path(file_path)
     if not p.exists():
         return _fail(f"No file at {file_path}")
@@ -128,6 +224,10 @@ def detect_format(file_path: str, llm_fallback: bool = True) -> dict:
     """
     from vlmd_detect import detect
 
+    try:
+        file_path = _data_file(file_path, "file_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     result = detect(file_path, llm_fallback=llm_fallback)
     return _ok(**result)
 
@@ -147,6 +247,10 @@ def list_excel_sheets(xlsx_path: str) -> dict:
     """
     from vlmd_excel import list_sheets
 
+    try:
+        xlsx_path = _data_file(xlsx_path, "xlsx_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     sheets = list_sheets(xlsx_path)
     return _ok(
         sheets=[
@@ -167,6 +271,11 @@ def extract_excel_sheet(xlsx_path: str, output_csv: str, sheet_name: str | None 
     """
     from vlmd_excel import extract
 
+    try:
+        xlsx_path = _data_file(xlsx_path, "xlsx_path")
+        output_csv = _data_file(output_csv, "output_csv")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = extract(xlsx_path, output_csv, sheet_name=sheet_name)
     if rc != 0:
         return _fail(
@@ -186,7 +295,11 @@ def extract_excel_sheet(xlsx_path: str, output_csv: str, sheet_name: str | None 
 def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
     """Extract a data dictionary's variable table out of a PDF into a CSV,
     using an LLM to parse each page's table structure. Can take a while for
-    multi-page PDFs — let the user know before calling this.
+    multi-page PDFs.
+
+    USER APPROVAL REQUIRED: this sends the PDF's pages to an AI model. Tell
+    the user that, ask whether it's OK, and wait for their answer before
+    calling it.
 
     The resulting CSV always uses the generic-csv column shape (name, label,
     choices, section) — pass format_yaml="formats/generic-csv.yaml" to
@@ -195,6 +308,11 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
     """
     from vlmd_pdf import extract
 
+    try:
+        pdf_path = _data_file(pdf_path, "pdf_path")
+        output_csv = _data_file(output_csv, "output_csv")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = extract(pdf_path, output_csv)
     if rc != 0:
         return _fail(
@@ -228,6 +346,13 @@ def convert_to_vlmd(
     """
     from vlmd_convert import convert
 
+    try:
+        input_path = _data_file(input_path, "input_path")
+        format_yaml = _format_path(format_yaml, "format_yaml")
+        output_fields = _data_file(output_fields, "output_fields")
+        output_lint = _data_file(output_lint, "output_lint")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = convert(input_path, format_yaml, output_fields, output_lint)
     if rc != 0:
         return _fail(
@@ -276,6 +401,11 @@ def validate_vlmd(
     from vlmd_lint import lint
     from vlmd_merge import format_validation_error
 
+    try:
+        fields_path = _data_file(fields_path, "fields_path")
+        report_path = _data_file(report_path, "report_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
     rc = lint(fields_path, report_path, title)
     if rc == 1:
         # lint() returns 1 without writing report_path when the validator itself
@@ -331,6 +461,16 @@ def fixup_flagged_fields(
     Returns: output_path (fixed field records, ready for merge_vlmd's
     fixes_path argument), fixed_count.
     """
+    # Checked before importing vlmd_fixup, which loads tiktoken (a download on a cold cache).
+    try:
+        lint_path = _data_file(lint_path, "lint_path")
+        output_path = _data_file(output_path, "output_path")
+        checkpoint_path = _data_file(checkpoint_path, "checkpoint_path")
+        if format_yaml:
+            format_yaml = _format_path(format_yaml, "format_yaml")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+
     from llm_client import DEFAULT_MODEL
     from vlmd_fixup import fixup
 
@@ -400,6 +540,22 @@ def merge_vlmd(
     """
     from vlmd_merge import merge, output_stem
 
+    try:
+        converted_path = _data_file(converted_path, "converted_path")
+        output_dir = _data_dir(output_dir, "output_dir")
+        if fixes_path:
+            fixes_path = _data_file(fixes_path, "fixes_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+    # merge() names its files {stem}.vlmd.json/.csv in output_dir, and the stem
+    # comes from caller-supplied strings, so a "/" or ".." in them would escape it.
+    stem = output_stem(appl_id, study_label, file_stem)
+    if Path(stem).name != stem or stem in ("", ".", "..") or "\x00" in stem:
+        return _fail(
+            f"The output file name {stem!r} (from appl_id, study_label or file_stem) "
+            "must be a plain file name, without '/', '..' or a NUL character."
+        )
+
     errors: list[str] = []
     rc = merge(
         converted_path,
@@ -415,7 +571,6 @@ def merge_vlmd(
         input_filename=input_filename,
         errors_out=errors,
     )
-    stem = output_stem(appl_id, study_label, file_stem)
     out = Path(output_dir)
     return _ok(
         valid=(rc == 0),
@@ -446,13 +601,25 @@ def save_format_mapping(
     so this study's format is recognized automatically next time.
 
     Only call this after the user has explicitly confirmed the proposed
-    mapping is correct — never save an unconfirmed guess.
+    mapping is correct — never save an unconfirmed guess. Refuses an applid
+    that already has a format YAML, built-in or saved: this tool never
+    replaces one.
 
     Returns: format_yaml (the saved path — pass this to convert_to_vlmd).
     """
     from vlmd_interview import save_format
 
-    path = save_format(applid, mapping, hdp_id=hdp_id, source_file=source_file, columns=columns)
+    try:
+        path = save_format(
+            applid,
+            mapping,
+            hdp_id=hdp_id,
+            source_file=source_file,
+            columns=columns,
+            replace_saved=False,
+        )
+    except ValueError as e:  # not a plain file name, or a format YAML already exists
+        return _fail(str(e))
     return _ok(format_yaml=path)
 
 
@@ -470,10 +637,73 @@ def vlmd_conversion_skill() -> str:
     return (Path(__file__).parent / "skill.md").read_text(encoding="utf-8")
 
 
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost", "::1")
+
+
+def _transport_security(host: str) -> TransportSecuritySettings | None:
+    """Host-header checks (DNS-rebinding protection) from MCP_ALLOWED_HOSTS, if it is set.
+
+    MCP_ALLOWED_HOSTS is a comma-separated list of Host header values, "name:*" meaning
+    any port, e.g. "mcp-server:*,localhost:*". Unset, this returns None and the SDK
+    decides: it checks for localhost on a loopback host and checks nothing otherwise.
+    The Docker image doesn't set it, because the name callers use depends on the
+    deployment (vlmd-app's Helm Service is named after the release).
+    """
+    allowed = [h.strip() for h in os.environ.get("MCP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+    if allowed:
+        # Browser pages served from a listed name may call the tools (MCP Inspector at
+        # http://localhost:6274 for "localhost:*"), as the SDK's loopback defaults allow;
+        # pages on any other site get 403. Server-to-server clients send no Origin.
+        origins = [f"{scheme}://{h}" for h in allowed for scheme in ("http", "https")]
+        return TransportSecuritySettings(
+            enable_dns_rebinding_protection=True, allowed_hosts=allowed, allowed_origins=origins
+        )
+    if host not in LOOPBACK_HOSTS:
+        print(
+            f"WARNING: listening on {host} without Host-header checks; set MCP_ALLOWED_HOSTS "
+            "to the host names callers use to turn them on.",
+            file=sys.stderr,
+            flush=True,
+        )
+    return None
+
+
+def _check_data_root() -> None:
+    """Refuse a data root that holds the repo or lies in its code, such as "/", "." or "prompts".
+
+    Confinement keeps tools inside DATA_ROOT, so a root at or above the repo would let
+    them read .env (the LLM credentials), and a root inside it would let them rewrite
+    what the server runs: the code, the format YAMLs or the LLM prompts. Inside the
+    repo, only work/ is allowed, the pipeline's gitignored scratch space.
+    """
+    if REPO_ROOT.is_relative_to(DATA_ROOT):
+        raise SystemExit(
+            f"ERROR: MCP_DATA_ROOT={DATA_ROOT} contains this repository ({REPO_ROOT}), "
+            "including its .env, so tools could read the credentials. Point it at a "
+            "directory for uploaded files only, such as the default work/mcp."
+        )
+    if DATA_ROOT.is_relative_to(REPO_ROOT) and not DATA_ROOT.is_relative_to(REPO_ROOT / "work"):
+        raise SystemExit(
+            f"ERROR: MCP_DATA_ROOT={DATA_ROOT} is inside this repository ({REPO_ROOT}) "
+            "but not under its work/ directory, so tools could overwrite the code, "
+            "formats or prompts the server uses. Point it at a directory under work/, "
+            "such as the default work/mcp, or outside the repository."
+        )
+
+
 def main() -> None:
-    host = os.environ.get("MCP_SERVER_HOST", "0.0.0.0")
+    host = os.environ.get("MCP_SERVER_HOST", "127.0.0.1")
     port = int(os.environ.get("MCP_SERVER_PORT", "8090"))
-    mcp.run(transport="streamable-http", host=host, port=port, streamable_http_path="/mcp")
+    _check_data_root()
+    DATA_ROOT.mkdir(parents=True, exist_ok=True)
+    print(f"Serving files under {DATA_ROOT} on http://{host}:{port}/mcp", flush=True)
+    mcp.run(
+        transport="streamable-http",
+        host=host,
+        port=port,
+        streamable_http_path="/mcp",
+        transport_security=_transport_security(host),
+    )
 
 
 if __name__ == "__main__":
