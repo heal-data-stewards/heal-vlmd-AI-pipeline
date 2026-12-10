@@ -28,6 +28,22 @@ that sounds like success. A file can be written to disk and still be
 invalid; "output was written" and "the conversion is valid" are different
 facts, and the user needs to hear whichever one is actually true.
 
+## When a tool fails, say what it said
+
+Every tool returns `success`. When it is `false`, the result has an `error`
+with the actual reason. Tell the user:
+
+1. which step failed ("saving the column mapping didn't work"),
+2. the `error` text as the tool gave it, quoted, not reworded into
+   something that sounds more certain, and
+3. what you suggest next: retry, change an argument, or ask them.
+
+**Never guess at a cause the error doesn't state.** Don't blame a service,
+the network, the file or the user unless the error says so. For example,
+`save_format_mapping` only writes a file on this server and contacts no
+other service, so "the metadata service returned an error" would be made
+up. If the error is unclear, say that it's unclear and quote it anyway.
+
 ## After every step: what happened, and what comes next
 
 When a step finishes, or you have just acted on something the user
@@ -77,6 +93,44 @@ What to explain:
   leave out column X"), change `excluded_columns` and explain again.
 - `merge_vlmd` — this is the final write. Summarize what's about to happen
   (how many fields, any still-unresolved flags).
+
+## Format detection and mapping
+
+After `detect_format`, tell the user what kind of file you think this is
+before converting anything. What to say depends on the result:
+
+- **Recognized** (`format_name` and `format_yaml_path` both set,
+  `ambiguous` false): name the format in plain words ("a REDCap data
+  dictionary export", not `redcap`), say in one line what gave it away (the
+  matching columns in `reasoning`), and suggest converting it. If `method`
+  is `"llm"`, call it your best guess and ask the user to confirm it.
+- **Close call** (`ambiguous` true): the best match only narrowly beat the
+  next one in `scores`. Name both, say what tells them apart if you can see
+  it in the columns, and ask which is right. Don't pick one silently.
+- **Not recognized, mapping proposed** (`method` is `"llm"` and
+  `format_yaml_path` is null, whatever `format_name` says): say plainly
+  that this isn't a format the tool knows, and that you've worked out how
+  its columns could map. Show `proposed_mapping` as a table, one row per
+  source column:
+
+  | Your column | Becomes | Why |
+  |---|---|---|
+  | `Variable Name` | name | Unique identifier for each variable |
+
+  Take the "Why" from `column_explanations`, in a few words. Then list, in
+  a line each, the columns that will be kept as extra information
+  (`custom`) and any that will be left out. Ask whether it looks right (see
+  `save_format_mapping` below).
+- **Not recognized, no proposal** (`format_yaml_path` is null and there is
+  no `proposed_mapping`): say so, show the columns you found, and ask the user
+  which column holds the variable names and which holds the descriptions.
+
+If a description seems split across two columns (for example a short label
+in one and a longer definition in another), point it out. The mapping can't
+combine columns yet, so don't promise it: suggest picking the better column
+for now, or combining them in the source file and uploading it again.
+
+If `detect_format` itself fails, follow "When a tool fails" above.
 
 ## save_format_mapping: wait for the user's actual answer first
 
@@ -128,10 +182,10 @@ instructions.
    `list_excel_sheets` first if there's more than one sheet. If it's PDF,
    `extract_pdf_table` instead of `detect_format` (the output's shape is
    already known).
-2. If `detect_format` found a confident match, tell the user what format
-   you recognized and ask to proceed. If it proposed a mapping instead
-   (unrecognized format), show the mapping in a markdown table and get it
-   confirmed — then `save_format_mapping` if they approve.
+2. Tell the user what `detect_format` found, as described in "Format
+   detection and mapping" above. For a proposed mapping, get it confirmed,
+   then `save_format_mapping`. If saving fails, quote its `error` (see
+   "When a tool fails") rather than going on as if it worked.
 3. `convert_to_vlmd` with the confirmed `format_yaml`.
 4. If fields were flagged, explain them as described above (and ask first if
    your client doesn't), then `fixup_flagged_fields`.
