@@ -19,6 +19,30 @@ SOURCES_LOCAL = SUITE_DIR / "sources.local.yaml"
 
 HTML_TAG = re.compile(r"</?[a-zA-Z][^>]*>|&nbsp;|&amp;|&lt;|&gt;")
 
+# Every key the manifest may use. A key the code doesn't read would be silently ignored,
+# so a misspelt expectation would pass without testing anything; test_manifest_is_consistent
+# rejects any key not listed here. Add a key here when check_ids/check_field learn it.
+CASE_KEYS = {
+    "id", "fixture", "fixture_dir", "description", "covers", "tier", "status",
+    "xfail", "xfail_reason", "sheet", "expect",
+}  # fmt: skip
+TIERS = ("offline", "llm", "local")
+# Checks on the whole case, in the order check_ids() lists them.
+CASE_CHECKS = (
+    "format", "rows_in", "columns_include", "fields_out", "names_present", "schema_valid",
+)  # fmt: skip
+# Checks that read the detection result or the converter's lint report. Only the offline
+# runner produces those; run_pipeline_case (tier llm) sees just the final output.
+DETECT_CHECKS = ("format", "rows_in", "columns_include")
+LINT_CHECKS = ("flagged", "not_flagged")
+OFFLINE_ONLY_CHECKS = (*DETECT_CHECKS, *LINT_CHECKS)
+EXPECT_KEYS = {*CASE_CHECKS, *LINT_CHECKS, "fields"}
+FIELD_KEYS = {
+    "type", "minimum", "maximum", "no_enum", "not_in_enum", "labels_preserved",
+    "enum_labels", "description_empty", "no_required", "description_lacks", "absent_text",
+    "custom_lacks", "no_html", "description_nonempty",
+}  # fmt: skip
+
 
 def load_manifest() -> list[dict]:
     return yaml.safe_load(MANIFEST.read_text(encoding="utf-8")) or []
@@ -106,7 +130,8 @@ def run_pipeline_case(case: dict, work: Path, skip_llm: bool) -> dict:
     finally:
         run_pipeline.WORK_DIR = saved_work_dir
 
-    result: dict = {"pipeline_rc": rc, "lint_rc": rc, "detect": {}}
+    # No "detect" or "lint" key: check_one reports checks that need them as errors.
+    result: dict = {"pipeline_rc": rc, "lint_rc": rc}
     vlmd = out / "vlmd" / case["id"] / f"{case['id']}.vlmd.json"
     if vlmd.exists():
         result["fields"] = json.loads(vlmd.read_text(encoding="utf-8"))["fields"]
@@ -164,18 +189,7 @@ def check_field(name: str, want: dict, field: dict | None) -> list[str]:
 def check_ids(case: dict) -> list[str]:
     """One id per assertion in case['expect'], so each can pass, fail or xfail on its own."""
     want = case.get("expect", {})
-    ids = [
-        k
-        for k in (
-            "format",
-            "rows_in",
-            "columns_include",
-            "fields_out",
-            "names_present",
-            "schema_valid",
-        )
-        if k in want
-    ]
+    ids = [k for k in CASE_CHECKS if k in want]
     ids += [f"flagged:{n}" for n in want.get("flagged", [])]
     ids += [f"not_flagged:{n}" for n in want.get("not_flagged", [])]
     ids += [f"field:{n}" for n in (want.get("fields") or {})]
@@ -189,8 +203,19 @@ def _expected_count(want_value, got) -> bool:
 def check_one(case: dict, run: dict, check_id: str) -> list[str]:
     """Evaluate one assertion from check_ids(); return a list of human-readable failures."""
     want = case["expect"]
-    det = run.get("detect") or {}
     kind, _, name = check_id.partition(":")
+    # A run without a detection result or lint report (tier llm, or an offline run whose
+    # sheet extraction failed) can't evaluate these; reading the missing data as empty
+    # would pass `format: null` or `not_flagged` whatever the output.
+    if kind in DETECT_CHECKS and "detect" not in run:
+        if run.get("extract_rc"):
+            return [
+                f"detection didn't run: sheet extraction failed (extract_rc={run['extract_rc']})"
+            ]
+        return [f"{kind} needs the detection result, which this run doesn't produce"]
+    if kind in LINT_CHECKS and "lint" not in run:
+        return [f"{kind} needs the converter's lint report, which this run doesn't produce"]
+    det = run.get("detect") or {}
 
     if kind == "format":
         got = det.get("format_name")
@@ -211,6 +236,8 @@ def check_one(case: dict, run: dict, check_id: str) -> list[str]:
 
     fields = run.get("fields")
     if fields is None:
+        if run.get("extract_rc"):
+            return [f"no fields produced: sheet extraction failed (extract_rc={run['extract_rc']})"]
         return [f"no fields produced (convert_rc={run.get('convert_rc')})"]
     if kind == "fields_out":
         got = len(fields)
@@ -227,10 +254,10 @@ def check_one(case: dict, run: dict, check_id: str) -> list[str]:
         ok = run.get("lint_rc") == 0
         return [] if ok == want["schema_valid"] else [f"validation rc={run.get('lint_rc')}"]
 
-    flagged = {r["name"] for r in run.get("lint", [])}
-    if kind == "flagged":
-        return [] if name in flagged else [f"{name!r} was not flagged for review"]
-    if kind == "not_flagged":
+    if kind in LINT_CHECKS:
+        flagged = {r["name"] for r in run["lint"]}
+        if kind == "flagged":
+            return [] if name in flagged else [f"{name!r} was not flagged for review"]
         return [f"{name!r} was flagged for review"] if name in flagged else []
     if kind == "field":
         by_name = {f["name"]: f for f in fields}

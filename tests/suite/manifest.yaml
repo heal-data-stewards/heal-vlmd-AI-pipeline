@@ -7,10 +7,15 @@
 #                sources.local.yaml, --run-local)
 #   status       active (default) | xfail (whole case can't pass yet; needs xfail_reason)
 #   xfail        optional map of check id -> reason, for checks the pipeline can't pass yet
-#                (check ids: format, rows_in, fields_out, schema_valid, flagged:NAME,
-#                not_flagged:NAME, field:NAME). strict: a fixed check fails the run until removed.
+#                (check ids: format, rows_in, columns_include, fields_out, names_present,
+#                schema_valid, flagged:NAME, not_flagged:NAME, field:NAME). strict: a fixed
+#                check fails the run until removed.
+#   xfail_reason required with status: xfail
 #   sheet        optional: sheet to extract from an .xlsx fixture
-#   expect       properties checked by suite_lib.check (see there)
+#   expect       properties checked by suite_lib.check_one and check_field (see there).
+#                An llm-tier case sees only the final output, so it can't use format,
+#                rows_in, columns_include, flagged or not_flagged.
+# Any other key fails test_manifest_is_consistent; the keys allowed are listed in suite_lib.
 # README.md is generated from this file: python tests/suite/build_readme.py
 - id: synthetic-redcap-types
   fixture: input.csv

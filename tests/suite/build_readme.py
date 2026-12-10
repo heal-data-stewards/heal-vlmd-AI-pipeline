@@ -73,14 +73,20 @@ def generate() -> str:
         "",
         "## Fixtures",
         "",
-        "| Fixture | Covers | What it checks | Status |",
+        "| Fixture under `fixtures/` | Covers | What it checks | Status |",
         "|---|---|---|---|",
     ]
+    fixtures_dir = suite_lib.SUITE_DIR / "fixtures"
     for c in cases:
         covers = ", ".join(f"`{m}`" for m in c["covers"])
-        out.append(
-            f"| `{c['id']}/{c['fixture']}` | {covers} | {_cell(c['description'])} | {_status(c)} |"
-        )
+        # fixture_path, not id/fixture: a case may share another case's file (fixture_dir).
+        # Such a case's id isn't in its path, so it is added; the Known failures table
+        # names cases by id.
+        path = suite_lib.fixture_path(c).relative_to(fixtures_dir).as_posix()
+        fixture = f"`{path}`"
+        if c.get("fixture_dir", c["id"]) != c["id"]:
+            fixture += f" (case `{c['id']}`)"
+        out.append(f"| {fixture} | {covers} | {_cell(c['description'])} | {_status(c)} |")
     return "\n".join(out)
 
 

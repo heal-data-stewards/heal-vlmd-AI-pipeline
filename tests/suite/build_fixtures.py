@@ -15,10 +15,12 @@ local paths, the source hash, the sheet and the row selection.
     python tests/suite/build_fixtures.py list
     python tests/suite/build_fixtures.py rebuild [--case ID]
 
-Redaction: emails, phone numbers and URLs in any cell are always replaced with placeholders,
-and `--redact 'REGEX=>REPLACEMENT'` (repeatable) adds more, e.g. for people's names. The
-patterns are recorded in sources.local.yaml, so `rebuild` applies them again. Check every new
-excerpt for names and contact details by eye as well.
+Redaction: emails, phone numbers and URLs in any CSV or xlsx cell or sheet name are always
+replaced with placeholders, and `--redact 'REGEX=>REPLACEMENT'` (repeatable) adds more, e.g.
+for people's names. The patterns are recorded in sources.local.yaml, so `rebuild` applies them
+again. PDF pages are copied unchanged, with no redaction, so `--redact` is refused for a PDF:
+pick pages without names or contact details. Check every new excerpt for names and contact
+details by eye as well.
 
 Row selection (all optional, combined, kept in source order; `--first 0` selects nothing):
     --first N         the first N data rows (default 10)
@@ -78,8 +80,10 @@ def redact(rows: list[list[str]], extra: list[str]) -> list[list[str]]:
     return [[clean(c) for c in r] for r in rows]
 
 
-def select_rows(rows: list[list[str]], args: dict) -> list[list[str]]:
-    """Return preamble + header + the selected data rows of one table (list of string rows)."""
+def select_rows(rows: list[list[str]], args: dict, sheet: str | None = None) -> list[list[str]]:
+    """Return preamble + header + the selected data rows of one table (list of string rows).
+
+    `sheet` is the workbook sheet the table came from, named in error messages."""
     hdr_i = args.get("header_row", 1) - 1
     if hdr_i >= len(rows):
         return redact(rows, args.get("redact", []))
@@ -89,6 +93,14 @@ def select_rows(rows: list[list[str]], args: dict) -> list[list[str]]:
     for m in args.get("match", []):
         col, _, pattern = m.partition("=")
         rx = re.compile(pattern)
+        if col != "*" and col not in header:
+            # --header-row and --match apply to every copied sheet; pass --sheet to pick
+            # the sheets that have this column.
+            of_sheet = f" of sheet {sheet!r}" if sheet is not None else ""
+            sys.exit(
+                f"--match column {col!r} is not in the header{of_sheet}"
+                f" (row {hdr_i + 1}); its columns are: {header}"
+            )
         idx = None if col == "*" else header.index(col)
         hits = [
             n
@@ -131,18 +143,44 @@ def extract_xlsx(src: Path, dest: Path, args: dict) -> None:
             sys.exit(f"no sheet {name!r} in {src.name}; sheets are: {wb.sheetnames}")
         ws = wb[name]
         rows = [["" if c is None else str(c) for c in r] for r in ws.iter_rows(values_only=True)]
-        new = out.create_sheet(name)
+        new = out.create_sheet(_sheet_title(name, args.get("redact", [])))
+        if new.title != name:
+            print(f"sheet {name!r} is {new.title!r} in the excerpt; use that name for `sheet:`")
         new.sheet_state = ws.sheet_state
-        for r in select_rows(rows, args):
+        for r in select_rows(rows, args, sheet=name):
             new.append(r)
+    if all(ws.sheet_state != "visible" for ws in out.worksheets):
+        # A workbook needs a visible sheet: openpyxl won't save one whose only sheet is
+        # hidden, and Excel won't open one with none showing.
+        out.worksheets[0].sheet_state = "visible"
+        print(f"every copied sheet was hidden; sheet {out.worksheets[0].title!r} is now visible")
     out.save(dest)
+
+
+def _sheet_title(name: str, extra: list[str]) -> str:
+    """A sheet name with the same redaction as the cells, cut down to what Excel allows
+    (at most 31 characters, none of []:*?/\\)."""
+    return re.sub(r"[\[\]:*?/\\]", "_", redact([[name]], extra)[0][0])[:31]
 
 
 def extract_pdf(src: Path, dest: Path, args: dict) -> None:
     from pypdf import PdfReader, PdfWriter
 
+    if args.get("redact"):
+        # pypdf copies a page's content stream as-is; rewriting text inside it isn't reliable,
+        # so a pattern would be recorded but nothing on the page replaced.
+        sys.exit(
+            "--redact can't be applied to a PDF: its pages are copied unchanged. "
+            "Choose pages without names or contact details."
+        )
+    pages = sorted(_parse_rows(args.get("pages", "")))
+    if not pages:
+        sys.exit("a PDF excerpt needs --pages, e.g. --pages 3-5")
     reader, writer = PdfReader(str(src)), PdfWriter()
-    for n in sorted(_parse_rows(args["pages"])):
+    bad = [n for n in pages if not 1 <= n <= len(reader.pages)]
+    if bad:
+        sys.exit(f"--pages {bad} out of range: {src.name} has {len(reader.pages)} pages")
+    for n in pages:
         writer.add_page(reader.pages[n - 1])
     with dest.open("wb") as f:
         writer.write(f)
@@ -207,6 +245,8 @@ def cmd_extract(ns) -> int:
     dest = build(ns.case, source, args)
     _record(ns.case, source, args, dest)
     print(f"wrote {dest.relative_to(suite_lib.SUITE_DIR.parent.parent)}")
+    if dest.suffix == ".pdf":
+        print("PDF pages are copied unchanged, without redaction: read them before committing")
     print("recorded the source in tests/suite/sources.local.yaml (gitignored)")
     return 0
 

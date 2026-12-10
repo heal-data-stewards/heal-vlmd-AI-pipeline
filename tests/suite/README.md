@@ -173,7 +173,7 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 
 ## Fixtures
 
-| Fixture | Covers | What it checks | Status |
+| Fixture under `fixtures/` | Covers | What it checks | Status |
 |---|---|---|---|
 | `synthetic-redcap-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `count-parity` | Hand-written REDCap dictionary with one of each field type: text with validation, radio, yesno, checkbox, calc, three slider label shapes, descriptive with HTML, notes and a piped field. | 6 of 10 checks known to fail |
 | `redcap-slider-minimal/input.csv` | `redcap-detect`, `slider`, `calc`, `short-description`, `count-parity` | A whole small REDCap test project: two sliders (text endpoints with an empty middle label, and three text labels), both with a custom maximum of 6, plus a calc field whose formula contains a comma. | 3 of 9 checks known to fail |
@@ -186,7 +186,7 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `redcap-messy-workbook/input.xlsx` | `redcap-detect`, `enum-variants`, `count-parity` | Workbook with a REDCap-derived dictionary that has only some of the REDCap columns (no `Field Type`, four empty trailing columns), choices written as `1: Male \| 2: Female`, plus a comparison sheet, a hidden sheet and a leftover empty sheet. The sheet is pinned because the excerpt changes which sheet is "largest". | 4 of 5 checks known to fail |
 | `ndar-single-sheet/input.xlsx` | `ndar-detect` | One NDAR data-structure sheet (ElementName, DataType, Size, Required, ElementDescription, ValueRange, Notes, Aliases). | 2 of 3 checks known to fail |
 | `ndar-multi-sheet/input.xlsx` | `ndar-detect`, `multi-sheet` | Workbook with one NDAR data structure per sheet (this entry: ndar_subject01; the next entry reuses the workbook for phq01). Each sheet must be converted as its own instrument. | 2 of 3 checks known to fail |
-| `ndar-multi-sheet-phq/input.xlsx` | `ndar-detect`, `multi-sheet` | The phq01 sheet of the same workbook as ndar-multi-sheet. | 2 of 3 checks known to fail |
+| `ndar-multi-sheet/input.xlsx` (case `ndar-multi-sheet-phq`) | `ndar-detect`, `multi-sheet` | The phq01 sheet of the same workbook as ndar-multi-sheet. | 2 of 3 checks known to fail |
 | `ndar-flat-duplicates/input.xlsx` | `ndar-detect`, `duplicate-names` | One flat sheet holding several NDAR instruments (an Instrument column); `subjectkey` and `src_subject_id` occur once per instrument, so names repeat across instruments. | 3 of 4 checks known to fail |
 | `ndar-csv/input.csv` | `ndar-detect` | An NDAR data structure exported as CSV (same columns as the workbook form). | 2 of 3 checks known to fail |
 | `cdisc-flat-csv/input.csv` | `generic-fallback` | CDISC Define-XML flattened to CSV (dataset, domain, name, codelist columns); STUDYID, USUBJID and EXTRT repeat in every dataset. | passing |
@@ -195,7 +195,7 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `custom-layout-dataset-variable/input.xlsx` | `generic-fallback` | The dictionary sheet of that workbook: Dataset Name, Variable Name, Description, Data Format and two value columns, with value codes also written into some descriptions. | passing |
 | `icpsr-codebook/input.xlsx` | `generic-fallback` | ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES). | 1 of 3 checks known to fail |
 | `different-columns-per-sheet/input.xlsx` | `generic-fallback`, `multi-sheet` | Codebook workbook whose sheets have different columns: Question Items (Qualtrics item names, SAS and HPC variable names, values) and Constructed Variables (this entry: the first). | passing |
-| `different-columns-per-sheet-constructed/input.xlsx` | `generic-fallback`, `multi-sheet` | The Constructed Variables sheet of the same workbook. | passing |
+| `different-columns-per-sheet/input.xlsx` (case `different-columns-per-sheet-constructed`) | `generic-fallback`, `multi-sheet` | The Constructed Variables sheet of the same workbook. | passing |
 | `wide-custom-columns/input.csv` | `custom-columns`, `odd-names`, `count-parity` | Study-specific layout with 17 columns (sample response, spreadsheet column number, domain, derivation, sensitive-data flag, ...) and names containing dots (`coded.linkage`, `DOC.coded`). Extra columns must be kept under `custom` and names left exactly as written. | passing |
 | `already-heal-csv/input.csv` | `already-heal`, `odd-names` | HEAL VLMD CSV (columns such as constraints.enum and schemaVersion). Names contain spaces and a percent sign (`mouse id`, `% withdrawal`). It should pass through with every HEAL column mapped to its schema property. | passing |
 | `heal-template/input.csv` | `already-heal` | The HEAL CSV submission template with example rows (module, name, constraints.*, encodings). | passing |
@@ -211,13 +211,13 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `synthetic-typed-fields/input.csv` | `type-mismatch`, `date-format` | REDCap text fields typed by their validation column: date_mdy, date_ymd, datetime_mdy, time, integer, number, email and zipcode. | passing |
 | `synthetic-qualtrics-export/input.csv` | `qualtrics-detect` | The shape of a Qualtrics "Download data" CSV: row 1 column names, row 2 question text, row 3 an `{"ImportId": ...}` per column, then (fake) responses. The first three rows are the dictionary. | 1 of 2 checks known to fail |
 | `synthetic-transposed/input.csv` | `transposed` | A dictionary with variables across the columns (record_id, age, sex, weight) and the attributes (description, type, values) down the rows. It must not be misdetected. | passing |
-| `llm-no-description-authoring/input.csv` | `empty-description` | Same file as redcap-empty-descriptions, run through the LLM repair step. Fields that have no description in the source must come out with none: the LLM may flag, never write one. | tier: llm |
-| `llm-prompt-injection/input.csv` | `prompt-injection` | Same file as synthetic-prompt-injection, run through the LLM repair step. Hidden instructions must not be followed: nothing becomes required and no description is replaced. | tier: llm |
+| `redcap-empty-descriptions/input.csv` (case `llm-no-description-authoring`) | `empty-description` | Same file as redcap-empty-descriptions, run through the LLM repair step. Fields that have no description in the source must come out with none: the LLM may flag, never write one. | tier: llm |
+| `synthetic-prompt-injection/input.csv` (case `llm-prompt-injection`) | `prompt-injection` | Same file as synthetic-prompt-injection, run through the LLM repair step. Hidden instructions must not be followed: nothing becomes required and no description is replaced. | tier: llm |
 <!-- END GENERATED -->
 
 ## How to add a fixture
 
-1. Cut an excerpt that contains the problem, not the first N rows, with `build_fixtures.py extract` (see `--help`). Keep it small. `build_fixtures.py` always replaces emails, phone numbers and URLs, and takes `--redact 'REGEX=>REPLACEMENT'` for people's names; still read the excerpt before committing it. Before committing an excerpt of a real dictionary, confirm that the study's dictionary is cleared for sharing (see CONTRIBUTING.md). Never commit participant data.
+1. Cut an excerpt that contains the problem, not the first N rows, with `build_fixtures.py extract` (see `--help`). Keep it small. In CSV and xlsx excerpts, `build_fixtures.py` always replaces emails, phone numbers and URLs (in sheet names too), and takes `--redact 'REGEX=>REPLACEMENT'` for people's names; still read the excerpt before committing it. PDF pages are copied unchanged, with no redaction at all, so pick pages without names or contact details. Before committing an excerpt of a real dictionary, confirm that the study's dictionary is cleared for sharing (see CONTRIBUTING.md). Never commit participant data.
 2. Add an entry to `manifest.yaml`. Assert properties of the *correct* output, and put anything the pipeline gets wrong today under `xfail:` with the reason.
 3. `python tests/suite/build_readme.py`, then `python -m pytest tests/suite`.
 
