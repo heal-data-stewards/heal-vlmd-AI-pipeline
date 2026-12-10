@@ -123,11 +123,17 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
 
     Returns None (no restriction — send everything) if the spec can't be
     loaded, so an unresolvable format_yaml fails open rather than silently
-    stripping all context again.
+    stripping all context again. Also returns None when the spec sets
+    capture_unmapped_as_custom (as generic-csv.yaml, and so every PDF
+    extraction, does): the converter then keeps every unmapped column in
+    `custom`, so an allowlist of the mapped columns would hide from the
+    model the units, ranges or notes the output carries.
     """
     if not format_yaml or not Path(format_yaml).exists():
         return None
     spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8"))
+    if spec.get("capture_unmapped_as_custom"):
+        return None
     cols: set[str] = set(spec.get("custom_columns") or [])
 
     # Any column setting may be one name or a list of candidate names, as in

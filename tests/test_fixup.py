@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 import vlmd_fixup
 
@@ -55,12 +56,27 @@ def test_second_unparseable_reply_fails_with_a_clear_error(monkeypatch):
 # be one name or a list of candidate names.
 
 
-def test_allowed_context_columns_takes_lists_of_candidate_names():
-    cols = vlmd_fixup.allowed_context_columns(str(FORMATS_DIR / "generic-csv.yaml"))
-    assert {"Variable Name", "Variable Label", "Data Type"} <= cols
+def test_allowed_context_columns_takes_lists_of_candidate_names(tmp_path):
+    # generic-csv.yaml's column settings without its capture_unmapped_as_custom,
+    # which would make the allowlist None and skip the lists altogether.
+    spec = yaml.safe_load((FORMATS_DIR / "generic-csv.yaml").read_text(encoding="utf-8"))
+    del spec["capture_unmapped_as_custom"]
+    yaml_path = tmp_path / "lists.yaml"
+    yaml_path.write_text(yaml.safe_dump(spec), encoding="utf-8")
+
+    cols = vlmd_fixup.allowed_context_columns(str(yaml_path))
+
+    assert {"Variable Name", "Variable Label", "Data Type", "choices", "Form Name"} <= cols
+
+
+def test_allowed_context_columns_keeps_every_column_a_format_captures_as_custom():
+    # generic-csv.yaml, which PDF extraction also uses, carries every unmapped
+    # column into custom, so a filter would hide units, ranges or notes the
+    # converter kept from the model repairing the field.
+    assert vlmd_fixup.allowed_context_columns(str(FORMATS_DIR / "generic-csv.yaml")) is None
 
 
 @pytest.mark.parametrize("yaml_path", sorted(FORMATS_DIR.glob("*.yaml")), ids=lambda p: p.name)
 def test_allowed_context_columns_reads_every_format(yaml_path):
     cols = vlmd_fixup.allowed_context_columns(str(yaml_path))
-    assert all(isinstance(c, str) for c in cols)
+    assert cols is None or all(isinstance(c, str) for c in cols)
