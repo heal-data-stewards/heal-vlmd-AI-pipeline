@@ -214,7 +214,7 @@ work/HDP01258/
 | `--yes` | off | Non-interactive: default any undecided short/placeholder description to `leave_as_is` instead of stopping with exit 3 (see below) |
 | `--sheet NAME` | largest sheet | Which sheet to use for `.xlsx` input (default: the sheet with the most cells) |
 | `--study-label TEXT` | `DataDictionary` | Legacy, no effect: output naming uses `--name`. Kept for backwards-compatible invocations |
-| `--skip-llm` | off | Skip LLM fixup even if validation or converter flags errors |
+| `--skip-llm` | off | Make no LLM calls: skip LLM fixup even if validation or converter flags errors, and don't fall back to the LLM in format detection (an unrecognized format exits 1 with no proposed mapping) |
 | `--no-detect` | off | Skip format detection (requires `--format`) |
 | `--description-review-decisions PATH` | _(none)_ | Decisions file for short/placeholder descriptions (see below) |
 
