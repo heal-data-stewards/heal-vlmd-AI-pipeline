@@ -35,11 +35,15 @@ detection:
       - module
       - ordered
   # Set against every CSV and workbook in the #86 suite, examples/ and the HEAL sample files in
-  # heal-platform-sdk and healdata-utils (#133). At 0.25, one strong column plus three supporting
-  # (7/26 = 0.27) qualifies, which catches healdata-utils' adult-demographics-sample-old-schema.csv
-  # (0.27; missed at 0.3). One strong column plus name and description (4/26 = 0.15) does not, which
-  # keeps out the suite's CDISC Define-XML CSV (cdisc-flat-csv): its encodings column is a strong
-  # column. The strong-column rule, not this threshold, keeps out generic headers. Adding to either
-  # list changes the denominator, so the boundary tests in tests/test_detect.py must still pass.
+  # heal-platform-sdk and healdata-utils (#133). A strong column counts 2 and a supporting one 1,
+  # out of 26. At 0.25, a header needs 7: one strong column plus five supporting, or two strong
+  # plus three. That catches healdata-utils' adult-demographics-sample-old-schema.csv (0.27; missed
+  # at 0.3). One strong column plus name and description (4/26 = 0.15) does not qualify, which
+  # keeps out the suite's CDISC Define-XML CSV (cdisc-flat-csv), whose encodings column is a strong
+  # column. Because encodings is a common column name, the strong-column rule doesn't keep out every
+  # generic header: name,description,type,format,title,encodings also scores 0.27 and is detected.
+  # No threshold separates it from the healdata-utils sample; #159 is about encodings instead.
+  # Adding to either list changes the denominator, so the boundary tests in tests/test_detect.py
+  # must still pass.
   confidence_threshold: 0.25
   file_extensions: []

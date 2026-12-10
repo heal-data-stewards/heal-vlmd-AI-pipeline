@@ -98,8 +98,8 @@ def test_score_format_without_signature_columns():
 # --- Files in the HEAL layout ---
 # A header in the current layout and one in the earlier layout (module, encodings) both reach the
 # heal-csv format, which brings the earlier one up to date. heal-csv's threshold (0.25, #133) sits
-# between the last two groups below: one strong column with three supporting columns qualifies,
-# one strong column with only name and description does not.
+# between the 7/26 headers below, which qualify, and the CDISC header after them (one strong column
+# with only name and description, 4/26), which does not.
 
 
 @pytest.mark.parametrize(
@@ -140,6 +140,16 @@ def test_a_cdisc_header_with_an_encodings_column_is_not_heal_csv(tmp_path):
     )
     path.write_text(header + "\n" + ",".join("x" * 20) + "\n", encoding="utf-8")
     assert vlmd_detect.detect(str(path), llm_fallback=False)["format_name"] != "heal-csv"
+
+
+def test_a_generic_header_with_an_encodings_column_is_heal_csv(tmp_path):
+    """A known false positive, pinned so that a change to it is deliberate: encodings is a strong
+    heal-csv column, so this header, which has nothing else specific to HEAL, scores (2 + 5)/26 =
+    0.27, the same as healdata-utils' old-schema sample. #159 is about making it not match."""
+    path = tmp_path / "in.csv"
+    header = ["name", "description", "type", "format", "title", "encodings"]
+    path.write_text(",".join(header) + "\nx" + ",x" * (len(header) - 1) + "\n", encoding="utf-8")
+    assert vlmd_detect.detect(str(path), llm_fallback=False)["format_name"] == "heal-csv"
 
 
 # --- Choosing among formats ---
