@@ -7,6 +7,7 @@ Guidance for adding and organizing tests. Run them with `pytest` from the repo r
 - **Read the header docstring of each test file first.** Each one says what belongs in that file. Put a new test in the file whose header covers it.
 - **One file per module, for unit tests:** `test_<module>.py` tests `<module>.py` (`test_detect.py` → `vlmd_detect.py`). Start a new file the first time a module gets a test.
 - **End-to-end runs of `run_pipeline.run()` go in `test_examples.py`.** It runs the same `--skip-llm --no-detect` conversions as `examples/run_examples.py`, reusing its `EXAMPLES` list. It also spot-checks one categorical field per example, because a broken levels parser still produces schema-valid output. Regression fixtures from real conversions (#13) belong in `tests/` too, so CI runs them.
+- **The data-dictionary suite in `tests/suite/` is the exception** to both rules above. It runs input excerpts through the stages and checks properties listed in `tests/suite/manifest.yaml`, rather than testing one module, and its runner for `llm`-tier cases calls `run_pipeline.run()` end to end. Add a case there by editing the manifest, as its README describes, not by writing a test function.
 - **Shared fixtures go in `conftest.py`**, and only when more than one file needs them or they must apply to every test.
 
 ## Writing a test file
@@ -21,7 +22,7 @@ Guidance for adding and organizing tests. Run them with `pytest` from the repo r
   ```
 
   Grep for `# ---` to list a file's groups. Use comments rather than test classes, so test IDs and `-k` filters stay as they are. A file that tests one function needs no group heading; give it one when a second group arrives.
-- **Never call an LLM.** CI has no credentials. Test the code around an LLM call (prompt building, response parsing) directly, and pass `llm_fallback=False` / `skip_llm=True` to stage functions.
+- **Never call an LLM by default.** CI has no credentials. The suite's `llm` tier is the one exception: it is skipped unless `--run-llm` is passed. Test the code around an LLM call (prompt building, response parsing) directly, and pass `llm_fallback=False` / `skip_llm=True` to stage functions.
 - **Importing `vlmd_fixup` downloads a file the first time.** It loads `tiktoken`'s `cl100k_base` encoding at import, which fetches about 1.7 MB into tiktoken's cache when that cache is empty, as on a fresh CI runner. Tests that import it therefore need network access on a cold cache; CI has it. Don't import `vlmd_fixup` from a test that doesn't need it.
 
 ## Keeping tests out of the repo
