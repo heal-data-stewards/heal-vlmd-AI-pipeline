@@ -13,7 +13,8 @@ import yaml
 
 import vlmd_fixup
 
-FORMATS_DIR = Path(__file__).parent.parent / "formats"
+ROOT = Path(__file__).resolve().parent.parent
+FORMATS_DIR = ROOT / "formats"
 
 # --- Retrying an unparseable reply ---
 # process_chunk() with a fake call_llm, so the retry rules are tested without a model.
