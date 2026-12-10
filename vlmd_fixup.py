@@ -16,6 +16,7 @@ import yaml
 
 from cli_ui import print_progress
 from llm_client import DEFAULT_MODEL, MODELS, call_llm, parse_json_response
+from vlmd_convert import property_columns
 
 MAX_ROWS_PER_CHUNK = (
     10  # conservative: wrapper format (field+justification+sources) is ~3x bare fields
@@ -180,7 +181,24 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
 # custom_columns entry, and every unmapped column when a format sets
 # capture_unmapped_as_custom. A HEAL CSV's dotted `custom.a.b` column becomes custom.a.b.
 # So a column left out of source_row would still reach the model in the draft unless it's
-# taken out of `custom` as well.
+# taken out of `custom` as well. Only `custom` is cleaned: a column the format maps into any
+# other VLMD property (section, constraints, enumLabels, relatedConcepts and the rest) is part
+# of the field the model is fixing, so excluded_in_properties() names those for a warning.
+
+
+def excluded_in_properties(excluded: Iterable[str], format_yaml: str | None) -> list[str]:
+    """The excluded columns that still reach the model, in a VLMD property other than custom.
+
+    A HEAL CSV's columns are VLMD properties themselves, so there every column but the
+    dotted custom.* ones is one. Returns [] when format_yaml can't be read: then there is
+    nothing to say which columns are mapped.
+    """
+    if not format_yaml or not Path(format_yaml).exists():
+        return []
+    spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8")) or {}
+    if spec.get("input_reader") == "heal_csv":
+        return sorted(c for c in excluded if not c.startswith("custom."))
+    return sorted(set(excluded) & property_columns(spec))
 
 
 def _custom_paths(column: str) -> list[tuple[str, ...]]:
@@ -283,10 +301,12 @@ def fixup(
     excluded_columns names source columns (for instance ones holding personal
     information) whose values must not reach the model. They are removed from each
     record's source_row and from its draft's `custom`, and put back into any `custom` a
-    fix returns, so the output still carries them. A column the format maps to a VLMD
-    property (name, description, title, type, levels) still reaches the model through
-    that property: the draft is what the model is fixing. The lint file isn't changed,
-    so a later run can exclude a different set.
+    fix returns, so the output still carries them. A column the format maps into any
+    other VLMD property (name, description, type, section, constraints, enumLabels,
+    relatedConcepts and so on) still reaches the model through that property, because
+    the draft is what the model is fixing; a warning names any such column (see
+    excluded_in_properties). The lint file isn't changed, so a later run can exclude a
+    different set.
 
     on_progress, if given, is called after each batch, including one restored
     from the checkpoint, with the number of fields done so far and the number
@@ -332,6 +352,13 @@ def fixup(
     excluded = set(excluded_columns or ())
     if excluded:
         print(f"  Leaving out of the LLM's context: {', '.join(sorted(excluded))}", flush=True)
+        still_sent = excluded_in_properties(excluded, format_yaml)
+        if still_sent:
+            print(
+                f"  WARNING: the format maps {', '.join(still_sent)} into VLMD properties "
+                "other than custom, so the LLM still sees their values in the field draft.",
+                flush=True,
+            )
     items_for_llm = [
         {
             "name": rec["name"],

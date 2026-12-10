@@ -87,10 +87,13 @@ What to explain:
   leaving out through `excluded_columns` (anything that looks like personal
   information: names, emails, phone numbers, dates of birth, addresses,
   participant IDs). An excluded column's values are kept out of the prompt
-  and stay in the output. A column the format maps to the field's name,
-  description, title, type or levels still reaches the LLM through that
+  and stay in the output. A column the format maps into any VLMD property
+  of the field other than `custom` (name, description, title, type, levels,
+  section, minimum, maximum, value labels, related concepts; in a HEAL CSV,
+  every column not named `custom.*`) still reaches the LLM through that
   property, so if the user wants one of those left out, tell them it can't
-  be. vlmd-app's confirmation box shows only that the step
+  be. The tool's result lists any such column in `excluded_but_sent`; if it
+  isn't empty, tell the user. vlmd-app's confirmation box shows only that the step
   will run, not its arguments, so your explanation is the only place the user
   sees the column list. If they decline and ask for a different set ("also
   leave out column X"), change `excluded_columns` and explain again.

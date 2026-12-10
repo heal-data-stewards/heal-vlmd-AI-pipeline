@@ -271,7 +271,9 @@ def _record_with_custom(custom, source_row=None):
 _NO_CUSTOM = object()
 
 
-def _run_excluding(tmp_path, monkeypatch, record, excluded, reply_custom=_NO_CUSTOM):
+def _run_excluding(
+    tmp_path, monkeypatch, record, excluded, reply_custom=_NO_CUSTOM, format_yaml=None
+):
     """Run fixup on one record; return what the model was sent and the fix written.
 
     The fake model answers with reply_custom as the fix's `custom`, None included, or
@@ -294,7 +296,7 @@ def _run_excluding(tmp_path, monkeypatch, record, excluded, reply_custom=_NO_CUS
         str(lint),
         str(out),
         str(tmp_path / "ck.json"),
-        None,
+        format_yaml,
         "test-model",
         excluded_columns=excluded,
     )
@@ -376,6 +378,61 @@ def test_dotted_heal_csv_column_is_excluded_from_nested_custom(tmp_path, monkeyp
     assert "someone@example.org" not in json.dumps(sent)
     assert sent[0]["vlmd_field_draft"]["custom"] == {"contact": {"role": "PI"}}
     assert fix["custom"] == custom
+
+
+# --- Naming excluded columns that still reach the model ---
+# Only `custom` is cleaned of excluded columns. excluded_in_properties() names those the
+# format maps into any other VLMD property, which the model sees in the draft it is fixing.
+
+
+def _format(tmp_path, spec):
+    path = tmp_path / "fmt.yaml"
+    path.write_text(yaml.safe_dump(spec), encoding="utf-8")
+    return str(path)
+
+
+def test_excluded_in_properties_names_columns_mapped_beyond_name_type_and_levels(tmp_path):
+    fmt = _format(
+        tmp_path,
+        {
+            "name_column": "variable",
+            "section": {"primary_column": "site_contact"},
+            "minimum_column": ["min", "lowest"],
+            "description_column": {"combine": ["label", "notes"]},
+            "related_concepts": [{"url_column": "link", "title_column": "link_title"}],
+            "custom_columns": ["participant_email"],
+        },
+    )
+    excluded = ["site_contact", "lowest", "notes", "link_title", "participant_email"]
+    assert vlmd_fixup.excluded_in_properties(excluded, fmt) == [
+        "link_title",
+        "lowest",
+        "notes",
+        "site_contact",
+    ]
+
+
+def test_excluded_in_properties_in_a_heal_csv_is_every_column_but_custom(tmp_path):
+    fmt = str(Path(__file__).resolve().parent.parent / "formats" / "heal-csv.yaml")
+    excluded = ["standardsMappings.url", "section", "custom.contact.email"]
+    assert vlmd_fixup.excluded_in_properties(excluded, fmt) == [
+        "section",
+        "standardsMappings.url",
+    ]
+
+
+def test_excluded_in_properties_without_a_format_names_none():
+    assert vlmd_fixup.excluded_in_properties(["section"], None) == []
+
+
+def test_fixup_warns_about_an_excluded_column_the_format_maps_to_section(
+    tmp_path, monkeypatch, capsys
+):
+    fmt = _format(tmp_path, {"name_column": "variable", "section": {"primary_column": "site"}})
+    record = _record_with_custom({"units": "years"})
+    _run_excluding(tmp_path, monkeypatch, record, ["site"], format_yaml=fmt)
+    out = capsys.readouterr().out
+    assert "WARNING: the format maps site into VLMD properties other than custom" in out
 
 
 def test_exclusion_does_not_change_the_lint_file(tmp_path, monkeypatch):
