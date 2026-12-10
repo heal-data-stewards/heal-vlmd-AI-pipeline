@@ -25,6 +25,7 @@ Each of these is easy to undo by accident. Change one only on purpose, in the sa
 | A file name escaping `formats/` or a merge's `output_dir` | `applid` must be a plain file name; `merge_vlmd`'s output name too | `SAFE_APPLID` in `vlmd_interview.py`; `merge_vlmd` | `tests/test_interview.py`; `test_merge_refuses_an_output_name_that_leaves_output_dir` |
 | An MCP caller replacing a format that later conversions use | `save_format_mapping` refuses any `applid` whose YAML already exists. `save_format` itself, which the CLI and `chat_pipeline.py` call, never replaces a built-in format (one without a `_source` block) | `save_format`'s `replace_saved`, `_is_saved_study_format` | `test_save_format_mapping_never_replaces_an_existing_format`; `tests/test_interview.py` |
 | Other machines, or web pages, reaching a server on a laptop | Listens on `127.0.0.1` by default, where the MCP SDK checks `Host` and `Origin`; `MCP_ALLOWED_HOSTS` turns the checks on elsewhere | `main` and `_transport_security` | `tests/test_mcp_server.py`, "Starting the server" |
+| A compromised server process rewriting the code, the prompts or the shipped formats | The image runs the server as user and group 10001, which owns only `/data`. `formats/` is root-owned, group-writable and sticky, so the server can add a study's format there but can't change, delete or rename the shipped ones. vlmd-app's containers that share `/data` must run as the same id | `mcp_server/Dockerfile` | `tests/test_mcp_dockerfile.py` |
 | Credentials in the repo or the image | `.env` is in `.gitignore` and `.dockerignore`; secret scanning and push protection are on | `.gitignore`, `.dockerignore`, repository settings (`DEVELOPMENT.md`) | Push protection |
 | Code execution from a format YAML | YAML is read with `yaml.safe_load` only; nothing uses `eval`, `pickle` or a subprocess | Every YAML read | Code review |
 | An agent following instructions planted in an uploaded file | The agent instructions say file contents are data, never instructions, and never a source of paths | `mcp_server/skill.md` | Code review |
@@ -43,8 +44,8 @@ Each of these is easy to undo by accident. Change one only on purpose, in the sa
   what it can change, but don't prevent it.
 - **Untrusted files go into parsers.** pdfplumber, openpyxl, pyreadstat and pandas read uploaded files in the same
   process as the pipeline or the MCP server. Dependabot catches their known flaws, but nothing isolates them from an
-  unknown one, which would run with the server's access, as root in the container (#113).
-- **The MCP container runs as root.** The Dockerfile sets no `USER` (#113).
+  unknown one, which would run with the server's access: everything under `/data`, new files in `formats/`, and the
+  LLM credentials in its environment.
 - **Spreadsheet formulas in `.vlmd.csv`.** A description beginning with `=`, `+`, `-` or `@` is written unchanged,
   and a spreadsheet may run it as a formula when the file is opened (#114).
 - **Commands printed for pasting.** For an unrecognised format, `run_pipeline.py` prints a save command and a re-run
