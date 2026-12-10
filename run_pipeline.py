@@ -12,6 +12,7 @@ See README.md or --help for full option list.
 import argparse
 import json
 import re
+import shlex
 import shutil
 import sys
 from pathlib import Path
@@ -338,13 +339,14 @@ def run(
                 json.dumps(detection.get("proposed_mapping") or {}, indent=2, ensure_ascii=False),
                 encoding="utf-8",
             )
-            columns_arg = ",".join(detection.get("columns", []))
+            # shlex.quote, because a column name may hold an apostrophe or a comma.
+            columns_arg = shlex.quote(json.dumps(detection.get("columns", []), ensure_ascii=False))
             save_cmd = (
                 f"python vlmd_interview.py save \\\n"
                 f"  --applid '{appl_id}' \\\n"
                 f"  --hdp-id '{hdp_id}' \\\n"
                 f"  --source-file '{Path(input_file).name}' \\\n"
-                f"  --columns '{columns_arg}' \\\n"
+                f"  --columns-json {columns_arg} \\\n"
                 f'  --mapping-json "$(cat {mapping_path})"'
             )
             rerun_cmd = (

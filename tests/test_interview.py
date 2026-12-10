@@ -140,6 +140,50 @@ def test_save_command_exits_1_on_a_mapping_with_problems(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
+def _run_save(tmp_path, mapping, *extra):
+    return subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "vlmd_interview.py"),
+            "save",
+            "--applid",
+            "demo",
+            "--mapping-json",
+            json.dumps(mapping),
+            "--formats-dir",
+            str(tmp_path),
+            *extra,
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def test_save_command_keeps_column_names_that_contain_commas(tmp_path):
+    """REDCap's choices column has commas in its name, so --columns-json is a JSON array."""
+    redcap_choices = "Choices, Calculations, OR Slider Labels"
+    columns = ["Variable / Field Name", "Field Type", redcap_choices, " Padded "]
+    mapping = {
+        "name_column": "Variable / Field Name",
+        "levels": {"source_column": redcap_choices, "format": "redcap"},
+        "custom_columns": [" Padded "],
+    }
+    result = _run_save(tmp_path, mapping, "--columns-json", json.dumps(columns))
+    assert result.returncode == 0, result.stderr
+    doc = yaml.safe_load((tmp_path / "demo.yaml").read_text(encoding="utf-8"))
+    assert doc["levels"]["source_column"] == redcap_choices
+    assert doc["custom_columns"] == [" Padded "]
+
+
+@pytest.mark.parametrize("columns_json", ["Var,Desc", '{"Var": 1}', '["Var", 2]'])
+def test_save_command_exits_1_on_columns_that_arent_a_json_array_of_strings(tmp_path, columns_json):
+    result = _run_save(tmp_path, {"name_column": "Var"}, "--columns-json", columns_json)
+    assert result.returncode == 1
+    assert "--columns-json" in result.stderr
+    assert list(tmp_path.iterdir()) == []
+
+
 # --- The MCP tool ---
 # save_format_mapping's typed `mapping` is what the model sees as the tool's
 # input schema; the MCP server validates arguments against it before the call.

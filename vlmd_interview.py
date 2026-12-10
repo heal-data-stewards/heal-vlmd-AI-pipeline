@@ -11,7 +11,7 @@ Usage:
         --mapping-json '{"name_column":"VarName",...}' \
         --hdp-id HDP01258 \
         --source-file "my_data_dictionary.csv" \
-        --columns "VarName,QuestionText,DataType,..." \
+        --columns-json '["VarName","QuestionText","DataType",...]' \
         [--formats-dir formats]
 
     python vlmd_interview.py show \
@@ -338,8 +338,14 @@ def main():
     )
     save_p.add_argument("--hdp-id", default="")
     save_p.add_argument("--source-file", default="")
+    # A JSON array, not a comma-separated list, because column names can contain
+    # commas (REDCap's "Choices, Calculations, OR Slider Labels") and edge spaces,
+    # and check_mapping compares every mapped column against these names exactly.
     save_p.add_argument(
-        "--columns", default="", help="Comma-separated list of original file columns"
+        "--columns-json",
+        default=None,
+        help='JSON array of the original file\'s column names, e.g. \'["VarName","Label"]\'; '
+        "every column the mapping names must be one of them",
     )
     save_p.add_argument("--formats-dir", default=str(FORMATS_DIR))
 
@@ -358,7 +364,16 @@ def main():
             print(f"ERROR: --mapping-json is not valid JSON: {e}", file=sys.stderr)
             sys.exit(1)
 
-        cols = [c.strip() for c in args.columns.split(",")] if args.columns else None
+        cols = None
+        if args.columns_json is not None:
+            try:
+                cols = json.loads(args.columns_json)
+            except json.JSONDecodeError as e:
+                print(f"ERROR: --columns-json is not valid JSON: {e}", file=sys.stderr)
+                sys.exit(1)
+            if not isinstance(cols, list) or not all(isinstance(c, str) for c in cols):
+                print("ERROR: --columns-json must be a JSON array of strings", file=sys.stderr)
+                sys.exit(1)
         try:
             yaml_path = save_format(
                 applid=args.applid,
