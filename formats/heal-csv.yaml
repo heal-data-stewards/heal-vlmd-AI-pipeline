@@ -12,10 +12,13 @@ fixup_prompt: prompts/generic_fixup_prompt.md
 system_invariants_prompt: prompts/system_invariants_vlmd.md
 
 detection:
-  # The dotted constraints.* columns, enumLabels and its earlier name encodings are what no
-  # other format has.
+  # The dotted constraints.* columns and enumLabels are what no other format has. encodings, the
+  # earlier name of enumLabels, is only supporting: it is a common column name (the #86 suite's
+  # CDISC Define-XML CSV has one), and as a strong column it let a header with nothing else
+  # specific to HEAL qualify (#159). So an earlier-layout file is detected through its
+  # constraints.* columns, and one with an encodings column but none of those is not detected.
   signature_columns:
-    strong: ["constraints.enum", "constraints.maxLength", "constraints.pattern", "enumLabels", "encodings"]
+    strong: ["constraints.enum", "constraints.maxLength", "constraints.pattern", "enumLabels"]
     supporting:
       - name
       - description
@@ -34,16 +37,14 @@ detection:
       # Earlier versions of the layout
       - module
       - ordered
-  # Set against every CSV and workbook in the #86 suite, examples/ and the HEAL sample files in
-  # heal-platform-sdk and healdata-utils (#133). A strong column counts 2 and a supporting one 1,
-  # out of 26. At 0.25, a header needs 7: one strong column plus five supporting, or two strong
-  # plus three. That catches healdata-utils' adult-demographics-sample-old-schema.csv (0.27; missed
-  # at 0.3). One strong column plus name and description (4/26 = 0.15) does not qualify, which
-  # keeps out the suite's CDISC Define-XML CSV (cdisc-flat-csv), whose encodings column is a strong
-  # column. Because encodings is a common column name, the strong-column rule doesn't keep out every
-  # generic header: name,description,type,format,title,encodings also scores 0.27 and is detected.
-  # No threshold separates it from the healdata-utils sample. #159 proposes making encodings a
-  # supporting column instead. Adding to either list changes the denominator, so the boundary
-  # tests in tests/test_detect.py must still pass.
-  confidence_threshold: 0.25
+      - encodings
+  # A strong column counts 2 and a supporting one 1, out of 25. With every strong column specific
+  # to HEAL, the strong-column rule keeps out generic headers, so the threshold only has to stop a
+  # header with one stray HEAL column. At 0.2 a header needs 5: one strong column plus three
+  # supporting. That catches an earlier-layout header without description
+  # (module,name,type,constraints.enum,encodings: 6/25 = 0.24) and healdata-utils'
+  # adult-demographics-sample-old-schema.csv (7/25 = 0.28), and not name,description,constraints.enum
+  # (4/25 = 0.16). Adding to either list changes the denominator, so the boundary tests in
+  # tests/test_detect.py must still pass.
+  confidence_threshold: 0.2
   file_extensions: []

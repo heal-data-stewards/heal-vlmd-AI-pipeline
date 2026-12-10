@@ -97,9 +97,8 @@ def test_score_format_without_signature_columns():
 
 # --- Files in the HEAL layout ---
 # A header in the current layout and one in the earlier layout (module, encodings) both reach the
-# heal-csv format, which brings the earlier one up to date. heal-csv's threshold (0.25, #133) sits
-# between the 7/26 headers below, which qualify, and the CDISC header after them (one strong column
-# with only name and description, 4/26), which does not.
+# heal-csv format, which brings the earlier one up to date. Only the constraints.* columns and
+# enumLabels are strong (#159), so a header needs one of them; an encodings column alone doesn't qualify.
 
 
 @pytest.mark.parametrize(
@@ -107,9 +106,11 @@ def test_score_format_without_signature_columns():
     [
         ["section", "name", "description", "type", "constraints.enum", "enumLabels"],
         ["module", "name", "description", "type", "constraints.enum", "encodings"],
-        # 7/26 = 0.27: few of the optional columns filled in.
+        # Few of the optional columns filled in: 7/25 and 6/25.
         ["name", "description", "type", "constraints.enum", "enumLabels"],
         ["module", "name", "type", "constraints.enum", "encodings"],
+        # One strong column plus three supporting: 5/25 = 0.2, the threshold.
+        ["name", "description", "type", "constraints.enum"],
         # healdata-utils' data/input/adult-demographics-sample-old-schema.csv
         ["module", "name", "title", "description", "type", "encoding", "constraints.enum"],
     ],
@@ -119,6 +120,7 @@ def test_score_format_without_signature_columns():
         "few columns",
         "earlier layout without description",
         "healdata-utils old-schema sample",
+        "one strong column and three supporting",
     ],
 )
 def test_a_heal_layout_header_is_detected_without_the_llm(tmp_path, header):
@@ -130,8 +132,8 @@ def test_a_heal_layout_header_is_detected_without_the_llm(tmp_path, header):
 
 
 def test_a_cdisc_header_with_an_encodings_column_is_not_heal_csv(tmp_path):
-    """The #86 suite's cdisc-flat-csv: encodings is a strong heal-csv column, but with only name
-    and description besides it scores 4/26 = 0.15, under the threshold."""
+    """The #86 suite's cdisc-flat-csv: encodings, name and description are all supporting heal-csv
+    columns, and it has none of the strong ones."""
     path = tmp_path / "in.csv"
     header = (
         "dataset,domain,dataset_description,dataset_structure,order_number,oid,name,"
@@ -142,14 +144,28 @@ def test_a_cdisc_header_with_an_encodings_column_is_not_heal_csv(tmp_path):
     assert vlmd_detect.detect(str(path), llm_fallback=False)["format_name"] != "heal-csv"
 
 
-def test_a_generic_header_with_an_encodings_column_is_heal_csv(tmp_path):
-    """A known false positive, pinned so that a change to it is deliberate: encodings is a strong
-    heal-csv column, so this header, which has nothing else specific to HEAL, scores (2 + 5)/26 =
-    0.27, the same as healdata-utils' old-schema sample. #159 is about making it not match."""
+@pytest.mark.parametrize(
+    "header",
+    [
+        ["name", "description", "type", "format", "title", "encodings"],
+        # The cost of #159: an earlier-layout file with an encodings column but no constraints.* column.
+        ["module", "name", "description", "type", "encodings"],
+    ],
+    ids=["generic header", "earlier layout without constraints"],
+)
+def test_an_encodings_column_alone_does_not_make_a_header_heal_csv(tmp_path, header):
+    """encodings is a common column name, so it is a supporting column (#159): a header whose only
+    other columns are common names is not detected, however many of them it has."""
     path = tmp_path / "in.csv"
-    header = ["name", "description", "type", "format", "title", "encodings"]
     path.write_text(",".join(header) + "\nx" + ",x" * (len(header) - 1) + "\n", encoding="utf-8")
-    assert vlmd_detect.detect(str(path), llm_fallback=False)["format_name"] == "heal-csv"
+    assert vlmd_detect.detect(str(path), llm_fallback=False)["format_name"] != "heal-csv"
+
+
+def test_a_header_with_one_strong_column_and_two_supporting_is_not_heal_csv(tmp_path):
+    """4/25 = 0.16, under the threshold: one stray HEAL column is not enough."""
+    path = tmp_path / "in.csv"
+    path.write_text("name,description,constraints.enum\nx,x,x\n", encoding="utf-8")
+    assert vlmd_detect.detect(str(path), llm_fallback=False)["format_name"] != "heal-csv"
 
 
 # --- Choosing among formats ---
