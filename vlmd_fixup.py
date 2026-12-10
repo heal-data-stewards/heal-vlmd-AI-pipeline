@@ -23,6 +23,18 @@ MAX_TOKENS_OUT = 8192
 ENCODING = tiktoken.get_encoding("cl100k_base")
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 
+# Description/title text is authoritative source content, not something this pipeline
+# should author or rewrite on a study's behalf — only flag it for a human. Stripped here
+# (not just discouraged in the prompt) so there is no code path that can send one of
+# these issue codes to the model, regardless of what any upstream triage step decided.
+DESCRIPTION_CONTENT_ISSUES = {"missing_description", "description_too_short", "encoding_corruption"}
+
+# Keys a fix may never set. A field sent for another issue (e.g. missing_type) still goes
+# to the model with its whole draft, description included, and vlmd_merge.merge_fixes
+# applies every key a fix carries, so stripping the issue codes alone would not stop the
+# model rewriting a description. These keys are removed from every fix before it's written.
+PROTECTED_KEYS = ("description", "title")
+
 # Rough token budget: warn if input alone suggests the output may overflow
 # (each record ≈ 200 tokens of metadata on top of the field content)
 OUTPUT_OVERHEAD_PER_RECORD = 200
@@ -162,6 +174,32 @@ def fixup(
         Path(output_path).write_text("[]", encoding="utf-8")
         return 0
 
+    # Strip description-content issues before anything is built for the LLM — see
+    # DESCRIPTION_CONTENT_ISSUES above. A record left with no other issues is skipped
+    # entirely (it stays in the on-disk lint report for human review, just never reaches
+    # the model); a record with both a description issue and e.g. missing_type still gets
+    # the type fixed, just not the description.
+    fixable_records = []
+    skipped_description_only = 0
+    for rec in lint_records:
+        remaining = [i for i in rec["issues"] if i not in DESCRIPTION_CONTENT_ISSUES]
+        if remaining:
+            fixable_records.append({**rec, "issues": remaining})
+        elif rec["issues"]:
+            skipped_description_only += 1
+
+    if skipped_description_only:
+        print(
+            f"  {skipped_description_only} field(s) flagged only for description-content "
+            "issues — left for human review, not sent to the LLM.",
+            flush=True,
+        )
+
+    if not fixable_records:
+        print("No fixable (non-description) lint records.", flush=True)
+        Path(output_path).write_text("[]", encoding="utf-8")
+        return 0
+
     allowed_cols = allowed_context_columns(format_yaml)
     items_for_llm = [
         {
@@ -174,7 +212,7 @@ def fixup(
             },
             "vlmd_field_draft": rec["vlmd_field_draft"],
         }
-        for rec in lint_records
+        for rec in fixable_records
     ]
 
     print(f"Fixing {len(items_for_llm)} flagged fields with model {model_key!r} ...", flush=True)
@@ -237,6 +275,24 @@ def fixup(
         print_progress(i + 1, len(chunks), time.time() - t_start, label="Fixup")
     print(flush=True)
 
+    # Remove PROTECTED_KEYS from every fix, remembering which ones the model tried to
+    # change so the cleanup log can show it.
+    drafts = {rec["name"]: rec["vlmd_field_draft"] for rec in fixable_records}
+    rejected = {}
+    for item in all_wrapped:
+        field = item["field"]
+        draft = drafts.get(field.get("name"), {})
+        tried = [k for k in PROTECTED_KEYS if k in field and field[k] != draft.get(k)]
+        if tried:
+            rejected[field.get("name")] = tried
+        item["field"] = {k: v for k, v in field.items() if k not in PROTECTED_KEYS}
+    if rejected:
+        print(
+            f"  Ignored description/title changes the LLM proposed for {len(rejected)} "
+            "field(s); fixup never changes them.",
+            flush=True,
+        )
+
     # Print a capped preview of LLM decisions — the full reasoning for every
     # field lives in the cleanup log (see cleanup_log_path below), so this is
     # just enough to spot-check, not a dump of everything.
@@ -280,6 +336,7 @@ def fixup(
                     "before": before,
                     "after": fixed_field,
                     "changed_keys": [k for k in fixed_field if fixed_field.get(k) != before.get(k)],
+                    "rejected_keys": rejected.get(name, []),
                 }
             )
         Path(cleanup_log_path).write_text(
