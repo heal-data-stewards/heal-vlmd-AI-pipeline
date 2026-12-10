@@ -244,12 +244,6 @@ def run_conversational(
             excluded = {c.strip() for c in str(answer).split(",") if c.strip()}
 
         if excluded:
-            for rec in lint_records:
-                sr = rec.get("source_row") or {}
-                rec["source_row"] = {k: v for k, v in sr.items() if k not in excluded}
-            Path(lint_path).write_text(
-                json.dumps(lint_records, indent=2, ensure_ascii=False), encoding="utf-8"
-            )
             yield Prompt(
                 kind="info",
                 message=f"Excluding {sorted(excluded)} from LLM context. Continuing ...",
@@ -257,7 +251,7 @@ def run_conversational(
 
         fixes_path = str(work_subdir / f"{file_stem}_chat_fixes.json")
         checkpoint_path = str(work_subdir / f"{file_stem}_chat_fixes.checkpoint.json")
-        fixup(lint_path, fixes_path, checkpoint_path, format_yaml, model)
+        fixup(lint_path, fixes_path, checkpoint_path, format_yaml, model, excluded_columns=excluded)
 
     # ── validate ────────────────────────────────────────────────────────────
     from vlmd_lint import lint

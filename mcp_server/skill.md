@@ -86,7 +86,11 @@ What to explain:
   columns will be sent to an LLM as context AND which columns you are
   leaving out through `excluded_columns` (anything that looks like personal
   information: names, emails, phone numbers, dates of birth, addresses,
-  participant IDs). vlmd-app's confirmation box shows only that the step
+  participant IDs). An excluded column's values are kept out of the prompt
+  and stay in the output. A column the format maps to the field's name,
+  description, title, type or levels still reaches the LLM through that
+  property, so if the user wants one of those left out, tell them it can't
+  be. vlmd-app's confirmation box shows only that the step
   will run, not its arguments, so your explanation is the only place the user
   sees the column list. If they decline and ask for a different set ("also
   leave out column X"), change `excluded_columns` and explain again.

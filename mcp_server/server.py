@@ -118,9 +118,8 @@ def _confine(path: str, arg: str, root: Path, base: Path, *, may_be_root: bool =
 
     Only a directory argument (`may_be_root`) may be `root` itself. A file argument
     must be strictly inside it, because some stages write a sibling of the file they
-    are given (fixup's `{stem}.lint_filtered.json`, convert's
-    `vlmd_encoding_fixes.json` beside output_lint), and a sibling of `root` is
-    outside it.
+    are given (convert's `vlmd_encoding_fixes.json` beside output_lint), and a
+    sibling of `root` is outside it.
     """
     try:
         p = Path(path).expanduser()
@@ -456,6 +455,12 @@ def fixup_flagged_fields(
     leaving out through excluded_columns
     (e.g. for PII), so they can correct the choice.
 
+    excluded_columns keeps a column's values out of the LLM's context, both
+    from source_row and from the field's custom properties, and the output
+    still carries them. A column the format maps to name, description, title,
+    type or levels still reaches the LLM through that property of the field
+    being fixed, so tell the user if they exclude one of those.
+
     Resumable: safe to retry after a failure, re-run with the same
     checkpoint_path to pick up where it left off rather than starting over.
 
@@ -478,21 +483,6 @@ def fixup_flagged_fields(
     from llm_client import DEFAULT_MODEL
     from vlmd_fixup import fixup
 
-    fixup_input = lint_path
-    if excluded_columns:
-        import json
-
-        # Filter into a copy next to output_path; the caller's lint file stays
-        # intact so a later call can exclude a different set of columns.
-        records = json.loads(Path(lint_path).read_text(encoding="utf-8"))
-        for rec in records:
-            sr = rec.get("source_row") or {}
-            rec["source_row"] = {k: v for k, v in sr.items() if k not in excluded_columns}
-        out = Path(output_path)
-        filtered = out.with_name(f"{out.stem}.lint_filtered.json")
-        filtered.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
-        fixup_input = str(filtered)
-
     on_progress = None
     if ctx is not None:
         import anyio.from_thread
@@ -505,12 +495,13 @@ def fixup_flagged_fields(
             )
 
     rc = fixup(
-        fixup_input,
+        lint_path,
         output_path,
         checkpoint_path,
         format_yaml,
         DEFAULT_MODEL,
         on_progress=on_progress,
+        excluded_columns=excluded_columns,
     )
     if rc != 0:
         return _fail(
