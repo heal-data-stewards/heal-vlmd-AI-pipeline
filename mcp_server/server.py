@@ -473,6 +473,22 @@ def fixup_flagged_fields(
     except PathNotAllowed as e:
         return _fail(str(e))
 
+    # Agents sometimes retype a path with "_" where a "/" belongs. Accept that slip when
+    # exactly one file matches; otherwise say what's wrong so the agent can retry.
+    if not Path(lint_path).is_file():
+        flat = lint_path.replace("/", "_")
+        matches = [
+            p
+            for p in DATA_ROOT.rglob("*.json")
+            if str(p).replace("/", "_") == flat and p.resolve().is_relative_to(DATA_ROOT)
+        ]
+        if len(matches) != 1:
+            return _fail(
+                f"lint_path does not exist: {lint_path}. Pass the output_lint path exactly "
+                "as you gave it to convert_to_vlmd."
+            )
+        lint_path = str(matches[0])
+
     from llm_client import DEFAULT_MODEL
     from vlmd_fixup import fixup
 

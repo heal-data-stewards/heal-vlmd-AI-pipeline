@@ -241,6 +241,63 @@ def test_fixup_refuses_a_format_yaml_outside_formats(data_root):
     assert "format_yaml=" in result["error"]
 
 
+# --- fixup with a lint_path that does not exist ---
+
+
+@pytest.fixture
+def fixup_calls(monkeypatch):
+    """Stands in for vlmd_fixup.fixup, so no model is called; records the lint file given."""
+    import vlmd_fixup
+
+    calls = []
+
+    def fixup(lint_path, output_path, *args, **kwargs):
+        calls.append(lint_path)
+        Path(output_path).write_text("[]", encoding="utf-8")
+        return 0
+
+    monkeypatch.setattr(vlmd_fixup, "fixup", fixup)
+    return calls
+
+
+def _fixup(lint_path):
+    return server.fixup_flagged_fields(
+        lint_path=lint_path, output_path="fixes.json", checkpoint_path="ck.json"
+    )
+
+
+def test_fixup_names_a_missing_lint_path(data_root, fixup_calls):
+    result = _fixup("job/nothing.json")
+    assert result["success"] is False
+    assert "job/nothing.json" in result["error"]
+    assert fixup_calls == []
+
+
+def test_fixup_accepts_an_underscore_typed_for_a_slash(data_root, fixup_calls):
+    (data_root / "job").mkdir()
+    (data_root / "job" / "lint.json").write_text("[]", encoding="utf-8")
+    assert _fixup("job_lint.json")["success"] is True
+    assert fixup_calls == [str(data_root.resolve() / "job" / "lint.json")]
+
+
+def test_fixup_does_not_guess_between_two_near_misses(data_root, fixup_calls):
+    for path in ("a/b_c.json", "a_b/c.json"):
+        (data_root / path).parent.mkdir()
+        (data_root / path).write_text("[]", encoding="utf-8")
+    assert _fixup("a_b_c.json")["success"] is False
+    assert fixup_calls == []
+
+
+def test_fixup_near_miss_does_not_follow_a_link_out_of_the_data_root(
+    data_root, tmp_path, fixup_calls
+):
+    (tmp_path / "outside" / "lint.json").write_text("[]", encoding="utf-8")
+    (data_root / "job").mkdir()
+    (data_root / "job" / "lint.json").symlink_to(tmp_path / "outside" / "lint.json")
+    assert _fixup("job_lint.json")["success"] is False
+    assert fixup_calls == []
+
+
 # --- merge_vlmd's output file name stays inside output_dir ---
 
 
