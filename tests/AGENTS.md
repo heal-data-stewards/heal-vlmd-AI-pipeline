@@ -22,6 +22,7 @@ Guidance for adding and organizing tests. Run them with `pytest` from the repo r
   ```
 
   Grep for `# ---` to list a file's groups. Use comments rather than test classes, so test IDs and `-k` filters stay as they are. A file that tests one function needs no group heading; give it one when a second group arrives.
+- **Get the repository root as `ROOT = Path(__file__).resolve().parent.parent`**, once, near the top of the file, and build other paths from it (`FORMATS_DIR = ROOT / "formats"`). It is a module constant rather than a fixture in `conftest.py` because paths are often needed at import time, in `@pytest.mark.parametrize` arguments, where fixtures aren't available; inside a test, `pytestconfig.rootpath` gives the same directory. Files in `tests/suite/` build their paths from their own directory instead.
 - **Never call an LLM by default.** CI has no credentials. The suite's `llm` tier is the one exception: it is skipped unless `--run-llm` is passed. Test the code around an LLM call (prompt building, response parsing) directly, and pass `llm_fallback=False` / `skip_llm=True` to stage functions.
 - **Importing `vlmd_fixup` downloads a file the first time.** It loads `tiktoken`'s `cl100k_base` encoding at import, which fetches about 1.7 MB into tiktoken's cache when that cache is empty, as on a fresh CI runner. Tests that import it therefore need network access on a cold cache; CI has it. Don't import `vlmd_fixup` from a test that doesn't need it.
 

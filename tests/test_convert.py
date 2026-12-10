@@ -16,7 +16,7 @@ import pytest
 import vlmd_convert
 from vlmd_convert import convert, parse_levels, read_heal_csv
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 
 JSON_ARRAY = {"format": "json_array", "value_key": "value", "label_key": "label"}
 PIPE = {"format": "pipe_separated", "pair_separator": ",", "choice_separator": "|"}
