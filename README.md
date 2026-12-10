@@ -277,7 +277,7 @@ python run_pipeline.py --input file.csv --hdp-id HDP01258 --skip-llm
 
 `run_pipeline.py` dispatches on the input file's extension before anything else runs:
 
-- **`.xlsx`** — `vlmd_excel.py` writes one sheet to `work/{hdp-id}/{stem}_extracted.csv`. By default it picks the sheet with the most cells, since most workbooks pair one real dictionary sheet with small notes or legend sheets; pass `--sheet NAME` when that guess is wrong. The extracted CSV can be any known format (REDCap, CDE, a custom study mapping), so format detection runs on it as usual. No LLM call. Legacy `.xls` workbooks are not supported (`openpyxl` can't read them); re-save them as `.xlsx` first.
+- **`.xlsx`** — `vlmd_excel.py` writes one sheet to `work/{hdp-id}/{stem}_extracted.csv`. By default it picks the sheet with the most cells, since most workbooks pair one real dictionary sheet with small notes or legend sheets; pass `--sheet NAME` when that guess is wrong. If row 1 is blank or holds a single cell, such as a form title, the header is the first row below it that looks like one: at least two cells, few gaps and no numbers. The extracted CSV can be any known format (REDCap, CDE, a custom study mapping), so format detection runs on it as usual. No LLM call. Legacy `.xls` workbooks are not supported (`openpyxl` can't read them); re-save them as `.xlsx` first.
 - **`.pdf`** — `vlmd_pdf.py` pulls the tables out of each page with `pdfplumber` and asks the LLM to parse them into variable rows, so this step needs credentials. The extracted CSV always uses `generic-csv.yaml` column names (`name`, `label`, `choices`, `section`), so detection is skipped unless `--format` is given.
 
 Both scripts can also be run standalone (`python vlmd_excel.py --help`, `python vlmd_pdf.py --help`) to inspect the intermediate CSV before converting it.
@@ -295,14 +295,20 @@ so nothing changes silently.
 
 If a character was already unrecoverably lost before the file reached this pipeline
 (example: an actual replacement character, `�`, that `ftfy` can't repair), it's left as-is and
-flagged with a new `encoding_corruption` issue — that one *does* go through the normal
-LLM fixup step (with instructions not to guess at the lost character, just write a
-clean description from context), since real content is missing and needs to be
-supplied, not just cleaned up.
+flagged with a new `encoding_corruption` issue. It is not sent to the LLM: the field is left
+as it is and stays flagged in the lint report for a human to fix. LLM-assisted encoding
+repair, reported to the user for review, is planned (see #91).
 
 ---
 
 ### Short/placeholder descriptions: LLM triage proposes, a human approves
+
+> **For now, no description is ever sent to the LLM for fixup** (#91). `vlmd_fixup.py` removes
+> `missing_description`, `description_too_short` and `encoding_corruption` from every lint
+> record before it calls the model, and drops any `description` or `title` a fix tries to
+> set. Triage and the review file below still run, but `send_to_llm` currently has the same
+> effect as `leave_as_is`. A review flow in which the LLM proposes descriptions and a human
+> accepts or rejects each one will replace this.
 
 The converter flags any description that's a known placeholder (`"n/a"`, `"none"`, `"todo"`, ...) or that's suspiciously 
 short (word-count threshold set by `DESCRIPTION_REVIEW_MAX_WORDS` in `vlmd_convert.py`). Whether a flagged description 
@@ -331,14 +337,13 @@ When it's done:
 then `send_to_llm`, then `leave_as_is`. `flag_for_human` entries have `"decision": ""`
 2. The pipeline prints an "ACTION REQUIRED" block with the counts and the exact next steps, and exits with code `3`.
 3. Fill in every blank `"decision"` with `send_to_llm` or `leave_as_is`; edit any pre-filled suggestion you disagree with.
-4. Re-run with `--description-review-decisions work/{hdp-id}/vlmd_description_review.json`. Fields marked `send_to_llm` 
-go through the normal fixup step; `leave_as_is` fields are dropped from that issue and left untouched (other issues on 
-the same field, e.g. `missing_type`, still get fixed).
+4. Re-run with `--description-review-decisions work/{hdp-id}/vlmd_description_review.json`. The description is left 
+untouched whichever decision you choose (see the note above); other issues on the same field, e.g. `missing_type`, 
+still get fixed.
 
 `--yes` (scripted/bot use) skips triage and the stop-and-wait entirely: any undecided short description defaults 
 to `leave_as_is` so automation never blocks or spends LLM calls on triage no one will review. Fields with a genuinely 
-empty description (`missing_description`) are never gated — there's nothing ambiguous about an empty string, so those 
-always go straight to the LLM.
+empty description (`missing_description`) are never gated, and are left empty and flagged rather than sent to the LLM.
 
 Triage suggestions are not infallible — treat the file as a draft, not a verdict. The same field, given the same context, 
 can come back with a different suggestion on separate runs (LLM non-determinism), and a plausible-sounding justification 
