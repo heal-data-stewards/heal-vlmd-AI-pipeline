@@ -251,3 +251,113 @@ def test_a_failing_on_progress_does_not_stop_the_run(tmp_path, monkeypatch, caps
     # Reported once, then left alone: a client that has gone away stays gone.
     assert calls == [(10, 25)]
     assert "client went away" in capsys.readouterr().err
+
+
+# --- Keeping excluded columns away from the model ---
+# fixup(excluded_columns=...) with process_chunk faked. An excluded column is taken out of
+# both source_row and the draft's `custom`, where the converter copies source columns under
+# their own names, and the output still carries it (#170).
+
+
+def _record_with_custom(custom, source_row=None):
+    return {
+        "name": "age",
+        "issues": ["missing_type"],
+        "source_row": source_row or {"variable": "age", **{k: str(v) for k, v in custom.items()}},
+        "vlmd_field_draft": {"name": "age", "description": "Age in years.", "custom": custom},
+    }
+
+
+def _run_excluding(tmp_path, monkeypatch, record, excluded, reply_custom=None):
+    """Run fixup on one record; return what the model was sent and the fix written."""
+    sent = []
+
+    def fake_process_chunk(system, base_prompt, chunk, model_key):
+        sent.extend(chunk)
+        field = {"name": "age", "type": "integer"}
+        if reply_custom is not None:
+            field["custom"] = reply_custom
+        return [{"field": field, "justification": "", "sources": []}]
+
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", fake_process_chunk)
+    lint = tmp_path / "lint.json"
+    lint.write_text(json.dumps([record]), encoding="utf-8")
+    out = tmp_path / "fixes.json"
+    rc = vlmd_fixup.fixup(
+        str(lint),
+        str(out),
+        str(tmp_path / "ck.json"),
+        None,
+        "test-model",
+        excluded_columns=excluded,
+    )
+    assert rc == 0
+    (fix,) = json.loads(out.read_text(encoding="utf-8"))
+    return sent, fix
+
+
+def test_excluded_column_is_not_sent_in_source_row_or_custom(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org", "units": "years"})
+    sent, _ = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+
+    assert "someone@example.org" not in json.dumps(sent)
+    assert sent[0]["vlmd_field_draft"]["custom"] == {"units": "years"}
+    assert "units" in sent[0]["source_row"]
+
+
+def test_custom_left_empty_by_an_exclusion_is_not_sent(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    sent, _ = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+    assert "custom" not in sent[0]["vlmd_field_draft"]
+
+
+def test_excluded_column_is_kept_when_the_fix_echoes_custom(tmp_path, monkeypatch):
+    """merge_fixes replaces a fix's top-level keys, so an echoed custom must carry it back."""
+    record = _record_with_custom({"participant_email": "someone@example.org", "units": "years"})
+    _, fix = _run_excluding(
+        tmp_path, monkeypatch, record, ["participant_email"], reply_custom={"units": "yrs"}
+    )
+    assert fix["custom"] == {"units": "yrs", "participant_email": "someone@example.org"}
+
+
+def test_a_value_the_model_puts_at_an_excluded_column_is_replaced(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _, fix = _run_excluding(
+        tmp_path,
+        monkeypatch,
+        record,
+        ["participant_email"],
+        reply_custom={"participant_email": "x"},
+    )
+    assert fix["custom"] == {"participant_email": "someone@example.org"}
+
+
+def test_a_fix_without_custom_is_left_without_one(tmp_path, monkeypatch):
+    """merge_fixes then keeps the converted field's custom as it was."""
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _, fix = _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+    assert "custom" not in fix
+
+
+def test_dotted_heal_csv_column_is_excluded_from_nested_custom(tmp_path, monkeypatch):
+    """A HEAL CSV's custom.contact.email column is custom["contact"]["email"] in the draft."""
+    custom = {"contact": {"email": "someone@example.org", "role": "PI"}}
+    record = _record_with_custom(
+        custom, source_row={"name": "age", "custom.contact.email": "someone@example.org"}
+    )
+    sent, fix = _run_excluding(
+        tmp_path,
+        monkeypatch,
+        record,
+        ["custom.contact.email"],
+        reply_custom={"contact": {"role": "PI"}},
+    )
+    assert "someone@example.org" not in json.dumps(sent)
+    assert sent[0]["vlmd_field_draft"]["custom"] == {"contact": {"role": "PI"}}
+    assert fix["custom"] == custom
+
+
+def test_exclusion_does_not_change_the_lint_file(tmp_path, monkeypatch):
+    record = _record_with_custom({"participant_email": "someone@example.org"})
+    _run_excluding(tmp_path, monkeypatch, record, ["participant_email"])
+    assert json.loads((tmp_path / "lint.json").read_text(encoding="utf-8")) == [record]
