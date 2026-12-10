@@ -12,7 +12,7 @@ import pytest
 
 import vlmd_detect
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 EXAMPLES_DIR = ROOT / "examples"
 
 

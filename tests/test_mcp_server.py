@@ -13,7 +13,7 @@ import pytest
 
 from mcp_server import server
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 
 
 @pytest.fixture
@@ -202,7 +202,7 @@ def test_every_tool_argument_is_classified():
 
 
 def test_detect_format_cannot_read_the_repos_env_file(data_root):
-    result = server.detect_format(str(REPO_ROOT / ".env"), llm_fallback=False)
+    result = server.detect_format(str(ROOT / ".env"), llm_fallback=False)
     assert result["success"] is False
     assert "is not inside" in result["error"]
 
@@ -278,7 +278,7 @@ def formats_dir(tmp_path, monkeypatch):
     d = tmp_path / "formats"
     d.mkdir()
     for name in ("generic-csv.yaml", "10154341.yaml"):
-        shutil.copy(REPO_ROOT / "formats" / name, d)
+        shutil.copy(ROOT / "formats" / name, d)
     monkeypatch.setattr(vlmd_interview, "FORMATS_DIR", d)
     return d
 
@@ -308,7 +308,7 @@ def test_save_format_mapping_saves_a_new_applid(data_root, formats_dir):
 
 
 def test_a_conversion_inside_the_data_root_runs_end_to_end(data_root):
-    shutil.copy(REPO_ROOT / "demo" / "demo_dd.csv", data_root / "demo_dd.csv")
+    shutil.copy(ROOT / "demo" / "demo_dd.csv", data_root / "demo_dd.csv")
 
     detected = server.detect_format("demo_dd.csv", llm_fallback=False)
     assert detected["success"] is True
@@ -332,7 +332,7 @@ def test_a_conversion_inside_the_data_root_runs_end_to_end(data_root):
 def test_a_relative_format_yaml_resolves_against_the_repo(data_root):
     """extract_pdf_table hands back "formats/generic-csv.yaml"; that must be accepted."""
     assert server._format_path("formats/generic-csv.yaml", "format_yaml") == str(
-        (REPO_ROOT / "formats" / "generic-csv.yaml").resolve()
+        (ROOT / "formats" / "generic-csv.yaml").resolve()
     )
 
 
@@ -368,7 +368,7 @@ def test_main_creates_the_data_root(run_calls):
 
 
 @pytest.mark.parametrize(
-    "root", [REPO_ROOT, REPO_ROOT.parent, Path("/")], ids=["repo", "parent", "filesystem-root"]
+    "root", [ROOT, ROOT.parent, Path("/")], ids=["repo", "parent", "filesystem-root"]
 )
 def test_main_refuses_a_data_root_that_contains_the_repo(run_calls, monkeypatch, root):
     monkeypatch.setattr(server, "DATA_ROOT", root)
@@ -379,7 +379,7 @@ def test_main_refuses_a_data_root_that_contains_the_repo(run_calls, monkeypatch,
 
 @pytest.mark.parametrize("sub", ["formats", "prompts", "mcp_server", "tests", "new-dir"])
 def test_main_refuses_a_data_root_in_the_repos_code(run_calls, monkeypatch, sub):
-    monkeypatch.setattr(server, "DATA_ROOT", REPO_ROOT / sub)
+    monkeypatch.setattr(server, "DATA_ROOT", ROOT / sub)
     with pytest.raises(SystemExit, match="not under its work/"):
         server.main()
     assert run_calls == []
@@ -388,7 +388,7 @@ def test_main_refuses_a_data_root_in_the_repos_code(run_calls, monkeypatch, sub)
 @pytest.mark.parametrize("sub", ["work", "work/mcp", "work/other"])
 def test_main_accepts_a_data_root_under_the_repos_work_dir(run_calls, monkeypatch, sub):
     """The default, work/mcp, is inside the repo, in its gitignored scratch space."""
-    monkeypatch.setattr(server, "DATA_ROOT", REPO_ROOT / sub)
+    monkeypatch.setattr(server, "DATA_ROOT", ROOT / sub)
     monkeypatch.setattr(server.Path, "mkdir", lambda *a, **k: None)
     server.main()
     assert len(run_calls) == 1
