@@ -10,6 +10,7 @@ import re
 import zipfile
 
 import openpyxl
+import pytest
 
 import vlmd_excel
 
@@ -86,3 +87,51 @@ def test_pick_sheet_chooses_largest_when_sizes_not_recorded(tmp_path):
     )
     path = _save(wb, tmp_path / "book.xlsx", record_size=False)
     assert vlmd_excel._pick_sheet(vlmd_excel.list_sheets(str(path))) == "Codebook"
+
+
+# --- Closing the workbook ---
+# A read-only workbook holds its file open until close() is called, which on
+# Windows stops the input being moved or deleted while the process runs (as in
+# the MCP server). Every workbook vlmd_excel opens must be closed, on error
+# paths too.
+
+
+@pytest.fixture
+def opened_workbooks(monkeypatch):
+    """Record every workbook vlmd_excel loads, and whether it was closed."""
+    opened = []
+    load = openpyxl.load_workbook
+
+    def spy(*args, **kwargs):
+        wb = load(*args, **kwargs)
+        record = {"closed": False}
+        close = wb.close
+
+        def tracked_close():
+            record["closed"] = True
+            close()
+
+        wb.close = tracked_close
+        opened.append(record)
+        return wb
+
+    monkeypatch.setattr(vlmd_excel.openpyxl, "load_workbook", spy)
+    return opened
+
+
+def test_list_sheets_closes_workbook(tmp_path, opened_workbooks):
+    path = _save(_workbook(("Codebook", [["name"]])), tmp_path / "book.xlsx")
+    vlmd_excel.list_sheets(str(path))
+    assert opened_workbooks and all(r["closed"] for r in opened_workbooks)
+
+
+def test_extract_closes_workbooks(tmp_path, opened_workbooks):
+    path = _save(_workbook(("Codebook", [["name"], ["age"]])), tmp_path / "book.xlsx")
+    assert vlmd_excel.extract(str(path), str(tmp_path / "out.csv")) == 0
+    assert opened_workbooks and all(r["closed"] for r in opened_workbooks)
+
+
+def test_extract_closes_workbooks_when_sheet_is_empty(tmp_path, opened_workbooks):
+    path = _save(_workbook(("Empty", [])), tmp_path / "book.xlsx")
+    assert vlmd_excel.extract(str(path), str(tmp_path / "out.csv")) == 1
+    assert opened_workbooks and all(r["closed"] for r in opened_workbooks)

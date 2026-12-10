@@ -16,6 +16,7 @@ Called automatically by run_pipeline.py when --input ends in .xlsx/.xls.
 import argparse
 import csv
 import sys
+from contextlib import closing
 from pathlib import Path
 
 import openpyxl
@@ -23,8 +24,17 @@ import openpyxl
 
 def list_sheets(xlsx_path: str) -> list[tuple[str, int, int]]:
     """Return (sheet_name, row_count, col_count) for every sheet in the workbook."""
-    wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
-    return [(name, *_sheet_size(wb[name])) for name in wb.sheetnames]
+    with _open_workbook(xlsx_path) as wb:
+        return [(name, *_sheet_size(wb[name])) for name in wb.sheetnames]
+
+
+def _open_workbook(xlsx_path: str):
+    """Open a workbook read-only, for use in a `with` block that closes it.
+
+    A read-only workbook keeps its file open until close() is called, and
+    openpyxl's Workbook isn't a context manager itself, hence closing().
+    """
+    return closing(openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True))
 
 
 def _sheet_size(ws) -> tuple[int, int]:
@@ -76,9 +86,8 @@ def extract(xlsx_path: str, output_csv: str, sheet_name: str | None = None) -> i
         print(f"ERROR: sheet '{sheet_name}' not found. Available: {names}", file=sys.stderr)
         return 1
 
-    wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
-    ws = wb[sheet_name]
-    rows = list(ws.iter_rows(values_only=True))
+    with _open_workbook(xlsx_path) as wb:
+        rows = list(wb[sheet_name].iter_rows(values_only=True))
     if not rows:
         print(f"ERROR: sheet '{sheet_name}' is empty", file=sys.stderr)
         return 1
