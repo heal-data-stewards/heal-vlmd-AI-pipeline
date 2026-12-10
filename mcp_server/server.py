@@ -451,7 +451,9 @@ def fixup_flagged_fields(
     text; otherwise ask first and wait for the answer. Either way, tell the
     user which source columns will be sent as LLM context (derive this from
     the lint records' source_row keys, filtered to what the format mapping
-    actually uses) and which you are leaving out through excluded_columns
+    actually uses, unless it sets capture_unmapped_as_custom, as
+    generic-csv.yaml does: then every column is sent) and which you are
+    leaving out through excluded_columns
     (e.g. for PII), so they can correct the choice.
 
     Resumable: safe to retry after a failure, re-run with the same

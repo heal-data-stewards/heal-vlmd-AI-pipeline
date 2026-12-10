@@ -136,28 +136,42 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
 
     Returns None (no restriction — send everything) if the spec can't be
     loaded, so an unresolvable format_yaml fails open rather than silently
-    stripping all context again.
+    stripping all context again. Also returns None when the spec sets
+    capture_unmapped_as_custom (as generic-csv.yaml, and so every PDF
+    extraction, does): the converter then keeps every unmapped column in
+    `custom`, so an allowlist of the mapped columns would hide from the
+    model the units, ranges or notes the output carries.
     """
     if not format_yaml or not Path(format_yaml).exists():
         return None
     spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8"))
+    # capture_unmapped_as_custom is a format YAML setting (see generic-csv.yaml) that
+    # tells vlmd_convert to copy every source column the format doesn't map onto a VLMD
+    # property into the field's `custom`, under the column's own name. For such a format
+    # there is no fixed set of columns to allow: any column in the file may end up in the
+    # output, so the model is given all of them.
+    if spec.get("capture_unmapped_as_custom"):
+        return None
     cols: set[str] = set(spec.get("custom_columns") or [])
-    for key in ("name_column", "description_column", "title_column"):
-        v = spec.get(key)
+
+    # Any column setting may be one name or a list of candidate names, as in
+    # generic-csv.yaml; name, description and title may also combine columns.
+    def add(v) -> None:
         if isinstance(v, str):
             cols.add(v)
         elif isinstance(v, dict) and "combine" in v:
             cols.update(v["combine"])
         elif isinstance(v, list):
-            cols.update(c for c in v if c)
+            cols.update(c for c in v if isinstance(c, str) and c)
+
+    for key in ("name_column", "description_column", "title_column"):
+        add(spec.get(key))
     for section, key in (
         ("type_mapping", "source_column"),
         ("levels", "source_column"),
         ("section", "primary_column"),
     ):
-        v = (spec.get(section) or {}).get(key)
-        if v:
-            cols.add(v)
+        add((spec.get(section) or {}).get(key))
     return cols
 
 
