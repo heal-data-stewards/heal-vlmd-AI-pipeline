@@ -28,4 +28,6 @@ Guidance for adding and organizing tests. Run them with `pytest` from the repo r
 
 `conftest.py` monkeypatches `run_pipeline.WORK_DIR` to a temp dir for every test. `output_dir` is a parameter, not a module global, so any test calling `run()` must also pass `output_dir=tmp_path / ...`, or it writes into `output/`.
 
+A test that passes relative paths to code that may resolve them against the working directory should `monkeypatch.chdir` into its tmp dir, as `test_mcp_server.py`'s `data_root` fixture does. Otherwise a regression, or a check that the test fails against the old code, writes into the repo, and `../` paths write beside it.
+
 `pytest.ini` puts the repo root and `examples/` on `sys.path`, since the repo is flat scripts rather than a package: import stage modules directly (`import vlmd_detect`).

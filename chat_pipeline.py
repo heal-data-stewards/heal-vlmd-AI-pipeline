@@ -2,9 +2,13 @@
 
 Unlike run_pipeline.py (which stays the non-interactive batch entry point),
 this is a Python generator that pauses at defined checkpoints and resumes via
-.send(answer) — the foundation for the vlmd-app /chat endpoints. It imports
-the same step functions run_pipeline.py uses; no pipeline logic is
-duplicated here, only reordered with yield points.
+.send(answer). It imports the same step functions run_pipeline.py uses; no
+pipeline logic is duplicated here, only reordered with yield points.
+
+This is the earlier conversational prototype, not what vlmd-app's chat uses:
+the frontend goes through a tool-calling agent that drives the MCP server
+(mcp_server/). Only vlmd-app's legacy /chat/sessions endpoints, which nothing
+in its frontend calls, still run this generator.
 
 State machine:
 
