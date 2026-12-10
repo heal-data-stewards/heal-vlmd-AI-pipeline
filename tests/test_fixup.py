@@ -127,3 +127,91 @@ def test_fix_cannot_change_description_or_title(tmp_path, monkeypatch):
     assert fixes == [{"name": "a", "type": "integer"}]
     assert log[0]["rejected_keys"] == ["description", "title"]
     assert log[0]["after"] == {"name": "a", "type": "integer"}
+
+
+# --- Progress reporting ---
+# fixup()'s on_progress callback, which the MCP server turns into progress
+# notifications so a client can show how far a long run has got.
+
+
+def _lint_records(n):
+    # missing_type, not a description issue: fixup never sends a field flagged only for its
+    # description to the model, so such records would never reach a batch.
+    return [
+        {
+            "name": f"f{i}",
+            "issues": ["missing_type"],
+            "source_row": {},
+            "vlmd_field_draft": {"name": f"f{i}"},
+        }
+        for i in range(n)
+    ]
+
+
+def _fake_process_chunk(system, base_prompt, chunk, model_key):
+    return [{"field": {"name": item["name"]}, "justification": "", "sources": []} for item in chunk]
+
+
+def test_on_progress_reports_cumulative_fields_per_batch(tmp_path, monkeypatch):
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", _fake_process_chunk)
+    monkeypatch.setattr(vlmd_fixup, "MAX_ROWS_PER_CHUNK", 10)
+    lint = tmp_path / "lint.json"
+    lint.write_text(json.dumps(_lint_records(25)), encoding="utf-8")
+    calls = []
+
+    rc = vlmd_fixup.fixup(
+        str(lint),
+        str(tmp_path / "fixed.json"),
+        str(tmp_path / "checkpoint.json"),
+        None,
+        "azure-gpt-4.1-mini",
+        on_progress=lambda done, total: calls.append((done, total)),
+    )
+
+    assert rc == 0
+    assert calls == [(10, 25), (20, 25), (25, 25)]
+
+
+def test_on_progress_counts_batches_restored_from_checkpoint(tmp_path, monkeypatch):
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", _fake_process_chunk)
+    monkeypatch.setattr(vlmd_fixup, "MAX_ROWS_PER_CHUNK", 10)
+    lint = tmp_path / "lint.json"
+    lint.write_text(json.dumps(_lint_records(25)), encoding="utf-8")
+    args = (str(lint), str(tmp_path / "fixed.json"), str(tmp_path / "checkpoint.json"), None)
+    vlmd_fixup.fixup(*args, "azure-gpt-4.1-mini")
+
+    def must_not_be_called(*a):
+        raise AssertionError("every batch should come from the checkpoint")
+
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", must_not_be_called)
+    calls = []
+    vlmd_fixup.fixup(*args, "azure-gpt-4.1-mini", on_progress=lambda d, t: calls.append((d, t)))
+
+    assert calls == [(10, 25), (20, 25), (25, 25)]
+
+
+def test_a_failing_on_progress_does_not_stop_the_run(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", _fake_process_chunk)
+    monkeypatch.setattr(vlmd_fixup, "MAX_ROWS_PER_CHUNK", 10)
+    lint = tmp_path / "lint.json"
+    lint.write_text(json.dumps(_lint_records(25)), encoding="utf-8")
+    calls = []
+
+    def on_progress(done, total):
+        calls.append((done, total))
+        raise RuntimeError("client went away")
+
+    rc = vlmd_fixup.fixup(
+        str(lint),
+        str(tmp_path / "fixed.json"),
+        str(tmp_path / "checkpoint.json"),
+        None,
+        "azure-gpt-4.1-mini",
+        on_progress=on_progress,
+    )
+
+    assert rc == 0
+    assert len(json.loads((tmp_path / "fixed.json").read_text(encoding="utf-8"))) == 25
+    # Reported once, then left alone: a client that has gone away stays gone.
+    assert calls == [(10, 25)]
+    assert "client went away" in capsys.readouterr().err

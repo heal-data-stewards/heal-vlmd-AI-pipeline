@@ -57,7 +57,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import Context, MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
 
 mcp = MCPServer(
@@ -440,6 +440,7 @@ def fixup_flagged_fields(
     checkpoint_path: str,
     format_yaml: str | None = None,
     excluded_columns: list[str] | None = None,
+    ctx: Context | None = None,
 ) -> dict:
     """Send fields flagged by convert_to_vlmd (missing/short descriptions,
     unrecognized types, encoding issues) to an LLM to fix, using nearby
@@ -455,6 +456,9 @@ def fixup_flagged_fields(
 
     Resumable: safe to retry after a failure, re-run with the same
     checkpoint_path to pick up where it left off rather than starting over.
+
+    Takes about 15-20 seconds per 10 fields. A client that sends a progress
+    token gets a progress notification after each batch of 10.
 
     Returns: output_path (fixed field records, ready for merge_vlmd's
     fixes_path argument), fixed_count.
@@ -503,7 +507,25 @@ def fixup_flagged_fields(
         filtered.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
         fixup_input = str(filtered)
 
-    rc = fixup(fixup_input, output_path, checkpoint_path, format_yaml, DEFAULT_MODEL)
+    on_progress = None
+    if ctx is not None:
+        import anyio.from_thread
+
+        def on_progress(done: int, total: int) -> None:
+            # This sync tool runs in a worker thread; report_progress is async
+            # and belongs to the server's event loop.
+            anyio.from_thread.run(
+                ctx.report_progress, done, total, f"{done} of {total} fields fixed"
+            )
+
+    rc = fixup(
+        fixup_input,
+        output_path,
+        checkpoint_path,
+        format_yaml,
+        DEFAULT_MODEL,
+        on_progress=on_progress,
+    )
     if rc != 0:
         return _fail(
             "Fixup hit an unrecoverable error on one chunk — check the checkpoint file and retry."
