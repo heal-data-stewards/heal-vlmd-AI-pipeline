@@ -145,6 +145,11 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
     if not format_yaml or not Path(format_yaml).exists():
         return None
     spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8"))
+    # capture_unmapped_as_custom is a format YAML setting (see generic-csv.yaml) that
+    # tells vlmd_convert to copy every source column the format doesn't map onto a VLMD
+    # property into the field's `custom`, under the column's own name. For such a format
+    # there is no fixed set of columns to allow: any column in the file may end up in the
+    # output, so the model is given all of them.
     if spec.get("capture_unmapped_as_custom"):
         return None
     cols: set[str] = set(spec.get("custom_columns") or [])
