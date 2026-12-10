@@ -42,8 +42,8 @@ detection:
   # keeps out the suite's CDISC Define-XML CSV (cdisc-flat-csv), whose encodings column is a strong
   # column. Because encodings is a common column name, the strong-column rule doesn't keep out every
   # generic header: name,description,type,format,title,encodings also scores 0.27 and is detected.
-  # No threshold separates it from the healdata-utils sample; #159 is about encodings instead.
-  # Adding to either list changes the denominator, so the boundary tests in tests/test_detect.py
-  # must still pass.
+  # No threshold separates it from the healdata-utils sample. #159 proposes making encodings a
+  # supporting column instead. Adding to either list changes the denominator, so the boundary
+  # tests in tests/test_detect.py must still pass.
   confidence_threshold: 0.25
   file_extensions: []
