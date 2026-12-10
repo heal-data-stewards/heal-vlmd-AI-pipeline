@@ -304,7 +304,11 @@ def extract_excel_sheet(xlsx_path: str, output_csv: str, sheet_name: str | None 
 def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
     """Extract a data dictionary's variable table out of a PDF into a CSV,
     using an LLM to parse each page's table structure. Can take a while for
-    multi-page PDFs — let the user know before calling this.
+    multi-page PDFs.
+
+    USER APPROVAL REQUIRED: this sends the PDF's pages to an AI model. Tell
+    the user that, ask whether it's OK, and wait for their answer before
+    calling it.
 
     The resulting CSV always uses the generic-csv column shape (name, label,
     choices, section) — pass format_yaml="formats/generic-csv.yaml" to
