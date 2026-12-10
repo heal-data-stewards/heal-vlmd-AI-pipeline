@@ -176,6 +176,9 @@ def fixup(
     from the checkpoint, with the number of fields done so far and the number
     sent to the LLM in all, so a caller can show progress during a run that may
     take many minutes (the MCP server passes it on as progress notifications).
+    If it raises, the error is printed and it isn't called again, rather than
+    the run stopping: progress is a courtesy, and the LLM batches already paid
+    for shouldn't be lost over a client that has gone away.
     """
     lint_records = json.loads(Path(lint_path).read_text(encoding="utf-8"))
     if not lint_records:
@@ -256,6 +259,21 @@ def fixup(
         for i in range(0, len(items_for_llm), MAX_ROWS_PER_CHUNK)
     ]
 
+    def report_progress(done: int) -> None:
+        nonlocal on_progress
+        if on_progress is None:
+            return
+        try:
+            on_progress(done, len(items_for_llm))
+        # Whatever a caller's callback raises (the MCP server's, say, if sending a
+        # notification to the client fails), it mustn't cost the run.
+        except Exception as e:  # noqa: BLE001
+            print(
+                f"\nWARNING: progress reporting failed, carrying on without it: {e}",
+                file=sys.stderr,
+            )
+            on_progress = None
+
     # all_wrapped: list of {field, justification, sources} dicts
     all_wrapped = []
     t_start = time.time()
@@ -266,8 +284,7 @@ def fixup(
             all_wrapped.extend(checkpoint[chunk_key])
             print_progress(i + 1, len(chunks), time.time() - t_start, label="Fixup")
             fields_done += len(chunk)
-            if on_progress:
-                on_progress(fields_done, len(items_for_llm))
+            report_progress(fields_done)
             continue
 
         try:
@@ -287,8 +304,7 @@ def fixup(
         all_wrapped.extend(wrapped)
         print_progress(i + 1, len(chunks), time.time() - t_start, label="Fixup")
         fields_done += len(chunk)
-        if on_progress:
-            on_progress(fields_done, len(items_for_llm))
+        report_progress(fields_done)
     print(flush=True)
 
     # Remove PROTECTED_KEYS from every fix, remembering which ones the model tried to

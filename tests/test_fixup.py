@@ -188,3 +188,30 @@ def test_on_progress_counts_batches_restored_from_checkpoint(tmp_path, monkeypat
     vlmd_fixup.fixup(*args, "azure-gpt-4.1-mini", on_progress=lambda d, t: calls.append((d, t)))
 
     assert calls == [(10, 25), (20, 25), (25, 25)]
+
+
+def test_a_failing_on_progress_does_not_stop_the_run(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(vlmd_fixup, "process_chunk", _fake_process_chunk)
+    monkeypatch.setattr(vlmd_fixup, "MAX_ROWS_PER_CHUNK", 10)
+    lint = tmp_path / "lint.json"
+    lint.write_text(json.dumps(_lint_records(25)), encoding="utf-8")
+    calls = []
+
+    def on_progress(done, total):
+        calls.append((done, total))
+        raise RuntimeError("client went away")
+
+    rc = vlmd_fixup.fixup(
+        str(lint),
+        str(tmp_path / "fixed.json"),
+        str(tmp_path / "checkpoint.json"),
+        None,
+        "azure-gpt-4.1-mini",
+        on_progress=on_progress,
+    )
+
+    assert rc == 0
+    assert len(json.loads((tmp_path / "fixed.json").read_text(encoding="utf-8"))) == 25
+    # Reported once, then left alone: a client that has gone away stays gone.
+    assert calls == [(10, 25)]
+    assert "client went away" in capsys.readouterr().err
