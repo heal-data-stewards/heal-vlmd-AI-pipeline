@@ -160,6 +160,15 @@ def test_convert_reads_the_chosen_columns(tmp_path):
     ]
 
 
+def test_a_heal_csv_accepts_its_reported_mapping_but_not_a_change():
+    spec = {"input_reader": "heal_csv", "name_column": "name", "description_column": "description"}
+    columns = ["name", "description", "notes"]
+    assert apply_column_overrides(spec, column_mapping(spec, columns), columns) is spec
+    assert apply_column_overrides(spec, {"name": None, "title": None}, columns) is spec
+    with pytest.raises(ColumnOverrideError, match="don't apply"):
+        apply_column_overrides(spec, {"description": "notes"}, columns)
+
+
 def test_convert_writes_nothing_for_a_bad_override(tmp_path):
     (tmp_path / "in.csv").write_text("name\nage\n", encoding="utf-8")
     with pytest.raises(ColumnOverrideError):

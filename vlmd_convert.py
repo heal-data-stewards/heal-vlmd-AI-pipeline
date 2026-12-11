@@ -923,14 +923,17 @@ def apply_column_overrides(spec: dict, overrides: dict, df_columns: list[str]) -
                 f"file. Its columns are {list(df_columns)}."
             )
 
+    current = column_mapping(spec, df_columns)
+
     # A .dta file has no dictionary columns to choose between: read_stata() makes them.
     # Likewise a file already in the HEAL layout is read as VLMD fields, not by column mapping.
+    # Only a real change is refused, so a client can still send back the mapping detection
+    # reported for a HEAL CSV (name -> "name", and so on), and a null is never a change here.
     if spec.get("input_reader") in ("stata", "heal_csv"):
-        if any(overrides.values()):
+        if any(v is not None and v != current[k] for k, v in overrides.items()):
             raise ColumnOverrideError("column_overrides don't apply to Stata or HEAL CSV files.")
         return spec
 
-    current = column_mapping(spec, df_columns)
     changes = {k: v for k, v in overrides.items() if v != current[k]}
     if not changes:
         return spec
