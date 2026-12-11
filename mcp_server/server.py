@@ -295,7 +295,11 @@ def extract_excel_sheet(xlsx_path: str, output_csv: str, sheet_name: str | None 
 def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
     """Extract a data dictionary's variable table out of a PDF into a CSV,
     using an LLM to parse each page's table structure. Can take a while for
-    multi-page PDFs — let the user know before calling this.
+    multi-page PDFs.
+
+    USER APPROVAL REQUIRED: this sends the PDF's pages to an AI model. Tell
+    the user that, ask whether it's OK, and wait for their answer before
+    calling it.
 
     The resulting CSV always uses the generic-csv column shape (name, label,
     choices, section) — pass format_yaml="formats/generic-csv.yaml" to
@@ -464,6 +468,22 @@ def fixup_flagged_fields(
             format_yaml = _format_path(format_yaml, "format_yaml")
     except PathNotAllowed as e:
         return _fail(str(e))
+
+    # Agents sometimes retype a path with "_" where a "/" belongs. Accept that slip when
+    # exactly one file matches; otherwise say what's wrong so the agent can retry.
+    if not Path(lint_path).is_file():
+        flat = lint_path.replace("/", "_")
+        matches = [
+            p
+            for p in DATA_ROOT.rglob("*.json")
+            if str(p).replace("/", "_") == flat and p.resolve().is_relative_to(DATA_ROOT)
+        ]
+        if len(matches) != 1:
+            return _fail(
+                f"lint_path does not exist: {lint_path}. Pass the output_lint path exactly "
+                "as you gave it to convert_to_vlmd."
+            )
+        lint_path = str(matches[0])
 
     from llm_client import DEFAULT_MODEL
     from vlmd_fixup import fixup
