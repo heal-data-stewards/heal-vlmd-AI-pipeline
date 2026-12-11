@@ -612,12 +612,6 @@ def fixup_flagged_fields(
 # ---------------------------------------------------------------------------
 
 
-# The page skill.md tells the chat agent to ask list_flagged_fields for. It limits that
-# reply, not the pipeline: convert, fixup, apply_corrections and merge read and write
-# whole files, and total and issue_counts always count every flagged field.
-FIELDS_SHOWN = 50
-
-
 @mcp.tool()
 def list_flagged_fields(
     lint_path: str, fixes_path: str | None = None, offset: int = 0, limit: int | None = None
