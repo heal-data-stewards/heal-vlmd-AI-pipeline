@@ -689,27 +689,55 @@ DESCRIPTION_REVIEW_MAX_WORDS = 1
 # A choices cell punctuated in a way parse_levels doesn't know still "parses": into one value
 # holding the whole list, or into values that still carry their labels. Both pass schema
 # validation, so they're flagged for a person to check. Nothing here guesses the split.
-_CODED_PAIR = re.compile(r"(?:^|[;,|/\s])\s*-?\d+\s*[=:)](?!\d)")
-_NEXT_CHOICE = re.compile(r"[;\n]\s*-?\d+\s*[,=:)]")
-_UNSPLIT_PAIR = re.compile(r"^-?\d+\s*[=:]\s*[^\d\s]")
+#
+# A numeric code that starts a choice: at the start or after a separator, followed by one of
+# `=` `:` `)` `,` (not a digit, so 10:30 and 1,000 aren't codes), `. ` or ` - `.
+_CHOICE_CODE = re.compile(r"(?:^|[;,|/\s])\s*(-?\d+)(?:\s*[=:),](?!\d)|\.\s|\s+-\s)")
+# A value that still carries its label: a number or a single letter, a separator as above
+# (without the comma, which parse_levels has already split on), then a label.
+_VALUE_WITH_LABEL = re.compile(r"^(?:-?\d+|[A-Za-z])\s*(?:[=:)]|\.\s|-\s)\s*[^\d\s]")
+
+
+def _is_choice_list(text: str) -> bool:
+    """Two or more distinct numeric codes, the first at the very start: "1: A; 2: B"."""
+    matches = list(_CHOICE_CODE.finditer(text))
+    codes = [m.group(1) for m in matches]
+    return len(codes) > 1 and len(set(codes)) == len(codes) and matches[0].start(1) == 0
+
+
+def _is_label_list(parts: list[str]) -> bool:
+    """Short labels, as in "Never; Former; Current" or "Yes; No", rather than one sentence
+    that happens to hold the separator ("I have read; I agree")."""
+    parts = [p.strip() for p in parts]
+    if len(parts) < 2 or not all(parts) or any(len(p.split()) > 4 for p in parts):
+        return False
+    return len(parts) > 2 or all(len(p.split()) <= 2 for p in parts)
+
+
+def _is_code(value: str, label: str) -> bool:
+    """Codes look like "1", "y" or "UNK"; "Never" is a label used as a value."""
+    bare = value.lstrip("-")
+    return bare.isdigit() or len(bare) == 1 or (bare.isupper() and not label.isupper())
 
 
 def has_unparsed_choices(field: dict) -> bool:
-    values = (field.get("constraints") or {}).get("enum") or []
-    labels = field.get("enumLabels") or {}
+    values = [str(v) for v in (field.get("constraints") or {}).get("enum") or []]
+    labels = {str(k): str(v) for k, v in (field.get("enumLabels") or {}).items()}
     if not values:
         return False
     if len(values) > 1:
-        return all(labels.get(v, v) == v and _UNSPLIT_PAIR.match(str(v)) for v in values)
-    value = str(values[0])
-    label = str(labels.get(values[0], value))
+        # "1=Never | 2=Former | 3": half or more of the values still carry a label. Not
+        # all of them, so one bare code ("3") can't hide the rest.
+        carrying = [v for v in values if labels.get(v, v) == v and _VALUE_WITH_LABEL.match(v)]
+        return len(carrying) > 1 and 2 * len(carrying) >= len(values)
+    value = values[0]
+    label = labels.get(value, value)
     if label == value:
-        return ";" in value or "\n" in value or len(_CODED_PAIR.findall(value)) > 1
-    # A lone "1, I agree" is a real one-choice checkbox; "Never, Former, Current" is not.
-    return (
-        len(_CODED_PAIR.findall(f"{value}, {label}")) > 1
-        or bool(_NEXT_CHOICE.search(label))
-        or ("," in label and not value.lstrip("-").isdigit() and len(value.split()) == 1)
+        return _is_choice_list(value) or _is_label_list(re.split(r"[;\n]", value))
+    # parse_levels split "1, Never 2, Former" at its first comma; put it back together.
+    # A lone "1, I agree" or "Y, Yes, I agree" is a real one-choice checkbox.
+    return _is_choice_list(f"{value}, {label}") or (
+        "," in label and not _is_code(value, label) and _is_label_list([value, *label.split(",")])
     )
 
 

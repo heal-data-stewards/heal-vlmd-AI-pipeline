@@ -282,6 +282,16 @@ def _levels_issues(cell, levels_spec=AUTO):
         "Never; Former; Current",
         "Never, Former, Current",
         "1: Never\n2: Former",
+        "Yes; No",
+        # A comma after each code, with no separator between choices.
+        "1, Never 2, Former 3, Current",
+        "0, No 1, Yes",
+        "1, Never / 2, Former",
+        "1. Never 2. Former",
+        # Split, but most values still carry their labels.
+        "1=Never | 2=Former | 3",
+        "a: Never | b: Former",
+        "1 - Never | 2 - Former",
     ],
 )
 def test_unsplit_choice_list_is_flagged(cell):
@@ -299,6 +309,14 @@ def test_unsplit_choice_list_is_flagged(cell):
         "yes | no | unknown",
         "1, Before 10:30 | 2, After 10:30",
         '[{"value": "1", "label": "Never"}, {"value": "2", "label": "Former"}]',
+        # One-choice checkboxes whose label has a comma, a semicolon or numbered items.
+        "Y, Yes, I agree",
+        "UNK, Unknown, not stated",
+        "1, I agree to items 1) and 2)",
+        "I have read; I agree",
+        # Values that only look like codes.
+        "10:30 | 11:00 | 11:30",
+        "1 - 2 times a week",
     ],
 )
 def test_split_choice_list_is_not_flagged(cell):
