@@ -68,7 +68,8 @@ levels:
   pair_separator: ","
   choice_separator: "|"
   # This column holds a formula for calc fields, the labels shown along the slider for
-  # slider fields and a query for sql fields: none of them are allowed values.
+  # slider fields and a query for sql fields: none of them are allowed values, so for those
+  # types the cell is kept as written in custom rather than parsed.
   skip_for_types: [calc, slider, sql]
 
 related_concepts: []

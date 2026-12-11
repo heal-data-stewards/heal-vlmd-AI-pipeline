@@ -490,7 +490,10 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
 
     # levels → constraints.enum + enumLabels
     levels_col = resolved_cols.get("levels_column")
-    if levels_col and raw_type not in (spec.get("levels") or {}).get("skip_for_types", []):
+    # For a type in skip_for_types the cell isn't a list of choices (a REDCap slider's labels,
+    # a calc formula), so it is kept as written in custom instead of parsed (see below).
+    skip_levels = raw_type in (spec.get("levels") or {}).get("skip_for_types", [])
+    if levels_col and not skip_levels:
         raw_levels = get_val(row, levels_col)
         # For stata, levels come from value_labels column
         levels_source = raw_levels
@@ -573,6 +576,8 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
 
     # custom
     custom: dict = {}
+    if levels_col and skip_levels and get_val(row, levels_col):
+        custom[levels_col] = get_val(row, levels_col)
     explicit_custom = spec.get("custom_columns", [])
     for col in explicit_custom:
         if col not in row:

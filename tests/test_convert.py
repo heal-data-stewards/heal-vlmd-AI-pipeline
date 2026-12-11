@@ -344,6 +344,7 @@ def test_redcap_cell_that_is_not_a_choice_list_has_no_levels(field_type, cell):
         row, spec, vlmd_convert.resolve_all_columns(spec, set(row))
     )
     assert "enum" not in field.get("constraints", {})
+    assert field["custom"]["Choices, Calculations, OR Slider Labels"] == cell
     assert vlmd_convert.flag_field(field) == []
 
 
