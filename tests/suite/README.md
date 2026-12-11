@@ -112,33 +112,24 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | Fixture | Check | Why it fails today |
 |---|---|---|
 | `synthetic-redcap-types` | `field:age` | REDCap Text Validation Min/Max are not mapped to constraints.minimum/maximum |
-| `synthetic-redcap-types` | `field:pain_vas_text` | slider labels are parsed as choices and become constraints.enum |
-| `synthetic-redcap-types` | `field:pain_vas_two` | slider labels are parsed as choices and become constraints.enum |
-| `synthetic-redcap-types` | `field:pain_vas_anchor` | slider labels are parsed as choices and become constraints.enum |
-| `synthetic-redcap-types` | `field:bmi` | calc formula is parsed as a choice and becomes constraints.enum |
+| `synthetic-redcap-types` | `field:pain_vas_text` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
+| `synthetic-redcap-types` | `field:pain_vas_two` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
+| `synthetic-redcap-types` | `field:pain_vas_anchor` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `synthetic-redcap-types` | `field:intro` | HTML is left in descriptions |
-| `redcap-slider-minimal` | `field:slider_eg` | slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-slider-minimal` | `field:slider_mid_eg` | slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-slider-minimal` | `field:dps` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
+| `redcap-slider-minimal` | `field:slider_eg` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
+| `redcap-slider-minimal` | `field:slider_mid_eg` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-html-checkbox` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `redcap-html-checkbox` | `field:patient_factsheet` | HTML is left in the description |
 | `redcap-html-checkbox` | `field:question` | HTML is left in the description |
-| `redcap-html-checkbox` | `field:exclusion_total` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
-| `redcap-html-checkbox` | `field:nrs_total` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
-| `redcap-slider-formats-a` | `field:vas01_blfo` | slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-slider-formats-a` | `field:vas03_post` | slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded |
+| `redcap-slider-formats-a` | `field:vas01_blfo` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
+| `redcap-slider-formats-a` | `field:vas03_post` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-slider-formats-b` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
-| `redcap-slider-formats-b` | `field:dh_vas` | slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-slider-formats-b` | `field:ada_smile_feel` | slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-slider-formats-b` | `field:age` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
+| `redcap-slider-formats-b` | `field:dh_vas` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
+| `redcap-slider-formats-b` | `field:ada_smile_feel` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-all-types` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
-| `redcap-all-types` | `field:mri_vas_pre_i` | slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-all-types` | `field:age` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
-| `redcap-all-types` | `field:paindur` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
+| `redcap-all-types` | `field:mri_vas_pre_i` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-all-types` | `field:econsent_instructions_v5` | HTML is left in the description |
 | `redcap-all-types` | `field:pipe_consent1_v5` | HTML is left in the description |
-| `redcap-empty-descriptions` | `field:phq4_sum` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
-| `redcap-empty-descriptions` | `field:age` | calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one) |
 | `redcap-named-qualtrics` | `fields_out` | detect picks redcap (score 0.82) but convert fails: the name column is `Variable Name`, not `Variable / Field Name` |
 | `redcap-named-qualtrics` | `schema_valid` | no fields are produced; see fields_out |
 | `redcap-messy-workbook` | `format` | only some REDCap columns are present (no Field Type), the score is below the detection threshold and the format is reported unknown |
@@ -174,13 +165,13 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 
 | Fixture under `fixtures/` | Covers | What it checks | Status |
 |---|---|---|---|
-| `synthetic-redcap-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `count-parity` | Hand-written REDCap dictionary with one of each field type: text with validation, radio, yesno, checkbox, calc, three slider label shapes, descriptive with HTML, notes and a piped field. | 6 of 10 checks known to fail |
-| `redcap-slider-minimal/input.csv` | `redcap-detect`, `slider`, `calc`, `short-description`, `count-parity` | A whole small REDCap test project: two sliders (text endpoints with an empty middle label, and three text labels), both with a custom maximum of 6, plus a calc field whose formula contains a comma. | 3 of 9 checks known to fail |
-| `redcap-html-checkbox/input.csv` | `redcap-detect`, `html`, `calc`, `descriptive`, `count-parity` | REDCap survey dictionary with rich-text HTML in descriptive fields, two checkbox fields and two calc formulas (one multi-line with nested if/sum). | 5 of 8 checks known to fail |
+| `synthetic-redcap-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `count-parity` | Hand-written REDCap dictionary with one of each field type: text with validation, radio, yesno, checkbox, calc, three slider label shapes, descriptive with HTML, notes and a piped field. | 5 of 10 checks known to fail |
+| `redcap-slider-minimal/input.csv` | `redcap-detect`, `slider`, `calc`, `short-description`, `count-parity` | A whole small REDCap test project: two sliders (text endpoints with an empty middle label, and three text labels), both with a custom maximum of 6, plus a calc field whose formula contains a comma. | 2 of 9 checks known to fail |
+| `redcap-html-checkbox/input.csv` | `redcap-detect`, `html`, `calc`, `descriptive`, `count-parity` | REDCap survey dictionary with rich-text HTML in descriptive fields, two checkbox fields and two calc formulas (one multi-line with nested if/sum). | 3 of 8 checks known to fail |
 | `redcap-slider-formats-a/input.csv` | `redcap-detect`, `slider`, `count-parity` | Nine sliders with two endpoint labels (`None \| Extremely`) and the show-number flag set, next to a few ordinary fields. | 2 of 6 checks known to fail |
-| `redcap-slider-formats-b/input.csv` | `redcap-detect`, `slider`, `calc`, `count-parity` | Slider labels with numbers embedded (`0 No Pain \| 50 \| 100 Worst Pain`), and a slider with a custom 1-10 range, plus a calc with a comma-containing formula and two checkbox fields. | 4 of 7 checks known to fail |
-| `redcap-all-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `short-description`, `count-parity` | Excerpt with every REDCap field type of a large survey project: notes, dropdown, yesno, checkbox, file uploads, three sliders, calc formulas with piped arguments, and descriptive fields holding HTML (one is an empty div). Cells contain line breaks. | 6 of 11 checks known to fail |
-| `redcap-empty-descriptions/input.csv` | `redcap-detect`, `empty-description`, `short-description`, `calc`, `count-parity` | REDCap fields with an empty label, a one-character label that only repeats a number, and calc fields with very short labels. Missing and unusable descriptions must be flagged for review, never filled in. | 2 of 15 checks known to fail |
+| `redcap-slider-formats-b/input.csv` | `redcap-detect`, `slider`, `calc`, `count-parity` | Slider labels with numbers embedded (`0 No Pain \| 50 \| 100 Worst Pain`), and a slider with a custom 1-10 range, plus a calc with a comma-containing formula and two checkbox fields. | 3 of 7 checks known to fail |
+| `redcap-all-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `short-description`, `count-parity` | Excerpt with every REDCap field type of a large survey project: notes, dropdown, yesno, checkbox, file uploads, three sliders, calc formulas with piped arguments, and descriptive fields holding HTML (one is an empty div). Cells contain line breaks. | 4 of 11 checks known to fail |
+| `redcap-empty-descriptions/input.csv` | `redcap-detect`, `empty-description`, `short-description`, `calc`, `count-parity` | REDCap fields with an empty label, a one-character label that only repeats a number, and calc fields with very short labels. Missing and unusable descriptions must be flagged for review, never filled in. | passing |
 | `redcap-named-qualtrics/input.xlsx` | `mislabelled-format`, `redcap-detect`, `count-parity` | Workbook from a study that calls it a "Qualtrics data dictionary": the master sheet has the REDCap column layout but `Variable Name` instead of `Variable / Field Name`, and `string` as the field type. The format must be decided by the columns, not the file name. | 2 of 4 checks known to fail |
 | `redcap-messy-workbook/input.xlsx` | `redcap-detect`, `enum-variants`, `count-parity` | Workbook with a REDCap-derived dictionary that has only some of the REDCap columns (no `Field Type`, four empty trailing columns), choices written as `1: Male \| 2: Female`, plus a comparison sheet, a hidden sheet and a leftover empty sheet. The sheet is pinned because the excerpt changes which sheet is "largest". | 4 of 5 checks known to fail |
 | `ndar-single-sheet/input.xlsx` | `ndar-detect` | One NDAR data-structure sheet (ElementName, DataType, Size, Required, ElementDescription, ValueRange, Notes, Aliases). | 2 of 3 checks known to fail |
