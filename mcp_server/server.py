@@ -612,31 +612,33 @@ def fixup_flagged_fields(
 # ---------------------------------------------------------------------------
 
 
-# How many fields one list_flagged_fields reply holds. This limits the reply, not the
-# pipeline: convert, fixup, apply_corrections and merge read and write whole files, and
-# total and issue_counts count every flagged field. A client showing a review screen
-# pages through with offset, and must collect decisions from every page before calling
-# apply_corrections, which leaves out any AI proposal it isn't told to accept.
+# The page skill.md tells the chat agent to ask list_flagged_fields for. It limits that
+# reply, not the pipeline: convert, fixup, apply_corrections and merge read and write
+# whole files, and total and issue_counts always count every flagged field.
 FIELDS_SHOWN = 50
 
 
 @mcp.tool()
-def list_flagged_fields(lint_path: str, fixes_path: str | None = None, offset: int = 0) -> dict:
+def list_flagged_fields(
+    lint_path: str, fixes_path: str | None = None, offset: int = 0, limit: int | None = None
+) -> dict:
     """List the fields convert_to_vlmd flagged, with what the LLM proposes for each.
 
     lint_path is convert_to_vlmd's output_lint; fixes_path, if the AI fix has
     run, is fixup_flagged_fields' output_path. Use it to show the user what the
     AI would change before anything is written.
 
-    Returns at most 50 fields from offset (0 for the first page). Summarize
-    those for the user rather than fetching every page: a large dictionary can
-    flag thousands of fields.
+    If you are a chat agent, pass limit=50: a large dictionary can flag
+    thousands of fields, and all of them would fill your context. Summarize
+    from total, issue_counts and the first page rather than reading every
+    page. Without limit, every field from offset is returned, which is what a
+    client application's review screen needs.
 
     Returns: fields, a list of {name, issues, current (the converted field),
     proposed ({property: {before, after}}, empty when the AI changed nothing)};
     total (how many fields are flagged); issue_counts ({issue: fields with it},
     over every field, not only this page); next_offset (pass it as offset for the
-    next page, or null after the last one).
+    next page, or null after the last one, and always null without limit).
     """
     from vlmd_review import list_flagged_fields as list_fields
 
@@ -648,13 +650,18 @@ def list_flagged_fields(lint_path: str, fixes_path: str | None = None, offset: i
         return _fail(str(e))
     if not isinstance(offset, int) or offset < 0:
         return _fail("offset must be a whole number, 0 or more.")
+    if limit is not None and (not isinstance(limit, int) or limit < 1):
+        return _fail("limit must be a whole number, 1 or more, or left out for every field.")
     try:
         fields = list_fields(lint_path, fixes_path or None)
     except (OSError, ValueError) as e:
         return _fail(str(e))
-    # Every field whole, with its description and enumLabels, could fill the agent's
-    # context on a large dictionary, so the reply is paged as clean_rows' is capped.
-    end = offset + FIELDS_SHOWN
+    # Every field whole, with its description and enumLabels, could fill an agent's context
+    # on a large dictionary, so an agent asks for a page. The default is every field, since
+    # vlmd-app builds its review screen from one call and, through apply_corrections, would
+    # silently drop the AI fixes for any field the reply left out. That leaves the agent's
+    # protection to the model following skill.md (#177).
+    end = len(fields) if limit is None else offset + limit
     from collections import Counter
 
     return _ok(
@@ -685,8 +692,8 @@ def apply_corrections(
     an empty value removes the property (description is kept, as ""). Writes at
     output_path a fixes file for merge_vlmd's fixes_path holding only the
     accepted AI fixes and the person's edits, which win. Send every correction
-    each time: the file is replaced. list_flagged_fields is paged, so collect
-    the person's decisions from every page first.
+    each time: the file is replaced. If you read list_flagged_fields a page at
+    a time (limit), collect the person's decisions from every page first.
 
     Returns: output_path, applied ([{name, key, before, after, stage}], stage
     "ai-fix" or "user-correction"), rejected ([{name, reason}]: corrections that
