@@ -194,6 +194,10 @@ def resolve_column_spec(spec: Any, df_columns: set[str]) -> str | dict | None:
     - str            -> exact column name, if present
     - list           -> first candidate present in df_columns (fallback order)
     - {combine: [...], separator: ...} -> descriptor joining multiple columns
+
+    Anything else, and any entry of a list that isn't a string, resolves to nothing:
+    an LLM-proposed mapping (detect's proposed_mapping, or one saved from it) can hold
+    any JSON here, and must not stop detection or conversion with a TypeError.
     """
     if spec is None:
         return None
@@ -201,11 +205,11 @@ def resolve_column_spec(spec: Any, df_columns: set[str]) -> str | dict | None:
         return spec if spec in df_columns else None
     if isinstance(spec, list):
         for candidate in spec:
-            if candidate and candidate in df_columns:
+            if isinstance(candidate, str) and candidate in df_columns:
                 return candidate
         return None
-    if isinstance(spec, dict) and "combine" in spec:
-        cols = [c for c in spec["combine"] if c and c in df_columns]
+    if isinstance(spec, dict) and isinstance(spec.get("combine"), list):
+        cols = [c for c in spec["combine"] if isinstance(c, str) and c in df_columns]
         if not cols:
             return None
         return {"combine": cols, "separator": spec.get("separator", " | ")}
