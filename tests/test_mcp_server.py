@@ -193,6 +193,7 @@ NOT_DATA_PATH_ARGS = {
     ("extract_excel_sheet", "sheet_name"): "a sheet inside the workbook",
     ("fixup_flagged_fields", "excluded_columns"): "column names",
     ("fixup_flagged_fields", "column_overrides"): "column names",
+    ("list_flagged_fields", "offset"): "a number",
     ("validate_vlmd", "title"): "text",
     ("merge_vlmd", "title"): "text",
     ("merge_vlmd", "hdp_id"): "recorded in metadata.yaml",
@@ -499,6 +500,22 @@ def test_clean_rows_shows_a_clipped_sample_and_writes_everything(data_root):
     everything = json.loads(Path(result["changes_path"]).read_text("utf-8"))
     assert len(everything) == server.CHANGES_SHOWN + 1
     assert everything[0]["before"] == long
+
+
+def test_list_flagged_fields_pages_a_long_list(data_root):
+    total = server.FIELDS_SHOWN + 3
+    lint = [
+        {"name": f"v{i}", "issues": ["missing_type"], "vlmd_field_draft": {"name": f"v{i}"}}
+        for i in range(total)
+    ]
+    (data_root / "lint.json").write_text(json.dumps(lint), encoding="utf-8")
+    first = server.list_flagged_fields("lint.json")
+    assert (len(first["fields"]), first["total"]) == (server.FIELDS_SHOWN, total)
+    assert first["issue_counts"] == {"missing_type": total}
+    second = server.list_flagged_fields("lint.json", offset=first["next_offset"])
+    assert [f["name"] for f in second["fields"]] == [f"v{i}" for i in range(total)][-3:]
+    assert second["next_offset"] is None
+    assert server.list_flagged_fields("lint.json", offset=-1)["success"] is False
 
 
 @pytest.mark.parametrize(

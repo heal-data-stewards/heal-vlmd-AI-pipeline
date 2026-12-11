@@ -340,6 +340,7 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
 # thousands of characters, so the reply shows a sample; changes_path has everything.
 CHANGES_SHOWN = 50
 CHARS_SHOWN = 300
+FIELDS_SHOWN = 50  # list_flagged_fields' page
 
 
 def _clip(text: str) -> str:
@@ -613,15 +614,22 @@ def fixup_flagged_fields(
 
 
 @mcp.tool()
-def list_flagged_fields(lint_path: str, fixes_path: str | None = None) -> dict:
+def list_flagged_fields(lint_path: str, fixes_path: str | None = None, offset: int = 0) -> dict:
     """List the fields convert_to_vlmd flagged, with what the LLM proposes for each.
 
     lint_path is convert_to_vlmd's output_lint; fixes_path, if the AI fix has
     run, is fixup_flagged_fields' output_path. Use it to show the user what the
     AI would change before anything is written.
 
+    Returns at most 50 fields from offset (0 for the first page). Summarize
+    those for the user rather than fetching every page: a large dictionary can
+    flag thousands of fields.
+
     Returns: fields, a list of {name, issues, current (the converted field),
-    proposed ({property: {before, after}}, empty when the AI changed nothing)}.
+    proposed ({property: {before, after}}, empty when the AI changed nothing)};
+    total (how many fields are flagged); issue_counts ({issue: fields with it},
+    over every field, not only this page); next_offset (pass it as offset for the
+    next page, or null after the last one).
     """
     from vlmd_review import list_flagged_fields as list_fields
 
@@ -631,10 +639,23 @@ def list_flagged_fields(lint_path: str, fixes_path: str | None = None) -> dict:
             fixes_path = _data_file(fixes_path, "fixes_path")
     except PathNotAllowed as e:
         return _fail(str(e))
+    if not isinstance(offset, int) or offset < 0:
+        return _fail("offset must be a whole number, 0 or more.")
     try:
-        return _ok(fields=list_fields(lint_path, fixes_path or None))
+        fields = list_fields(lint_path, fixes_path or None)
     except (OSError, ValueError) as e:
         return _fail(str(e))
+    # Every field whole, with its description and enumLabels, could fill the agent's
+    # context on a large dictionary, so the reply is paged as clean_rows' is capped.
+    end = offset + FIELDS_SHOWN
+    from collections import Counter
+
+    return _ok(
+        fields=fields[offset:end],
+        total=len(fields),
+        issue_counts=dict(Counter(i for f in fields for i in f["issues"])),
+        next_offset=end if end < len(fields) else None,
+    )
 
 
 @mcp.tool()

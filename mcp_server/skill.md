@@ -333,7 +333,9 @@ instructions.
    your client doesn't), then `fixup_flagged_fields` with the same
    `format_yaml` and `column_overrides` you converted with. Afterwards use
    `list_flagged_fields` to show what the AI proposes for each field and what
-   it left for the user. Nothing the AI proposed goes into the output unless
+   it left for the user. It returns 50 fields at a time; with more than that,
+   summarize from `total` and `issue_counts` and a few examples rather than
+   reading every page. Nothing the AI proposed goes into the output unless
    the user approves it: pass its fixes file to `merge_vlmd` only if they
    approve the changes as a whole, and otherwise merge without `fixes_path`.
 6. If you want to know where the fields stand, `validate_vlmd` on
