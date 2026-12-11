@@ -330,9 +330,12 @@ instructions.
    file that is `formats/generic-csv.yaml` plus the confirmed columns as
    `column_overrides`, which applies to this conversion only.
 5. If fields were flagged, explain them as described above (and ask first if
-   your client doesn't), then `fixup_flagged_fields`. Afterwards use
+   your client doesn't), then `fixup_flagged_fields` with the same
+   `format_yaml` and `column_overrides` you converted with. Afterwards use
    `list_flagged_fields` to show what the AI proposes for each field and what
-   it left for the user. Nothing the AI proposed goes into the output unless
+   it left for the user. Always pass `limit: 50`; with more fields than that,
+   summarize from `total`, `issue_counts` and a few examples rather than
+   reading every page. Nothing the AI proposed goes into the output unless
    the user approves it: pass its fixes file to `merge_vlmd` only if they
    approve the changes as a whole, and otherwise merge without `fixes_path`.
 6. If you want to know where the fields stand, `validate_vlmd` on

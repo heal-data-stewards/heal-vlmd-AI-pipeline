@@ -521,6 +521,7 @@ def fixup_flagged_fields(
     checkpoint_path: str,
     format_yaml: str | None = None,
     excluded_columns: list[str] | None = None,
+    column_overrides: dict | None = None,
 ) -> dict:
     """Send fields flagged by convert_to_vlmd (missing/short descriptions,
     unrecognized types, encoding issues) to an LLM to fix, using nearby
@@ -533,6 +534,10 @@ def fixup_flagged_fields(
     the lint records' source_row keys, filtered to what the format mapping
     actually uses) and which you are leaving out through excluded_columns
     (e.g. for PII), so they can correct the choice.
+
+    Pass the format_yaml and column_overrides you gave convert_to_vlmd: only
+    the columns they read (and the format's custom columns) are sent as
+    context, so without the overrides the columns the user chose are left out.
 
     Resumable: safe to retry after a failure, re-run with the same
     checkpoint_path to pick up where it left off rather than starting over.
@@ -584,7 +589,14 @@ def fixup_flagged_fields(
         filtered.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
         fixup_input = str(filtered)
 
-    rc = fixup(fixup_input, output_path, checkpoint_path, format_yaml, DEFAULT_MODEL)
+    rc = fixup(
+        fixup_input,
+        output_path,
+        checkpoint_path,
+        format_yaml,
+        DEFAULT_MODEL,
+        column_overrides=column_overrides,
+    )
     if rc != 0:
         return _fail(
             "Fixup hit an unrecoverable error on one chunk — check the checkpoint file and retry."
@@ -601,15 +613,26 @@ def fixup_flagged_fields(
 
 
 @mcp.tool()
-def list_flagged_fields(lint_path: str, fixes_path: str | None = None) -> dict:
+def list_flagged_fields(
+    lint_path: str, fixes_path: str | None = None, offset: int = 0, limit: int | None = None
+) -> dict:
     """List the fields convert_to_vlmd flagged, with what the LLM proposes for each.
 
     lint_path is convert_to_vlmd's output_lint; fixes_path, if the AI fix has
     run, is fixup_flagged_fields' output_path. Use it to show the user what the
     AI would change before anything is written.
 
+    If you are a chat agent, pass limit=50: a large dictionary can flag
+    thousands of fields, and all of them would fill your context. Summarize
+    from total, issue_counts and the first page rather than reading every
+    page. Without limit, every field from offset is returned, which is what a
+    client application's review screen needs.
+
     Returns: fields, a list of {name, issues, current (the converted field),
-    proposed ({property: {before, after}}, empty when the AI changed nothing)}.
+    proposed ({property: {before, after}}, empty when the AI changed nothing)};
+    total (how many fields are flagged); issue_counts ({issue: fields with it},
+    over every field, not only this page); next_offset (pass it as offset for the
+    next page, or null after the last one, and always null without limit).
     """
     from vlmd_review import list_flagged_fields as list_fields
 
@@ -619,10 +642,29 @@ def list_flagged_fields(lint_path: str, fixes_path: str | None = None) -> dict:
             fixes_path = _data_file(fixes_path, "fixes_path")
     except PathNotAllowed as e:
         return _fail(str(e))
+    if not isinstance(offset, int) or offset < 0:
+        return _fail("offset must be a whole number, 0 or more.")
+    if limit is not None and (not isinstance(limit, int) or limit < 1):
+        return _fail("limit must be a whole number, 1 or more, or left out for every field.")
     try:
-        return _ok(fields=list_fields(lint_path, fixes_path or None))
+        fields = list_fields(lint_path, fixes_path or None)
     except (OSError, ValueError) as e:
         return _fail(str(e))
+    # Every field whole, with its description and enumLabels, could fill an agent's context
+    # on a large dictionary, so an agent asks for a page. The default is every field, since
+    # vlmd-app builds its review screen from one call and, through apply_corrections, would
+    # silently drop the AI fixes for any field the reply left out. That leaves the agent's
+    # protection to the model following skill.md (#177). limit caps only this reply: every
+    # stage reads and writes whole files, and total and issue_counts count every field.
+    end = len(fields) if limit is None else offset + limit
+    from collections import Counter
+
+    return _ok(
+        fields=fields[offset:end],
+        total=len(fields),
+        issue_counts=dict(Counter(i for f in fields for i in f["issues"])),
+        next_offset=end if end < len(fields) else None,
+    )
 
 
 @mcp.tool()
@@ -645,7 +687,8 @@ def apply_corrections(
     an empty value removes the property (description is kept, as ""). Writes at
     output_path a fixes file for merge_vlmd's fixes_path holding only the
     accepted AI fixes and the person's edits, which win. Send every correction
-    each time: the file is replaced.
+    each time: the file is replaced. If you read list_flagged_fields a page at
+    a time (limit), collect the person's decisions from every page first.
 
     Returns: output_path, applied ([{name, key, before, after, stage}], stage
     "ai-fix" or "user-correction"), rejected ([{name, reason}]: corrections that

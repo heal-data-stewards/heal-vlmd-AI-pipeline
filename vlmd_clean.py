@@ -10,7 +10,9 @@ fixed, each recorded as a change (row, column, before, after):
 None of them changes a word. HTML stripping only removes things that are
 unmistakably tags, because dictionaries are full of "<" that isn't one
 ("age < 18", "<name>", REDCap branching logic). The variable name column is
-never touched, since names have to keep matching the study's data.
+left alone when cleanup can find it, since names have to keep matching the
+study's data. When it can't, every column is cleaned, names included. Whether a
+garbled name should be kept verbatim or repaired is #178.
 """
 
 import argparse
@@ -30,7 +32,7 @@ from vlmd_convert import (
     _parse_pipe_separated,
     resolve_all_columns,
 )
-from vlmd_detect import load_all_formats, score_format
+from vlmd_detect import load_all_formats, qualifying_formats
 
 # A rich-text consent page in one cell can pass the csv module's 128 KB default.
 csv.field_size_limit(10_000_000)
@@ -54,18 +56,11 @@ _INLINE_TAGS = (  # noqa: SIM905 - a word list reads better
     "q s samp select small source span strike strong style script sub sup textarea title "
     "tt u var video wbr"
 ).split()
-# Stripped even when alone. Any other tag name needs attributes or its partner in the
-# same cell, so a placeholder such as "<code>" or "item <i>" is left as written.
-_STRIP_WHEN_ALONE = {
-    *_BLOCK_TAGS,
-    *_CELL_TAGS,
-    "em",
-    "font",
-    "o:p",
-    "span",
-    "strong",
-    "wbr",
-}
+# Stripped even when alone: tags that rich-text editors leave unpaired and that nobody
+# writes as a word. Any other tag name needs attributes or its partner in the same cell,
+# so a placeholder such as "<code>", "item <i>", "<address>" or "<section>" is left as
+# written; "<summary>" in a description is as likely to be a placeholder as markup.
+_STRIP_WHEN_ALONE = {"br", "hr", "p", "div", "li", *_CELL_TAGS, "font", "o:p", "span", "wbr"}
 
 _NAMES = "|".join(sorted(_BLOCK_TAGS + list(_CELL_TAGS) + _INLINE_TAGS, key=len, reverse=True))
 # One attribute. It must follow whitespace, "/" or a closing quote: letting one start in the
@@ -210,21 +205,14 @@ _NOT_CHOICE_TYPES = {"calc", "slider", "sql", "descriptive"}
 def _column_roles(header: list[str]) -> dict:
     """Find the name, choices and type columns, from the matching format YAML.
 
-    Uses the rule-based scores only (never the LLM), falling back to generic-csv's
-    candidate names. Separators are None when the format's choices aren't delimited
-    text (JSON, value labels), so they are left alone.
+    Picks the format the same way rule-based detection does (never the LLM), falling
+    back to generic-csv's candidate names. Separators are None when the format's
+    choices aren't delimited text (JSON, value labels), so they are left alone.
     """
     specs = load_all_formats()
     columns = set(header)
-    scored = [
-        (score_format(columns, spec), spec)
-        for spec in specs.values()
-        if spec.get("detection", {}).get("confidence_threshold", 0.7) <= 1.0
-    ]
-    # max() takes the first of a tie, as detection's stable sort does.
-    score, spec = max(scored, key=lambda s: s[0], default=(0.0, None))
-    if spec is None or score < spec.get("detection", {}).get("confidence_threshold", 0.6):
-        spec = specs["generic-csv"]
+    qualifying = qualifying_formats(columns, specs)
+    spec = specs[qualifying[0][0]] if qualifying else specs["generic-csv"]
     resolved = resolve_all_columns(spec, columns)
     if not resolved.get("name_column"):
         resolved["name_column"] = resolve_all_columns(specs["generic-csv"], columns)["name_column"]

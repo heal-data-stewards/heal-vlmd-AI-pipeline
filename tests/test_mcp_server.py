@@ -192,6 +192,9 @@ NOT_DATA_PATH_ARGS = {
     ("detect_format", "llm_fallback"): "a flag",
     ("extract_excel_sheet", "sheet_name"): "a sheet inside the workbook",
     ("fixup_flagged_fields", "excluded_columns"): "column names",
+    ("fixup_flagged_fields", "column_overrides"): "column names",
+    ("list_flagged_fields", "offset"): "a number",
+    ("list_flagged_fields", "limit"): "a number",
     ("validate_vlmd", "title"): "text",
     ("merge_vlmd", "title"): "text",
     ("merge_vlmd", "hdp_id"): "recorded in metadata.yaml",
@@ -299,6 +302,25 @@ def test_fixup_accepts_an_underscore_typed_for_a_slash(data_root, fixup_calls):
     (data_root / "job" / "lint.json").write_text("[]", encoding="utf-8")
     assert _fixup("job_lint.json")["success"] is True
     assert fixup_calls == [str(data_root.resolve() / "job" / "lint.json")]
+
+
+def test_fixup_passes_the_conversions_column_overrides_on(data_root, monkeypatch):
+    import vlmd_fixup
+
+    seen = {}
+
+    def fixup(lint_path, output_path, *args, column_overrides=None, **kwargs):
+        seen["column_overrides"] = column_overrides
+        Path(output_path).write_text("[]", encoding="utf-8")
+        return 0
+
+    monkeypatch.setattr(vlmd_fixup, "fixup", fixup)
+    (data_root / "lint.json").write_text("[]", encoding="utf-8")
+    result = server.fixup_flagged_fields(
+        "lint.json", "fixes.json", "ck.json", column_overrides={"name": "Item"}
+    )
+    assert result["success"] is True
+    assert seen == {"column_overrides": {"name": "Item"}}
 
 
 def test_fixup_does_not_guess_between_two_near_misses(data_root, fixup_calls):
@@ -479,6 +501,40 @@ def test_clean_rows_shows_a_clipped_sample_and_writes_everything(data_root):
     everything = json.loads(Path(result["changes_path"]).read_text("utf-8"))
     assert len(everything) == server.CHANGES_SHOWN + 1
     assert everything[0]["before"] == long
+
+
+def _many_flagged(data_root, total):
+    lint = [
+        {"name": f"v{i}", "issues": ["missing_type"], "vlmd_field_draft": {"name": f"v{i}"}}
+        for i in range(total)
+    ]
+    (data_root / "lint.json").write_text(json.dumps(lint), encoding="utf-8")
+
+
+def test_list_flagged_fields_returns_every_field_unless_given_a_limit(data_root):
+    # vlmd-app builds its review screen from one call with no limit. More fields than the
+    # 50 that skill.md tells an agent to ask for, so a default page of that size would fail.
+    total = 120
+    _many_flagged(data_root, total)
+    result = server.list_flagged_fields("lint.json")
+    assert (len(result["fields"]), result["total"], result["next_offset"]) == (total, total, None)
+
+
+def test_list_flagged_fields_pages_with_a_limit(data_root):
+    _many_flagged(data_root, 5)
+    first = server.list_flagged_fields("lint.json", limit=3)
+    assert [f["name"] for f in first["fields"]] == ["v0", "v1", "v2"]
+    assert (first["total"], first["next_offset"]) == (5, 3)
+    assert first["issue_counts"] == {"missing_type": 5}
+    second = server.list_flagged_fields("lint.json", offset=first["next_offset"], limit=3)
+    assert [f["name"] for f in second["fields"]] == ["v3", "v4"]
+    assert second["next_offset"] is None
+
+
+@pytest.mark.parametrize("kwargs", [{"offset": -1}, {"limit": 0}, {"limit": -5}])
+def test_list_flagged_fields_refuses_a_bad_offset_or_limit(data_root, kwargs):
+    _many_flagged(data_root, 3)
+    assert server.list_flagged_fields("lint.json", **kwargs)["success"] is False
 
 
 @pytest.mark.parametrize(

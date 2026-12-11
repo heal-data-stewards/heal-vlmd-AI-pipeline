@@ -194,6 +194,10 @@ def resolve_column_spec(spec: Any, df_columns: set[str]) -> str | dict | None:
     - str            -> exact column name, if present
     - list           -> first candidate present in df_columns (fallback order)
     - {combine: [...], separator: ...} -> descriptor joining multiple columns
+
+    Anything else, and any entry of a list that isn't a string, resolves to nothing:
+    an LLM-proposed mapping (detect's proposed_mapping, or one saved from it) can hold
+    any JSON here, and must not stop detection or conversion with a TypeError.
     """
     if spec is None:
         return None
@@ -201,11 +205,11 @@ def resolve_column_spec(spec: Any, df_columns: set[str]) -> str | dict | None:
         return spec if spec in df_columns else None
     if isinstance(spec, list):
         for candidate in spec:
-            if candidate and candidate in df_columns:
+            if isinstance(candidate, str) and candidate in df_columns:
                 return candidate
         return None
-    if isinstance(spec, dict) and "combine" in spec:
-        cols = [c for c in spec["combine"] if c and c in df_columns]
+    if isinstance(spec, dict) and isinstance(spec.get("combine"), list):
+        cols = [c for c in spec["combine"] if isinstance(c, str) and c in df_columns]
         if not cols:
             return None
         return {"combine": cols, "separator": spec.get("separator", " | ")}
@@ -923,14 +927,17 @@ def apply_column_overrides(spec: dict, overrides: dict, df_columns: list[str]) -
                 f"file. Its columns are {list(df_columns)}."
             )
 
+    current = column_mapping(spec, df_columns)
+
     # A .dta file has no dictionary columns to choose between: read_stata() makes them.
     # Likewise a file already in the HEAL layout is read as VLMD fields, not by column mapping.
+    # Only a real change is refused, so a client can still send back the mapping detection
+    # reported for a HEAL CSV (name -> "name", and so on), and a null is never a change here.
     if spec.get("input_reader") in ("stata", "heal_csv"):
-        if any(overrides.values()):
+        if any(v is not None and v != current[k] for k, v in overrides.items()):
             raise ColumnOverrideError("column_overrides don't apply to Stata or HEAL CSV files.")
         return spec
 
-    current = column_mapping(spec, df_columns)
     changes = {k: v for k, v in overrides.items() if v != current[k]}
     if not changes:
         return spec

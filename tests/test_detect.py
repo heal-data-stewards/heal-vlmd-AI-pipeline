@@ -147,6 +147,21 @@ def test_mapping_comes_from_the_llm_proposal_when_there_is_no_format(tmp_path, m
     }
 
 
+@pytest.mark.parametrize(
+    "description_column",
+    [{"combine": None}, {"combine": [{"column": "Wording"}]}, ["Wording", ["Item"]], {"x": 1}],
+    ids=["null-combine", "objects-in-combine", "list-in-list", "no-combine"],
+)
+def test_a_malformed_llm_proposal_still_gives_a_mapping(tmp_path, monkeypatch, description_column):
+    (tmp_path / "in.csv").write_text("Item,Wording\na,b\n", encoding="utf-8")
+    proposal = {"name_column": "Item", "description_column": description_column}
+    monkeypatch.setattr(vlmd_detect, "llm_detect", lambda *a, **k: {"proposed_mapping": proposal})
+    result = vlmd_detect.detect(str(tmp_path / "in.csv"))
+    assert result["mapping"]["name"] == "Item"
+    expected = "Wording" if isinstance(description_column, list) else None
+    assert result["mapping"]["description"] == expected
+
+
 # --- Files in the HEAL layout ---
 # A header in the current layout and one in the earlier layout (module, encodings) both reach the
 # heal-csv format, which brings the earlier one up to date.

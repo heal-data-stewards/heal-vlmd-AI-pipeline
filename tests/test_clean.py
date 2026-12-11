@@ -12,7 +12,9 @@ import time
 
 import pytest
 
+import vlmd_clean
 from vlmd_clean import clean_rows, fix_choices, strip_html
+from vlmd_detect import load_all_formats
 
 # --- Removing HTML ---
 
@@ -53,6 +55,9 @@ def test_strip_html_removes_markup(before, after):
         "Reply <b and c> d",
         "Replace <name> and <code> here",
         "item <i> of the list",
+        "Write the participant <address> here",
+        "Use the <summary> score from <section> 2",
+        "Enter the <title> and <header> of the form",
         "R&D and AT&T",
         "https://example.org/?a=1&lt=2",
         "Yes &#124; No",
@@ -194,6 +199,16 @@ def test_clean_rows_never_touches_the_variable_name(tmp_path):
     assert _read(tmp_path / "out.csv")[1] == ["<b>x</b>", "y"]
 
 
+def test_clean_rows_cleans_the_names_when_it_cannot_find_their_column(tmp_path):
+    # Current behaviour, pinned so a change to it shows up: with the names under a header
+    # no format or generic-csv recognizes, cleanup can't skip that column, and repairs the
+    # names like any other text. With a recognized name column, the test above shows them
+    # left verbatim. #178 is deciding which of the two cleanup should always do.
+    source = _write(tmp_path / "in.csv", [["Item", "Wording"], ["CafÃ©_score", "<b>x</b>"]])
+    clean_rows(str(source), str(tmp_path / "out.csv"))
+    assert _read(tmp_path / "out.csv")[1] == ["Café_score", "x"]
+
+
 def test_clean_rows_keeps_odd_headers_as_they_are(tmp_path):
     # pandas would rename the repeated and the empty header on the way through.
     source = _write(tmp_path / "in.csv", [["name", "note", "note", ""], ["a", "1", "2", "3"]])
@@ -225,3 +240,30 @@ def test_clean_rows_will_not_overwrite_its_input(tmp_path):
     source = _write(tmp_path / "in.csv", [["name"], ["a"]])
     with pytest.raises(ValueError, match="different file"):
         clean_rows(str(source), str(source))
+
+
+def test_clean_rows_picks_the_format_detection_would(tmp_path, monkeypatch):
+    # "decoy" scores 3/5 = 0.6 over its 0.3 threshold, but from supporting columns alone, so
+    # detection rejects it; "real" scores 2/4 = 0.5 and qualifies. Its choices column is cleaned.
+    def spec(name, choices, strong, supporting, threshold):
+        return {
+            "format_name": name,
+            "name_column": "name",
+            "levels": {"format": "pipe_separated", "source_column": choices},
+            "detection": {
+                "signature_columns": {"strong": strong, "supporting": supporting},
+                "confidence_threshold": threshold,
+            },
+        }
+
+    specs = {
+        "decoy": spec("decoy", "notes", ["absent"], ["name", "notes", "opts"], 0.3),
+        "real": spec("real", "opts", ["opts", "x1"], [], 0.4),
+        "generic-csv": load_all_formats()["generic-csv"],
+    }
+    monkeypatch.setattr(vlmd_clean, "load_all_formats", lambda: specs)
+    source = _write(
+        tmp_path / "in.csv", [["name", "notes", "opts"], ["a", "1: x | 2: y", "1: x | 2: y"]]
+    )
+    clean_rows(str(source), str(tmp_path / "out.csv"))
+    assert _read(tmp_path / "out.csv")[1] == ["a", "1: x | 2: y", "1, x | 2, y"]
