@@ -67,6 +67,9 @@ levels:
   format: pipe_separated
   pair_separator: ","
   choice_separator: "|"
+  # This column holds a formula for calc fields, the labels shown along the slider for
+  # slider fields and a query for sql fields: none of them are allowed values.
+  skip_for_types: [calc, slider, sql]
 
 related_concepts: []
 

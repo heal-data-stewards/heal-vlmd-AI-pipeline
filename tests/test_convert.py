@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 import vlmd_convert
 from vlmd_convert import convert, parse_levels, read_heal_csv
@@ -321,6 +322,29 @@ def test_unsplit_choice_list_is_flagged(cell):
 )
 def test_split_choice_list_is_not_flagged(cell):
     assert _levels_issues(cell) == []
+
+
+@pytest.mark.parametrize(
+    ("field_type", "cell"),
+    [
+        ("calc", "sum([q1],[q2],[q3])"),
+        ("calc", "if([x]=1, 1, 0)"),
+        ("slider", "Not at all | Somewhat | Extremely"),
+    ],
+)
+def test_redcap_cell_that_is_not_a_choice_list_has_no_levels(field_type, cell):
+    spec = yaml.safe_load((ROOT / "formats" / "redcap.yaml").read_text(encoding="utf-8"))
+    row = {
+        "Variable / Field Name": "x",
+        "Field Label": "Total score",
+        "Field Type": field_type,
+        "Choices, Calculations, OR Slider Labels": cell,
+    }
+    field = vlmd_convert.row_to_vlmd_field(
+        row, spec, vlmd_convert.resolve_all_columns(spec, set(row))
+    )
+    assert "enum" not in field.get("constraints", {})
+    assert vlmd_convert.flag_field(field) == []
 
 
 def test_unsplit_choices_are_flagged_by_a_conversion(tmp_path):

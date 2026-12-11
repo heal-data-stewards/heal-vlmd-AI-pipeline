@@ -558,6 +558,7 @@ levels:
   format: pipe_separated       # json_array | pipe_separated | auto_detect
   pair_separator: ","
   choice_separator: "|"
+  skip_for_types: [calc]       # source types (type_mapping.source_column, lowercased) whose cell isn't a list of choices
 
 related_concepts:
   - url_column:   "Documentation URL"

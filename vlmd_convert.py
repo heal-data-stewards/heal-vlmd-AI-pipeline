@@ -490,7 +490,7 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
 
     # levels → constraints.enum + enumLabels
     levels_col = resolved_cols.get("levels_column")
-    if levels_col:
+    if levels_col and raw_type not in (spec.get("levels") or {}).get("skip_for_types", []):
         raw_levels = get_val(row, levels_col)
         # For stata, levels come from value_labels column
         levels_source = raw_levels
