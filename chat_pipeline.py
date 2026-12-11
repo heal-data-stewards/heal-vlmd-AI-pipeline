@@ -29,6 +29,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from llm_client import DEFAULT_MODEL
+
 PIPELINE_DIR = Path(__file__).parent
 WORK_DIR = PIPELINE_DIR / "work"
 OUTPUT_DIR = PIPELINE_DIR / "output"
@@ -46,7 +48,7 @@ def run_conversational(
     hdp_id: str = "",
     appl_id: str = "unknown",
     title: str = "HEAL Study Data Dictionary",
-    model: str = "azure-gpt-4.1-mini",
+    model: str = DEFAULT_MODEL,
     output_dir: Path = OUTPUT_DIR,
     format_yaml: str | None = None,
 ):
@@ -332,7 +334,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Conversational VLMD pipeline prototype")
     ap.add_argument("--input", required=True)
     ap.add_argument("--hdp-id", default="")
-    ap.add_argument("--model", default="azure-gpt-4.1-mini")
+    ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--format", default=None, help="Skip detection, use this format YAML directly")
     args = ap.parse_args()
     _terminal_demo(args.input, args.hdp_id, args.model, args.format)

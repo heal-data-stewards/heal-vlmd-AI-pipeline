@@ -207,7 +207,7 @@ work/HDP01258/
 | `--title TEXT` | auto-fetched | Override the study title |
 | `--name TEXT` | derived from input filename | Output file stem prefix. Final name: `{hdp-id}_{name}`. Example: `--name HBCD_datadictionary` → `HDP01258_HBCD_datadictionary.vlmd.json` |
 | `--format YAML` | auto-detect | Skip format detection, use this format YAML |
-| `--model KEY` | `azure-gpt-4.1-mini` | LLM model key (see Models section) |
+| `--model KEY` | `azure-gpt-6-luna` | LLM model key (see Models section) |
 | `--output-dir DIR` | `output/{hdp-id}/` | Base output directory |
 | `--dest-dir DIR` | _(none)_ | Root of destination repository; files copied to `{dest-dir}/{hdp-id}/vlmd/{stem}/` and `{dest-dir}/{hdp-id}/input/` after validation. Requires `--hdp-id`; without it the copy is skipped with a note |
 | `--no-confirm` | off | Skip the study confirmation prompt (for scripted/bot use) |
@@ -488,7 +488,7 @@ python vlmd_fixup.py \
   --output     work/vlmd_llm_fixes.json \
   --checkpoint work/vlmd_llm_fixes.checkpoint.json \
   --format     formats/hbcd.yaml \
-  --model      azure-gpt-4.1-mini
+  --model      azure-gpt-6-luna
 ```
 
 Re-running after a partial failure resumes from the last checkpoint automatically.
@@ -619,7 +619,8 @@ No Python changes required for standard column patterns.
 
 | Key | Provider | Model ID | Notes |
 |-----|----------|----------|-------|
-| `azure-gpt-4.1-mini` | Azure AI Foundry | `gpt-4.1-mini` | Default — fast, high quota |
+| `azure-gpt-6-luna` | Azure AI Foundry | `gpt-6-luna` | Default. A reasoning model; no `temperature` |
+| `azure-gpt-4.1-mini` | Azure AI Foundry | `gpt-4.1-mini` | Fast, high quota; does no reasoning |
 | `azure-gpt-5.4-mini` | Azure AI Foundry | `gpt-5.4-mini` | |
 | `azure-gpt-5.4` | Azure AI Foundry | `gpt-5.4` | |
 | `azure-gpt-5.5` | Azure AI Foundry | `gpt-5.5` | Most capable Azure option |
@@ -817,7 +818,7 @@ exit_code = run(
     hdp_id="HDP01258",
     title=study_info["study_name"],
     study_label="MyStudy",
-    model="azure-gpt-4.1-mini",
+    model="azure-gpt-6-luna",
     skip_llm=False,
     no_detect=True,
     no_confirm=True,  # skip the study confirmation prompt
