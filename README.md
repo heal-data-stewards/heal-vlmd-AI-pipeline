@@ -319,6 +319,14 @@ repair, reported to the user for review, is planned (see #91).
 
 ---
 
+### Choice lists that weren't split: flagged, not guessed
+
+A choices cell punctuated in a way the converter doesn't know (example: `1: Never; 2: Former`) would otherwise become a
+single allowed value, which passes schema validation. Such a field is flagged `unparsed_choices`. Fixup may propose the
+split, with the labels copied word for word.
+
+---
+
 ### Short/placeholder descriptions: LLM triage proposes, a human approves
 
 > **For now, no description is ever sent to the LLM for fixup** (#91). `vlmd_fixup.py` removes
@@ -573,6 +581,7 @@ levels:
   format: pipe_separated       # json_array | pipe_separated | auto_detect
   pair_separator: ","
   choice_separator: "|"
+  skip_for_types: [calc]       # source types (type_mapping.source_column, lowercased) whose cell isn't a list of choices: kept in custom, not parsed
 
 related_concepts:
   - url_column:   "Documentation URL"
@@ -866,6 +875,8 @@ heal-vlmd-AI-pipeline/
 ├── llm_client.py                Azure / Anthropic model registry
 ├── cli_ui.py                    Shared terminal styling: progress bars, ACTION REQUIRED blocks
 ├── probe_azure.py               Diagnostic: tries endpoint shapes and deployment names from .env
+├── scripts/                     Measurements over other data, run as python -m scripts.<name>
+│   └── count_unparsed_choices.py  How many published dictionary fields would be flagged unparsed_choices
 │
 ├── formats/                     Format mapping specs (one YAML per format)
 │   ├── hbcd.yaml

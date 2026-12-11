@@ -32,6 +32,57 @@ def test_merge_fixes_ignores_unknown_or_unnamed_fixes():
     assert merged == [{"name": "a", "description": "old"}]
 
 
+def test_merge_fixes_drops_labels_of_an_enum_the_fix_replaced():
+    fields = [
+        {
+            "name": "a",
+            "constraints": {"enum": ["Never"]},
+            "enumLabels": {"Never": "Former, Current"},
+        }
+    ]
+    merged = merge_fixes(
+        fields, [{"name": "a", "constraints": {"enum": ["Never", "Former", "Current"]}}]
+    )
+    assert merged == [{"name": "a", "constraints": {"enum": ["Never", "Former", "Current"]}}]
+
+
+def test_merge_fixes_keeps_labels_when_the_enum_is_unchanged():
+    fields = [
+        {
+            "name": "a",
+            "constraints": {"enum": ["1", "2"]},
+            "enumLabels": {"1": "Yes", "2": "No"},
+        }
+    ]
+    merged = merge_fixes(fields, [{"name": "a", "constraints": {"enum": ["1", "2"]}}])
+    assert merged[0]["enumLabels"] == {"1": "Yes", "2": "No"}
+
+
+def test_merge_fixes_keeps_the_labels_of_codes_a_person_kept():
+    # vlmd_review sends only the keys a person changed, here one code added to the enum.
+    fields = [
+        {
+            "name": "a",
+            "constraints": {"enum": ["1", "2"]},
+            "enumLabels": {"1": "Yes", "2": "No"},
+        }
+    ]
+    merged = merge_fixes(fields, [{"name": "a", "constraints": {"enum": ["1", "2", "9"]}}])
+    assert merged[0]["enumLabels"] == {"1": "Yes", "2": "No"}
+
+
+def test_merge_fixes_drops_the_label_of_a_code_no_longer_in_the_enum():
+    fields = [
+        {
+            "name": "a",
+            "constraints": {"enum": ["1", "2", "9"]},
+            "enumLabels": {"1": "Yes", "2": "No", "9": "Unknown"},
+        }
+    ]
+    merged = merge_fixes(fields, [{"name": "a", "constraints": {"enum": ["1", "2"]}}])
+    assert merged[0]["enumLabels"] == {"1": "Yes", "2": "No"}
+
+
 # --- The output filename ---
 # output_stem() is what merge() writes and what merge_vlmd reports, so the two cannot disagree.
 
