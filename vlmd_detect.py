@@ -115,6 +115,35 @@ def clears_threshold(columns: set[str], spec: dict, score: float) -> bool:
     return not strong or any(c in columns for c in strong)
 
 
+def rank_formats(columns: set[str], specs: dict) -> list[tuple[str, float]]:
+    """(format name, score) for every format with a signature, highest score first.
+
+    generic-csv (a threshold above 1.0) is the explicit fallback and isn't scored. The sort
+    is stable, so a tie keeps the formats' load order.
+    """
+    scores = {
+        name: score_format(columns, spec)
+        for name, spec in specs.items()
+        if spec.get("detection", {}).get("confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD)
+        <= 1.0
+    }
+    return sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
+
+def qualifying_formats(
+    columns: set[str], specs: dict, ranked: list[tuple[str, float]] | None = None
+) -> list[tuple[str, float]]:
+    """The formats of rank_formats() that qualify (see clears_threshold), best first.
+
+    A format that scores higher but falls short of its own threshold (a study-specific
+    mapping whose signature is generic column names, say) must not hide one that qualifies.
+    """
+    ranked = rank_formats(columns, specs) if ranked is None else ranked
+    return [
+        (name, score) for name, score in ranked if clears_threshold(columns, specs[name], score)
+    ]
+
+
 def check_extension_match(file_path: str, specs: dict) -> tuple[str, dict] | tuple[None, None]:
     """Return (format_name, spec) if file extension is a definitive match."""
     suffix = Path(file_path).suffix.lower()
@@ -256,27 +285,10 @@ def _detect(file_path: str, fdir: Path, model_key: str, llm_fallback: bool) -> d
             "ambiguous": False,
         }
 
-    # Pass 1 — rule-based scoring
-    scores = {}
-    for name, spec in specs.items():
-        threshold = spec.get("detection", {}).get(
-            "confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD
-        )
-        if threshold > 1.0:
-            continue  # generic-csv: skip scoring, it's the explicit fallback
-        scores[name] = score_format(col_set, spec)
-
-    sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    # Pass 1 — rule-based scoring. Only formats that qualify compete (see qualifying_formats).
+    sorted_scores = rank_formats(col_set, specs)
     print("  Scores:", {k: f"{v:.2f}" for k, v in sorted_scores[:4]}, flush=True)
-
-    # Only formats that qualify compete (see clears_threshold). A format that scores higher but
-    # falls short of its own threshold (a study-specific mapping whose signature is generic
-    # column names, say) must not hide one that qualifies.
-    qualifying = [
-        (name, score)
-        for name, score in sorted_scores
-        if clears_threshold(col_set, specs[name], score)
-    ]
+    qualifying = qualifying_formats(col_set, specs, sorted_scores)
 
     if qualifying:
         top_name, top_score = qualifying[0]

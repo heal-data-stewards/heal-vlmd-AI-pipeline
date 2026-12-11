@@ -12,7 +12,9 @@ import time
 
 import pytest
 
+import vlmd_clean
 from vlmd_clean import clean_rows, fix_choices, strip_html
+from vlmd_detect import load_all_formats
 
 # --- Removing HTML ---
 
@@ -228,3 +230,30 @@ def test_clean_rows_will_not_overwrite_its_input(tmp_path):
     source = _write(tmp_path / "in.csv", [["name"], ["a"]])
     with pytest.raises(ValueError, match="different file"):
         clean_rows(str(source), str(source))
+
+
+def test_clean_rows_picks_the_format_detection_would(tmp_path, monkeypatch):
+    # "decoy" scores 3/5 = 0.6 over its 0.3 threshold, but from supporting columns alone, so
+    # detection rejects it; "real" scores 2/4 = 0.5 and qualifies. Its choices column is cleaned.
+    def spec(name, choices, strong, supporting, threshold):
+        return {
+            "format_name": name,
+            "name_column": "name",
+            "levels": {"format": "pipe_separated", "source_column": choices},
+            "detection": {
+                "signature_columns": {"strong": strong, "supporting": supporting},
+                "confidence_threshold": threshold,
+            },
+        }
+
+    specs = {
+        "decoy": spec("decoy", "notes", ["absent"], ["name", "notes", "opts"], 0.3),
+        "real": spec("real", "opts", ["opts", "x1"], [], 0.4),
+        "generic-csv": load_all_formats()["generic-csv"],
+    }
+    monkeypatch.setattr(vlmd_clean, "load_all_formats", lambda: specs)
+    source = _write(
+        tmp_path / "in.csv", [["name", "notes", "opts"], ["a", "1: x | 2: y", "1: x | 2: y"]]
+    )
+    clean_rows(str(source), str(tmp_path / "out.csv"))
+    assert _read(tmp_path / "out.csv")[1] == ["a", "1: x | 2: y", "1, x | 2, y"]

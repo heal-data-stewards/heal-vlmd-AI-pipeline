@@ -30,7 +30,7 @@ from vlmd_convert import (
     _parse_pipe_separated,
     resolve_all_columns,
 )
-from vlmd_detect import load_all_formats, score_format
+from vlmd_detect import load_all_formats, qualifying_formats
 
 # A rich-text consent page in one cell can pass the csv module's 128 KB default.
 csv.field_size_limit(10_000_000)
@@ -203,21 +203,14 @@ _NOT_CHOICE_TYPES = {"calc", "slider", "sql", "descriptive"}
 def _column_roles(header: list[str]) -> dict:
     """Find the name, choices and type columns, from the matching format YAML.
 
-    Uses the rule-based scores only (never the LLM), falling back to generic-csv's
-    candidate names. Separators are None when the format's choices aren't delimited
-    text (JSON, value labels), so they are left alone.
+    Picks the format the same way rule-based detection does (never the LLM), falling
+    back to generic-csv's candidate names. Separators are None when the format's
+    choices aren't delimited text (JSON, value labels), so they are left alone.
     """
     specs = load_all_formats()
     columns = set(header)
-    scored = [
-        (score_format(columns, spec), spec)
-        for spec in specs.values()
-        if spec.get("detection", {}).get("confidence_threshold", 0.7) <= 1.0
-    ]
-    # max() takes the first of a tie, as detection's stable sort does.
-    score, spec = max(scored, key=lambda s: s[0], default=(0.0, None))
-    if spec is None or score < spec.get("detection", {}).get("confidence_threshold", 0.6):
-        spec = specs["generic-csv"]
+    qualifying = qualifying_formats(columns, specs)
+    spec = specs[qualifying[0][0]] if qualifying else specs["generic-csv"]
     resolved = resolve_all_columns(spec, columns)
     if not resolved.get("name_column"):
         resolved["name_column"] = resolve_all_columns(specs["generic-csv"], columns)["name_column"]
