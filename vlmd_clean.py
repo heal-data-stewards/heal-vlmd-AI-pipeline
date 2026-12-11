@@ -54,18 +54,11 @@ _INLINE_TAGS = (  # noqa: SIM905 - a word list reads better
     "q s samp select small source span strike strong style script sub sup textarea title "
     "tt u var video wbr"
 ).split()
-# Stripped even when alone. Any other tag name needs attributes or its partner in the
-# same cell, so a placeholder such as "<code>" or "item <i>" is left as written.
-_STRIP_WHEN_ALONE = {
-    *_BLOCK_TAGS,
-    *_CELL_TAGS,
-    "em",
-    "font",
-    "o:p",
-    "span",
-    "strong",
-    "wbr",
-}
+# Stripped even when alone: tags that rich-text editors leave unpaired and that nobody
+# writes as a word. Any other tag name needs attributes or its partner in the same cell,
+# so a placeholder such as "<code>", "item <i>", "<address>" or "<section>" is left as
+# written; "<summary>" in a description is as likely to be a placeholder as markup.
+_STRIP_WHEN_ALONE = {"br", "hr", "p", "div", "li", *_CELL_TAGS, "font", "o:p", "span", "wbr"}
 
 _NAMES = "|".join(sorted(_BLOCK_TAGS + list(_CELL_TAGS) + _INLINE_TAGS, key=len, reverse=True))
 # One attribute. It must follow whitespace, "/" or a closing quote: letting one start in the
