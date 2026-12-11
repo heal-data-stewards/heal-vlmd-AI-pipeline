@@ -10,9 +10,9 @@ fixed, each recorded as a change (row, column, before, after):
 None of them changes a word. HTML stripping only removes things that are
 unmistakably tags, because dictionaries are full of "<" that isn't one
 ("age < 18", "<name>", REDCap branching logic). The variable name column is
-left alone when cleanup can find it, since names have to keep matching the
-study's data. When it can't, every column is cleaned, names included. Whether a
-garbled name should be kept verbatim or repaired is #178.
+never touched, since names have to keep matching the study's data; a file whose
+name column can't be found is refused rather than cleaned whole. Whether a garbled
+name should instead be repaired is #178.
 """
 
 import argparse
@@ -30,6 +30,7 @@ import yaml
 from vlmd_convert import (
     _detect_encoding,
     _parse_pipe_separated,
+    apply_column_overrides,
     resolve_all_columns,
 )
 from vlmd_detect import load_all_formats, qualifying_formats
@@ -202,20 +203,38 @@ def fix_choices(raw: str, pair_sep: str = ",", choice_sep: str = "|") -> str:
 _NOT_CHOICE_TYPES = {"calc", "slider", "sql", "descriptive"}
 
 
-def _column_roles(header: list[str]) -> dict:
-    """Find the name, choices and type columns, from the matching format YAML.
+def _column_roles(
+    header: list[str], format_yaml: str | None = None, column_overrides: dict | None = None
+) -> dict:
+    """Find the name, choices and type columns.
 
-    Picks the format the same way rule-based detection does (never the LLM), falling
-    back to generic-csv's candidate names. Separators are None when the format's
-    choices aren't delimited text (JSON, value labels), so they are left alone.
+    From format_yaml and column_overrides when given, which are what the conversion will
+    read. Otherwise from the format rule-based detection would pick (never the LLM),
+    falling back to generic-csv's candidate names for the name column. Separators are
+    None when the format's choices aren't delimited text (JSON, value labels), so they
+    are left alone.
+
+    Raises ValueError when no name column can be found: cleaning every column would
+    rewrite the variable names, which have to keep matching the study's data.
     """
     specs = load_all_formats()
     columns = set(header)
-    qualifying = qualifying_formats(columns, specs)
-    spec = specs[qualifying[0][0]] if qualifying else specs["generic-csv"]
+    if format_yaml:
+        spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8"))
+    else:
+        qualifying = qualifying_formats(columns, specs)
+        spec = specs[qualifying[0][0]] if qualifying else specs["generic-csv"]
+    if column_overrides:
+        spec = apply_column_overrides(spec, column_overrides, header)
     resolved = resolve_all_columns(spec, columns)
     if not resolved.get("name_column"):
         resolved["name_column"] = resolve_all_columns(specs["generic-csv"], columns)["name_column"]
+    if not resolved["name_column"]:
+        raise ValueError(
+            "Couldn't tell which column holds the variable names, so cleaning every column "
+            "could change them. Give the name column (column_overrides={'name': ...}, or "
+            "--name-column), or the format YAML the file will be converted with."
+        )
 
     levels = spec.get("levels") or {}
     separators = None
@@ -263,15 +282,26 @@ def _clean_cell(text: str, clean: Callable[[str], str]) -> str:
     return clean(text)
 
 
-def clean_rows(input_path: str, output_path: str, changes_path: str | None = None) -> dict:
+def clean_rows(
+    input_path: str,
+    output_path: str,
+    changes_path: str | None = None,
+    format_yaml: str | None = None,
+    column_overrides: dict | None = None,
+) -> dict:
     """Write a cleaned copy of a CSV data dictionary and report every change.
+
+    format_yaml and column_overrides, as they will be passed to convert(), say which
+    column holds the names (left alone) and which the choices; without them the format
+    is chosen as rule-based detection would.
 
     Returns {"counts": {kind: n}, "changes": [{row, field_name, column, kind,
     before, after}]}. `row` is the 1-based data row (the header and blank lines
     don't count). A cell fixed two ways gets two records, the second starting
     where the first ended. changes_path, if given, gets the same list as JSON.
 
-    Raises ValueError for a file that isn't a CSV with a header row.
+    Raises ValueError for a file that isn't a CSV with a header row, or whose name
+    column can't be found.
     """
     source = Path(input_path)
     if source.suffix.lower() in NOT_CSV:
@@ -290,7 +320,7 @@ def clean_rows(input_path: str, output_path: str, changes_path: str | None = Non
     if not rows:
         raise ValueError(f"{source.name} is empty.")
     header, data = rows[0], rows[1:]
-    roles = _column_roles(header)
+    roles = _column_roles(header, format_yaml, column_overrides)
     name_at = header.index(roles["name"]) if roles["name"] else None
     choices_at = header.index(roles["choices"]) if roles["choices"] else None
     type_at = header.index(roles["type"]) if roles["type"] else None
@@ -355,9 +385,14 @@ def main():
     ap.add_argument("--input", required=True, help="CSV data dictionary")
     ap.add_argument("--output", required=True, help="Where to write the cleaned CSV")
     ap.add_argument("--changes", default=None, help="Where to write every change as JSON")
+    ap.add_argument("--format", default=None, help="Format YAML the file will be converted with")
+    ap.add_argument(
+        "--name-column", default=None, help="Column holding the variable names, if not the format's"
+    )
     args = ap.parse_args()
+    overrides = {"name": args.name_column} if args.name_column else None
     try:
-        clean_rows(args.input, args.output, args.changes)
+        clean_rows(args.input, args.output, args.changes, args.format, overrides)
     except (OSError, ValueError, csv.Error, yaml.YAMLError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(1)

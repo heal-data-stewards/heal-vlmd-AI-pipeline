@@ -183,6 +183,8 @@ def test_merge_output_dir_may_be_the_data_root(data_root, name):
 NOT_DATA_PATH_ARGS = {
     ("convert_to_vlmd", "format_yaml"): "confined to formats/; tested below",
     ("convert_to_vlmd", "column_overrides"): "column names",
+    ("clean_rows", "format_yaml"): "confined to formats/; tested below",
+    ("clean_rows", "column_overrides"): "column names",
     ("apply_corrections", "corrections"): "field names and values",
     ("fixup_flagged_fields", "format_yaml"): "confined to formats/; tested below",
     ("merge_vlmd", "appl_id"): "part of the output file name; tested below",
@@ -252,6 +254,14 @@ def test_format_yaml_outside_formats_is_refused(data_root, format_yaml):
     assert result["success"] is False
     assert "format_yaml=" in result["error"]
     assert not (data_root / "fields.json").exists()
+
+
+def test_clean_rows_refuses_a_format_yaml_outside_formats(data_root):
+    (data_root / "in.csv").write_text("name\na\n", encoding="utf-8")
+    result = server.clean_rows("in.csv", "out.csv", format_yaml="/etc/passwd")
+    assert result["success"] is False
+    assert "format_yaml=" in result["error"]
+    assert not (data_root / "out.csv").exists()
 
 
 def test_fixup_refuses_a_format_yaml_outside_formats(data_root):
@@ -446,7 +456,8 @@ def test_a_relative_format_yaml_resolves_against_the_repo(data_root):
 
 def test_review_flow_from_cleanup_to_merge(data_root):
     (data_root / "in.csv").write_text("Item,Wording\nage,<b>Age</b> in years\n", encoding="utf-8")
-    cleaned = server.clean_rows("in.csv", "clean.csv")
+    overrides = {"name": "Item", "description": "Wording"}
+    cleaned = server.clean_rows("in.csv", "clean.csv", "formats/generic-csv.yaml", overrides)
     assert cleaned["success"] is True
     assert cleaned["counts"] == {"html": 1, "encoding": 0, "enum": 0}
     assert cleaned["truncated"] is False
@@ -458,7 +469,7 @@ def test_review_flow_from_cleanup_to_merge(data_root):
         "formats/generic-csv.yaml",
         "fields.json",
         "lint.json",
-        column_overrides={"name": "Item", "description": "Wording"},
+        column_overrides=overrides,
     )
     assert converted["success"] is True
     flagged = server.list_flagged_fields("lint.json")
