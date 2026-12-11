@@ -835,6 +835,8 @@ heal-vlmd-AI-pipeline/
 ├── llm_client.py                Azure / Anthropic model registry
 ├── cli_ui.py                    Shared terminal styling: progress bars, ACTION REQUIRED blocks
 ├── probe_azure.py               Diagnostic: tries endpoint shapes and deployment names from .env
+├── scripts/                     Measurements over other data, run as python -m scripts.<name>
+│   └── count_unparsed_choices.py  How many published dictionary fields would be flagged unparsed_choices
 │
 ├── formats/                     Format mapping specs (one YAML per format)
 │   ├── hbcd.yaml
