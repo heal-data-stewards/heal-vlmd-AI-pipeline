@@ -340,7 +340,6 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
 # thousands of characters, so the reply shows a sample; changes_path has everything.
 CHANGES_SHOWN = 50
 CHARS_SHOWN = 300
-FIELDS_SHOWN = 50  # list_flagged_fields' page
 
 
 def _clip(text: str) -> str:
@@ -613,6 +612,14 @@ def fixup_flagged_fields(
 # ---------------------------------------------------------------------------
 
 
+# How many fields one list_flagged_fields reply holds. This limits the reply, not the
+# pipeline: convert, fixup, apply_corrections and merge read and write whole files, and
+# total and issue_counts count every flagged field. A client showing a review screen
+# pages through with offset, and must collect decisions from every page before calling
+# apply_corrections, which leaves out any AI proposal it isn't told to accept.
+FIELDS_SHOWN = 50
+
+
 @mcp.tool()
 def list_flagged_fields(lint_path: str, fixes_path: str | None = None, offset: int = 0) -> dict:
     """List the fields convert_to_vlmd flagged, with what the LLM proposes for each.
@@ -678,7 +685,8 @@ def apply_corrections(
     an empty value removes the property (description is kept, as ""). Writes at
     output_path a fixes file for merge_vlmd's fixes_path holding only the
     accepted AI fixes and the person's edits, which win. Send every correction
-    each time: the file is replaced.
+    each time: the file is replaced. list_flagged_fields is paged, so collect
+    the person's decisions from every page first.
 
     Returns: output_path, applied ([{name, key, before, after, stage}], stage
     "ai-fix" or "user-correction"), rejected ([{name, reason}]: corrections that
