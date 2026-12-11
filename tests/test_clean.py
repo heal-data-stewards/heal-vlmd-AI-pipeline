@@ -199,6 +199,16 @@ def test_clean_rows_never_touches_the_variable_name(tmp_path):
     assert _read(tmp_path / "out.csv")[1] == ["<b>x</b>", "y"]
 
 
+def test_clean_rows_cleans_the_names_when_it_cannot_find_their_column(tmp_path):
+    # Current behaviour, pinned so a change to it shows up: with the names under a header
+    # no format or generic-csv recognizes, cleanup can't skip that column, and repairs the
+    # names like any other text. With a recognized name column, the test above shows them
+    # left verbatim. #178 is deciding which of the two cleanup should always do.
+    source = _write(tmp_path / "in.csv", [["Item", "Wording"], ["CafÃ©_score", "<b>x</b>"]])
+    clean_rows(str(source), str(tmp_path / "out.csv"))
+    assert _read(tmp_path / "out.csv")[1] == ["Café_score", "x"]
+
+
 def test_clean_rows_keeps_odd_headers_as_they_are(tmp_path):
     # pandas would rename the repeated and the empty header on the way through.
     source = _write(tmp_path / "in.csv", [["name", "note", "note", ""], ["a", "1", "2", "3"]])

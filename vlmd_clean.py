@@ -10,7 +10,9 @@ fixed, each recorded as a change (row, column, before, after):
 None of them changes a word. HTML stripping only removes things that are
 unmistakably tags, because dictionaries are full of "<" that isn't one
 ("age < 18", "<name>", REDCap branching logic). The variable name column is
-never touched, since names have to keep matching the study's data.
+left alone when cleanup can find it, since names have to keep matching the
+study's data. When it can't, every column is cleaned, names included. Whether a
+garbled name should be kept verbatim or repaired is #178.
 """
 
 import argparse
