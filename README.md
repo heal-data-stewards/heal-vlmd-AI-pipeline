@@ -298,7 +298,7 @@ python vlmd_clean.py --input dd.csv --output dd.cleaned.csv --changes dd.changes
 | `encoding` | Mojibake and smart quotes, with `ftfy` |
 | `enum` | In the choices column: rewrites `1: Male \| 2: Female`, `0=No; 1=Yes` or one choice per line with the format's own separators, and drops an exactly repeated choice. Not applied to `calc`, `slider`, `sql` or `descriptive` fields |
 
-No word is changed, and the variable name column is left alone. The name, type and choices columns are taken from the matching format YAML, falling back to `generic-csv`'s column names, so in a file with other names there is no choice cleanup and `field_name` is empty. Exit code 0, or 1 if the file can't be read (Excel, PDF and Stata files must be CSV first). A Mac Roman file is still read as Latin-1, which this doesn't repair.
+No word is changed, and the variable name column is left alone. The name, type and choices columns are taken from the matching format YAML, falling back to `generic-csv`'s column names, so in a file with other names there is no choice cleanup and `field_name` is empty. Exit code 0, or 1 if the file can't be read (Excel, PDF and Stata files must be CSV first). A Mac Roman file is still read as Latin-1, which this doesn't repair ([#96](https://github.com/heal-data-stewards/heal-vlmd-AI-pipeline/issues/96)).
 
 ---
 
