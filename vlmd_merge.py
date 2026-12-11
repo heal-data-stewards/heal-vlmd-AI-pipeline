@@ -24,12 +24,21 @@ def merge_fixes(fields: list, fixes: list) -> list:
     this merges onto the existing field rather than replacing it outright —
     a full replacement would silently drop any key (section, title, etc.)
     the fixup prompt didn't ask about.
+
+    The exception is enumLabels: a fix that changes constraints.enum without returning
+    enumLabels drops the old ones, which describe the old enum. Splitting the one-value enum
+    "Never" labelled "Former, Current" into three values would otherwise keep that label.
     """
     index = {f["name"]: i for i, f in enumerate(fields)}
     for fix in fixes:
         name = fix.get("name")
         if name and name in index:
-            fields[index[name]].update(fix)
+            field = fields[index[name]]
+            new_enum = (fix.get("constraints") or {}).get("enum")
+            old_enum = (field.get("constraints") or {}).get("enum")
+            if new_enum is not None and new_enum != old_enum and "enumLabels" not in fix:
+                field.pop("enumLabels", None)
+            field.update(fix)
     return fields
 
 

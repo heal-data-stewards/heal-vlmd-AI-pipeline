@@ -32,6 +32,32 @@ def test_merge_fixes_ignores_unknown_or_unnamed_fixes():
     assert merged == [{"name": "a", "description": "old"}]
 
 
+def test_merge_fixes_drops_labels_of_an_enum_the_fix_replaced():
+    fields = [
+        {
+            "name": "a",
+            "constraints": {"enum": ["Never"]},
+            "enumLabels": {"Never": "Former, Current"},
+        }
+    ]
+    merged = merge_fixes(
+        fields, [{"name": "a", "constraints": {"enum": ["Never", "Former", "Current"]}}]
+    )
+    assert merged == [{"name": "a", "constraints": {"enum": ["Never", "Former", "Current"]}}]
+
+
+def test_merge_fixes_keeps_labels_when_the_enum_is_unchanged():
+    fields = [
+        {
+            "name": "a",
+            "constraints": {"enum": ["1", "2"]},
+            "enumLabels": {"1": "Yes", "2": "No"},
+        }
+    ]
+    merged = merge_fixes(fields, [{"name": "a", "constraints": {"enum": ["1", "2"]}}])
+    assert merged[0]["enumLabels"] == {"1": "Yes", "2": "No"}
+
+
 # --- The output filename ---
 # output_stem() is what merge() writes and what merge_vlmd reports, so the two cannot disagree.
 
