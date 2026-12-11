@@ -654,7 +654,8 @@ def list_flagged_fields(
     # on a large dictionary, so an agent asks for a page. The default is every field, since
     # vlmd-app builds its review screen from one call and, through apply_corrections, would
     # silently drop the AI fixes for any field the reply left out. That leaves the agent's
-    # protection to the model following skill.md (#177).
+    # protection to the model following skill.md (#177). limit caps only this reply: every
+    # stage reads and writes whole files, and total and issue_counts count every field.
     end = len(fields) if limit is None else offset + limit
     from collections import Counter
 
