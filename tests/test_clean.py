@@ -199,14 +199,42 @@ def test_clean_rows_never_touches_the_variable_name(tmp_path):
     assert _read(tmp_path / "out.csv")[1] == ["<b>x</b>", "y"]
 
 
-def test_clean_rows_cleans_the_names_when_it_cannot_find_their_column(tmp_path):
-    # Current behaviour, pinned so a change to it shows up: with the names under a header
-    # no format or generic-csv recognizes, cleanup can't skip that column, and repairs the
-    # names like any other text. With a recognized name column, the test above shows them
-    # left verbatim. #178 is deciding which of the two cleanup should always do.
+def test_clean_rows_leaves_the_name_column_it_is_given(tmp_path):
     source = _write(tmp_path / "in.csv", [["Item", "Wording"], ["CafÃ©_score", "<b>x</b>"]])
-    clean_rows(str(source), str(tmp_path / "out.csv"))
-    assert _read(tmp_path / "out.csv")[1] == ["Café_score", "x"]
+    clean_rows(str(source), str(tmp_path / "out.csv"), column_overrides={"name": "Item"})
+    assert _read(tmp_path / "out.csv")[1] == ["CafÃ©_score", "x"]
+
+
+def test_clean_rows_refuses_a_file_whose_name_column_it_cannot_find(tmp_path):
+    # Cleaning every column would repair the names too, and they are kept verbatim
+    # until #178 decides whether a garbled name may be repaired.
+    source = _write(tmp_path / "in.csv", [["Item", "Wording"], ["CafÃ©_score", "<b>x</b>"]])
+    with pytest.raises(ValueError, match="variable names"):
+        clean_rows(str(source), str(tmp_path / "out.csv"))
+    assert not (tmp_path / "out.csv").exists()
+
+
+def test_clean_rows_reads_the_columns_of_the_format_it_is_given(tmp_path):
+    # Detection would pick REDCap from this header; the format given wins.
+    fmt = tmp_path / "study.yaml"
+    fmt.write_text(
+        "format_name: study\nname_column: Field Label\n"
+        "levels: {format: pipe_separated, source_column: Field Note}\n",
+        encoding="utf-8",
+    )
+    source = _write(
+        tmp_path / "in.csv",
+        [
+            [*HEADER, "Field Note"],
+            ["CafÃ©", "f", "radio", "CafÃ©", "1: a | 2: b", "", "1: a | 2: b"],
+        ],
+    )
+    clean_rows(str(source), str(tmp_path / "out.csv"), format_yaml=str(fmt))
+    row = _read(tmp_path / "out.csv")[1]
+    assert row[0] == "Café"  # no longer the name column
+    assert row[3] == "CafÃ©"  # the name column now
+    assert row[4] == "1: a | 2: b"  # not this format's choices column
+    assert row[6] == "1, a | 2, b"
 
 
 def test_clean_rows_keeps_odd_headers_as_they_are(tmp_path):
