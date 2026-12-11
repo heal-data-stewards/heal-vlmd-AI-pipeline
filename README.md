@@ -426,7 +426,7 @@ python vlmd_interview.py save \
   --applid      "12345678" \
   --hdp-id      "HDP01234" \
   --source-file "my_dict.csv" \
-  --columns     "VarName,QuestionText,DataType,Choices,Category" \
+  --columns-json '["VarName","QuestionText","DataType","Choices","Category"]' \
   --mapping-json "$(cat work/HDP01234/vlmd_proposed_mapping.json)"
 ```
 
@@ -459,6 +459,8 @@ mapping file itself looks like:
 ```
 
 This writes `formats/12345678.yaml`. Future files from this study are auto-detected.
+
+`save` checks the mapping first and writes nothing if it finds a problem: a key not shown above, a setting of the wrong shape (`section` must be an object, not a column name), a missing `name_column`, or a column not listed in `--columns-json`. That option is a JSON array rather than a comma-separated list because a column name can contain commas, as REDCap's `Choices, Calculations, OR Slider Labels` does. It prints every problem to stderr and exits `1`. It refuses the same way, writing nothing, an `--applid` that isn't a plain file name (empty, containing `/` or `\`, or starting with `.`) or that names a built-in format such as `generic-csv`. The MCP tool `save_format_mapping` makes the same checks and returns the problems as its error.
 
 #### 3. Convert
 

@@ -11,7 +11,7 @@ Usage:
         --mapping-json '{"name_column":"VarName",...}' \
         --hdp-id HDP01258 \
         --source-file "my_data_dictionary.csv" \
-        --columns "VarName,QuestionText,DataType,..." \
+        --columns-json '["VarName","QuestionText","DataType",...]' \
         [--formats-dir formats]
 
     python vlmd_interview.py show \
@@ -35,6 +35,95 @@ FORMATS_DIR = Path(__file__).parent / "formats"
 # to the uploaded file's name, which can hold spaces and brackets, and some saved formats
 # are named for something other than an APPL_ID (formats/VLMD_06162026.yaml, HDP01372).
 SAFE_APPLID = re.compile(r"[^/\\\x00.][^/\\\x00]*")
+
+
+# The mapping shape build_format_yaml reads: detection's proposed_mapping
+# (prompts/detect_format_prompt.md). check_mapping rejects anything else,
+# because build_format_yaml would drop it without a word or crash on it.
+# A new mapping key goes in four places: build_format_yaml, these lists,
+# FormatMapping in mcp_server/server.py (the MCP tool's input schema) and the
+# detection prompt. tests/test_interview.py checks that the lists agree with
+# FormatMapping.
+COLUMN_KEYS = (
+    "name_column",
+    "description_column",
+    "title_column",
+    "minimum_column",
+    "maximum_column",
+    "value_labels_column",
+)
+NESTED_KEYS = {
+    "type_mapping": {"source_column": "column", "lookup": "dict"},
+    "enum_ordered": {"source_column": "column", "trigger_values": "list"},
+    "section": {"primary_column": "column", "fallback_column": "column"},
+    "levels": {
+        "source_column": "column",
+        "format": "str",
+        "pair_separator": "str",
+        "choice_separator": "str",
+    },
+}
+OTHER_KEYS = {
+    "input_reader": "str",
+    "related_concepts": "list",
+    "custom_columns": "list",
+    "capture_unmapped_as_custom": "bool",
+}
+_KINDS = {"str": str, "list": list, "dict": dict, "bool": bool}
+
+
+def check_mapping(mapping: dict, columns: list[str] | None = None) -> list[str]:
+    """Return every problem with `mapping`, or [] if build_format_yaml can use all of it.
+
+    Checks for keys it doesn't know (at the top level and inside type_mapping,
+    enum_ordered, section and levels), values of the wrong shape, and, when
+    `columns` is given, column names the file doesn't have. Each message says
+    what is expected, so an agent can correct the mapping and try again.
+    """
+    if not isinstance(mapping, dict):
+        return [f"the mapping must be an object, not {type(mapping).__name__}"]
+    problems: list[str] = []
+    known = set(COLUMN_KEYS) | set(NESTED_KEYS) | set(OTHER_KEYS)
+    for key in sorted(set(mapping) - known):
+        problems.append(f"unknown key {key!r}; the keys are: {', '.join(sorted(known))}")
+
+    def check_column(where: str, value) -> None:
+        if value is None:
+            return
+        if not isinstance(value, str):
+            problems.append(f"{where} must be a column name or null, not {value!r}")
+        elif columns is not None and value not in columns:
+            problems.append(f"{where} names {value!r}, which is not a column of the file")
+
+    if not mapping.get("name_column"):
+        problems.append("name_column is required: the column holding each variable's name")
+    for key in COLUMN_KEYS:
+        check_column(key, mapping.get(key))
+
+    for key, fields in NESTED_KEYS.items():
+        value = mapping.get(key)
+        if value is None:
+            continue
+        if not isinstance(value, dict):
+            shape = ", ".join(f'"{f}": ...' for f in fields)
+            problems.append(f"{key} must be an object like {{{shape}}}, not {value!r}")
+            continue
+        for sub in sorted(set(value) - set(fields)):
+            problems.append(f"unknown key {sub!r} in {key}; its keys are: {', '.join(fields)}")
+        for sub, kind in fields.items():
+            if kind == "column":
+                check_column(f"{key}.{sub}", value.get(sub))
+            elif value.get(sub) is not None and not isinstance(value[sub], _KINDS[kind]):
+                problems.append(f"{key}.{sub} must be a {kind}, not {value[sub]!r}")
+
+    for key, kind in OTHER_KEYS.items():
+        value = mapping.get(key)
+        if value is not None and not isinstance(value, _KINDS[kind]):
+            problems.append(f"{key} must be a {kind}, not {value!r}")
+    if isinstance(mapping.get("custom_columns"), list):
+        for i, col in enumerate(mapping["custom_columns"]):
+            check_column(f"custom_columns[{i}]", col)
+    return problems
 
 
 def build_format_yaml(
@@ -158,6 +247,12 @@ def _is_saved_study_format(path: Path) -> bool:
     return isinstance(doc, dict) and "_source" in doc
 
 
+def _refuse(applid: str, message: str) -> ValueError:
+    """Print why save_format won't save `applid` to stderr and return the error to raise."""
+    print(f"  Rejected format mapping for {applid}: {message}", file=sys.stderr, flush=True)
+    return ValueError(message)
+
+
 def save_format(
     applid: str,
     mapping: dict,
@@ -167,7 +262,7 @@ def save_format(
     formats_dir: Path | None = None,
     replace_saved: bool = True,
 ) -> str:
-    """Write formats/{applid}.yaml, backing up an earlier save for the same applid.
+    """Write `mapping` as formats_dir/{applid}.yaml, backing up an earlier save for the same applid.
 
     formats_dir defaults to FORMATS_DIR as it is when called, not when this function
     was defined, so a test can point the module's FORMATS_DIR at a temporary directory.
@@ -177,31 +272,41 @@ def save_format(
     picks it uses it, and a chat agent can be steered by text in an uploaded file; a
     person replaces one with `vlmd_interview.py save` or chat_pipeline instead.
 
-    Raises ValueError for an applid that isn't a plain file name, whose YAML is a
-    built-in format rather than one this function saved, or, with replace_saved=False,
-    whose YAML already exists.
+    Raises ValueError, and writes nothing, for an applid that isn't a plain file name,
+    a mapping in which check_mapping finds problems (the error lists every one), an
+    applid whose YAML is a built-in format rather than one this function saved, or,
+    with replace_saved=False, one whose YAML already exists. Each refusal is also
+    printed to stderr, so it shows up in the MCP server's log.
     """
     if formats_dir is None:
         formats_dir = FORMATS_DIR
     if not SAFE_APPLID.fullmatch(str(applid)):
-        raise ValueError(
+        raise _refuse(
+            applid,
             f"applid {applid!r} can't be used as a file name: it must not be empty, contain "
-            "'/' or '\\', or start with '.'."
+            "'/' or '\\', or start with '.'.",
+        )
+    problems = check_mapping(mapping, columns)
+    if problems:
+        raise _refuse(
+            applid, "The mapping was not saved:\n" + "\n".join(f"- {p}" for p in problems)
         )
     doc = build_format_yaml(applid, mapping, hdp_id, source_file, columns)
     out_path = formats_dir / f"{applid}.yaml"
 
     if out_path.exists():
         if not _is_saved_study_format(out_path):
-            raise ValueError(
+            raise _refuse(
+                applid,
                 f"applid {applid!r} would replace {out_path.name}, a built-in format that every "
-                "conversion can use; save this mapping under the study's APPL_ID instead."
+                "conversion can use; save this mapping under the study's APPL_ID instead.",
             )
         if not replace_saved:
-            raise ValueError(
+            raise _refuse(
+                applid,
                 f"{out_path.name} already holds a saved mapping for applid {applid!r}, and "
                 "this caller may not replace it. Convert with that format if it fits; "
-                "otherwise a maintainer can replace it with `python vlmd_interview.py save`."
+                "otherwise a maintainer can replace it with `python vlmd_interview.py save`.",
             )
         backup = formats_dir / f"{applid}.yaml.bak"
         out_path.rename(backup)
@@ -233,8 +338,14 @@ def main():
     )
     save_p.add_argument("--hdp-id", default="")
     save_p.add_argument("--source-file", default="")
+    # A JSON array, not a comma-separated list, because column names can contain
+    # commas (REDCap's "Choices, Calculations, OR Slider Labels") and edge spaces,
+    # and check_mapping compares every mapped column against these names exactly.
     save_p.add_argument(
-        "--columns", default="", help="Comma-separated list of original file columns"
+        "--columns-json",
+        default=None,
+        help='JSON array of the original file\'s column names, e.g. \'["VarName","Label"]\'; '
+        "every column the mapping names must be one of them",
     )
     save_p.add_argument("--formats-dir", default=str(FORMATS_DIR))
 
@@ -253,7 +364,16 @@ def main():
             print(f"ERROR: --mapping-json is not valid JSON: {e}", file=sys.stderr)
             sys.exit(1)
 
-        cols = [c.strip() for c in args.columns.split(",")] if args.columns else None
+        cols = None
+        if args.columns_json is not None:
+            try:
+                cols = json.loads(args.columns_json)
+            except json.JSONDecodeError as e:
+                print(f"ERROR: --columns-json is not valid JSON: {e}", file=sys.stderr)
+                sys.exit(1)
+            if not isinstance(cols, list) or not all(isinstance(c, str) for c in cols):
+                print("ERROR: --columns-json must be a JSON array of strings", file=sys.stderr)
+                sys.exit(1)
         try:
             yaml_path = save_format(
                 applid=args.applid,
@@ -263,9 +383,8 @@ def main():
                 columns=cols,
                 formats_dir=Path(args.formats_dir),
             )
-        except ValueError as e:
-            print(f"ERROR: {e}", file=sys.stderr)
-            sys.exit(1)
+        except ValueError:
+            sys.exit(1)  # save_format has printed why to stderr
         print(json.dumps({"saved_yaml": yaml_path}))
 
     elif args.command == "show":
