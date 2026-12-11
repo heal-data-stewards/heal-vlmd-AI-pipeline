@@ -143,6 +143,13 @@ def test_fix_cannot_ask_for_a_property_to_be_removed(tmp_path, monkeypatch):
 # --- Which source columns are sent as context ---
 
 
+def test_context_columns_include_the_columns_a_person_chose():
+    overrides = {"name": "Item", "description": "Wording", "title": None}
+    columns = vlmd_fixup.allowed_context_columns(str(FORMATS / "generic-csv.yaml"), overrides)
+    assert {"Item", "Wording"} <= columns
+    assert None not in columns
+
+
 @pytest.mark.parametrize("format_yaml", sorted(FORMATS.glob("*.yaml")), ids=lambda p: p.stem)
 def test_context_columns_load_for_every_format(format_yaml):
     # generic-csv lists candidate names where other formats give one string, which used

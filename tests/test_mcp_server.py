@@ -192,6 +192,7 @@ NOT_DATA_PATH_ARGS = {
     ("detect_format", "llm_fallback"): "a flag",
     ("extract_excel_sheet", "sheet_name"): "a sheet inside the workbook",
     ("fixup_flagged_fields", "excluded_columns"): "column names",
+    ("fixup_flagged_fields", "column_overrides"): "column names",
     ("validate_vlmd", "title"): "text",
     ("merge_vlmd", "title"): "text",
     ("merge_vlmd", "hdp_id"): "recorded in metadata.yaml",
@@ -299,6 +300,25 @@ def test_fixup_accepts_an_underscore_typed_for_a_slash(data_root, fixup_calls):
     (data_root / "job" / "lint.json").write_text("[]", encoding="utf-8")
     assert _fixup("job_lint.json")["success"] is True
     assert fixup_calls == [str(data_root.resolve() / "job" / "lint.json")]
+
+
+def test_fixup_passes_the_conversions_column_overrides_on(data_root, monkeypatch):
+    import vlmd_fixup
+
+    seen = {}
+
+    def fixup(lint_path, output_path, *args, column_overrides=None, **kwargs):
+        seen["column_overrides"] = column_overrides
+        Path(output_path).write_text("[]", encoding="utf-8")
+        return 0
+
+    monkeypatch.setattr(vlmd_fixup, "fixup", fixup)
+    (data_root / "lint.json").write_text("[]", encoding="utf-8")
+    result = server.fixup_flagged_fields(
+        "lint.json", "fixes.json", "ck.json", column_overrides={"name": "Item"}
+    )
+    assert result["success"] is True
+    assert seen == {"column_overrides": {"name": "Item"}}
 
 
 def test_fixup_does_not_guess_between_two_near_misses(data_root, fixup_calls):

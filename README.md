@@ -755,7 +755,7 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 | `clean_rows` | `vlmd_clean.clean_rows` | HTML, encoding and choice-list cleanup of a CSV; no LLM |
 | `convert_to_vlmd` | `vlmd_convert.convert` | Optional `column_overrides` |
 | `validate_vlmd` | `vlmd_lint.lint` | Takes a bare field list (`convert_to_vlmd`'s output), not a merged `.vlmd.json` |
-| `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt |
+| `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt; `column_overrides`, as given to `convert_to_vlmd`, adds the chosen columns to the context |
 | `list_flagged_fields` | `vlmd_review.list_flagged_fields` | Flagged fields with what fixup proposes |
 | `apply_corrections` | `vlmd_review.apply_corrections` | For the client application, not the model |
 | `merge_vlmd` | `vlmd_merge.merge` | Final write; returns `valid`, `error_count` and `errors` |

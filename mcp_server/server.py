@@ -521,6 +521,7 @@ def fixup_flagged_fields(
     checkpoint_path: str,
     format_yaml: str | None = None,
     excluded_columns: list[str] | None = None,
+    column_overrides: dict | None = None,
 ) -> dict:
     """Send fields flagged by convert_to_vlmd (missing/short descriptions,
     unrecognized types, encoding issues) to an LLM to fix, using nearby
@@ -533,6 +534,10 @@ def fixup_flagged_fields(
     the lint records' source_row keys, filtered to what the format mapping
     actually uses) and which you are leaving out through excluded_columns
     (e.g. for PII), so they can correct the choice.
+
+    Pass the format_yaml and column_overrides you gave convert_to_vlmd: only
+    the columns they read (and the format's custom columns) are sent as
+    context, so without the overrides the columns the user chose are left out.
 
     Resumable: safe to retry after a failure, re-run with the same
     checkpoint_path to pick up where it left off rather than starting over.
@@ -584,7 +589,14 @@ def fixup_flagged_fields(
         filtered.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
         fixup_input = str(filtered)
 
-    rc = fixup(fixup_input, output_path, checkpoint_path, format_yaml, DEFAULT_MODEL)
+    rc = fixup(
+        fixup_input,
+        output_path,
+        checkpoint_path,
+        format_yaml,
+        DEFAULT_MODEL,
+        column_overrides=column_overrides,
+    )
     if rc != 0:
         return _fail(
             "Fixup hit an unrecoverable error on one chunk — check the checkpoint file and retry."

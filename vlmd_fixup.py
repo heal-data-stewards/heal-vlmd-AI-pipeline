@@ -119,14 +119,19 @@ def process_chunk(system: str, base_prompt: str, chunk: list, model_key: str) ->
     return unwrapped
 
 
-def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
+def allowed_context_columns(
+    format_yaml: str | None, column_overrides: dict | None = None
+) -> set[str] | None:
     """Source columns worth sending to the LLM as context, per the format spec.
 
     Was previously a hardcoded REDCap/HBCD-specific allowlist ("Field Label",
     "Form Name", ...) that silently matched nothing for any other format —
     e.g. cde.yaml's fields all got an empty source_row, so fixup ran on
     almost no context. Derive the allowlist from the format spec itself
-    instead: everything it explicitly maps, plus custom_columns.
+    instead: everything it explicitly maps, plus custom_columns, plus the columns
+    column_overrides chose for this conversion. Those come from a person's review
+    and aren't in the YAML (generic-csv's "Item" or "Wording", say); a column an
+    override displaced is still in the YAML's own list.
 
     Returns None (no restriction — send everything) if the spec can't be
     loaded, so an unresolvable format_yaml fails open rather than silently
@@ -155,6 +160,7 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
             cols.add(v)
         elif isinstance(v, list):
             cols.update(c for c in v if c)
+    cols.update(v for v in (column_overrides or {}).values() if isinstance(v, str))
     return cols
 
 
@@ -165,7 +171,9 @@ def fixup(
     format_yaml: str | None,
     model_key: str,
     cleanup_log_path: str | None = None,
+    column_overrides: dict | None = None,
 ) -> int:
+    """Ask the LLM to fix the flagged fields; column_overrides as given to convert()."""
     lint_records = json.loads(Path(lint_path).read_text(encoding="utf-8"))
     if not lint_records:
         print("No lint records to fix.", flush=True)
@@ -198,7 +206,7 @@ def fixup(
         Path(output_path).write_text("[]", encoding="utf-8")
         return 0
 
-    allowed_cols = allowed_context_columns(format_yaml)
+    allowed_cols = allowed_context_columns(format_yaml, column_overrides)
     items_for_llm = [
         {
             "name": rec["name"],
