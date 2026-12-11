@@ -15,19 +15,51 @@ import yaml
 
 from cli_ui import bold_red
 
+# Keys the LLM may never set: description and title text is source content, which only a
+# person may change (#91). vlmd_fixup drops them from the model's replies and vlmd_review
+# drops them again from whatever fixes file it is given.
+PROTECTED_KEYS = ("description", "title")
+
+# A fix lists under this key the properties to delete from its field. Only vlmd_review
+# writes it, from a person's edits; vlmd_fixup drops it from the model's replies.
+REMOVE_KEY = "_remove"
+
+
+def _drop_stale_labels(field: dict, new_enum: list) -> None:
+    """Drop the enumLabels a fix's new enum makes wrong, when the fix brings none of its own.
+
+    A label whose code is no longer in the enum goes. All of them go when the old enum was a
+    single value: that is how an unsplit choice list looks (the one value "Never" labelled
+    "Former, Current"), and once it is split the label describes the whole list, not "Never".
+    Otherwise the labels of codes still in the enum stay, because vlmd_review sends a person's
+    edits as only the keys they changed: adding one code must not wipe the other labels.
+    """
+    labels = field.get("enumLabels")
+    if not isinstance(labels, dict):
+        return
+    old_enum = (field.get("constraints") or {}).get("enum") or []
+    codes = {str(v) for v in new_enum}
+    if len(old_enum) == 1 and [str(v) for v in old_enum] != [str(v) for v in new_enum]:
+        kept = {}
+    else:
+        kept = {k: v for k, v in labels.items() if str(k) in codes}
+    if kept:
+        field["enumLabels"] = kept
+    else:
+        field.pop("enumLabels", None)
+
 
 def merge_fixes(fields: list, fixes: list) -> list:
     """
-    Apply LLM fixup results onto the converted fields.
+    Apply fixes (from LLM fixup, or from a person's review) onto the converted fields.
 
     Fixup responses only include the keys the LLM was asked to address, so
     this merges onto the existing field rather than replacing it outright —
     a full replacement would silently drop any key (section, title, etc.)
     the fixup prompt didn't ask about.
 
-    The exception is enumLabels: a fix that changes constraints.enum without returning
-    enumLabels drops the old ones, which describe the old enum. Splitting the one-value enum
-    "Never" labelled "Former, Current" into three values would otherwise keep that label.
+    The exception is enumLabels when a fix changes constraints.enum without returning them:
+    see _drop_stale_labels.
     """
     index = {f["name"]: i for i, f in enumerate(fields)}
     for fix in fixes:
@@ -35,10 +67,12 @@ def merge_fixes(fields: list, fixes: list) -> list:
         if name and name in index:
             field = fields[index[name]]
             new_enum = (fix.get("constraints") or {}).get("enum")
-            old_enum = (field.get("constraints") or {}).get("enum")
-            if new_enum is not None and new_enum != old_enum and "enumLabels" not in fix:
-                field.pop("enumLabels", None)
-            field.update(fix)
+            if new_enum is not None and "enumLabels" not in fix:
+                _drop_stale_labels(field, new_enum)
+            field.update({k: v for k, v in fix.items() if k != REMOVE_KEY})
+            for key in fix.get(REMOVE_KEY) or []:
+                if key not in ("name", "description"):
+                    field.pop(key, None)
     return fields
 
 
@@ -253,7 +287,7 @@ def merge(
     if fixes_path and Path(fixes_path).exists():
         fixes = json.loads(Path(fixes_path).read_text(encoding="utf-8"))
         if fixes:
-            print(f"Applying {len(fixes)} LLM fixes ...", flush=True)
+            print(f"Applying {len(fixes)} fixes ...", flush=True)
             fields = merge_fixes(fields, fixes)
 
     fields = normalize_fields(fields)
