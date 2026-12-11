@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from llm_client import DEFAULT_MODEL, call_llm, parse_json_response
+from vlmd_convert import MAPPING_KEYS, apply_column_overrides, column_mapping, column_roles
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 PROMPTS_DIR = Path(__file__).parent / "prompts"
@@ -114,6 +115,35 @@ def clears_threshold(columns: set[str], spec: dict, score: float) -> bool:
     return not strong or any(c in columns for c in strong)
 
 
+def rank_formats(columns: set[str], specs: dict) -> list[tuple[str, float]]:
+    """(format name, score) for every format with a signature, highest score first.
+
+    generic-csv (a threshold above 1.0) is the explicit fallback and isn't scored. The sort
+    is stable, so a tie keeps the formats' load order.
+    """
+    scores = {
+        name: score_format(columns, spec)
+        for name, spec in specs.items()
+        if spec.get("detection", {}).get("confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD)
+        <= 1.0
+    }
+    return sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
+
+def qualifying_formats(
+    columns: set[str], specs: dict, ranked: list[tuple[str, float]] | None = None
+) -> list[tuple[str, float]]:
+    """The formats of rank_formats() that qualify (see clears_threshold), best first.
+
+    A format that scores higher but falls short of its own threshold (a study-specific
+    mapping whose signature is generic column names, say) must not hide one that qualifies.
+    """
+    ranked = rank_formats(columns, specs) if ranked is None else ranked
+    return [
+        (name, score) for name, score in ranked if clears_threshold(columns, specs[name], score)
+    ]
+
+
 def check_extension_match(file_path: str, specs: dict) -> tuple[str, dict] | tuple[None, None]:
     """Return (format_name, spec) if file extension is a definitive match."""
     suffix = Path(file_path).suffix.lower()
@@ -149,6 +179,50 @@ def llm_detect(columns: list[str], sample_rows: list[dict], model_key: str = DEF
         raise RuntimeError(f"LLM returned invalid JSON: {e}\n\nRaw output:\n{raw[:500]}")
 
 
+# ── mapping for review ───────────────────────────────────────────────────────
+
+
+def review_mapping(result: dict, formats_dir: Path = FORMATS_DIR) -> dict[str, str | None]:
+    """The columns a conversion would read for name, description, title, type and section.
+
+    From the matched format YAML; without one, from the LLM's proposed mapping;
+    without that either, from generic-csv, which is what converts an unrecognized
+    file.
+    """
+    path = result.get("format_yaml_path")
+    spec = None if path else result.get("proposed_mapping")
+    if not isinstance(spec, dict) or not spec:
+        path = Path(path) if path else formats_dir / "generic-csv.yaml"
+        if not path.exists():
+            path = FORMATS_DIR / "generic-csv.yaml"
+        spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+    # A .dta file's columns are the study's variables, not dictionary columns to choose from.
+    if spec.get("input_reader") == "stata":
+        return dict.fromkeys(MAPPING_KEYS)
+    return column_mapping(spec, result["columns"])
+
+
+def review_roles(result: dict, mapping: dict, formats_dir: Path = FORMATS_DIR) -> dict[str, str]:
+    """column_roles() for the conversion the reviewed mapping would run.
+
+    A matched format converts as it is; an unrecognized file converts with generic-csv
+    and the mapping as column_overrides. Empty when there are no columns to choose
+    between (Stata, HEAL CSV).
+    """
+    path = result.get("format_yaml_path")
+    chosen = Path(path) if path else formats_dir / "generic-csv.yaml"
+    if not chosen.exists():
+        chosen = FORMATS_DIR / "generic-csv.yaml"
+    spec = yaml.safe_load(chosen.read_text(encoding="utf-8"))
+    if spec.get("input_reader") in ("stata", "heal_csv"):
+        return {}
+    if not path:
+        # A null name can't be overridden; every other null means "no column".
+        overrides = {k: v for k, v in mapping.items() if v or k != "name"}
+        spec = apply_column_overrides(spec, overrides, result["columns"])
+    return column_roles(spec, result["columns"])
+
+
 # ── main detection function ───────────────────────────────────────────────────
 
 
@@ -172,10 +246,19 @@ def detect(
         sample_rows:       list[dict],
         scores:            dict[str, float],
         proposed_mapping:  dict | None,   # set for unknown/llm-inferred formats
+        mapping:           dict,          # see review_mapping()
+        column_roles:      dict,          # see review_roles()
         ambiguous:         bool,
     }
     """
     fdir = Path(formats_dir) if formats_dir else FORMATS_DIR
+    result = _detect(file_path, fdir, model_key, llm_fallback)
+    result["mapping"] = review_mapping(result, fdir)
+    result["column_roles"] = review_roles(result, result["mapping"], fdir)
+    return result
+
+
+def _detect(file_path: str, fdir: Path, model_key: str, llm_fallback: bool) -> dict:
     specs = load_all_formats(fdir)
 
     print(f"Reading {file_path} ...", flush=True)
@@ -202,27 +285,10 @@ def detect(
             "ambiguous": False,
         }
 
-    # Pass 1 — rule-based scoring
-    scores = {}
-    for name, spec in specs.items():
-        threshold = spec.get("detection", {}).get(
-            "confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD
-        )
-        if threshold > 1.0:
-            continue  # generic-csv: skip scoring, it's the explicit fallback
-        scores[name] = score_format(col_set, spec)
-
-    sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    # Pass 1 — rule-based scoring. Only formats that qualify compete (see qualifying_formats).
+    sorted_scores = rank_formats(col_set, specs)
     print("  Scores:", {k: f"{v:.2f}" for k, v in sorted_scores[:4]}, flush=True)
-
-    # Only formats that qualify compete (see clears_threshold). A format that scores higher but
-    # falls short of its own threshold (a study-specific mapping whose signature is generic
-    # column names, say) must not hide one that qualifies.
-    qualifying = [
-        (name, score)
-        for name, score in sorted_scores
-        if clears_threshold(col_set, specs[name], score)
-    ]
+    qualifying = qualifying_formats(col_set, specs, sorted_scores)
 
     if qualifying:
         top_name, top_score = qualifying[0]

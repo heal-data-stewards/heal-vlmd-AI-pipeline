@@ -2,15 +2,19 @@
 
 Put tests here for rule-based detection (scoring a header against each
 format's signature columns), and for checks that every YAML in formats/ is
-usable by detection. Tests never call the LLM fallback: pass
-llm_fallback=False.
+usable by detection, and for the column mapping offered for review. Tests
+never call the LLM fallback: pass llm_fallback=False, or monkeypatch
+llm_detect.
 """
 
+import csv
+import json
 from pathlib import Path
 
 import pytest
 
 import vlmd_detect
+from vlmd_convert import convert
 
 ROOT = Path(__file__).parent.parent
 EXAMPLES_DIR = ROOT / "examples"
@@ -93,6 +97,69 @@ def test_score_format_without_signature_columns():
     assert vlmd_detect.score_format({"a"}, {}) == 0.0
     empty = {"detection": {"signature_columns": {"strong": [], "supporting": []}}}
     assert vlmd_detect.score_format({"a"}, empty) == 0.0
+
+
+# --- The mapping offered for review ---
+
+
+def test_mapping_comes_from_the_matched_format():
+    result = vlmd_detect.detect(str(EXAMPLES_DIR / "redcap_sample.csv"), llm_fallback=False)
+    assert result["mapping"] == {
+        "name": "Variable / Field Name",
+        "description": "Field Label",
+        "title": None,
+        "type": "Field Type",
+        "section": "Form Name",
+    }
+
+
+def test_mapping_for_an_unrecognized_file_is_what_generic_csv_would_read(tmp_path):
+    (tmp_path / "in.csv").write_text("variable,Wording,type\na,b,c\n", encoding="utf-8")
+    result = vlmd_detect.detect(str(tmp_path / "in.csv"), llm_fallback=False)
+    assert result["format_name"] is None
+    assert result["mapping"] == {
+        "name": "variable",
+        "description": None,
+        "title": None,
+        "type": "type",
+        "section": None,
+    }
+
+
+def test_mapping_comes_from_the_llm_proposal_when_there_is_no_format(tmp_path, monkeypatch):
+    (tmp_path / "in.csv").write_text("Item,Wording\na,b\n", encoding="utf-8")
+    proposal = {
+        "name_column": "Item",
+        "description_column": "Wording",
+        # A column the model made up, and a block of the wrong shape.
+        "title_column": "Short title",
+        "type_mapping": "none",
+        "section": {"primary_column": None},
+    }
+    monkeypatch.setattr(vlmd_detect, "llm_detect", lambda *a, **k: {"proposed_mapping": proposal})
+    result = vlmd_detect.detect(str(tmp_path / "in.csv"))
+    assert result["mapping"] == {
+        "name": "Item",
+        "description": "Wording",
+        "title": None,
+        "type": None,
+        "section": None,
+    }
+
+
+@pytest.mark.parametrize(
+    "description_column",
+    [{"combine": None}, {"combine": [{"column": "Wording"}]}, ["Wording", ["Item"]], {"x": 1}],
+    ids=["null-combine", "objects-in-combine", "list-in-list", "no-combine"],
+)
+def test_a_malformed_llm_proposal_still_gives_a_mapping(tmp_path, monkeypatch, description_column):
+    (tmp_path / "in.csv").write_text("Item,Wording\na,b\n", encoding="utf-8")
+    proposal = {"name_column": "Item", "description_column": description_column}
+    monkeypatch.setattr(vlmd_detect, "llm_detect", lambda *a, **k: {"proposed_mapping": proposal})
+    result = vlmd_detect.detect(str(tmp_path / "in.csv"))
+    assert result["mapping"]["name"] == "Item"
+    expected = "Wording" if isinstance(description_column, list) else None
+    assert result["mapping"]["description"] == expected
 
 
 # --- Files in the HEAL layout ---
@@ -212,3 +279,59 @@ def test_a_real_header_with_only_supporting_heal_columns_is_not_heal_csv(tmp_pat
     )
     result = vlmd_detect.detect(path, llm_fallback=False)
     assert result["format_name"] != "heal-csv"
+
+
+# --- Where the other columns go ---
+# column_roles is what the review screen tells a person, so it's checked against what
+# a conversion actually writes.
+
+
+def _roles_and_field(tmp_path, header, row):
+    source = tmp_path / "in.csv"
+    with source.open("w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows([header, row])
+    result = vlmd_detect.detect(str(source), llm_fallback=False)
+    yaml_path = result["format_yaml_path"] or str(vlmd_detect.FORMATS_DIR / "generic-csv.yaml")
+    overrides = None if result["format_yaml_path"] else result["mapping"]
+    out = tmp_path / "fields.json"
+    convert(
+        str(source), yaml_path, str(out), str(tmp_path / "lint.json"), column_overrides=overrides
+    )
+    return result["column_roles"], json.loads(out.read_text(encoding="utf-8"))[0]
+
+
+def test_column_roles_for_a_redcap_export_match_the_conversion(tmp_path):
+    header = [
+        "Variable / Field Name",
+        "Form Name",
+        "Field Type",
+        "Field Label",
+        "Choices, Calculations, OR Slider Labels",
+        "Text Validation Min",
+        "Field Annotation",
+    ]
+    roles, field = _roles_and_field(
+        tmp_path, header, ["sex", "demo", "radio", "Sex at birth", "1, Male | 2, Female", "0", "@X"]
+    )
+    assert roles == {
+        "Choices, Calculations, OR Slider Labels": "choices",
+        "Text Validation Min": "kept",
+        "Field Annotation": "not_carried",
+    }
+    assert field["constraints"]["enum"] == ["1", "2"]
+    assert field["custom"] == {"Text Validation Min": "0"}
+    assert "@X" not in json.dumps(field)
+
+
+def test_column_roles_for_an_unrecognized_file_match_the_conversion(tmp_path):
+    roles, field = _roles_and_field(
+        tmp_path, ["variable", "type", "values", "owner"], ["a", "int", "1, Yes | 0, No", "lab"]
+    )
+    assert roles == {"values": "choices", "owner": "kept"}
+    assert field["constraints"]["enum"] == ["1", "0"]
+    assert field["custom"] == {"owner": "lab"}
+
+
+def test_column_roles_are_empty_when_there_are_no_columns_to_choose():
+    result = vlmd_detect.detect(str(EXAMPLES_DIR / "heal_sample.csv"), llm_fallback=False)
+    assert result["column_roles"] == {}

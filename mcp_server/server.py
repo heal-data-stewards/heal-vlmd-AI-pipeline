@@ -1,8 +1,8 @@
 """MCP server exposing the VLMD conversion pipeline as tools for an LLM agent.
 
 Thin wrappers only — every tool here calls directly into the existing
-vlmd_*.py step functions at the repo root (detect/excel/pdf/convert/lint/
-fixup/merge/interview). No pipeline logic is duplicated, only exposed, same
+vlmd_*.py step functions at the repo root (detect/excel/pdf/clean/convert/
+lint/fixup/review/merge/interview). No pipeline logic is duplicated, only exposed, same
 principle chat_pipeline.py's own docstring states for itself.
 
 This server is stateless: every tool takes file paths in and/or out, exactly
@@ -220,7 +220,16 @@ def detect_format(file_path: str, llm_fallback: bool = True) -> dict:
     (0-1), method ("extension"|"rule_based"|"llm"|"unknown"), reasoning,
     format_yaml_path (str|None — pass this straight to convert_to_vlmd when
     set), row_count, column_count, columns, sample_rows, scores, ambiguous,
-    and when method=="llm": proposed_mapping, column_explanations.
+    mapping, and when method=="llm": proposed_mapping, column_explanations.
+
+    mapping is {name, description, title, type, section}, each the source
+    column a conversion would read, or null: from the matched format, else
+    from the proposed mapping, else from what generic-csv recognizes. All
+    null for a Stata file.
+
+    column_roles says where each other column goes: "choices", "minimum",
+    "maximum", "type_detail", "ordering", "link", "kept" (under custom),
+    "not_carried" (left out of the output) or "also:<key>".
     """
     from vlmd_detect import detect
 
@@ -324,13 +333,75 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Clean
+# ---------------------------------------------------------------------------
+
+# A tool result goes into the calling agent's context, and one rich-text cell can run to
+# thousands of characters, so the reply shows a sample; changes_path has everything.
+CHANGES_SHOWN = 50
+CHARS_SHOWN = 300
+
+
+def _clip(text: str) -> str:
+    return text if len(text) <= CHARS_SHOWN else text[:CHARS_SHOWN] + "..."
+
+
+@mcp.tool()
+def clean_rows(input_path: str, output_path: str) -> dict:
+    """Clean a CSV data dictionary's rows without an LLM: remove HTML markup,
+    repair mojibake and smart quotes, and fix the punctuation of choice lists.
+    No word of a description is changed, and variable names are left alone.
+
+    Writes a copy to output_path with the same columns; the input is not
+    modified. Show the user what changed and ask before converting the cleaned
+    copy instead of their original. For an Excel or PDF file, extract it to CSV
+    first.
+
+    Returns: output_path, counts ({encoding, html, enum}: changes of each
+    kind), changes (up to 50 of {row, field_name, column, kind, before, after},
+    row being the 1-based data row and long text cut off), truncated (bool),
+    changes_path (JSON file with every change in full).
+    """
+    from csv import Error as CsvError
+
+    from vlmd_clean import clean_rows as clean
+
+    try:
+        input_path = _data_file(input_path, "input_path")
+        output_path = _data_file(output_path, "output_path")
+        out = Path(output_path)
+        changes_path = _data_file(str(out.with_name(f"{out.stem}.changes.json")), "output_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+    try:
+        result = clean(input_path, output_path, changes_path)
+    except (OSError, ValueError, CsvError) as e:
+        return _fail(f"Could not clean this file: {e}")
+    changes = result["changes"]
+    return _ok(
+        output_path=output_path,
+        counts=result["counts"],
+        changes=[
+            {**c, "before": _clip(c["before"]), "after": _clip(c["after"])}
+            for c in changes[:CHANGES_SHOWN]
+        ],
+        truncated=len(changes) > CHANGES_SHOWN,
+        changes_path=changes_path,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Convert
 # ---------------------------------------------------------------------------
 
 
 @mcp.tool()
 def convert_to_vlmd(
-    input_path: str, format_yaml: str, output_fields: str, output_lint: str
+    input_path: str,
+    format_yaml: str,
+    output_fields: str,
+    output_lint: str,
+    column_overrides: dict | None = None,
 ) -> dict:
     """Convert a data dictionary file to VLMD fields using a confirmed format
     mapping (a format_yaml path — from detect_format's format_yaml_path, or
@@ -343,8 +414,15 @@ def convert_to_vlmd(
     right after this, even if output_lint is empty — convert_to_vlmd's own
     success only means "a name column was found for every row," not that
     the output is schema-valid.
+
+    column_overrides changes which source columns are read, for this conversion
+    only: an object with any of the keys name, description, title, type and
+    section (as in detect_format's mapping), each a column name of the file or
+    null for none. Pass only columns the user chose. For a file with no
+    recognized format, use format_yaml="formats/generic-csv.yaml" with the
+    overrides. An unknown key or column fails the call.
     """
-    from vlmd_convert import convert
+    from vlmd_convert import ColumnOverrideError, convert
 
     try:
         input_path = _data_file(input_path, "input_path")
@@ -353,7 +431,10 @@ def convert_to_vlmd(
         output_lint = _data_file(output_lint, "output_lint")
     except PathNotAllowed as e:
         return _fail(str(e))
-    rc = convert(input_path, format_yaml, output_fields, output_lint)
+    try:
+        rc = convert(input_path, format_yaml, output_fields, output_lint, column_overrides)
+    except ColumnOverrideError as e:
+        return _fail(str(e))
     if rc != 0:
         return _fail(
             "Conversion failed — the format mapping doesn't identify a "
@@ -440,6 +521,7 @@ def fixup_flagged_fields(
     checkpoint_path: str,
     format_yaml: str | None = None,
     excluded_columns: list[str] | None = None,
+    column_overrides: dict | None = None,
 ) -> dict:
     """Send fields flagged by convert_to_vlmd (missing/short descriptions,
     unrecognized types, encoding issues) to an LLM to fix, using nearby
@@ -452,6 +534,10 @@ def fixup_flagged_fields(
     the lint records' source_row keys, filtered to what the format mapping
     actually uses) and which you are leaving out through excluded_columns
     (e.g. for PII), so they can correct the choice.
+
+    Pass the format_yaml and column_overrides you gave convert_to_vlmd: only
+    the columns they read (and the format's custom columns) are sent as
+    context, so without the overrides the columns the user chose are left out.
 
     Resumable: safe to retry after a failure, re-run with the same
     checkpoint_path to pick up where it left off rather than starting over.
@@ -503,7 +589,14 @@ def fixup_flagged_fields(
         filtered.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding="utf-8")
         fixup_input = str(filtered)
 
-    rc = fixup(fixup_input, output_path, checkpoint_path, format_yaml, DEFAULT_MODEL)
+    rc = fixup(
+        fixup_input,
+        output_path,
+        checkpoint_path,
+        format_yaml,
+        DEFAULT_MODEL,
+        column_overrides=column_overrides,
+    )
     if rc != 0:
         return _fail(
             "Fixup hit an unrecoverable error on one chunk — check the checkpoint file and retry."
@@ -512,6 +605,123 @@ def fixup_flagged_fields(
 
     fixed = json.loads(Path(output_path).read_text(encoding="utf-8"))
     return _ok(output_path=output_path, fixed_count=len(fixed))
+
+
+# ---------------------------------------------------------------------------
+# Review — a person's decisions on the flagged fields
+# ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def list_flagged_fields(
+    lint_path: str, fixes_path: str | None = None, offset: int = 0, limit: int | None = None
+) -> dict:
+    """List the fields convert_to_vlmd flagged, with what the LLM proposes for each.
+
+    lint_path is convert_to_vlmd's output_lint; fixes_path, if the AI fix has
+    run, is fixup_flagged_fields' output_path. Use it to show the user what the
+    AI would change before anything is written.
+
+    If you are a chat agent, pass limit=50: a large dictionary can flag
+    thousands of fields, and all of them would fill your context. Summarize
+    from total, issue_counts and the first page rather than reading every
+    page. Without limit, every field from offset is returned, which is what a
+    client application's review screen needs.
+
+    Returns: fields, a list of {name, issues, current (the converted field),
+    proposed ({property: {before, after}}, empty when the AI changed nothing)};
+    total (how many fields are flagged); issue_counts ({issue: fields with it},
+    over every field, not only this page); next_offset (pass it as offset for the
+    next page, or null after the last one, and always null without limit).
+    """
+    from vlmd_review import list_flagged_fields as list_fields
+
+    try:
+        lint_path = _data_file(lint_path, "lint_path")
+        if fixes_path:
+            fixes_path = _data_file(fixes_path, "fixes_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+    if not isinstance(offset, int) or offset < 0:
+        return _fail("offset must be a whole number, 0 or more.")
+    if limit is not None and (not isinstance(limit, int) or limit < 1):
+        return _fail("limit must be a whole number, 1 or more, or left out for every field.")
+    try:
+        fields = list_fields(lint_path, fixes_path or None)
+    except (OSError, ValueError) as e:
+        return _fail(str(e))
+    # Every field whole, with its description and enumLabels, could fill an agent's context
+    # on a large dictionary, so an agent asks for a page. The default is every field, since
+    # vlmd-app builds its review screen from one call and, through apply_corrections, would
+    # silently drop the AI fixes for any field the reply left out. That leaves the agent's
+    # protection to the model following skill.md (#177). limit caps only this reply: every
+    # stage reads and writes whole files, and total and issue_counts count every field.
+    end = len(fields) if limit is None else offset + limit
+    from collections import Counter
+
+    return _ok(
+        fields=fields[offset:end],
+        total=len(fields),
+        issue_counts=dict(Counter(i for f in fields for i in f["issues"])),
+        next_offset=end if end < len(fields) else None,
+    )
+
+
+@mcp.tool()
+def apply_corrections(
+    converted_path: str,
+    output_path: str,
+    corrections: list[dict],
+    fixes_path: str | None = None,
+) -> dict:
+    """FOR THE CLIENT APPLICATION, NOT THE CHAT MODEL. Do not call this tool.
+
+    It records what a person submitted on a review screen, and it is the one
+    way a description or title can change, so its arguments must come from the
+    person and never from a model. An application offering these tools to a
+    model should leave this one out.
+
+    converted_path is convert_to_vlmd's output_fields and fixes_path is
+    fixup_flagged_fields' output_path. corrections is a list of {name, action:
+    "accept"|"reject"|"edit", values: {property: value}}, values only for edit;
+    an empty value removes the property (description is kept, as ""). Writes at
+    output_path a fixes file for merge_vlmd's fixes_path holding only the
+    accepted AI fixes and the person's edits, which win. Send every correction
+    each time: the file is replaced. If you read list_flagged_fields a page at
+    a time (limit), collect the person's decisions from every page first.
+
+    Returns: output_path, applied ([{name, key, before, after, stage}], stage
+    "ai-fix" or "user-correction"), rejected ([{name, reason}]: corrections that
+    couldn't be used, such as an unknown name; the rest still apply), valid,
+    error_count, errors (up to 10, for the fields with these fixes applied),
+    truncated, log_path (what was applied and declined).
+    """
+    from vlmd_review import apply_corrections as apply
+
+    try:
+        converted_path = _data_file(converted_path, "converted_path")
+        output_path = _data_file(output_path, "output_path")
+        if fixes_path:
+            fixes_path = _data_file(fixes_path, "fixes_path")
+        out = Path(output_path)
+        log_path = _data_file(str(out.with_name(f"{out.stem}.log.json")), "output_path")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+    try:
+        result = apply(converted_path, output_path, corrections, fixes_path or None, log_path)
+    except (OSError, ValueError, KeyError) as e:
+        return _fail(f"Could not apply the corrections: {e}")
+    errors = result["errors"]
+    return _ok(
+        output_path=output_path,
+        applied=result["applied"],
+        rejected=result["rejected"],
+        valid=result["valid"],
+        error_count=len(errors),
+        errors=errors[:10],
+        truncated=len(errors) > 10,
+        log_path=log_path,
+    )
 
 
 # ---------------------------------------------------------------------------

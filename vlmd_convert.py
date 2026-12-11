@@ -194,6 +194,10 @@ def resolve_column_spec(spec: Any, df_columns: set[str]) -> str | dict | None:
     - str            -> exact column name, if present
     - list           -> first candidate present in df_columns (fallback order)
     - {combine: [...], separator: ...} -> descriptor joining multiple columns
+
+    Anything else, and any entry of a list that isn't a string, resolves to nothing:
+    an LLM-proposed mapping (detect's proposed_mapping, or one saved from it) can hold
+    any JSON here, and must not stop detection or conversion with a TypeError.
     """
     if spec is None:
         return None
@@ -201,11 +205,11 @@ def resolve_column_spec(spec: Any, df_columns: set[str]) -> str | dict | None:
         return spec if spec in df_columns else None
     if isinstance(spec, list):
         for candidate in spec:
-            if candidate and candidate in df_columns:
+            if isinstance(candidate, str) and candidate in df_columns:
                 return candidate
         return None
-    if isinstance(spec, dict) and "combine" in spec:
-        cols = [c for c in spec["combine"] if c and c in df_columns]
+    if isinstance(spec, dict) and isinstance(spec.get("combine"), list):
+        cols = [c for c in spec["combine"] if isinstance(c, str) and c in df_columns]
         if not cols:
             return None
         return {"combine": cols, "separator": spec.get("separator", " | ")}
@@ -797,10 +801,193 @@ def check_unaccounted_columns(spec: dict, resolved: dict, df_columns: set[str]) 
         )
 
 
+# ── The five columns a person can review ─────────────────────────────────────
+
+MAPPING_KEYS = ("name", "description", "title", "type", "section")
+
+
+class ColumnOverrideError(ValueError):
+    """column_overrides named a key or a column that doesn't exist, or can't apply."""
+
+
+def column_mapping(spec: dict, df_columns: list[str]) -> dict[str, str | None]:
+    """Which source column a format spec (or a proposed mapping) uses for each key.
+
+    Where a spec joins several columns, this is the first of them present.
+    """
+    columns = set(df_columns)
+
+    def first(column_spec: Any) -> str | None:
+        resolved = resolve_column_spec(column_spec, columns)
+        return resolved["combine"][0] if isinstance(resolved, dict) else resolved
+
+    def block(key: str) -> dict:
+        # An LLM-proposed mapping may put anything here.
+        value = spec.get(key)
+        return value if isinstance(value, dict) else {}
+
+    section = block("section")
+    return {
+        "name": first(spec.get("name_column")),
+        "description": first(spec.get("description_column")),
+        "title": first(spec.get("title_column")),
+        "type": first(block("type_mapping").get("source_column")),
+        "section": first(section.get("primary_column")) or first(section.get("fallback_column")),
+    }
+
+
+def _used_columns(resolved: dict) -> set[str]:
+    used: set[str] = set()
+    for value in resolved.values():
+        if isinstance(value, dict):
+            used.update(value["combine"])
+        elif value:
+            used.add(value)
+    return used
+
+
+# What else a column can be read for, beyond MAPPING_KEYS. The first match names its role.
+_OTHER_ROLES = (
+    ("levels_column", "choices"),
+    ("value_labels_column", "choices"),
+    ("minimum_column", "minimum"),
+    ("maximum_column", "maximum"),
+    ("type_override_column", "type_detail"),
+    ("enum_ordered_column", "ordering"),
+)
+
+
+def column_roles(spec: dict, df_columns: list[str]) -> dict[str, str]:
+    """Where convert() puts each source column that column_mapping() doesn't report.
+
+    "choices", "minimum", "maximum", "type_detail", "ordering", "link", "kept" (carried
+    under custom), "not_carried" (left out of the output), or "also:<key>" for a further
+    column joined into, or standing in for, one of MAPPING_KEYS.
+    """
+    resolved = resolve_all_columns(spec, set(df_columns))
+    main = column_mapping(spec, df_columns)
+    also: dict[str, str] = {}
+    for key, resolved_keys in (
+        ("name", ("name_column",)),
+        ("description", ("description_column",)),
+        ("title", ("title_column",)),
+        ("section", ("section_primary_column", "section_fallback_column")),
+    ):
+        for resolved_key in resolved_keys:
+            value = resolved.get(resolved_key)
+            for column in value["combine"] if isinstance(value, dict) else [value]:
+                if column:
+                    also.setdefault(column, f"also:{key}")
+    links = {
+        rc.get(key)
+        for rc in spec.get("related_concepts") or []
+        for key in ("url_column", "title_column")
+    }
+    custom = set(spec.get("custom_columns") or [])
+
+    roles = {}
+    for column in df_columns:
+        if column in main.values():
+            continue
+        role = also.get(column) or next(
+            (role for key, role in _OTHER_ROLES if resolved.get(key) == column), None
+        )
+        if role is None:
+            if column in links:
+                role = "link"
+            elif column in custom or spec.get("capture_unmapped_as_custom"):
+                role = "kept"
+            else:
+                role = "not_carried"
+        roles[column] = role
+    return roles
+
+
+def apply_column_overrides(spec: dict, overrides: dict, df_columns: list[str]) -> dict:
+    """Return a copy of a format spec with the person's column choices applied.
+
+    overrides maps any of MAPPING_KEYS to a source column, or to None for "no
+    column". A value equal to what column_mapping() already reports changes
+    nothing, so sending a whole reviewed mapping back keeps a spec's joined or
+    fallback columns. A column that loses its job is kept in `custom`.
+
+    Raises ColumnOverrideError for an unknown key or column.
+    """
+    if not isinstance(overrides, dict):
+        raise ColumnOverrideError("column_overrides must be an object of key -> column name.")
+    unknown = [k for k in overrides if k not in MAPPING_KEYS]
+    if unknown:
+        raise ColumnOverrideError(
+            f"Unknown column_overrides key(s) {unknown}; use {list(MAPPING_KEYS)}."
+        )
+    for key, column in overrides.items():
+        if column is not None and (not isinstance(column, str) or column not in df_columns):
+            raise ColumnOverrideError(
+                f"column_overrides[{key!r}] names {column!r}, which isn't a column of this "
+                f"file. Its columns are {list(df_columns)}."
+            )
+
+    current = column_mapping(spec, df_columns)
+
+    # A .dta file has no dictionary columns to choose between: read_stata() makes them.
+    # Likewise a file already in the HEAL layout is read as VLMD fields, not by column mapping.
+    # Only a real change is refused, so a client can still send back the mapping detection
+    # reported for a HEAL CSV (name -> "name", and so on), and a null is never a change here.
+    if spec.get("input_reader") in ("stata", "heal_csv"):
+        if any(v is not None and v != current[k] for k, v in overrides.items()):
+            raise ColumnOverrideError("column_overrides don't apply to Stata or HEAL CSV files.")
+        return spec
+
+    changes = {k: v for k, v in overrides.items() if v != current[k]}
+    if not changes:
+        return spec
+    if "name" in changes and changes["name"] is None:
+        raise ColumnOverrideError("Every field needs a name, so 'name' can't be set to null.")
+
+    new = copy.deepcopy(spec)
+    for key, column in changes.items():
+        if key == "type":
+            type_mapping = new.get("type_mapping") or {}
+            # The chosen column may already hold VLMD type names.
+            lookup = {t: t for t in VALID_VLMD_TYPES} | (type_mapping.get("lookup") or {})
+            new["type_mapping"] = {**type_mapping, "source_column": column, "lookup": lookup}
+        elif key == "section":
+            new["section"] = {"primary_column": column, "fallback_column": None}
+        else:
+            new[f"{key}_column"] = column
+
+    chosen = {v for v in changes.values() if v}
+    columns = set(df_columns)
+    displaced = _used_columns(resolve_all_columns(spec, columns)) - _used_columns(
+        resolve_all_columns(new, columns)
+    )
+    custom = [c for c in new.get("custom_columns") or [] if c not in chosen]
+    custom += [c for c in df_columns if c in displaced and c not in custom]
+    new["custom_columns"] = custom
+    new["excluded_columns"] = [
+        e
+        for e in new.get("excluded_columns") or []
+        if (e.get("column") if isinstance(e, dict) else e) not in chosen
+    ]
+    return new
+
+
 # ── Main convert function ─────────────────────────────────────────────────────
 
 
-def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: str) -> int:
+def convert(
+    input_path: str,
+    format_yaml: str,
+    output_fields: str,
+    output_lint: str,
+    column_overrides: dict | None = None,
+) -> int:
+    """Convert a file with a format YAML. Returns 0, or 1 if rows can't all be named.
+
+    column_overrides changes which columns are read, for this conversion only (see
+    apply_column_overrides, whose ColumnOverrideError is raised before anything is
+    written).
+    """
     spec = yaml.safe_load(Path(format_yaml).read_text(encoding="utf-8"))
     format_name = spec.get("format_name", Path(format_yaml).stem)
     print(f"Format: {format_name}", flush=True)
@@ -814,6 +1001,9 @@ def convert(input_path: str, format_yaml: str, output_fields: str, output_lint: 
 
     print(f"Reading {input_path} ...", flush=True)
     print(f"  {len(df):,} rows, {len(df.columns)} columns", flush=True)
+
+    if column_overrides:
+        spec = apply_column_overrides(spec, column_overrides, list(df.columns))
 
     if reader == "heal_csv":
         # The file already is VLMD fields; no column mapping, only the checks below.

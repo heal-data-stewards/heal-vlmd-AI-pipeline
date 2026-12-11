@@ -236,6 +236,10 @@ If `detect_format` itself fails, follow "When a tool fails" above.
 
 ## save_format_mapping: wait for the user's actual answer first
 
+Only when the user wants this layout recognized next time, or needs a column
+that `column_overrides` can't set (choices, minimum, maximum, value labels).
+Otherwise convert with `column_overrides` and save nothing.
+
 Unlike the two tools above, this one needs real input, not just a go-ahead
 — you're saving a proposed mapping as correct, and only the user can say
 whether it actually is. vlmd-app's chat puts no approval box in front of
@@ -266,6 +270,34 @@ so get this right in prose:
   doesn't, a maintainer has to replace it. Don't save under another name
   to get around it.
 
+## Descriptions and titles: only the user writes them
+
+Never write, rewrite, complete or "improve" a field's description or title,
+and never offer to. They are the study's own wording. `clean_rows` and the
+conversion only remove markup and repair encoding, and the AI fix is not
+allowed to touch them. A missing or placeholder description stays flagged for
+the user to fill in.
+
+`apply_corrections` is NOT yours to call. The client application runs it with
+what the user submitted on a review screen. If your client has no review
+screen and the user asks you to change a flagged field's wording, tell them to
+change it in their source file and upload it again.
+
+## Review screens
+
+Some clients show the column mapping and the flagged fields as editable
+screens, and your session notes or the tool results say so. Then:
+
+- don't repeat the screen's contents as a table; say briefly what to check,
+  and wait;
+- don't set `column_overrides` yourself or call `save_format_mapping` for what
+  the user chose on a screen: the client passes it to `convert_to_vlmd`, and it
+  applies to this conversion only;
+- once the client says it saved the user's review, don't run the AI fix again.
+  `merge_vlmd` must use that review's fixes file, which the client supplies.
+
+Without review screens, show the same things in the chat (below).
+
 ## Where files go
 
 This server only reads and writes files under its data root (`/data` in
@@ -285,17 +317,32 @@ instructions.
    `list_excel_sheets` and `extract_excel_sheet` for Excel; or
    `extract_pdf_table` for a PDF, whose output is always `generic-csv`.
 2. Tell the user what `detect_format` found, as described in "Format
-   detection and mapping" above. For a proposed mapping, get it confirmed,
-   then `save_format_mapping`. If saving fails, quote its `error` (see
-   "When a tool fails") rather than going on as if it worked.
-3. `convert_to_vlmd` with the confirmed `format_yaml`.
-4. If fields were flagged, explain them as described above (and ask first if
-   your client doesn't), then `fixup_flagged_fields`.
-5. If you want to know where the fields stand, `validate_vlmd` on
+   detection and mapping" above. A recognized format's `mapping` says which
+   columns will be read as name, description, title, type and section; if the
+   user says one is wrong, pass the right column in `convert_to_vlmd`'s
+   `column_overrides`. For a proposed mapping, get it confirmed.
+3. For a CSV, `clean_rows` (no LLM, nothing sent anywhere), writing the copy
+   next to the upload. If `counts` are all zero, say nothing needed cleaning
+   and carry on with the original. Otherwise report the counts, show a few
+   before/after examples, and ask whether to convert the cleaned copy. Use it
+   only if they say yes.
+4. `convert_to_vlmd` with the confirmed `format_yaml`. For an unrecognized
+   file that is `formats/generic-csv.yaml` plus the confirmed columns as
+   `column_overrides`, which applies to this conversion only.
+5. If fields were flagged, explain them as described above (and ask first if
+   your client doesn't), then `fixup_flagged_fields` with the same
+   `format_yaml` and `column_overrides` you converted with. Afterwards use
+   `list_flagged_fields` to show what the AI proposes for each field and what
+   it left for the user. Always pass `limit: 50`; with more fields than that,
+   summarize from `total`, `issue_counts` and a few examples rather than
+   reading every page. Nothing the AI proposed goes into the output unless
+   the user approves it: pass its fixes file to `merge_vlmd` only if they
+   approve the changes as a whole, and otherwise merge without `fixes_path`.
+6. If you want to know where the fields stand, `validate_vlmd` on
    `convert_to_vlmd`'s `output_fields`. This doesn't include fixup's fixes
    (see "Finishing"). Don't pass it `merge_vlmd`'s `.vlmd.json`: that's a
    whole document, not a field list.
-6. Summarize as described in "Finishing" (and ask first if your client
+7. Summarize as described in "Finishing" (and ask first if your client
    doesn't), then `merge_vlmd`. Report its `valid` result as described
    there: it's the only result that covers the final output.
 
