@@ -86,7 +86,7 @@ def pr_event(action, *, draft=False, merged=False, base="main", author="alice"):
 
 
 def test_opened_draft_is_in_progress():
-    assert linked_issues.target_status("pull_request_target", pr_event("opened", draft=True)) == (
+    assert linked_issues.target_status("pull_request", pr_event("opened", draft=True)) == (
         "In progress",
         False,
     )
@@ -94,26 +94,26 @@ def test_opened_draft_is_in_progress():
 
 def test_ready_for_review_needs_review():
     event = pr_event("ready_for_review")
-    assert linked_issues.target_status("pull_request_target", event) == ("Needs review", False)
+    assert linked_issues.target_status("pull_request", event) == ("Needs review", False)
 
 
 def test_converted_to_draft_may_move_back():
     event = pr_event("converted_to_draft", draft=True)
-    assert linked_issues.target_status("pull_request_target", event) == ("In progress", True)
+    assert linked_issues.target_status("pull_request", event) == ("In progress", True)
 
 
 def test_merged_into_main_is_done():
     event = pr_event("closed", merged=True)
-    assert linked_issues.target_status("pull_request_target", event) == ("Done", False)
+    assert linked_issues.target_status("pull_request", event) == ("Done", False)
 
 
 def test_merged_into_another_branch_is_not_done():
     event = pr_event("closed", merged=True, base="feat/stack")
-    assert linked_issues.target_status("pull_request_target", event) is None
+    assert linked_issues.target_status("pull_request", event) is None
 
 
 def test_closed_without_merging_leaves_the_board_alone():
-    assert linked_issues.target_status("pull_request_target", pr_event("closed")) is None
+    assert linked_issues.target_status("pull_request", pr_event("closed")) is None
 
 
 def test_review_by_someone_else_is_in_review():
