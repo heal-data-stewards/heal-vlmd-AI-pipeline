@@ -162,6 +162,122 @@ def test_a_malformed_llm_proposal_still_gives_a_mapping(tmp_path, monkeypatch, d
     assert result["mapping"]["description"] == expected
 
 
+# --- The model's answer to "which column is which" ---
+# A model that answers in the wrong shape is asked again, and when no answer is usable the
+# result says so, instead of looking like a file with nothing to propose.
+
+GOOD_ANSWER = {
+    "format_guess": None,
+    "proposed_mapping": {"name_column": "Item", "description_column": "Wording"},
+}
+FIXUP_SHAPED_ANSWER = [
+    {"field": {"name": "Item"}, "justification": "It names the variables.", "sources": ["Item"]}
+]
+
+
+def _unrecognized_file(tmp_path):
+    (tmp_path / "in.csv").write_text("Item,Wording\na,b\n", encoding="utf-8")
+    return str(tmp_path / "in.csv")
+
+
+def _model_answers(monkeypatch, *answers):
+    """llm_detect gives these answers in turn; returns the list of calls made."""
+    calls = []
+    script = list(answers)
+
+    def fake(*args, **kwargs):
+        calls.append(args)
+        return script.pop(0)
+
+    monkeypatch.setattr(vlmd_detect, "llm_detect", fake)
+    return calls
+
+
+@pytest.mark.parametrize(
+    "bad_answer",
+    [
+        FIXUP_SHAPED_ANSWER,
+        [],
+        {"format_guess": None},
+        {"proposed_mapping": {}},
+        {"proposed_mapping": None},
+        "text",
+    ],
+    ids=[
+        "fixup-shaped-list",
+        "empty-list",
+        "no-mapping",
+        "empty-mapping",
+        "null-mapping",
+        "not-json-object",
+    ],
+)
+def test_an_answer_that_is_not_a_column_mapping_is_asked_for_again(
+    tmp_path, monkeypatch, bad_answer
+):
+    calls = _model_answers(monkeypatch, bad_answer, GOOD_ANSWER)
+    result = vlmd_detect.detect(_unrecognized_file(tmp_path))
+    assert len(calls) == 2
+    assert result["mapping"]["name"] == "Item"
+    assert result["mapping"]["description"] == "Wording"
+    assert "proposal_failed" not in result
+
+
+def test_a_usable_answer_is_not_asked_for_twice(tmp_path, monkeypatch):
+    calls = _model_answers(monkeypatch, GOOD_ANSWER)
+    vlmd_detect.detect(_unrecognized_file(tmp_path))
+    assert len(calls) == 1
+
+
+def test_a_call_that_fails_once_is_tried_again(tmp_path, monkeypatch):
+    calls = []
+
+    def flaky(*args, **kwargs):
+        calls.append(args)
+        if len(calls) == 1:
+            raise RuntimeError("LLM returned invalid JSON")
+        return GOOD_ANSWER
+
+    monkeypatch.setattr(vlmd_detect, "llm_detect", flaky)
+    result = vlmd_detect.detect(_unrecognized_file(tmp_path))
+    assert len(calls) == 2
+    assert result["mapping"]["name"] == "Item"
+
+
+def test_two_unusable_answers_say_the_proposal_failed(tmp_path, monkeypatch):
+    calls = _model_answers(monkeypatch, FIXUP_SHAPED_ANSWER, FIXUP_SHAPED_ANSWER)
+    result = vlmd_detect.detect(_unrecognized_file(tmp_path))
+    assert len(calls) == 2
+    assert result["proposal_failed"] is True
+    assert result["proposed_mapping"] is None
+    assert result["format_name"] is None
+    assert "could not be used" in result["reasoning"]
+
+
+def test_a_single_record_list_holding_the_mapping_is_still_unwrapped(tmp_path, monkeypatch):
+    calls = _model_answers(monkeypatch, [GOOD_ANSWER])
+    result = vlmd_detect.detect(_unrecognized_file(tmp_path))
+    assert len(calls) == 1
+    assert result["mapping"]["name"] == "Item"
+
+
+def test_detection_does_not_use_the_fixup_step_system_prompt(monkeypatch):
+    seen = {}
+
+    def fake_call_llm(system, user, **kwargs):
+        seen["system"] = system
+        return json.dumps(GOOD_ANSWER), True, ""
+
+    monkeypatch.setattr(vlmd_detect, "call_llm", fake_call_llm)
+    assert (
+        vlmd_detect.llm_detect(["Item", "Wording"], [{"Item": "a", "Wording": "b"}]) == GOOD_ANSWER
+    )
+    # The fixup prompt demands a JSON array of {field, justification, sources}, which is not what detection asks for.
+    assert "JSON array" not in seen["system"]
+    assert "justification" not in seen["system"]
+    assert "single JSON object" in seen["system"]
+
+
 # --- Files in the HEAL layout ---
 # A header in the current layout and one in the earlier layout (module, encodings) both reach the
 # heal-csv format, which brings the earlier one up to date.
