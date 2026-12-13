@@ -494,7 +494,10 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
 
     # levels → constraints.enum + enumLabels
     levels_col = resolved_cols.get("levels_column")
-    if levels_col:
+    # For a type in skip_for_types the cell isn't a list of choices (a REDCap slider's labels,
+    # a calc formula), so it is kept as written in custom instead of parsed (see below).
+    skip_levels = raw_type in (spec.get("levels") or {}).get("skip_for_types", [])
+    if levels_col and not skip_levels:
         raw_levels = get_val(row, levels_col)
         # For stata, levels come from value_labels column
         levels_source = raw_levels
@@ -577,6 +580,8 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
 
     # custom
     custom: dict = {}
+    if levels_col and skip_levels and get_val(row, levels_col):
+        custom[levels_col] = get_val(row, levels_col)
     explicit_custom = spec.get("custom_columns", [])
     for col in explicit_custom:
         if col not in row:
@@ -690,6 +695,61 @@ PLACEHOLDER_DESCRIPTIONS = {
 DESCRIPTION_REVIEW_MAX_WORDS = 1
 
 
+# A choices cell punctuated in a way parse_levels doesn't know still "parses": into one value
+# holding the whole list, or into values that still carry their labels. Both pass schema
+# validation, so they're flagged for a person to check. Nothing here guesses the split.
+#
+# A numeric code that starts a choice: at the start or after a separator, followed by one of
+# `=` `:` `)` `,` (not a digit, so 10:30 and 1,000 aren't codes), `. ` or ` - `.
+_CHOICE_CODE = re.compile(r"(?:^|[;,|/\s])\s*(-?\d+)(?:\s*[=:),](?!\d)|\.\s|\s+-\s)")
+# A value that still carries its label: a number or a single letter, a separator as above
+# (without the comma, which parse_levels has already split on), then a label.
+_VALUE_WITH_LABEL = re.compile(r"^(?:-?\d+|[A-Za-z])\s*(?:[=:)]|\.\s|-\s)\s*[^\d\s]")
+
+
+def _is_choice_list(text: str) -> bool:
+    """Two or more distinct numeric codes, the first at the very start: "1: A; 2: B"."""
+    matches = list(_CHOICE_CODE.finditer(text))
+    codes = [m.group(1) for m in matches]
+    return len(codes) > 1 and len(set(codes)) == len(codes) and matches[0].start(1) == 0
+
+
+def _is_label_list(parts: list[str]) -> bool:
+    """Short labels, as in "Never; Former; Current" or "Yes; No", rather than one sentence
+    that happens to hold the separator ("I have read; I agree")."""
+    parts = [p.strip() for p in parts]
+    if len(parts) < 2 or not all(parts) or any(len(p.split()) > 4 for p in parts):
+        return False
+    return len(parts) > 2 or all(len(p.split()) <= 2 for p in parts)
+
+
+def _is_code(value: str, label: str) -> bool:
+    """Codes look like "1", "y" or "UNK"; "Never" is a label used as a value."""
+    bare = value.lstrip("-")
+    return bare.isdigit() or len(bare) == 1 or (bare.isupper() and not label.isupper())
+
+
+def has_unparsed_choices(field: dict) -> bool:
+    values = [str(v) for v in (field.get("constraints") or {}).get("enum") or []]
+    labels = {str(k): str(v) for k, v in (field.get("enumLabels") or {}).items()}
+    if not values:
+        return False
+    if len(values) > 1:
+        # "1=Never | 2=Former | 3": half or more of the values still carry a label. Not
+        # all of them, so one bare code ("3") can't hide the rest.
+        carrying = [v for v in values if labels.get(v, v) == v and _VALUE_WITH_LABEL.match(v)]
+        return len(carrying) > 1 and 2 * len(carrying) >= len(values)
+    value = values[0]
+    label = labels.get(value, value)
+    if label == value:
+        return _is_choice_list(value) or _is_label_list(re.split(r"[;\n]", value))
+    # parse_levels split "1, Never 2, Former" at its first comma; put it back together.
+    # A lone "1, I agree" or "Y, Yes, I agree" is a real one-choice checkbox.
+    return _is_choice_list(f"{value}, {label}") or (
+        "," in label and not _is_code(value, label) and _is_label_list([value, *label.split(",")])
+    )
+
+
 def flag_field(field: dict) -> list[str]:
     issues = []
 
@@ -711,6 +771,9 @@ def flag_field(field: dict) -> list[str]:
         issues.append("missing_type")
     elif ftype not in VALID_VLMD_TYPES:
         issues.append("type_not_in_schema")
+
+    if has_unparsed_choices(field):
+        issues.append("unparsed_choices")
 
     return issues
 

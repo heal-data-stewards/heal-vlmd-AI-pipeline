@@ -3,16 +3,17 @@
 Put tests here for the converter's functions called directly with small
 inline inputs: parse_levels(), column resolution (resolve_column_spec,
 resolve_all_columns), row_to_vlmd_field(), encoding cleanup
-(clean_field_encoding), the lint flags (flag_field), column overrides
-(column_mapping, apply_column_overrides) and reading a CSV already in the HEAL layout
-(read_heal_csv). A test that needs a whole input file and runs the pipeline belongs in
-test_examples.py.
+(clean_field_encoding), the lint flags (flag_field, has_unparsed_choices), column
+overrides (column_mapping, apply_column_overrides) and reading a CSV already in the HEAL
+layout (read_heal_csv). A test that needs a whole input file and runs the pipeline belongs
+in test_examples.py.
 """
 
 import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 import vlmd_convert
 from vlmd_convert import (
@@ -368,3 +369,110 @@ def test_convert_a_heal_csv_warns_when_source_rows_cannot_be_matched_to_fields(
     assert (
         "WARNING: the file has 2 rows but healdata_utils read 1 fields" in capsys.readouterr().out
     )
+
+
+# --- Choice lists that weren't split ---
+# A cell punctuated in a way parse_levels doesn't know is flagged, not guessed at.
+
+AUTO = {"format": "auto_detect"}
+
+
+def _levels_issues(cell, levels_spec=AUTO):
+    values, labels = parse_levels(cell, levels_spec)
+    field = {"name": "x", "description": "Smoking status of the participant", "type": "string"}
+    field["constraints"] = {"enum": values}
+    if any(k != v for k, v in labels.items()):
+        field["enumLabels"] = labels
+    return vlmd_convert.flag_field(field)
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "1: Never; 2: Former; 3: Current",
+        "1=Never, 2=Former, 3=Current",
+        "1, Never; 2, Former; 3, Current",
+        "1: Never | 2: Former | 3: Current",
+        "1) Never 2) Former 3) Current",
+        "Never; Former; Current",
+        "Never, Former, Current",
+        "1: Never\n2: Former",
+        "Yes; No",
+        # A comma after each code, with no separator between choices.
+        "1, Never 2, Former 3, Current",
+        "0, No 1, Yes",
+        "1, Never / 2, Former",
+        "1. Never 2. Former",
+        # Split, but most values still carry their labels.
+        "1=Never | 2=Former | 3",
+        "a: Never | b: Former",
+        "1 - Never | 2 - Former",
+    ],
+)
+def test_unsplit_choice_list_is_flagged(cell):
+    assert _levels_issues(cell) == ["unparsed_choices"]
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "1, Never | 2, Former | 3, Current",
+        "1, I agree",
+        "1, I have read; I agree",
+        "1, Yes, with limits",
+        "Yes",
+        "yes | no | unknown",
+        "1, Before 10:30 | 2, After 10:30",
+        '[{"value": "1", "label": "Never"}, {"value": "2", "label": "Former"}]',
+        # One-choice checkboxes whose label has a comma, a semicolon or numbered items.
+        "Y, Yes, I agree",
+        "UNK, Unknown, not stated",
+        "1, I agree to items 1) and 2)",
+        "I have read; I agree",
+        # Values that only look like codes.
+        "10:30 | 11:00 | 11:30",
+        "1 - 2 times a week",
+    ],
+)
+def test_split_choice_list_is_not_flagged(cell):
+    assert _levels_issues(cell) == []
+
+
+@pytest.mark.parametrize(
+    ("field_type", "cell"),
+    [
+        ("calc", "sum([q1],[q2],[q3])"),
+        ("calc", "if([x]=1, 1, 0)"),
+        ("slider", "Not at all | Somewhat | Extremely"),
+    ],
+)
+def test_redcap_cell_that_is_not_a_choice_list_has_no_levels(field_type, cell):
+    spec = yaml.safe_load((ROOT / "formats" / "redcap.yaml").read_text(encoding="utf-8"))
+    row = {
+        "Variable / Field Name": "x",
+        "Field Label": "Total score",
+        "Field Type": field_type,
+        "Choices, Calculations, OR Slider Labels": cell,
+    }
+    field = vlmd_convert.row_to_vlmd_field(
+        row, spec, vlmd_convert.resolve_all_columns(spec, set(row))
+    )
+    assert "enum" not in field.get("constraints", {})
+    assert field["custom"]["Choices, Calculations, OR Slider Labels"] == cell
+    assert vlmd_convert.flag_field(field) == []
+
+
+def test_unsplit_choices_are_flagged_by_a_conversion(tmp_path):
+    source = tmp_path / "choices.csv"
+    source.write_text(
+        "name,description,type,choices\n"
+        'smoker,Smoking status of the participant,integer,"1: Never; 2: Former; 3: Current"\n',
+        encoding="utf-8",
+    )
+    lint = tmp_path / "lint.json"
+    convert(
+        str(source), str(ROOT / "formats" / "generic-csv.yaml"), str(tmp_path / "f.json"), str(lint)
+    )
+    assert [r["issues"] for r in json.loads(lint.read_text(encoding="utf-8"))] == [
+        ["unparsed_choices"]
+    ]
