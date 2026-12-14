@@ -72,6 +72,13 @@ def run_conversational(
         extracted = str(work_subdir / f"{file_stem}_extracted.csv")
         excel_extract(input_file, extracted)
         input_file = extracted
+    elif suffix == ".xml":
+        from vlmd_define_xml import extract as define_xml_extract
+
+        extracted = str(work_subdir / f"{file_stem}_extracted.csv")
+        define_xml_extract(input_file, extracted)
+        input_file = extracted
+        format_yaml = format_yaml or str(PIPELINE_DIR / "formats" / "generic-csv.yaml")
 
     # ── mapping phase — pause for confirmation ─────────────────────────────
     if format_yaml is None:

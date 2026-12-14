@@ -44,7 +44,7 @@ Input file (any format)
           │
           ▼
 ┌───────────────────┐
-│  vlmd_pdf.py      │  Only for .pdf / .xlsx input
+│  vlmd_pdf.py      │  Only for .pdf / .xlsx / .xml input
 │  vlmd_excel.py    │  → extracts one sheet (Excel) or LLM-parses the codebook (PDF) to a CSV
 │                   │  → the rest of the pipeline runs on that CSV
 └─────────┬─────────┘
@@ -201,7 +201,7 @@ work/HDP01258/
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--input FILE` | required | Path to input file: CSV, `.dta`, `.xlsx`, or `.pdf` (see *Excel and PDF input* below) |
+| `--input FILE` | required | Path to input file: CSV, `.dta`, `.xlsx`, `.pdf`, or Define-XML `.xml` (see *Excel, PDF and XML input* below) |
 | `--hdp-id ID` | _(empty)_ | HEAL Data Platform project ID — triggers platform lookup |
 | `--appl-id ID` | auto-fetched | Override the APPL_ID if the platform lookup is wrong |
 | `--title TEXT` | auto-fetched | Override the study title |
@@ -273,14 +273,15 @@ python run_pipeline.py --input file.csv --hdp-id HDP01258 --skip-llm
 
 ---
 
-### Excel and PDF input
+### Excel, PDF and XML input
 
 `run_pipeline.py` dispatches on the input file's extension before anything else runs:
 
 - **`.xlsx`** — `vlmd_excel.py` writes one sheet to `work/{hdp-id}/{stem}_extracted.csv`. By default it picks the sheet with the most cells, since most workbooks pair one real dictionary sheet with small notes or legend sheets; pass `--sheet NAME` when that guess is wrong. If row 1 is blank or holds a single cell, such as a form title, the header is the first row below it that looks like one: at least two cells, few gaps and no numbers. The extracted CSV can be any known format (REDCap, CDE, a custom study mapping), so format detection runs on it as usual. No LLM call. Legacy `.xls` workbooks are not supported (`openpyxl` can't read them); re-save them as `.xlsx` first.
 - **`.pdf`** — `vlmd_pdf.py` pulls the tables out of each page with `pdfplumber` and asks the LLM to parse them into variable rows, so this step needs credentials. The extracted CSV always uses `generic-csv.yaml` column names (`name`, `label`, `choices`, `section`), so detection is skipped unless `--format` is given.
+- **`.xml`** — `vlmd_define_xml.py` reads a CDISC Define-XML file (datasets, variables and code lists, as Pinnacle 21 writes it) into one row per variable, with the dataset as `section` and allowed values from the code lists. No LLM call. The CSV has `generic-csv.yaml`'s columns (`name`, `description`, `section`, `type`, `choices`), so detection is skipped unless `--format` is given. A variable in several datasets has a row in each. Value-level metadata (`ValueListDef`) describes how a variable behaves for particular values of another and isn't read; the step reports how many items that is. XML that isn't Define-XML fails with the reason.
 
-Both scripts can also be run standalone (`python vlmd_excel.py --help`, `python vlmd_pdf.py --help`) to inspect the intermediate CSV before converting it.
+The scripts can also be run standalone (`python vlmd_excel.py --help`, `python vlmd_pdf.py --help`, `python vlmd_define_xml.py --help`) to inspect the intermediate CSV before converting it.
 
 ---
 
@@ -761,6 +762,7 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 | `detect_format` | `vlmd_detect.detect` | Also returns row/column counts, column names, sample rows and `mapping` |
 | `list_excel_sheets` / `extract_excel_sheet` | `vlmd_excel` | |
 | `extract_pdf_table` | `vlmd_pdf.extract` | Uses the LLM |
+| `extract_define_xml` | `vlmd_define_xml.read` | A Define-XML file's variables as a `generic-csv` CSV; no LLM |
 | `clean_rows` | `vlmd_clean.clean_rows` | HTML, encoding and choice-list cleanup of a CSV; no LLM |
 | `convert_to_vlmd` | `vlmd_convert.convert` | Optional `column_overrides` |
 | `validate_vlmd` | `vlmd_lint.lint` | Takes a bare field list (`convert_to_vlmd`'s output), not a merged `.vlmd.json` |
@@ -862,6 +864,7 @@ heal-vlmd-AI-pipeline/
 │
 ├── vlmd_excel.py                Excel pre-processor — one sheet → CSV (no LLM)
 ├── vlmd_pdf.py                  PDF pre-processor — pdfplumber + LLM → generic-csv CSV
+├── vlmd_define_xml.py           Define-XML pre-processor — variables and code lists → generic-csv CSV (no LLM)
 ├── vlmd_lookup.py               HEAL platform lookup — fetches APPL_ID, title, PI
 ├── vlmd_detect.py               Format detection (rule-based + LLM fallback)
 ├── vlmd_clean.py                HTML, encoding and choice-list cleanup of a CSV (no LLM)
