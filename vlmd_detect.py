@@ -489,7 +489,8 @@ def format_detection_message(result: dict, interactive: bool = True) -> str:
             lines.append("\nIs this the right format, or is it something else?")
 
     elif method == "llm":
-        proposed = result.get("proposed_mapping", {})
+        # `or {}`, not a .get default: a failed proposal stores None under the key.
+        proposed = result.get("proposed_mapping") or {}
         explanations = result.get("column_explanations", {})
         if proposed:
             lines.append("I don't recognize this format. Here's what I found:\n")

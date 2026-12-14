@@ -254,6 +254,14 @@ def test_two_unusable_answers_say_the_proposal_failed(tmp_path, monkeypatch):
     assert "could not be used" in result["reasoning"]
 
 
+@pytest.mark.parametrize("interactive", [True, False])
+def test_a_failed_proposal_can_be_described(tmp_path, monkeypatch, interactive):
+    _model_answers(monkeypatch, FIXUP_SHAPED_ANSWER, FIXUP_SHAPED_ANSWER)
+    result = vlmd_detect.detect(_unrecognized_file(tmp_path))
+    message = vlmd_detect.format_detection_message(result, interactive=interactive)
+    assert "no mapping is available" in message
+
+
 def test_a_single_record_list_holding_the_mapping_is_still_unwrapped(tmp_path, monkeypatch):
     calls = _model_answers(monkeypatch, [GOOD_ANSWER])
     result = vlmd_detect.detect(_unrecognized_file(tmp_path))
