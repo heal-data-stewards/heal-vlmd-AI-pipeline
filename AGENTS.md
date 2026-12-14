@@ -39,6 +39,9 @@ python mcp_server/verify.py
 
 # Check Azure deployment names / endpoint shape when LLM calls fail
 python probe_azure.py
+
+# Count fields in a heal-data-dictionaries checkout that lint would flag unparsed_choices
+python -m scripts.count_unparsed_choices ../heal-data-dictionaries
 ```
 
 `.github/workflows/ci.yml` runs Ruff (`ruff check`, `ruff format --check`) and `pytest` on Python 3.11 on every PR and push to `main`. Ruff formats Python code, including Python blocks in Markdown files, and is configured in `ruff.toml` and pinned in `requirements-dev.txt` and the workflow; run it as `python -m ruff` so the pinned version runs. Before bumping that pin or touching `.git-blame-ignore-revs`, read "Bump Ruff deliberately" and the pull request rules in `CONTRIBUTING.md`. A deliberate `except Exception` at a stage boundary (LLM call, validator, PDF read) carries `# noqa: BLE001` with a reason, because narrowing it would turn an exit code into a traceback.

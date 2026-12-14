@@ -26,10 +26,9 @@
   covers: [redcap-detect, slider, calc, descriptive, html, count-parity]
   xfail:
     field:age: "REDCap Text Validation Min/Max are not mapped to constraints.minimum/maximum"
-    field:pain_vas_text: "slider labels are parsed as choices and become constraints.enum"
-    field:pain_vas_two: "slider labels are parsed as choices and become constraints.enum"
-    field:pain_vas_anchor: "slider labels are parsed as choices and become constraints.enum"
-    field:bmi: "calc formula is parsed as a choice and becomes constraints.enum"
+    field:pain_vas_text: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
+    field:pain_vas_two: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
+    field:pain_vas_anchor: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
     field:intro: "HTML is left in descriptions"
   expect:
     format: redcap
@@ -71,9 +70,8 @@
     contains a comma.
   covers: [redcap-detect, slider, calc, short-description, count-parity]
   xfail:
-    field:slider_eg: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
-    field:slider_mid_eg: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
-    field:dps: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
+    field:slider_eg: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
+    field:slider_mid_eg: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
   expect:
     format: redcap
     rows_in: 11
@@ -105,8 +103,6 @@
     rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
     field:patient_factsheet: "HTML is left in the description"
     field:question: "HTML is left in the description"
-    field:exclusion_total: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
-    field:nrs_total: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
   expect:
     format: redcap
     rows_in: 9
@@ -125,8 +121,8 @@
     next to a few ordinary fields.
   covers: [redcap-detect, slider, count-parity]
   xfail:
-    field:vas01_blfo: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
-    field:vas03_post: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
+    field:vas01_blfo: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
+    field:vas03_post: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
   expect:
     format: redcap
     rows_in: 12
@@ -154,9 +150,8 @@
   covers: [redcap-detect, slider, calc, count-parity]
   xfail:
     rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
-    field:dh_vas: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
-    field:ada_smile_feel: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
-    field:age: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
+    field:dh_vas: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
+    field:ada_smile_feel: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
   expect:
     format: redcap
     rows_in: 6
@@ -186,9 +181,7 @@
   covers: [redcap-detect, slider, calc, descriptive, html, short-description, count-parity]
   xfail:
     rows_in: "detect counts physical lines, so cells with line breaks inflate row_count"
-    field:mri_vas_pre_i: "slider labels are parsed as choices and become constraints.enum; the slider range (Text Validation Min/Max, else 0-100) is not recorded"
-    field:age: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
-    field:paindur: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
+    field:mri_vas_pre_i: "the slider range (Text Validation Min/Max, else 0-100) is not recorded"
     field:econsent_instructions_v5: "HTML is left in the description"
     field:pipe_consent1_v5: "HTML is left in the description"
   expect:
@@ -217,8 +210,6 @@
     review, never filled in.
   covers: [redcap-detect, empty-description, short-description, calc, count-parity]
   xfail:
-    field:phq4_sum: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
-    field:age: "calc formula is parsed as pipe-separated choices and lands in constraints.enum (cut at the first comma if it has one)"
   expect:
     format: redcap
     rows_in: 15
