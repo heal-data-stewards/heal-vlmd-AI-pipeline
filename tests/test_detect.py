@@ -201,6 +201,7 @@ def _model_answers(monkeypatch, *answers):
         {"format_guess": None},
         {"proposed_mapping": {}},
         {"proposed_mapping": None},
+        {"format_guess": "not-a-format", "proposed_mapping": {}},
         "text",
     ],
     ids=[
@@ -209,6 +210,7 @@ def _model_answers(monkeypatch, *answers):
         "no-mapping",
         "empty-mapping",
         "null-mapping",
+        "unknown-format-guess",
         "not-json-object",
     ],
 )
@@ -252,6 +254,16 @@ def test_two_unusable_answers_say_the_proposal_failed(tmp_path, monkeypatch):
     assert result["proposed_mapping"] is None
     assert result["format_name"] is None
     assert "could not be used" in result["reasoning"]
+
+
+@pytest.mark.parametrize("mapping", [{}, None], ids=["empty-mapping", "null-mapping"])
+def test_an_answer_naming_a_known_format_needs_no_mapping(tmp_path, monkeypatch, mapping):
+    calls = _model_answers(monkeypatch, {"format_guess": "redcap", "proposed_mapping": mapping})
+    result = vlmd_detect.detect(_unrecognized_file(tmp_path))
+    assert len(calls) == 1
+    assert result["format_name"] == "redcap"
+    assert Path(result["format_yaml_path"]).name == "redcap.yaml"
+    assert "proposal_failed" not in result
 
 
 @pytest.mark.parametrize("interactive", [True, False])

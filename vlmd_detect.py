@@ -185,16 +185,24 @@ def llm_detect(columns: list[str], sample_rows: list[dict], model_key: str = DEF
 PROPOSAL_ATTEMPTS = 2
 
 
-def _usable_proposal(llm_result) -> bool:
-    """The answer is the requested object, with a column mapping in it."""
-    return (
-        isinstance(llm_result, dict)
-        and isinstance(llm_result.get("proposed_mapping"), dict)
-        and bool(llm_result["proposed_mapping"])
-    )
+def _usable_proposal(llm_result, known_formats=()) -> bool:
+    """The answer is the requested object, with a column mapping or a known format in it.
+
+    An answer naming a format in `known_formats` is usable without a mapping,
+    because detection then points at that format's YAML instead.
+    """
+    if not isinstance(llm_result, dict):
+        return False
+    mapping = llm_result.get("proposed_mapping")
+    if isinstance(mapping, dict) and mapping:
+        return True
+    guess = llm_result.get("format_guess")
+    return isinstance(guess, str) and guess in known_formats
 
 
-def _propose_mapping(columns: list[str], sample_rows: list[dict], model_key: str) -> dict | None:
+def _propose_mapping(
+    columns: list[str], sample_rows: list[dict], model_key: str, known_formats=()
+) -> dict | None:
     """Ask the model for a column mapping, asking again if the answer is not usable.
 
     A model call that fails, or answers with something that isn't the requested
@@ -217,7 +225,7 @@ def _propose_mapping(columns: list[str], sample_rows: list[dict], model_key: str
             and isinstance(llm_result[0], dict)
         ):
             llm_result = llm_result[0]
-        if _usable_proposal(llm_result):
+        if _usable_proposal(llm_result, known_formats):
             return llm_result
         print(
             f"  WARNING: LLM answer was not a column mapping (attempt {attempt} of {PROPOSAL_ATTEMPTS})",
@@ -391,7 +399,7 @@ def _detect(file_path: str, fdir: Path, model_key: str, llm_fallback: bool) -> d
         }
 
     print("  No strong rule-based match — calling LLM for inference ...", flush=True)
-    llm_result = _propose_mapping(columns, sample_rows, model_key)
+    llm_result = _propose_mapping(columns, sample_rows, model_key, known_formats=specs)
     if llm_result is None:
         return {
             "format_name": None,
@@ -409,7 +417,8 @@ def _detect(file_path: str, fdir: Path, model_key: str, llm_fallback: bool) -> d
             "ambiguous": False,
         }
 
-    proposed = llm_result.get("proposed_mapping", {})
+    # `or {}`: an answer that names a known format may carry a null mapping.
+    proposed = llm_result.get("proposed_mapping") or {}
     guessed_format = llm_result.get("format_guess")
 
     # If LLM recognized a known format, point at its YAML
