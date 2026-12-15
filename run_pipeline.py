@@ -317,7 +317,7 @@ def run(
             input_file,
             formats_dir=str(PIPELINE_DIR / "formats"),
             model_key=model,
-            llm_fallback=True,
+            llm_fallback=not skip_llm,
         )
 
         detection_path = work_subdir / "vlmd_detection.json"
@@ -351,6 +351,16 @@ def run(
                 f"python run_pipeline.py --input '{input_file}' "
                 f"--format formats/{appl_id}.yaml --no-detect ..."
             )
+            if skip_llm:
+                # Nothing was proposed: the LLM that proposes a mapping didn't run.
+                print_action_required(
+                    "unrecognized format — no format's signature columns matched",
+                    [
+                        "Pass the format with --format formats/NAME.yaml --no-detect",
+                        "Or re-run without --skip-llm to have the LLM propose a mapping",
+                    ],
+                )
+                return 1
             print_action_required(
                 "unrecognized format — a mapping needs review before conversion",
                 [
@@ -582,7 +592,11 @@ Examples:
         help="Base output directory. Files go to {output-dir}/vlmd/{stem}/ "
         "and {output-dir}/input/. Default: output/{hdp-id}/",
     )
-    ap.add_argument("--skip-llm", action="store_true", help="Skip LLM fixup step")
+    ap.add_argument(
+        "--skip-llm",
+        action="store_true",
+        help="Make no LLM calls: no fixup, and no LLM fallback in format detection",
+    )
     ap.add_argument(
         "--no-detect", action="store_true", help="Skip format detection (requires --format)"
     )

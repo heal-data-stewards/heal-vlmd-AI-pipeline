@@ -1,6 +1,6 @@
-"""Run all three example conversions and report results.
+"""Run all the example conversions and report results.
 
-Demonstrates HBCD, REDCap, and generic-CSV formats. Runs without LLM
+Demonstrates the HBCD, REDCap, generic-CSV and HEAL-CSV formats. Runs without LLM
 credentials (--skip-llm). Output goes to examples/output/.
 
 Usage:
@@ -47,6 +47,15 @@ EXAMPLES = [
         "appl_id": "example_generic",
         "title": "Generic CSV Sample — Example",
         "study_label": "Generic_Sample",
+    },
+    {
+        "name": "HEAL CSV",
+        "description": "A CSV already in the HEAL VLMD layout (read by healdata_utils, no column mapping)",
+        "input": str(EXAMPLES_DIR / "heal_sample.csv"),
+        "format": str(ROOT / "formats" / "heal-csv.yaml"),
+        "appl_id": "example_heal",
+        "title": "HEAL CSV Sample — Example",
+        "study_label": "HEAL_Sample",
     },
 ]
 

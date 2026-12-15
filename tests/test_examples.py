@@ -28,6 +28,7 @@ EXPECTED_LEVELS = {
         {"1": "Male", "2": "Female", "3": "Non-binary", "4": "Prefer not to answer"},
     ),
     "Generic CSV": ("biological_sex", {"1": "Male", "2": "Female", "3": "Intersex"}),
+    "HEAL CSV": ("biological_sex", {"1": "Male", "2": "Female", "3": "Intersex"}),
 }
 
 

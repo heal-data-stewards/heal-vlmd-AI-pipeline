@@ -29,12 +29,21 @@ import yaml
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 
-# A saved format's file name is formats/{name}.yaml, so the name must not be empty or
-# contain a path separator, which could write outside formats/.
-SAFE_NAME = re.compile(r"[A-Za-z0-9_-]+")
+# The APPL_ID, or the HDP ID without one, becomes a file name in formats/, so it may not
+# contain a path separator or start with "." ("../x" would write outside formats/, and
+# rename whatever .yaml it pointed at to .bak). Anything else is allowed, rather than
+# digits only: chat_pipeline falls back to the uploaded file's name, which can hold spaces
+# and brackets, and some saved formats are named for something other than an APPL_ID
+# (formats/VLMD_06162026.yaml, HDP01372).
+SAFE_NAME = re.compile(r"[^/\\\x00.][^/\\\x00]*")
 
 # Parts of a proposed mapping that must be objects (dicts) when present.
 MAPPING_OBJECT_KEYS = ("type_mapping", "levels", "section", "enum_ordered")
+
+
+def _clean_id(value: str | int | None) -> str:
+    """An APPL_ID or HDP ID as stripped text, "" when there is none."""
+    return "" if value is None else str(value).strip()
 
 
 def format_name_for(applid: str | int | None, hdp_id: str = "") -> str:
@@ -42,13 +51,14 @@ def format_name_for(applid: str | int | None, hdp_id: str = "") -> str:
 
     Raises ValueError, with a message meant for the user, if neither is usable.
     """
-    name = str(applid).strip() if applid not in (None, "") else (hdp_id or "").strip()
+    appl_id = _clean_id(applid)
+    name = appl_id or _clean_id(hdp_id)
     if not name:
         raise ValueError("Give an APPL_ID or an HDP ID: the saved format is named after one.")
     if not SAFE_NAME.fullmatch(name):
         raise ValueError(
-            f"Can't name a format {name!r}: use only letters, digits, '-' and '_' "
-            "(an APPL_ID such as 12345678 or an HDP ID such as HDP01234)."
+            f"{'applid' if appl_id else 'hdp_id'} {name!r} can't be used as a file name: it must "
+            "not contain '/' or '\\', or start with '.'."
         )
     return name
 
@@ -84,7 +94,7 @@ def build_format_yaml(
     """
     today = date.today().isoformat()
     name = format_name_for(applid, hdp_id)
-    appl_id = "" if applid in (None, "") else str(applid).strip()
+    appl_id = _clean_id(applid)
     named_for = f"APPL_ID {appl_id}" if appl_id else f"study {name}"
 
     # Derive signature columns for future detection from the mapped columns
@@ -184,26 +194,66 @@ def build_format_yaml(
     return doc
 
 
+def _is_saved_study_format(path: Path) -> bool:
+    """Whether `path` was written by save_format, which alone gives a format a `_source` block.
+
+    Built-in formats (generic-csv, redcap, hbcd, ...) don't set it, so save_format won't
+    replace them: an applid of "generic-csv" would otherwise swap the mapping that every
+    later PDF conversion uses. A file that doesn't parse counts as built-in, so it's kept.
+    """
+    try:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError):
+        return False
+    return isinstance(doc, dict) and "_source" in doc
+
+
 def save_format(
     applid: str | int | None,
     mapping: dict,
     hdp_id: str = "",
     source_file: str = "",
     columns: list[str] | None = None,
-    formats_dir: Path = FORMATS_DIR,
+    formats_dir: Path | None = None,
+    replace_saved: bool = True,
 ) -> str:
-    """Save the mapping as formats_dir/{name}.yaml and return that path.
+    """Write formats/{name}.yaml, backing up an earlier save under the same name.
 
-    {name} is the APPL_ID, or the HDP ID when there is no APPL_ID. Raises ValueError or
-    TypeError, with a message meant for the user, if neither is usable or the mapping
-    can't be saved.
+    {name} is the APPL_ID, or the HDP ID when there is no APPL_ID.
+
+    formats_dir defaults to FORMATS_DIR as it is when called, not when this function
+    was defined, so a test can point the module's FORMATS_DIR at a temporary directory.
+
+    replace_saved=False refuses to replace even an earlier save. The MCP server passes
+    it, because a saved study format may be committed and every later detection that
+    picks it uses it, and a chat agent can be steered by text in an uploaded file; a
+    person replaces one with `vlmd_interview.py save` or chat_pipeline instead.
+
+    Raises ValueError or TypeError, with a message meant for the user, if the mapping
+    can't be saved, if there is no ID or it isn't a plain file name, if the name is a
+    built-in format's rather than one this function saved, or, with replace_saved=False,
+    if its YAML already exists.
     """
+    if formats_dir is None:
+        formats_dir = FORMATS_DIR
     validate_mapping(mapping)
     doc = build_format_yaml(applid, mapping, hdp_id, source_file, columns)
-    out_path = formats_dir / f"{doc['format_name']}.yaml"
+    name = doc["format_name"]
+    out_path = formats_dir / f"{name}.yaml"
 
     if out_path.exists():
-        backup = formats_dir / f"{applid}.yaml.bak"
+        if not _is_saved_study_format(out_path):
+            raise ValueError(
+                f"{name!r} would replace {out_path.name}, a built-in format that every "
+                "conversion can use; save this mapping under the study's APPL_ID instead."
+            )
+        if not replace_saved:
+            raise ValueError(
+                f"{out_path.name} already holds a saved mapping for {name!r}, and "
+                "this caller may not replace it. Convert with that format if it fits; "
+                "otherwise a maintainer can replace it with `python vlmd_interview.py save`."
+            )
+        backup = formats_dir / f"{name}.yaml.bak"
         out_path.rename(backup)
         print(f"  Existing format backed up to {backup.name}", flush=True)
 

@@ -1,0 +1,5 @@
+section,name,title,description,type,format,constraints.maxLength,constraints.enum,constraints.pattern,constraints.maximum,constraints.minimum,enumLabels,enumOrdered,missingValues,trueValues,falseValues,custom
+Enrollment,participant_id,Participant ID,Unique identifier assigned to the participant at enrollment,string,,,,[A-Z][0-9]{3}-[0-9]{4},,,,,,,,source=enrollment form
+Demographics,age,Age,Age of the participant in years at enrollment,integer,,,,,120,18,,,,,,unit=years
+Demographics,biological_sex,Biological sex,Sex assigned to the participant at birth,integer,,,1|2|3,,,,1=Male|2=Female|3=Intersex,,99,,,
+Medical history,smoker,Current smoker,Whether the participant currently smokes,boolean,,,,,,,,,,yes,no,
