@@ -5,6 +5,8 @@ vlmd_ndar_lookup.fetch_structures and vlmd_ndar.convert_workbook replaced by stu
 touch the network or call an LLM.
 """
 
+import pytest
+
 import vlmd_ndar
 import vlmd_ndar_lookup
 
@@ -62,3 +64,54 @@ def test_failed_run_still_counts_a_structure_whose_files_were_written(tmp_path, 
 
     assert result["converted"] == ["phq901"]
     assert result["failed"] == ["other01"]
+
+
+# --- Refusing names that could leave the output directory ---
+# short_name goes into a URL and a file name, and hdp_id into a directory name; both reach
+# fetch_and_convert from vlmd-app's request body.
+
+
+@pytest.mark.parametrize("short_name", ["../x", "a/b", "phq 9", "", "phq9\u00e9"])
+def test_fetch_structure_csv_refuses_a_short_name_that_is_not_a_plain_name(short_name, tmp_path):
+    with pytest.raises(ValueError, match="short_name"):
+        vlmd_ndar_lookup.fetch_structure_csv(short_name, tmp_path)
+
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_a_bad_short_name_is_one_structure_failing_not_the_batch(tmp_path):
+    results = vlmd_ndar_lookup.fetch_structures(["../x"], tmp_path)
+
+    assert results[0]["success"] is False
+    assert "short_name" in results[0]["error"]
+
+
+@pytest.mark.parametrize("hdp_id", ["../x", "a/b", "HDP 1"])
+def test_fetch_and_convert_refuses_an_hdp_id_that_is_not_a_plain_name(hdp_id, tmp_path):
+    with pytest.raises(ValueError, match="HDP ID"):
+        vlmd_ndar_lookup.fetch_and_convert(["phq901"], hdp_id, "1", "T", str(tmp_path))
+
+    assert list(tmp_path.iterdir()) == []
+
+
+# --- A second batch for the same HDP ID ---
+# convert_workbook converts every definitions file in the fetch directory.
+
+
+def test_fetch_and_convert_removes_definitions_an_earlier_batch_fetched(tmp_path, monkeypatch):
+    fetch_dir = tmp_path / "ndar_fetch" / "HDP00001"
+    fetch_dir.mkdir(parents=True)
+    old = fetch_dir / "old01_definitions.csv"
+    old.write_text("ElementName\n")
+    seen = {}
+    _stub_fetch(monkeypatch)
+
+    def stub_convert(*args, **kwargs):
+        seen["old_present"] = old.exists()
+        return 0
+
+    monkeypatch.setattr(vlmd_ndar, "convert_workbook", stub_convert)
+
+    vlmd_ndar_lookup.fetch_and_convert(["phq901"], "HDP00001", "1", "T", str(tmp_path))
+
+    assert seen == {"old_present": False}

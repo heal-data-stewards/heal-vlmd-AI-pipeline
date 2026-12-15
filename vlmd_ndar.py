@@ -77,6 +77,9 @@ NDAR_VALUE_OVERRIDES: dict[str, dict[str, str]] = {
     "Yes;No": {"1": "Yes", "0": "No"},
 }
 
+# A range with Notes labelling every value is read as a coded scale only up to this many values.
+MAX_LABELLED_RANGE = 50
+
 _RANGE_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*::\s*(-?\d+(?:\.\d+)?)\s*$")
 _RANGE_WITH_EXTRA_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*::\s*(-?\d+(?:\.\d+)?)\s*;\s*(.+)$")
 
@@ -115,25 +118,60 @@ def _parse_key_equals_label(text: str) -> dict[str, str]:
     return pairs
 
 
-def _parse_bare_list(text: str) -> dict[str, str]:
-    """'Male;Female;Other' with no explicit codes -> identity enum."""
-    items = [p.strip() for p in text.split(";") if p.strip()]
-    return {item: item for item in items}
-
-
-def _best_kv(notes: str, value_range: str) -> dict[str, str]:
-    """Parse key=label pairs from Notes and ValueRange, keep whichever is richer.
-
-    NDAR_CONVERSION_NOTES.md: "the two sources sometimes disagree/need
-    reconciling when one has more entries than the other."
-    """
-    notes_kv = _parse_key_equals_label(notes) if _looks_like_kv_list(notes) else {}
-    vr_kv = _parse_key_equals_label(value_range) if _looks_like_kv_list(value_range) else {}
-    return vr_kv if len(vr_kv) > len(notes_kv) else notes_kv
+def _parse_code_list(text: str) -> list[str]:
+    """'0;1;2' or 'Male;Female' -> the items, in order."""
+    return [p.strip() for p in text.split(";") if p.strip()]
 
 
 def _choices_str(kv: dict[str, str]) -> str:
     return "|".join(f"{k},{v}" for k, v in kv.items())
+
+
+def _choices_from_value_range(vr: str, notes: str) -> tuple[dict[str, str], bool]:
+    """Choices that ValueRange defines, and whether Notes was used for them.
+
+    ValueRange is NDA's definition of the allowed values; Notes only labels them.
+    - 'code=label;...' in ValueRange: those pairs are the choices.
+    - 'code;code;...' in ValueRange: those codes are the choices. Notes supplies the labels
+      only if it has pairs and every one of its codes is in that list.
+    The second value is True when Notes added nothing that isn't already in the choices, so the
+    caller need not repeat it in the description.
+    """
+    notes_kv = _parse_key_equals_label(notes)
+    if _looks_like_kv_list(vr):
+        vr_kv = _parse_key_equals_label(vr)
+        return vr_kv, bool(notes_kv) and all(k in vr_kv for k in notes_kv)
+    codes = _parse_code_list(vr)
+    if len(codes) > 1 and "=" not in vr:
+        if notes_kv and all(k in codes for k in notes_kv):
+            return {c: notes_kv.get(c, c) for c in codes}, True
+        return {c: c for c in codes}, False
+    return {}, False
+
+
+def _choices_from_labelled_range(
+    low: str, high: str, extra: str, notes: str
+) -> dict[str, str] | None:
+    """Choices for an integer range whose Notes label every value in it, else None.
+
+    'Excellent' to 'Poor' for 0::4 is a coded scale, not a free integer, so Notes supplies the
+    labels. That needs every integer from low to high labelled, and no Notes code outside the
+    range and its extra values; a lone missing-value code ('-9=Not answered') or a formula
+    ('Total score = sum of items') doesn't qualify, and stays a range with Notes in the
+    description.
+    """
+    if not (re.fullmatch(r"-?\d+", low) and re.fullmatch(r"-?\d+", high)):
+        return None
+    if int(high) - int(low) >= MAX_LABELLED_RANGE:
+        return None
+    notes_kv = _parse_key_equals_label(notes)
+    in_range = [str(i) for i in range(int(low), int(high) + 1)]
+    extras = _parse_code_list(extra)
+    if not notes_kv or not all(code in notes_kv for code in in_range):
+        return None
+    if not all(code in in_range or code in extras for code in notes_kv):
+        return None
+    return {code: notes_kv.get(code, code) for code in in_range + extras}
 
 
 def derive_field(data_type: str, value_range, notes) -> dict:
@@ -141,12 +179,18 @@ def derive_field(data_type: str, value_range, notes) -> dict:
 
     Returns {"type", "choices", "minimum", "maximum", "note_suffix", "free_text_notes"}.
 
-    free_text_notes carries Notes verbatim whenever it wasn't consumed as an
-    enum/choices source (i.e. it doesn't look like a 'key=label' list and isn't
-    one of the NDAR_VALUE_OVERRIDES keys) — real source content (scoring
-    formulas, examples, caveats) that would otherwise be silently dropped.
-    The caller appends it to the label as-is; this module never paraphrases
-    or invents description text, only combines verbatim source columns.
+    ValueRange is NDA's definition of the allowed values, and Notes labels or explains it:
+    1. Integer or Float with 'min::max' (or 'min::max;extra'): a numeric range. The extra
+       values go to note_suffix.
+    2. Integer or String with 'code=label' pairs in ValueRange: those are the choices.
+    3. Integer or String with a ';' list in ValueRange: those codes are the choices, labelled
+       from Notes when every code Notes names is in the list.
+    4. Anything else: no constraint.
+
+    free_text_notes carries Notes verbatim whenever it wasn't used to label choices: scoring
+    formulas, missing-value codes such as '-9=Not answered', examples, caveats. The caller
+    appends it to the label as-is; this module never paraphrases or invents description text,
+    only combines verbatim source columns.
     """
     out = {
         "type": "string",
@@ -159,55 +203,51 @@ def derive_field(data_type: str, value_range, notes) -> dict:
     dt = (data_type or "").strip()
     vr = _clean(value_range)
     nt = _clean(notes)
-
-    if nt and not _looks_like_kv_list(nt) and nt not in NDAR_VALUE_OVERRIDES:
-        out["free_text_notes"] = nt
+    notes_used = False
 
     if vr in NDAR_VALUE_OVERRIDES or nt in NDAR_VALUE_OVERRIDES:
         kv = NDAR_VALUE_OVERRIDES.get(vr) or NDAR_VALUE_OVERRIDES.get(nt)
-        out["type"] = "string"
         out["choices"] = _choices_str(kv)
-        return out
-
-    if dt == "GUID":
-        out["type"] = "string"
+        notes_used = nt in NDAR_VALUE_OVERRIDES
     elif dt == "Date":
         out["type"] = "date"
-    elif dt == "Float":
-        out["type"] = "number"
-    elif dt == "Integer":
-        kv = _best_kv(nt, vr)
-        if kv:
-            # Type left as "string" — vlmd_convert.py auto-upgrades to
-            # "integer" once it sees every enum value parses as an int.
-            out["choices"] = _choices_str(kv)
-        else:
-            m = _RANGE_RE.match(vr)
-            m_extra = _RANGE_WITH_EXTRA_RE.match(vr)
-            if m:
-                out["type"] = "integer"
-                out["minimum"], out["maximum"] = m.group(1), m.group(2)
-            elif m_extra:
-                out["type"] = "integer"
-                out["minimum"], out["maximum"] = m_extra.group(1), m_extra.group(2)
-                out["note_suffix"] = f" (additional allowed value(s): {m_extra.group(3)})"
+    elif dt in ("Integer", "Float"):
+        out["type"] = "integer" if dt == "Integer" else "number"
+        rng = _RANGE_RE.match(vr) or _RANGE_WITH_EXTRA_RE.match(vr)
+        if rng:
+            low, high = rng.group(1), rng.group(2)
+            extra = rng.group(3) if rng.re is _RANGE_WITH_EXTRA_RE else ""
+            labelled = (
+                _choices_from_labelled_range(low, high, extra, nt) if dt == "Integer" else None
+            )
+            if labelled:
+                out["type"] = "string"  # vlmd_convert.py upgrades it to "integer"
+                out["choices"] = _choices_str(labelled)
+                notes_used = True
             else:
-                out["type"] = "integer"
-    else:  # String, or an unrecognized DataType — fall back to text/enum rules
-        kv = _best_kv(nt, vr)
-        if kv:
-            out["choices"] = _choices_str(kv)
-        elif vr and ";" in vr and "=" not in vr and "=" not in nt:
-            out["choices"] = _choices_str(_parse_bare_list(vr))
-        else:
-            out["type"] = "string"
+                out["minimum"], out["maximum"] = low, high
+                if extra:
+                    out["note_suffix"] = f" (additional allowed value(s): {extra})"
+        elif dt == "Integer":
+            kv, notes_used = _choices_from_value_range(vr, nt)
+            if kv:
+                # Type left as "string": vlmd_convert.py upgrades it to "integer" once it sees
+                # that every enum value parses as an int.
+                out["type"] = "string"
+                out["choices"] = _choices_str(kv)
+    elif dt != "GUID":  # String, or an unrecognized DataType
+        kv, notes_used = _choices_from_value_range(vr, nt)
+        out["choices"] = _choices_str(kv)
 
+    if nt and not notes_used:
+        out["free_text_notes"] = nt
     return out
 
 
 def _clean_label(element_description: str) -> str:
-    # Recurring NDA export mojibake: "??" where the source meant an apostrophe.
-    desc = _clean(element_description).replace("??", "'")
+    # NDA exports often turn an apostrophe into "??" ("child??s"). Repair it only between
+    # letters, so a real "??" ending a question ("Did you feel ok??") is left as written.
+    desc = re.sub(r"(?<=\w)\?\?(?=\w)", "'", _clean(element_description))
     return desc.strip('"').strip()
 
 
@@ -344,6 +384,10 @@ def convert_workbook(
     detection skipped since the extractor already declares the format)."""
     from run_pipeline import run as run_pipeline
 
+    # hdp_id becomes part of the output paths, so refuse anything that could leave output_dir.
+    if hdp_id and not re.fullmatch(r"[A-Za-z0-9_-]+", hdp_id):
+        print(f"ERROR: HDP ID must be letters, digits, - or _, got {hdp_id!r}", file=sys.stderr)
+        return 1
     extract_dir = str(Path(output_dir) / "ndar_extracted" / (hdp_id or "scratch"))
     forms = extract_workbook(input_path, extract_dir)
     if not forms:

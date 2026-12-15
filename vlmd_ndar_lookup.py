@@ -216,6 +216,9 @@ def resolve_short_names(names: list[str], catalog: list[dict] | None = None) -> 
 def fetch_structure_csv(short_name: str, dest_dir: Path, timeout: int = 20) -> Path:
     """Download one structure's definition CSV to dest_dir/{short_name}_definitions.csv
     (the exact filename shape vlmd_ndar.iter_forms already expects for a directory input)."""
+    # short_name goes into the URL and the file name: refuse anything but letters, digits and _.
+    if not (short_name.isascii() and short_name.replace("_", "").isalnum()):
+        raise ValueError(f"not an NDA short_name: {short_name!r}")
     url = STRUCTURE_CSV_URL.format(short_name=short_name)
     req = urllib.request.Request(url, headers={"Accept": "text/csv"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -279,7 +282,13 @@ def fetch_and_convert(
         convert_workbook,
     )
 
+    if hdp_id and not (hdp_id.isascii() and hdp_id.replace("_", "").replace("-", "").isalnum()):
+        raise ValueError(f"HDP ID must be letters, digits, - or _, got {hdp_id!r}")
     fetch_dir = Path(output_dir) / "ndar_fetch" / (hdp_id or "scratch")
+    # convert_workbook converts every definitions file in fetch_dir, so remove any an
+    # earlier batch fetched, or they would be converted again with this one.
+    for old in fetch_dir.glob("*_definitions.csv"):
+        old.unlink()
     fetch_results = []
     for short_name in short_names:
         batch = fetch_structures([short_name], fetch_dir)

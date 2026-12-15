@@ -1,0 +1,189 @@
+"""Unit tests for vlmd_ndar: turning an NDA structure definition into VLMD-shaped rows.
+
+Put tests here for derive_field's type, choices and limits rules, the label and name helpers, and
+the checks convert_workbook makes before it writes anything. Hand-made rows only: the tests never
+touch the network or call an LLM. Fetching and batching are tested in test_ndar_lookup.py.
+"""
+
+import pytest
+
+import vlmd_ndar
+
+# --- DataType + ValueRange + Notes -> type, choices, limits ---
+# ValueRange is NDA's definition of the allowed values and Notes labels or explains it, so a
+# missing-value code or a scoring formula in Notes must not replace a range, and must not be lost.
+
+
+@pytest.mark.parametrize(
+    ("data_type", "value_range", "notes", "expected"),
+    [
+        # A range, with a missing-value code in Notes: still an integer range.
+        pytest.param(
+            "Integer",
+            "0::4;-9",
+            "-9=Not answered",
+            {"type": "integer", "minimum": "0", "maximum": "4", "choices": ""},
+            id="range-plus-missing-code",
+        ),
+        # A formula in Notes holds an '=', which does not make it a list of choices.
+        pytest.param(
+            "Integer",
+            "0::27",
+            "Total score = sum of items 1-9",
+            {"type": "integer", "minimum": "0", "maximum": "27", "choices": ""},
+            id="range-plus-formula",
+        ),
+        pytest.param(
+            "Float",
+            "",
+            "-999=Missing",
+            {"type": "number", "minimum": "", "maximum": "", "choices": ""},
+            id="float-without-range",
+        ),
+        pytest.param(
+            "Float",
+            "0::10",
+            "",
+            {"type": "number", "minimum": "0", "maximum": "10", "choices": ""},
+            id="float-range",
+        ),
+        pytest.param(
+            "Integer",
+            "0::1000;-9",
+            "",
+            {"type": "integer", "minimum": "0", "maximum": "1000", "choices": ""},
+            id="range-with-extra-value",
+        ),
+        # A ';' list in ValueRange gives the choices; Notes labels them.
+        pytest.param(
+            "Integer",
+            "0;1;2",
+            "0=No;1=Yes;2=Unsure",
+            {"type": "string", "choices": "0,No|1,Yes|2,Unsure"},
+            id="code-list-labelled-by-notes",
+        ),
+        pytest.param(
+            "String",
+            "M;F",
+            "M=Male;F=Female",
+            {"type": "string", "choices": "M,Male|F,Female"},
+            id="string-code-list-labelled-by-notes",
+        ),
+        pytest.param(
+            "Integer",
+            "0;1;2",
+            "",
+            {"type": "string", "choices": "0,0|1,1|2,2"},
+            id="code-list-without-notes",
+        ),
+        # code=label pairs in ValueRange are the choices.
+        pytest.param(
+            "String",
+            "1=Yes;2=No",
+            "",
+            {"type": "string", "choices": "1,Yes|2,No"},
+            id="pairs-in-value-range",
+        ),
+        # The Yes/No override stays.
+        pytest.param(
+            "String", "Yes;No", "", {"type": "string", "choices": "1,Yes|0,No"}, id="yes-no"
+        ),
+        # No ValueRange: Notes cannot define the allowed values.
+        pytest.param(
+            "String",
+            "",
+            "999=Missing; -999=No Data",
+            {"type": "string", "choices": ""},
+            id="no-value-range",
+        ),
+        pytest.param("Date", "", "", {"type": "date", "choices": ""}, id="date"),
+        pytest.param("GUID", "", "", {"type": "string", "choices": ""}, id="guid"),
+    ],
+)
+def test_derive_field_type_choices_and_limits(data_type, value_range, notes, expected):
+    derived = vlmd_ndar.derive_field(data_type, value_range, notes)
+    for key, value in expected.items():
+        assert derived[key] == value
+
+
+def test_derive_field_labels_a_coded_scale_from_notes():
+    # Every value of 0::4 has a label, so this is a scale, not a free integer.
+    derived = vlmd_ndar.derive_field(
+        "Integer", "0::4", "0=Excellent;1=Very good;2=Good;3=Fair;4=Poor"
+    )
+
+    assert derived["choices"] == "0,Excellent|1,Very good|2,Good|3,Fair|4,Poor"
+    assert derived["minimum"] == derived["maximum"] == ""
+    assert derived["free_text_notes"] == ""
+
+
+def test_derive_field_keeps_an_extra_value_of_a_labelled_scale():
+    derived = vlmd_ndar.derive_field("Integer", "0::2;-9", "0=No;1=Maybe;2=Yes;-9=Unknown")
+
+    assert derived["choices"] == "0,No|1,Maybe|2,Yes|-9,Unknown"
+
+
+def test_derive_field_does_not_label_a_range_when_a_value_is_missing_a_label():
+    derived = vlmd_ndar.derive_field("Integer", "0::4", "0=Excellent;4=Poor")
+
+    assert derived["choices"] == ""
+    assert (derived["minimum"], derived["maximum"]) == ("0", "4")
+    assert derived["free_text_notes"] == "0=Excellent;4=Poor"
+
+
+# --- Where Notes ends up ---
+# Notes the choices do not use is real source text, so it goes into the label word for word.
+
+
+@pytest.mark.parametrize(
+    ("data_type", "value_range", "notes", "expected_text"),
+    [
+        ("Integer", "0::4;-9", "-9=Not answered", "-9=Not answered"),
+        ("Integer", "0::27", "Total score = sum of items 1-9", "Total score = sum of items 1-9"),
+        ("Float", "", "-999=Missing", "-999=Missing"),
+        # A Notes code outside the ValueRange list: the codes stay as listed, Notes is text.
+        ("Integer", "1;2", "1=Provisional;3=Definite", "1=Provisional;3=Definite"),
+        ("String", "M;F", "Gender at birth", "Gender at birth"),
+    ],
+)
+def test_notes_that_do_not_label_the_choices_are_kept_verbatim(
+    data_type, value_range, notes, expected_text
+):
+    assert vlmd_ndar.derive_field(data_type, value_range, notes)["free_text_notes"] == expected_text
+
+
+def test_notes_that_label_the_choices_are_not_repeated():
+    derived = vlmd_ndar.derive_field("Integer", "0;1", "0=No;1=Yes")
+
+    assert derived["free_text_notes"] == ""
+
+
+def test_an_extra_range_value_is_named_in_the_label():
+    derived = vlmd_ndar.derive_field("Integer", "0::4;-9", "")
+
+    assert derived["note_suffix"] == " (additional allowed value(s): -9)"
+
+
+# --- Label text ---
+
+
+def test_label_repairs_an_apostrophe_between_letters():
+    assert vlmd_ndar._clean_label("the child??s age") == "the child's age"
+
+
+def test_label_leaves_a_real_double_question_mark_alone():
+    assert vlmd_ndar._clean_label("Did you feel ok??") == "Did you feel ok??"
+
+
+# --- Refusing an HDP ID that could leave the output directory ---
+
+
+@pytest.mark.parametrize("hdp_id", ["../x", "a/b", "HDP 1", "x\\y"])
+def test_convert_workbook_refuses_an_hdp_id_that_is_not_a_plain_name(hdp_id, tmp_path, capsys):
+    rc = vlmd_ndar.convert_workbook(
+        str(tmp_path / "in.xlsx"), hdp_id, "1", "T", str(tmp_path / "out"), True, "m"
+    )
+
+    assert rc == 1
+    assert "HDP ID" in capsys.readouterr().err
+    assert not (tmp_path / "out").exists()
