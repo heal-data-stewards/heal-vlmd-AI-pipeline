@@ -322,7 +322,8 @@ instructions.
    user says one is wrong, pass the right column in `convert_to_vlmd`'s
    `column_overrides`. For a proposed mapping, get it confirmed.
 3. For a CSV, `clean_rows` (no LLM, nothing sent anywhere), writing the copy
-   next to the upload. If `counts` are all zero, say nothing needed cleaning
+   next to the upload, with the same `format_yaml` and `column_overrides` you
+   will convert with. If `counts` are all zero, say nothing needed cleaning
    and carry on with the original. Otherwise report the counts, show a few
    before/after examples, and ask whether to convert the cleaned copy. Use it
    only if they say yes.

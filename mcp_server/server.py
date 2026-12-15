@@ -347,10 +347,20 @@ def _clip(text: str) -> str:
 
 
 @mcp.tool()
-def clean_rows(input_path: str, output_path: str) -> dict:
+def clean_rows(
+    input_path: str,
+    output_path: str,
+    format_yaml: str | None = None,
+    column_overrides: dict | None = None,
+) -> dict:
     """Clean a CSV data dictionary's rows without an LLM: remove HTML markup,
     repair mojibake and smart quotes, and fix the punctuation of choice lists.
     No word of a description is changed, and variable names are left alone.
+
+    Pass the format_yaml and column_overrides you will convert with, so the
+    name column (left alone) and the choices column are the ones conversion
+    reads. Without them the format is chosen from the header, and a file whose
+    name column can't be found is refused rather than cleaned.
 
     Writes a copy to output_path with the same columns; the input is not
     modified. Show the user what changed and ask before converting the cleaned
@@ -364,6 +374,8 @@ def clean_rows(input_path: str, output_path: str) -> dict:
     """
     from csv import Error as CsvError
 
+    import yaml
+
     from vlmd_clean import clean_rows as clean
 
     try:
@@ -371,11 +383,13 @@ def clean_rows(input_path: str, output_path: str) -> dict:
         output_path = _data_file(output_path, "output_path")
         out = Path(output_path)
         changes_path = _data_file(str(out.with_name(f"{out.stem}.changes.json")), "output_path")
+        if format_yaml:
+            format_yaml = _format_path(format_yaml, "format_yaml")
     except PathNotAllowed as e:
         return _fail(str(e))
     try:
-        result = clean(input_path, output_path, changes_path)
-    except (OSError, ValueError, CsvError) as e:
+        result = clean(input_path, output_path, changes_path, format_yaml, column_overrides)
+    except (OSError, ValueError, CsvError, yaml.YAMLError) as e:
         return _fail(f"Could not clean this file: {e}")
     changes = result["changes"]
     return _ok(
