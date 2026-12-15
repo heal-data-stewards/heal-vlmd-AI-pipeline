@@ -40,6 +40,16 @@ SAFE_NAME = re.compile(r"[^/\\\x00.][^/\\\x00]*")
 # Parts of a proposed mapping that must be objects (dicts) when present.
 MAPPING_OBJECT_KEYS = ("type_mapping", "levels", "section", "enum_ordered")
 
+# detect_format also returns a short `mapping` for review screens, keyed by property. Chat
+# agents pass it here by mistake (#74), and save_format would ignore these keys, so each is
+# refused unless the proposed_mapping key that replaces it is there too.
+REVIEW_MAPPING_KEYS = {
+    "name": "name_column",
+    "description": "description_column",
+    "title": "title_column",
+    "type": "type_mapping",
+}
+
 
 def _clean_id(value: str | int | None) -> str:
     """An APPL_ID or HDP ID as stripped text, "" when there is none."""
@@ -68,6 +78,15 @@ def validate_mapping(mapping: dict) -> None:
     can't be saved."""
     if not isinstance(mapping, dict):
         raise TypeError(f"The mapping must be an object, not {type(mapping).__name__}.")
+    ignored = [
+        k for k, full in REVIEW_MAPPING_KEYS.items() if mapping.get(k) and not mapping.get(full)
+    ]
+    if ignored:
+        raise ValueError(
+            f"The mapping uses {', '.join(ignored)}, which are keys of detect_format's short "
+            "`mapping`. Pass its `proposed_mapping` instead, whole and unchanged: it has "
+            f"{', '.join(REVIEW_MAPPING_KEYS[k] for k in ignored)}."
+        )
     if not mapping.get("name_column"):
         raise ValueError(
             "The mapping has no name_column: say which column holds the variable names."

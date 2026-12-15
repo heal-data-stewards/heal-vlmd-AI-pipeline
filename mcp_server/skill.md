@@ -260,6 +260,9 @@ so get this right in prose:
 - If the reply instead corrects something ("actually, column X should
   map to Y") or is genuinely ambiguous, don't guess — update the mapping
   or ask a clarifying follow-up, whichever the reply calls for.
+- Pass `detect_format`'s `proposed_mapping` as `mapping`, whole, changing
+  only what the user corrected. Its shorter `mapping` (`name`,
+  `description`, `type`) is for showing the user and can't be saved.
 - Pass the study's `applid` only if you actually know it; otherwise pass
   its `hdp_id` and leave `applid` out. Never make up an APPL_ID. If you
   have neither, ask the user for the HDP ID.

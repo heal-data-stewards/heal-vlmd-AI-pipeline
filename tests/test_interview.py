@@ -180,6 +180,29 @@ def test_mapping_without_a_name_column_is_refused(tmp_path):
         vlmd_interview.save_format("1", {"description_column": "d"}, formats_dir=tmp_path)
 
 
+@pytest.mark.parametrize(
+    "mapping",
+    [
+        {"name": "var_key", "description": "human_label", "type": "kind", "section": "group_name"},
+        # A retry that adds only name_column would save a format without descriptions.
+        {"name": "var_key", "description": "human_label", "name_column": "var_key"},
+    ],
+)
+def test_the_short_review_mapping_is_refused_by_name(tmp_path, mapping):
+    with pytest.raises(ValueError, match="Pass its `proposed_mapping` instead.*description_column"):
+        save_format("1", mapping, formats_dir=tmp_path)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_review_mapping_keys_match_what_detection_returns():
+    """The short mapping's keys, apart from section, which proposed_mapping has too."""
+    from vlmd_detect import review_mapping
+
+    spec = {"format_yaml_path": None, "proposed_mapping": MAPPING, "columns": ["Variable", "Label"]}
+    short = review_mapping(spec, vlmd_interview.FORMATS_DIR)
+    assert set(short) - {"section"} == set(vlmd_interview.REVIEW_MAPPING_KEYS)
+
+
 @pytest.mark.parametrize("key", vlmd_interview.MAPPING_OBJECT_KEYS)
 def test_parts_that_must_be_objects_are_checked(tmp_path, key):
     with pytest.raises(TypeError, match=rf"mapping\['{key}'\] must be an object"):

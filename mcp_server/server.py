@@ -829,6 +829,11 @@ def save_format_mapping(
     that already has a format YAML, built-in or saved: this tool never
     replaces one.
 
+    mapping is detect_format's `proposed_mapping`, whole and unchanged apart from
+    corrections the user asked for (keys such as name_column, description_column,
+    type_mapping, levels). Don't pass its shorter `mapping` (name, description,
+    type), which is only for showing the user.
+
     Give applid (the study's APPL_ID) if you know it, otherwise hdp_id (e.g.
     HDP01234): the format is saved as formats/{applid}.yaml, or
     formats/{hdp_id}.yaml when there is no applid. Don't make up an APPL_ID.
