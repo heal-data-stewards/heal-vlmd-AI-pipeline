@@ -63,6 +63,13 @@ def test_auto_detect(raw, expected):
     assert parse_levels(raw, {"format": "auto_detect"}) == expected
 
 
+@pytest.mark.parametrize("empty", ["", None])
+def test_pipe_separated_with_an_empty_separator_uses_the_default(empty):
+    # An LLM-proposed mapping can hold "" for a separator; splitting on "" raises ValueError.
+    spec = {"format": "pipe_separated", "pair_separator": empty, "choice_separator": empty}
+    assert parse_levels("1, Yes | 0, No", spec) == (["1", "0"], {"1": "Yes", "0": "No"})
+
+
 # --- Input with no levels ---
 # Blank cells, pandas' "nan", and a missing or unknown levels spec all give no
 # levels rather than an error.

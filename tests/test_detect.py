@@ -471,3 +471,20 @@ def test_column_roles_for_an_unrecognized_file_match_the_conversion(tmp_path):
 def test_column_roles_are_empty_when_there_are_no_columns_to_choose():
     result = vlmd_detect.detect(str(EXAMPLES_DIR / "heal_sample.csv"), llm_fallback=False)
     assert result["column_roles"] == {}
+
+
+# --- Counting the rows of a file ---
+
+
+def test_row_count_counts_records_not_text_lines(tmp_path):
+    # A code list written one choice per line sits in one quoted cell: three records, seven text lines.
+    path = tmp_path / "dd.csv"
+    with open(path, "w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow(["name", "codes"])
+        writer.writerow(["a", "(1) Yes\n(2) No\n(3) Unsure"])
+        writer.writerow(["b", "(1) Low\n(2) High"])
+        writer.writerow(["c", ""])
+    columns, _rows, total = vlmd_detect.read_file_preview(str(path))
+    assert columns == ["name", "codes"]
+    assert total == 3
