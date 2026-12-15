@@ -214,7 +214,7 @@ work/HDP01258/
 | `--yes` | off | Non-interactive: default any undecided short/placeholder description to `leave_as_is` instead of stopping with exit 3 (see below) |
 | `--sheet NAME` | largest sheet | Which sheet to use for `.xlsx` input (default: the sheet with the most cells) |
 | `--study-label TEXT` | `DataDictionary` | Legacy, no effect: output naming uses `--name`. Kept for backwards-compatible invocations |
-| `--skip-llm` | off | Skip LLM fixup even if validation or converter flags errors |
+| `--skip-llm` | off | Make no LLM calls: skip LLM fixup even if validation or converter flags errors, and don't fall back to the LLM in format detection (an unrecognized format exits 1 with no proposed mapping) |
 | `--no-detect` | off | Skip format detection (requires `--format`) |
 | `--description-review-decisions PATH` | _(none)_ | Decisions file for short/placeholder descriptions (see below) |
 
@@ -277,10 +277,28 @@ python run_pipeline.py --input file.csv --hdp-id HDP01258 --skip-llm
 
 `run_pipeline.py` dispatches on the input file's extension before anything else runs:
 
-- **`.xlsx`** — `vlmd_excel.py` writes one sheet to `work/{hdp-id}/{stem}_extracted.csv`. By default it picks the sheet with the most cells, since most workbooks pair one real dictionary sheet with small notes or legend sheets; pass `--sheet NAME` when that guess is wrong. The extracted CSV can be any known format (REDCap, CDE, a custom study mapping), so format detection runs on it as usual. No LLM call. Legacy `.xls` workbooks are not supported (`openpyxl` can't read them); re-save them as `.xlsx` first.
+- **`.xlsx`** — `vlmd_excel.py` writes one sheet to `work/{hdp-id}/{stem}_extracted.csv`. By default it picks the sheet with the most cells, since most workbooks pair one real dictionary sheet with small notes or legend sheets; pass `--sheet NAME` when that guess is wrong. If row 1 is blank or holds a single cell, such as a form title, the header is the first row below it that looks like one: at least two cells, few gaps and no numbers. The extracted CSV can be any known format (REDCap, CDE, a custom study mapping), so format detection runs on it as usual. No LLM call. Legacy `.xls` workbooks are not supported (`openpyxl` can't read them); re-save them as `.xlsx` first.
 - **`.pdf`** — `vlmd_pdf.py` pulls the tables out of each page with `pdfplumber` and asks the LLM to parse them into variable rows, so this step needs credentials. The extracted CSV always uses `generic-csv.yaml` column names (`name`, `label`, `choices`, `section`), so detection is skipped unless `--format` is given.
 
 Both scripts can also be run standalone (`python vlmd_excel.py --help`, `python vlmd_pdf.py --help`) to inspect the intermediate CSV before converting it.
+
+---
+
+### Cleanup before conversion: no LLM
+
+`vlmd_clean.py` writes a cleaned copy of a CSV dictionary, with the same columns, and lists every change. It is a separate step: run it first and convert the copy.
+
+```bash
+python vlmd_clean.py --input dd.csv --output dd.cleaned.csv --changes dd.changes.json
+```
+
+| Kind | What it changes |
+|------|-----------------|
+| `html` | Removes tags and decodes entities; a tag that ends a line or block becomes a line break. Only unmistakable tags are removed, so `age < 18`, `<name>` and branching logic stay |
+| `encoding` | Mojibake and smart quotes, with `ftfy` |
+| `enum` | In the choices column: rewrites `1: Male \| 2: Female`, `0=No; 1=Yes` or one choice per line with the format's own separators, and drops an exactly repeated choice. Not applied to `calc`, `slider`, `sql` or `descriptive` fields |
+
+No word is changed, and the variable name column is left alone. The name, type and choices columns are taken from the matching format YAML, falling back to `generic-csv`'s column names. In a file with other names there is no choice cleanup, `field_name` is empty, and the names themselves are cleaned like any other column, so `CafÃ©_score` becomes `Café_score`. Whether a name should ever be repaired is [#178](https://github.com/heal-data-stewards/heal-vlmd-AI-pipeline/issues/178). Exit code 0, or 1 if the file can't be read (Excel, PDF and Stata files must be CSV first). A Mac Roman file is still read as Latin-1, which this doesn't repair ([#96](https://github.com/heal-data-stewards/heal-vlmd-AI-pipeline/issues/96)).
 
 ---
 
@@ -295,14 +313,28 @@ so nothing changes silently.
 
 If a character was already unrecoverably lost before the file reached this pipeline
 (example: an actual replacement character, `�`, that `ftfy` can't repair), it's left as-is and
-flagged with a new `encoding_corruption` issue — that one *does* go through the normal
-LLM fixup step (with instructions not to guess at the lost character, just write a
-clean description from context), since real content is missing and needs to be
-supplied, not just cleaned up.
+flagged with a new `encoding_corruption` issue. It is not sent to the LLM: the field is left
+as it is and stays flagged in the lint report for a human to fix. LLM-assisted encoding
+repair, reported to the user for review, is planned (see #91).
+
+---
+
+### Choice lists that weren't split: flagged, not guessed
+
+A choices cell punctuated in a way the converter doesn't know (example: `1: Never; 2: Former`) would otherwise become a
+single allowed value, which passes schema validation. Such a field is flagged `unparsed_choices`. Fixup may propose the
+split, with the labels copied word for word.
 
 ---
 
 ### Short/placeholder descriptions: LLM triage proposes, a human approves
+
+> **For now, no description is ever sent to the LLM for fixup** (#91). `vlmd_fixup.py` removes
+> `missing_description`, `description_too_short` and `encoding_corruption` from every lint
+> record before it calls the model, and drops any `description` or `title` a fix tries to
+> set. Triage and the review file below still run, but `send_to_llm` currently has the same
+> effect as `leave_as_is`. A review flow in which the LLM proposes descriptions and a human
+> accepts or rejects each one will replace this.
 
 The converter flags any description that's a known placeholder (`"n/a"`, `"none"`, `"todo"`, ...) or that's suspiciously 
 short (word-count threshold set by `DESCRIPTION_REVIEW_MAX_WORDS` in `vlmd_convert.py`). Whether a flagged description 
@@ -331,14 +363,13 @@ When it's done:
 then `send_to_llm`, then `leave_as_is`. `flag_for_human` entries have `"decision": ""`
 2. The pipeline prints an "ACTION REQUIRED" block with the counts and the exact next steps, and exits with code `3`.
 3. Fill in every blank `"decision"` with `send_to_llm` or `leave_as_is`; edit any pre-filled suggestion you disagree with.
-4. Re-run with `--description-review-decisions work/{hdp-id}/vlmd_description_review.json`. Fields marked `send_to_llm` 
-go through the normal fixup step; `leave_as_is` fields are dropped from that issue and left untouched (other issues on 
-the same field, e.g. `missing_type`, still get fixed).
+4. Re-run with `--description-review-decisions work/{hdp-id}/vlmd_description_review.json`. The description is left 
+untouched whichever decision you choose (see the note above); other issues on the same field, e.g. `missing_type`, 
+still get fixed.
 
 `--yes` (scripted/bot use) skips triage and the stop-and-wait entirely: any undecided short description defaults 
 to `leave_as_is` so automation never blocks or spends LLM calls on triage no one will review. Fields with a genuinely 
-empty description (`missing_description`) are never gated — there's nothing ambiguous about an empty string, so those 
-always go straight to the LLM.
+empty description (`missing_description`) are never gated, and are left empty and flagged rather than sent to the LLM.
 
 Triage suggestions are not infallible — treat the file as a draft, not a verdict. The same field, given the same context, 
 can come back with a different suggestion on separate runs (LLM non-determinism), and a plausible-sounding justification 
@@ -499,6 +530,7 @@ formats/
   redcap.yaml       REDCap data dictionary export
   stata.yaml        Stata .dta files (via pyreadstat)
   cde.yaml          HEAL Common Data Element spreadsheets ("CDE Name" / "Variable Name" / "Permissible Values")
+  heal-csv.yaml     A CSV already in the HEAL VLMD layout (constraints.enum, enumLabels, ...); read by healdata_utils, no column mapping
   generic-csv.yaml  Fallback: auto-detects common column names
   {applid}.yaml     Study-specific: saved by the interview flow for unknown formats
   HDP*.yaml, ...    Study-specific mappings saved under other names (same mechanism)
@@ -506,13 +538,19 @@ formats/
 
 The study-specific YAMLs are committed on purpose: each one records a mapping a person confirmed, and its `detection.signature_columns` makes the next file from that study auto-detect.
 
+### Files already in the HEAL CSV layout
+
+`heal-csv.yaml` is the one format with no column mapping. A file whose header has the HEAL CSV columns (`constraints.enum`, `constraints.maxLength`, `enumLabels`, ...) is read by `healdata_utils`' own reader for that layout (`input_reader: heal_csv`), which also brings a file written to an earlier version of the layout (`module`, `encodings`, `ordered`) up to the current one. Empty cells are dropped, so a field carries only what the file filled in. Conversion then runs the same lint, validation and merge as every other format.
+
+Each row is one field, and its `custom` and `standardsMappings` stay on that field, even when every row has the same value (which `healdata_utils` on its own would move up to the document and lose). `custom` can be a `key=value|key=value` string, dotted `custom.*` columns (`custom.unit` becomes `"custom": {"unit": ...}`, `custom.a.b` nests), or both, merged. What does not carry over: the pipeline writes its own document header, so a `schemaVersion` column is dropped. A `constraints.maxLength`, `constraints.minimum` or `constraints.maximum` that isn't a whole number (`1.5`, a date) is kept as written with a `WARNING`, instead of being cut down to an integer or stopping the conversion. The pipeline validates with `healdata_utils`' copy of the v0.3.2 schema, which types all three as integers, so each such value fails validation (exit 2). The HEAL platform's copy, in heal-platform-sdk, allows a decimal `minimum` or `maximum`, so that failure can be a false one ([#136](https://github.com/heal-data-stewards/heal-vlmd-AI-pipeline/issues/136)). If `healdata_utils` cannot read the file, conversion stops with `ERROR: healdata_utils could not read ... as a HEAL CSV` and exit 1.
+
 ### Format YAML anatomy
 
 ```yaml
 format_name: myformat
 description: Human-readable description
 
-input_reader: csv          # csv (default) or stata
+input_reader: csv          # csv (default), stata, or heal_csv (see "Files already in the HEAL CSV layout" above)
 
 # Column mapping — string for exact name, list to try candidates in order,
 # or {combine: [...], separator: ...} to join multiple columns into one value
@@ -543,6 +581,7 @@ levels:
   format: pipe_separated       # json_array | pipe_separated | auto_detect
   pair_separator: ","
   choice_separator: "|"
+  skip_for_types: [calc]       # source types (type_mapping.source_column, lowercased) whose cell isn't a list of choices: kept in custom, not parsed
 
 related_concepts:
   - url_column:   "Documentation URL"
@@ -558,11 +597,13 @@ system_invariants_prompt: prompts/system_invariants_vlmd.md
 
 detection:
   signature_columns:
-    strong:     [unique_col_1, unique_col_2]   # weighted 2x in scoring
+    strong:     [unique_col_1, unique_col_2]   # weighted 2x; if any are listed, one must be in the header
     supporting: [common_col_1, common_col_2]   # weighted 1x
-  confidence_threshold: 0.6
+  confidence_threshold: 0.6   # the default when left out
   file_extensions: []   # [.dta] for Stata — extension alone is definitive
 ```
+
+Detection scores each format as (2 × strong columns found + supporting columns found) / (2 × strong listed + supporting listed). A format can win only if it *qualifies*: its score reaches its own `confidence_threshold`, and, if it lists any strong columns, at least one of them is in the header. Supporting columns alone never identify a format, however many match. Among the formats that qualify, the highest score wins.
 
 ### Adding a new format
 
@@ -619,15 +660,16 @@ The result is `formats/{applid}.yaml`. Next time a file from this study arrives,
 
 ## Examples
 
-Three synthetic sample dictionaries are included in `examples/` to demonstrate each supported format without real study data or API credentials.
+Four synthetic sample dictionaries are included in `examples/` to demonstrate each supported format without real study data or API credentials.
 
 | File | Format | Columns | What it covers |
 |------|--------|---------|----------------|
 | `examples/hbcd_sample.csv` | HBCD | 25 (full spec) | Continuous, categorical, ordinal, date types; JSON-array levels; branching logic; `url_table` → `relatedConcepts` |
 | `examples/redcap_sample.csv` | REDCap | 18 (standard export) | text, radio, checkbox, yesno, slider, dropdown, date field types; pipe-separated choices |
 | `examples/generic_sample.csv` | generic-csv | 5 | Common column names (`variable_name`, `label`, `data_type`, `options`, `domain`) auto-matched by candidate lists |
+| `examples/heal_sample.csv` | heal-csv | 17 (HEAL layout) | A file already in the HEAL CSV layout: `constraints.*`, `enumLabels`, `missingValues`, `trueValues`/`falseValues`, field-level `custom` |
 
-**Run all three:**
+**Run all of them:**
 
 ```bash
 python examples/run_examples.py
@@ -668,7 +710,7 @@ The pipeline is designed from the start to be driven by a conversational interfa
 | `vlmd_detect.py --input FILE --output-json PATH` | Identify the file format | JSON at `PATH` (`run_pipeline.py` uses `work/{hdp-id}/vlmd_detection.json`) |
 | `vlmd_interview.py save` | Save a user-confirmed mapping after conversation | `formats/{applid}.yaml` |
 | `run_pipeline.py` | Run the full conversion once study and format are confirmed | Files in `output/`, exit code (table above) |
-| `chat_pipeline.py` | Prototype of the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`; the basis for the vlmd-app `/chat` endpoints | `Prompt` objects |
+| `chat_pipeline.py` | The earlier conversational prototype: the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`. vlmd-app's frontend no longer uses it (see [MCP server](#mcp-server)) | `Prompt` objects |
 
 ### Conversation state machine
 
@@ -701,7 +743,9 @@ vlmd_detect.py                                                         │
 
 ### Conversational prototype
 
-`chat_pipeline.py` reorders the same stage functions into a generator with pause points (`ingest -> mapping* -> convert -> confirm_llm_columns* -> fixup -> validate -> merge`). It is a prototype for the vlmd-app chat endpoints, not a replacement for `run_pipeline.py`, which stays the batch entry point. Try it in a terminal with:
+`chat_pipeline.py` reorders the same stage functions into a generator with pause points (`ingest -> mapping* -> convert -> confirm_llm_columns* -> fixup -> validate -> merge`). It is not a replacement for `run_pipeline.py`, which stays the batch entry point.
+
+It is no longer what vlmd-app's chat talks to. The frontend calls vlmd-app's `/chat/v2` endpoints, where a tool-calling agent drives the [MCP server](#mcp-server) below. vlmd-app's older `/chat/sessions` endpoints still run this generator, but nothing in the frontend calls them. It still works, and it is a quick way to walk the stages in a terminal:
 
 ```bash
 python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
@@ -714,28 +758,45 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 | Tool | Wraps | Notes |
 |------|-------|-------|
 | `get_file_info` | — | Size and extension of a file |
-| `detect_format` | `vlmd_detect.detect` | Also returns row/column counts, column names and sample rows |
+| `detect_format` | `vlmd_detect.detect` | Also returns row/column counts, column names, sample rows and `mapping` |
 | `list_excel_sheets` / `extract_excel_sheet` | `vlmd_excel` | |
 | `extract_pdf_table` | `vlmd_pdf.extract` | Uses the LLM |
-| `convert_to_vlmd` | `vlmd_convert.convert` | |
+| `clean_rows` | `vlmd_clean.clean_rows` | HTML, encoding and choice-list cleanup of a CSV; no LLM |
+| `convert_to_vlmd` | `vlmd_convert.convert` | Optional `column_overrides` |
 | `validate_vlmd` | `vlmd_lint.lint` | Takes a bare field list (`convert_to_vlmd`'s output), not a merged `.vlmd.json` |
-| `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt |
+| `fixup_flagged_fields` | `vlmd_fixup.fixup` | Uses the LLM; `excluded_columns` keeps source columns out of the prompt; `column_overrides`, as given to `convert_to_vlmd`, adds the chosen columns to the context |
+| `list_flagged_fields` | `vlmd_review.list_flagged_fields` | Flagged fields with what fixup proposes |
+| `apply_corrections` | `vlmd_review.apply_corrections` | For the client application, not the model |
 | `merge_vlmd` | `vlmd_merge.merge` | Final write; returns `valid`, `error_count` and `errors` |
 | `save_format_mapping` | `vlmd_interview.save_format` | |
 
 `validate_vlmd` and `merge_vlmd` return `{valid, error_count, errors, truncated}`. Errors are strings, at most 10, with `truncated` set when there were more. The resource `skill://vlmd-conversion` (`mcp_server/skill.md`) holds the instructions for driving the tools conversationally, including which calls need the user's confirmation first.
 
+#### Reviewing a conversion
+
+These support a client that shows the user a mapping screen and a field screen.
+
+- `detect_format` returns `mapping`, `{name, description, title, type, section}`, each the source column a conversion would read or `null`. It comes from the matched format YAML; without one, from the LLM's proposed mapping; without that, from what `generic-csv` recognizes. It is all `null` for Stata files.
+- `convert_to_vlmd` takes `column_overrides`, any of those five keys with a column name or `null`, applied on top of the format YAML for that call only. No YAML is written. A value equal to what `mapping` reported changes nothing, so a whole reviewed mapping can be sent back. A column that loses its job is kept in `custom`. An unknown key or column fails the call. For an unrecognized file, pass `formats/generic-csv.yaml` plus the overrides; choices, minimum, maximum and value-label columns can't be set this way, only by saving a format.
+- `clean_rows(input_path, output_path)` returns `output_path`, `counts` (`encoding`, `html`, `enum`), `changes` (`{row, field_name, column, kind, before, after}`, `row` being the 1-based data row), `truncated` and `changes_path`. The reply holds at most 50 changes with long text cut off; `changes_path` (`{output stem}.changes.json`) holds them all. See [Cleanup before conversion](#cleanup-before-conversion-no-llm).
+- `list_flagged_fields(lint_path, fixes_path=None, offset=0, limit=None)` returns `fields`, every flagged field from `offset`, or at most `limit` of them, each `{name, issues, current, proposed}`, `proposed` being `{property: {before, after}}`; `total`, the number of flagged fields; `issue_counts`, how many fields have each issue, over every page; and `next_offset`, the `offset` of the next page, or `null` after the last (and always without `limit`). `skill.md` tells a chat agent to pass `limit: 50`, so a large dictionary can't fill its context; a review screen leaves it out to get every field. `limit` caps only this reply: every stage still processes every field.
+- `apply_corrections(converted_path, output_path, corrections, fixes_path=None)` takes `[{name, action: "accept"|"reject"|"edit", values}]` and writes a fixes file for `merge_vlmd`'s `fixes_path`: accepted AI fixes plus the person's edits, which win. A proposal with no `accept` or `edit` is left out, and each call replaces the file, so send every correction. An emptied value removes the property (`description` stays, as `""`). A client that reads `list_flagged_fields` with a `limit` must collect decisions from every page before calling it, or the AI fixes on the pages it skipped are left out. It returns `output_path`, `applied` (`{name, key, before, after, stage}`), `rejected` (`{name, reason}`: corrections it couldn't use, such as an unknown name or one shared by several rows), `valid`, `error_count`, `errors`, `truncated` and `log_path`.
+
+`apply_corrections` is the one tool that can change a description or title, so only what a person typed may be passed to it. A client that hands this server's tools to a model must leave it out (#91).
+
 Run it from the repo root (it serves streamable HTTP at `/mcp`; needs `mcp>=2.0`, in `requirements.txt`):
 
 ```bash
-python -m mcp_server.server                      # MCP_SERVER_HOST / MCP_SERVER_PORT, default 0.0.0.0:8090
+python -m mcp_server.server                      # MCP_SERVER_HOST / MCP_SERVER_PORT, default 127.0.0.1:8090
 python mcp_server/verify.py                      # manual smoke test against a running server (MCP_URL)
 docker build -f mcp_server/Dockerfile .          # build context is the repo root
 ```
 
-File paths are resolved on the server's filesystem, so in a container callers must pass paths under the volume they share with it. LLM tools read credentials from the server's `.env` or environment.
+File paths are resolved on the server's filesystem, and every one must be under the data root, `MCP_DATA_ROOT` (default `work/mcp`, created at startup; `/data` in the Docker image, the volume it shares with vlmd-app's `ai-pipeline`). A relative path is taken relative to the data root. A file argument must name something inside the data root rather than the data root itself; only `merge_vlmd`'s `output_dir` may be the data root. The server refuses to start if the data root is the repo or a directory above it, since tools could then read `.env`, or a directory inside the repo other than `work/` or one under it, since tools could then rewrite the code, formats or prompts. `format_yaml` arguments must instead be under the repo's `formats/`, and a relative one is taken relative to the repo root, so `formats/generic-csv.yaml` works. A tool given any other path returns `success: false` without reading or writing anything. `save_format_mapping` refuses an `applid` that isn't a plain file name or that already has a format YAML, whether a built-in one such as `generic-csv` or a saved study format such as `10154341` (`python vlmd_interview.py save` replaces a saved one, keeping the old one as `.bak`), and `merge_vlmd` refuses an `appl_id`, `study_label` or `file_stem` that would put its output outside `output_dir`. LLM tools read credentials from the server's `.env` or environment.
 
-> **Keep the server private.** It has no authentication and doesn't yet restrict which paths a tool may read or write (#54). Run it only where untrusted clients can't reach it.
+The server listens on `127.0.0.1` unless `MCP_SERVER_HOST` says otherwise, so other machines can't reach it, and the [MCP SDK's DNS-rebinding protection](https://py.sdk.modelcontextprotocol.io/run/deploy/#before-anything-else-the-host-allowlist) is on. The Docker image sets `0.0.0.0`, because the calling container has to reach it across the container network; keep it private there by not publishing the port beyond the host's loopback, and in Kubernetes by a ClusterIP Service with no ingress. On a non-loopback address the SDK checks no `Host` header unless `MCP_ALLOWED_HOSTS` lists the names callers use (comma-separated, `name:*` for any port, e.g. `mcp-server:*`); other requests then get 421. Browser pages served from one of those names, such as MCP Inspector on `localhost` when `localhost:*` is listed, may call the server; pages on any other site get 403. The image doesn't set it, since the name depends on the deployment, and the server warns at startup when it is missing.
+
+> **Keep the server private.** It has no authentication, so anyone who can reach it can make the LLM-backed tools (`detect_format`'s fallback, `extract_pdf_table`, `fixup_flagged_fields`) run up LLM costs (#109). Run it only where untrusted clients can't reach it.
 
 ### Calling the pipeline from Python
 
@@ -796,33 +857,39 @@ heal-vlmd-AI-pipeline/
 ├── .github/workflows/ci.yml     CI: Ruff + pytest on every PR
 │
 ├── run_pipeline.py              One-command orchestrator (pure Python)
-├── chat_pipeline.py             Conversational prototype: same stages as a resumable generator
+├── chat_pipeline.py             Earlier conversational prototype (same stages as a resumable generator); superseded by mcp_server/ for vlmd-app
 ├── mcp_server/                  MCP server exposing the stages as tools (server.py, skill.md, verify.py, Dockerfile)
 │
 ├── vlmd_excel.py                Excel pre-processor — one sheet → CSV (no LLM)
 ├── vlmd_pdf.py                  PDF pre-processor — pdfplumber + LLM → generic-csv CSV
 ├── vlmd_lookup.py               HEAL platform lookup — fetches APPL_ID, title, PI
 ├── vlmd_detect.py               Format detection (rule-based + LLM fallback)
+├── vlmd_clean.py                HTML, encoding and choice-list cleanup of a CSV (no LLM)
 ├── vlmd_convert.py              YAML-driven field mapper (no LLM)
 ├── vlmd_interview.py            Save unknown format as formats/{applid}.yaml
 ├── vlmd_lint.py                 Schema validation via healdata_utils
 ├── vlmd_fixup.py                LLM fixup for flagged rows (chunked, checkpointed)
 ├── vlmd_description_triage.py   LLM triage for short/placeholder descriptions (proposes, doesn't decide)
+├── vlmd_review.py               List flagged fields; apply a person's accept/reject/edit (no LLM)
 ├── vlmd_merge.py                Write VLMD JSON + CSV + metadata.yaml; gates copy on validation
 ├── llm_client.py                Azure / Anthropic model registry
 ├── cli_ui.py                    Shared terminal styling: progress bars, ACTION REQUIRED blocks
 ├── probe_azure.py               Diagnostic: tries endpoint shapes and deployment names from .env
+├── scripts/                     Measurements over other data, run as python -m scripts.<name>
+│   └── count_unparsed_choices.py  How many published dictionary fields would be flagged unparsed_choices
 │
 ├── formats/                     Format mapping specs (one YAML per format)
 │   ├── hbcd.yaml
 │   ├── redcap.yaml
 │   ├── stata.yaml
 │   ├── cde.yaml
+│   ├── heal-csv.yaml
 │   ├── generic-csv.yaml
 │   └── {applid}.yaml, HDP*.yaml Study-specific mappings saved by vlmd_interview.py
 │
 ├── prompts/                     LLM prompt files (referenced from format YAMLs)
 │   ├── system_invariants_vlmd.md
+│   ├── system_detect.md
 │   ├── detect_format_prompt.md
 │   ├── hbcd_fixup_prompt.md
 │   ├── redcap_fixup_prompt.md
@@ -838,7 +905,8 @@ heal-vlmd-AI-pipeline/
 │   ├── hbcd_sample.csv          Synthetic HBCD dictionary (8 rows, 25 columns)
 │   ├── redcap_sample.csv        Synthetic REDCap export (8 rows, standard columns)
 │   ├── generic_sample.csv       Generic CSV with common column names (8 rows)
-│   ├── run_examples.py          Runs all three formats, validates output, no credentials needed
+│   ├── heal_sample.csv          A CSV already in the HEAL VLMD layout (4 rows)
+│   ├── run_examples.py          Runs every example format, validates output, no credentials needed
 │   └── output/                  Created by run_examples.py (gitignored)
 │
 ├── work/{hdp-id}/               Intermediate files — gitignored

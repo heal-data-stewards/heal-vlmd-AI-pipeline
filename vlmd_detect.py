@@ -16,12 +16,14 @@ from pathlib import Path
 import yaml
 
 from llm_client import DEFAULT_MODEL, call_llm, parse_json_response
+from vlmd_convert import MAPPING_KEYS, apply_column_overrides, column_mapping, column_roles
 
 FORMATS_DIR = Path(__file__).parent / "formats"
 PROMPTS_DIR = Path(__file__).parent / "prompts"
 SAMPLE_ROWS = 5
 AMBIGUITY_GAP = 0.20  # top score must beat 2nd by this much to be non-ambiguous
 HIGH_CONFIDENCE = 0.65
+DEFAULT_CONFIDENCE_THRESHOLD = 0.6  # for a format YAML that sets no confidence_threshold
 
 
 def _detect_encoding(file_path: str) -> str:
@@ -102,6 +104,46 @@ def score_format(columns: set[str], spec: dict) -> float:
     return (2 * strong_matched + supporting_matched) / total_weight
 
 
+def clears_threshold(columns: set[str], spec: dict, score: float) -> bool:
+    """Whether a format qualifies: its score reaches its own threshold, and, if it lists strong
+    columns, at least one of them is in the header. The strong columns are what identify a
+    format, so supporting columns alone cannot qualify it."""
+    detection = spec.get("detection", {})
+    if score < detection.get("confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD):
+        return False
+    strong = detection.get("signature_columns", {}).get("strong", [])
+    return not strong or any(c in columns for c in strong)
+
+
+def rank_formats(columns: set[str], specs: dict) -> list[tuple[str, float]]:
+    """(format name, score) for every format with a signature, highest score first.
+
+    generic-csv (a threshold above 1.0) is the explicit fallback and isn't scored. The sort
+    is stable, so a tie keeps the formats' load order.
+    """
+    scores = {
+        name: score_format(columns, spec)
+        for name, spec in specs.items()
+        if spec.get("detection", {}).get("confidence_threshold", DEFAULT_CONFIDENCE_THRESHOLD)
+        <= 1.0
+    }
+    return sorted(scores.items(), key=lambda x: x[1], reverse=True)
+
+
+def qualifying_formats(
+    columns: set[str], specs: dict, ranked: list[tuple[str, float]] | None = None
+) -> list[tuple[str, float]]:
+    """The formats of rank_formats() that qualify (see clears_threshold), best first.
+
+    A format that scores higher but falls short of its own threshold (a study-specific
+    mapping whose signature is generic column names, say) must not hide one that qualifies.
+    """
+    ranked = rank_formats(columns, specs) if ranked is None else ranked
+    return [
+        (name, score) for name, score in ranked if clears_threshold(columns, specs[name], score)
+    ]
+
+
 def check_extension_match(file_path: str, specs: dict) -> tuple[str, dict] | tuple[None, None]:
     """Return (format_name, spec) if file extension is a definitive match."""
     suffix = Path(file_path).suffix.lower()
@@ -116,7 +158,10 @@ def check_extension_match(file_path: str, specs: dict) -> tuple[str, dict] | tup
 
 
 def llm_detect(columns: list[str], sample_rows: list[dict], model_key: str = DEFAULT_MODEL) -> dict:
-    system = (PROMPTS_DIR / "system_invariants_vlmd.md").read_text(encoding="utf-8")
+    # Not system_invariants_vlmd.md: that is the fixup step's prompt, and its
+    # "respond with only a JSON array of {field, justification, sources}" rule
+    # made the model sometimes answer in that shape instead of the object asked for.
+    system = (PROMPTS_DIR / "system_detect.md").read_text(encoding="utf-8")
     prompt_template = (PROMPTS_DIR / "detect_format_prompt.md").read_text(encoding="utf-8")
 
     sample_display = json.dumps(sample_rows[:3], indent=2, ensure_ascii=False)
@@ -135,6 +180,102 @@ def llm_detect(columns: list[str], sample_rows: list[dict], model_key: str = DEF
         return parse_json_response(raw)
     except (json.JSONDecodeError, ValueError) as e:
         raise RuntimeError(f"LLM returned invalid JSON: {e}\n\nRaw output:\n{raw[:500]}")
+
+
+PROPOSAL_ATTEMPTS = 2
+
+
+def _usable_proposal(llm_result, known_formats=()) -> bool:
+    """The answer is the requested object, with a column mapping or a known format in it.
+
+    An answer naming a format in `known_formats` is usable without a mapping,
+    because detection then points at that format's YAML instead.
+    """
+    if not isinstance(llm_result, dict):
+        return False
+    mapping = llm_result.get("proposed_mapping")
+    if isinstance(mapping, dict) and mapping:
+        return True
+    guess = llm_result.get("format_guess")
+    return isinstance(guess, str) and guess in known_formats
+
+
+def _propose_mapping(
+    columns: list[str], sample_rows: list[dict], model_key: str, known_formats=()
+) -> dict | None:
+    """Ask the model for a column mapping, asking again if the answer is not usable.
+
+    A model call that fails, or answers with something that isn't the requested
+    object, is retried. None means every attempt gave an answer that couldn't be
+    used. A call that raised on the last attempt still raises.
+    """
+    for attempt in range(1, PROPOSAL_ATTEMPTS + 1):
+        try:
+            llm_result = llm_detect(columns, sample_rows, model_key=model_key)
+        except RuntimeError:
+            if attempt == PROPOSAL_ATTEMPTS:
+                raise
+            print("  LLM detection failed — trying again ...", flush=True)
+            continue
+        # Models occasionally wrap the requested object in a single-element array —
+        # unwrap rather than discard a perfectly usable mapping proposal.
+        if (
+            isinstance(llm_result, list)
+            and len(llm_result) == 1
+            and isinstance(llm_result[0], dict)
+        ):
+            llm_result = llm_result[0]
+        if _usable_proposal(llm_result, known_formats):
+            return llm_result
+        print(
+            f"  WARNING: LLM answer was not a column mapping (attempt {attempt} of {PROPOSAL_ATTEMPTS})",
+            flush=True,
+        )
+    return None
+
+
+# ── mapping for review ───────────────────────────────────────────────────────
+
+
+def review_mapping(result: dict, formats_dir: Path = FORMATS_DIR) -> dict[str, str | None]:
+    """The columns a conversion would read for name, description, title, type and section.
+
+    From the matched format YAML; without one, from the LLM's proposed mapping;
+    without that either, from generic-csv, which is what converts an unrecognized
+    file.
+    """
+    path = result.get("format_yaml_path")
+    spec = None if path else result.get("proposed_mapping")
+    if not isinstance(spec, dict) or not spec:
+        path = Path(path) if path else formats_dir / "generic-csv.yaml"
+        if not path.exists():
+            path = FORMATS_DIR / "generic-csv.yaml"
+        spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+    # A .dta file's columns are the study's variables, not dictionary columns to choose from.
+    if spec.get("input_reader") == "stata":
+        return dict.fromkeys(MAPPING_KEYS)
+    return column_mapping(spec, result["columns"])
+
+
+def review_roles(result: dict, mapping: dict, formats_dir: Path = FORMATS_DIR) -> dict[str, str]:
+    """column_roles() for the conversion the reviewed mapping would run.
+
+    A matched format converts as it is; an unrecognized file converts with generic-csv
+    and the mapping as column_overrides. Empty when there are no columns to choose
+    between (Stata, HEAL CSV).
+    """
+    path = result.get("format_yaml_path")
+    chosen = Path(path) if path else formats_dir / "generic-csv.yaml"
+    if not chosen.exists():
+        chosen = FORMATS_DIR / "generic-csv.yaml"
+    spec = yaml.safe_load(chosen.read_text(encoding="utf-8"))
+    if spec.get("input_reader") in ("stata", "heal_csv"):
+        return {}
+    if not path:
+        # A null name can't be overridden; every other null means "no column".
+        overrides = {k: v for k, v in mapping.items() if v or k != "name"}
+        spec = apply_column_overrides(spec, overrides, result["columns"])
+    return column_roles(spec, result["columns"])
 
 
 # ── main detection function ───────────────────────────────────────────────────
@@ -160,10 +301,19 @@ def detect(
         sample_rows:       list[dict],
         scores:            dict[str, float],
         proposed_mapping:  dict | None,   # set for unknown/llm-inferred formats
+        mapping:           dict,          # see review_mapping()
+        column_roles:      dict,          # see review_roles()
         ambiguous:         bool,
     }
     """
     fdir = Path(formats_dir) if formats_dir else FORMATS_DIR
+    result = _detect(file_path, fdir, model_key, llm_fallback)
+    result["mapping"] = review_mapping(result, fdir)
+    result["column_roles"] = review_roles(result, result["mapping"], fdir)
+    return result
+
+
+def _detect(file_path: str, fdir: Path, model_key: str, llm_fallback: bool) -> dict:
     specs = load_all_formats(fdir)
 
     print(f"Reading {file_path} ...", flush=True)
@@ -190,23 +340,16 @@ def detect(
             "ambiguous": False,
         }
 
-    # Pass 1 — rule-based scoring
-    scores = {}
-    for name, spec in specs.items():
-        threshold = spec.get("detection", {}).get("confidence_threshold", 0.7)
-        if threshold > 1.0:
-            continue  # generic-csv: skip scoring, it's the explicit fallback
-        scores[name] = score_format(col_set, spec)
-
-    sorted_scores = sorted(scores.items(), key=lambda x: x[1], reverse=True)
+    # Pass 1 — rule-based scoring. Only formats that qualify compete (see qualifying_formats).
+    sorted_scores = rank_formats(col_set, specs)
     print("  Scores:", {k: f"{v:.2f}" for k, v in sorted_scores[:4]}, flush=True)
+    qualifying = qualifying_formats(col_set, specs, sorted_scores)
 
-    if sorted_scores:
-        top_name, top_score = sorted_scores[0]
-        second_score = sorted_scores[1][1] if len(sorted_scores) > 1 else 0.0
-        threshold = specs[top_name].get("detection", {}).get("confidence_threshold", 0.6)
+    if qualifying:
+        top_name, top_score = qualifying[0]
+        second_score = qualifying[1][1] if len(qualifying) > 1 else 0.0
 
-        if top_score >= threshold and (top_score - second_score) >= AMBIGUITY_GAP:
+        if (top_score - second_score) >= AMBIGUITY_GAP:
             return {
                 "format_name": top_name,
                 "confidence": round(top_score, 3),
@@ -222,22 +365,21 @@ def detect(
                 "ambiguous": False,
             }
 
-        if top_score >= threshold:
-            # High score but close race — flag as ambiguous, still propose top
-            return {
-                "format_name": top_name,
-                "confidence": round(top_score, 3),
-                "method": "rule_based",
-                "reasoning": _build_rule_reasoning(top_name, specs[top_name], col_set, top_score),
-                "format_yaml_path": specs[top_name]["_yaml_path"],
-                "row_count": row_count,
-                "column_count": len(columns),
-                "columns": columns,
-                "sample_rows": sample_rows,
-                "scores": dict(sorted_scores),
-                "proposed_mapping": None,
-                "ambiguous": True,
-            }
+        # Close race between formats that both qualify — flag as ambiguous, still propose top
+        return {
+            "format_name": top_name,
+            "confidence": round(top_score, 3),
+            "method": "rule_based",
+            "reasoning": _build_rule_reasoning(top_name, specs[top_name], col_set, top_score),
+            "format_yaml_path": specs[top_name]["_yaml_path"],
+            "row_count": row_count,
+            "column_count": len(columns),
+            "columns": columns,
+            "sample_rows": sample_rows,
+            "scores": dict(sorted_scores),
+            "proposed_mapping": None,
+            "ambiguous": True,
+        }
 
     # Pass 2 — LLM fallback
     if not llm_fallback:
@@ -257,21 +399,26 @@ def detect(
         }
 
     print("  No strong rule-based match — calling LLM for inference ...", flush=True)
-    llm_result = llm_detect(columns, sample_rows, model_key=model_key)
+    llm_result = _propose_mapping(columns, sample_rows, model_key, known_formats=specs)
+    if llm_result is None:
+        return {
+            "format_name": None,
+            "confidence": 0.0,
+            "method": "llm",
+            "reasoning": "The model's answers could not be used as a column mapping, so none is proposed.",
+            "format_yaml_path": None,
+            "row_count": row_count,
+            "column_count": len(columns),
+            "columns": columns,
+            "sample_rows": sample_rows,
+            "scores": dict(sorted_scores) if sorted_scores else {},
+            "proposed_mapping": None,
+            "proposal_failed": True,
+            "ambiguous": False,
+        }
 
-    # Models occasionally wrap the requested object in a single-element array —
-    # unwrap rather than discard a perfectly usable mapping proposal.
-    if isinstance(llm_result, list) and len(llm_result) == 1 and isinstance(llm_result[0], dict):
-        llm_result = llm_result[0]
-
-    if not isinstance(llm_result, dict):
-        print(
-            f"  WARNING: LLM returned unexpected type {type(llm_result).__name__} — treating as no match",
-            flush=True,
-        )
-        llm_result = {}
-
-    proposed = llm_result.get("proposed_mapping", {})
+    # `or {}`: an answer that names a known format may carry a null mapping.
+    proposed = llm_result.get("proposed_mapping") or {}
     guessed_format = llm_result.get("format_guess")
 
     # If LLM recognized a known format, point at its YAML
@@ -351,7 +498,8 @@ def format_detection_message(result: dict, interactive: bool = True) -> str:
             lines.append("\nIs this the right format, or is it something else?")
 
     elif method == "llm":
-        proposed = result.get("proposed_mapping", {})
+        # `or {}`, not a .get default: a failed proposal stores None under the key.
+        proposed = result.get("proposed_mapping") or {}
         explanations = result.get("column_explanations", {})
         if proposed:
             lines.append("I don't recognize this format. Here's what I found:\n")
