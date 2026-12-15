@@ -260,15 +260,21 @@ so get this right in prose:
 - If the reply instead corrects something ("actually, column X should
   map to Y") or is genuinely ambiguous, don't guess — update the mapping
   or ask a clarifying follow-up, whichever the reply calls for.
-- Pass the study's APPL_ID as `applid`. If the tool refuses it (it won't
-  take a name with `/`, one starting with `.`, or the name of a built-in
-  format such as `generic-csv` or `redcap`), tell the user why and ask for
-  the APPL_ID; don't try variations of the name.
-- If it says that applid already holds a saved mapping, this tool can't
+- Pass `detect_format`'s `proposed_mapping` as `mapping`, whole, changing
+  only what the user corrected. Its shorter `mapping` (`name`,
+  `description`, `type`) is for showing the user and can't be saved.
+- Pass the study's `applid` only if you actually know it; otherwise pass
+  its `hdp_id` and leave `applid` out. Never make up an APPL_ID. If you
+  have neither, ask the user for the HDP ID.
+- If the tool refuses the name (it won't take one with `/`, one starting
+  with `.`, or the name of a built-in format such as `generic-csv` or
+  `redcap`), tell the user why and ask for the right ID; don't try
+  variations of the name.
+- If it says that name already holds a saved mapping, this tool can't
   replace it. Tell the user, and offer to convert with the existing one
-  (`format_yaml` `formats/{applid}.yaml`) if it fits this file; if it
-  doesn't, a maintainer has to replace it. Don't save under another name
-  to get around it.
+  (`format_yaml` `formats/{name}.yaml`) if it fits this file; if it
+  doesn't, a maintainer has to replace it. Don't save under another name,
+  such as the HDP ID instead of the APPL_ID, to get around it.
 
 ## Descriptions and titles: only the user writes them
 
