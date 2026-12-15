@@ -235,6 +235,7 @@ def run(
     dest_dir: Path | None = None,
     description_review_decisions: str | None = None,
     sheet: str | None = None,
+    project_title: str | None = None,
 ) -> int:
     # ── Derive file stem ──────────────────────────────────────────────────────
     file_name = name or _derive_name(input_file)
@@ -484,6 +485,12 @@ def run(
         validate=True,
         file_stem=file_stem,
         input_filename=Path(input_file).name,
+        # Defaults to `title` for every caller but NDAR's batch conversion,
+        # which gives each form its own distinct `title` (see vlmd_ndar.py)
+        # so heal-data-dictionaries' scripts/submit_vlmds.py can link each
+        # one to its study — metadata.yaml's ProjectTitle should still read
+        # as the one shared project name, not get that per-form suffix too.
+        project_title=project_title,
     )
 
     # ── Copy input file to output/input/ ──────────────────────────────────────
