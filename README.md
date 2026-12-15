@@ -892,6 +892,7 @@ heal-vlmd-AI-pipeline/
 │
 ├── prompts/                     LLM prompt files (referenced from format YAMLs)
 │   ├── system_invariants_vlmd.md
+│   ├── system_detect.md
 │   ├── detect_format_prompt.md
 │   ├── hbcd_fixup_prompt.md
 │   ├── redcap_fixup_prompt.md
