@@ -37,6 +37,12 @@ MODELS = {
         "supports_temperature": False,
         "use_max_completion_tokens": True,
     },
+    "azure-gpt-6-luna": {
+        "provider": "azure",
+        "model_id": "gpt-6-luna",
+        "supports_temperature": False,
+        "use_max_completion_tokens": True,
+    },
     "azure-gpt-chat-latest": {
         "provider": "azure",
         "model_id": "gpt-chat-latest",
@@ -61,7 +67,9 @@ MODELS = {
     },
 }
 
-DEFAULT_MODEL = "azure-gpt-4.1-mini"
+# The model cde-mapper settled on after comparing five models on 20 data dictionaries
+# (heal-data-stewards/cde-mapper#9). Every --model and model= default reads this.
+DEFAULT_MODEL = "azure-gpt-6-luna"
 
 # Every error message for a reply that arrived but had no text (content-filtered,
 # refused, no choices) starts with this, so a caller can tell it apart from a network

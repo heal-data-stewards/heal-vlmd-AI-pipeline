@@ -12,6 +12,7 @@ KEY = os.getenv("AZURE_OPENAI_API_KEY", "")
 ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT", "").rstrip("/")
 
 DEPLOYMENTS = [
+    "gpt-6-luna",
     "gpt-4.1-mini",
     "gpt-4.1",
     "gpt-5.5",

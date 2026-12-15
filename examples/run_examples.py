@@ -79,7 +79,6 @@ def main():
             hdp_id="",  # empty → no copy to CleanedDataDictionaries
             title=ex["title"],
             study_label=ex["study_label"],
-            model="azure-gpt-4.1-mini",
             skip_llm=True,  # no credentials needed for examples
             no_detect=True,  # format explicitly specified
             output_dir=OUTPUT_DIR / ex["appl_id"],
