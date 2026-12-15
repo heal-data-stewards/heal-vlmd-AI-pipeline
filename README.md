@@ -284,6 +284,34 @@ Both scripts can also be run standalone (`python vlmd_excel.py --help`, `python 
 
 ---
 
+### NDA data structure definitions (NDAR)
+
+NDA's own "Data Structure Definitions" export has nine fixed columns (`ElementName`, `DataType`, `Size`, `Required`, `Condition`, `ElementDescription`, `ValueRange`, `Notes`, `Aliases`), one row per field. It reaches the pipeline as a directory of `{short_name}_definitions.xlsx` files or one workbook with a `{short_name}_definitions` sheet per structure. Two scripts handle it, and neither is reached by `run_pipeline.py`'s own dispatch:
+
+- **`vlmd_ndar.py`** writes one intermediate CSV per structure (`{form}.ndar_extracted.csv`) and, with `--run-pipeline`, converts each through `formats/ndar_intermediate.yaml` with detection skipped. Every structure gets its own title (`{title} - {form}`).
+- **`vlmd_ndar_lookup.py`** fetches structures from NDA by short name (`resolve`, `collection`, `fetch`) and converts a batch (`convert`). vlmd-app's NDAR batch tab calls the same code.
+
+```bash
+python vlmd_ndar.py --input OriginalDataDictionaries/HDP00201/ --output-dir work/ndar --run-pipeline --hdp-id HDP00201 --appl-id 123 --title "My Study"
+python vlmd_ndar_lookup.py convert phq01 demographics01 --hdp-id HDP01494 --appl-id 123 --title "My Study" --output-dir output
+```
+
+How a row becomes a type, choices and limits (`derive_field` in `vlmd_ndar.py`). `ValueRange` is NDA's definition of the allowed values; `Notes` labels or explains it:
+
+| DataType | ValueRange | Result |
+|---|---|---|
+| Integer or Float | `min::max`, or `min::max;extra` | an integer or number range; the extra values are named in the description |
+| Integer | `min::max` and `Notes` labels every value in it | those values as labelled choices |
+| Integer or String | `code=label;...` | those pairs as choices |
+| Integer or String | `code;code;...` | those codes as choices, labelled from `Notes` when every code `Notes` names is in the list |
+| anything else | none | no constraint |
+
+`Notes` that doesn't label the choices (a missing-value code such as `-9=Not answered`, a scoring formula, any other text) is added to the description word for word. So `Notes` alone never defines the allowed values: a field with an empty `ValueRange` and `Notes` of `1=Yes;2=No` has no choices, and its description ends with `1=Yes;2=No`.
+
+`hdp_id` must be letters, digits, `-` or `_`, and a `short_name` letters, digits or `_`, because both become part of paths. A second batch for the same HDP ID removes the definitions the first one fetched, so they aren't converted again.
+
+---
+
 ### Cleanup before conversion: no LLM
 
 `vlmd_clean.py` writes a cleaned copy of a CSV dictionary, with the same columns, and lists every change. It is a separate step: run it first and convert the copy.
@@ -846,7 +874,7 @@ heal-vlmd-AI-pipeline/
 ├── README.md                    This file
 ├── AGENTS.md                    Orientation for AI coding agents: commands and architecture
 ├── CONTRIBUTING.md              Development setup and what a pull request needs before review
-├── NDAR_CONVERSION_NOTES.md     Design notes for a future NDAR converter (nothing implemented yet)
+├── NDAR_CONVERSION_NOTES.md     Design notes for the NDAR converter, and what is still unbuilt
 ├── requirements.txt             Python dependencies
 ├── requirements-dev.txt         requirements.txt + pytest + pinned Ruff
 ├── ruff.toml                    Ruff lint and format config
@@ -862,6 +890,8 @@ heal-vlmd-AI-pipeline/
 │
 ├── vlmd_excel.py                Excel pre-processor — one sheet → CSV (no LLM)
 ├── vlmd_pdf.py                  PDF pre-processor — pdfplumber + LLM → generic-csv CSV
+├── vlmd_ndar.py                 NDA data structure definitions → one intermediate CSV per structure (no LLM)
+├── vlmd_ndar_lookup.py          Fetch NDA structures by short name and convert a batch
 ├── vlmd_lookup.py               HEAL platform lookup — fetches APPL_ID, title, PI
 ├── vlmd_detect.py               Format detection (rule-based + LLM fallback)
 ├── vlmd_clean.py                HTML, encoding and choice-list cleanup of a CSV (no LLM)
@@ -885,6 +915,7 @@ heal-vlmd-AI-pipeline/
 │   ├── cde.yaml
 │   ├── heal-csv.yaml
 │   ├── generic-csv.yaml
+│   ├── ndar_intermediate.yaml   Maps vlmd_ndar.py's output (near-identity)
 │   └── {applid}.yaml, HDP*.yaml Study-specific mappings saved by vlmd_interview.py
 │
 ├── prompts/                     LLM prompt files (referenced from format YAMLs)

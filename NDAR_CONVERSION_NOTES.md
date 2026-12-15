@@ -2,6 +2,8 @@
 
 Captured from a design discussion on 2026-09-03 that was interrupted before implementation started (pivoted to a vlmd-app ticket).
 
+**Rules for Integer, Float and String rows changed in PR #64's review (see `derive_field`'s docstring and the README's NDAR section); the paragraphs below describe the original design.**
+
 **Status as of 2026-10-01: `vlmd_ndar.py` is built and working.** It implements the extraction (per-row DataType/ValueRange/Notes polymorphism) and declares `formats/ndar_intermediate.yaml` as the thin identity-mapping format described below. Verified end-to-end against both reference examples:
 - HDP00201 (4 separate `*_definitions.xlsx` files): all 4 forms converted, 0 schema errors, enum/range output matches the hand-converted ground truth (`heal-data-dictionaries/data-dictionaries/HDP00201/vlmd/*.redcap/*.json`) field-for-field on spot checks (`sex`, `sf1`, `interview_age`).
 - HDP00104 (single 26-sheet combined workbook): all 26 forms converted, 0 schema errors, including the `0::1000;-9` range+sentinel ad hoc case (`cssrs01.sbtnal`), which is flagged in the field description for human review rather than silently dropped.
@@ -29,7 +31,7 @@ It arrives as either:
 **The hard part** is `DataType` + `ValueRange` + `Notes` together deciding the final VLMD field type and choices — `ValueRange` is polymorphic *per row*:
 - `GUID`/`Date`/`Float` → straightforward text/date/number
 - `Integer` with `ValueRange` like `0::1440` → a numeric **range** (min/max), not an enum
-- `Integer` or `String` where `Notes` (sometimes `ValueRange`, sometimes both) contains `key=label;key=label` → an actual enum — the two sources sometimes disagree/need reconciling when one has more entries than the other
+- `Integer` or `String` where `ValueRange` has `key=label` pairs or a `;` list of codes → an actual enum; `Notes` supplies labels only when every code it names is in the list (settled in PR #64 review: `Notes` alone, or a `=` in a formula or a missing-value code, must not turn a range into an enum or drop the range)
 - A handful of recurring value-range strings that don't fit any clean rule (hardcoded `ndar_mappings` override dict in the original notebook, ~5 entries)
 - Combined cases like `0::1000;-9` — a range plus a sentinel/missing-value code tacked on — handled ad hoc
 
