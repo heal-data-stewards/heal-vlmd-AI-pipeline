@@ -155,13 +155,27 @@ extension):
   `sample_rows` and `row_count`. It will report the format as unrecognized,
   which is expected because `generic-csv` is never auto-detected: don't ask
   the user about a mapping, and convert with `formats/generic-csv.yaml`.
+- **XML (`.xml`)**: a CDISC Define-XML file (datasets, variables and code
+  lists, as Pinnacle 21 writes) can be read. Call `extract_define_xml`; it
+  uses no AI model and sends nothing anywhere, so there's nothing to ask
+  first. Its CSV is always `generic-csv`: don't run `detect_format` on it for
+  a mapping, convert with `formats/generic-csv.yaml`, and use
+  `detect_format` with `llm_fallback: false` only to look at its `columns`,
+  `sample_rows` and `row_count`. The file has one row per variable and each
+  row's `section` is its dataset, so a variable in several datasets (such
+  as `STUDYID`) has a row in each; that is expected, not a duplicate to ask
+  about. If `value_level_items_not_read` isn't zero, tell the user that the
+  file also holds that many value-level descriptions, which describe how a
+  variable behaves for particular values and aren't variables, so they are
+  not in the result. If the tool says the file isn't Define-XML, say that,
+  and ask the user to export the variable table as CSV or Excel.
 - **Anything else** can't be read yet: SPSS (`.sav`), SAS (`.sas7bdat`,
   `.xpt`), JSON (including a VLMD `.vlmd.json` they already have), Word,
-  XML, Qualtrics `.qsf` and plain-text codebooks. Say so, and ask the user
+  other XML, Qualtrics `.qsf` and plain-text codebooks. Say so, and ask the user
   to export the variable table as CSV or Excel. For SPSS and SAS, mention
   that value labels may need exporting as well.
 
-After an Excel or PDF extraction, show the user what came out before going
+After an Excel, PDF or XML extraction, show the user what came out before going
 on: the number of rows (about; `row_count` counts lines, so a cell with a
 line break adds one), the columns, and the first few rows as a table. Ask
 whether that matches their file, in plain words ("Your PDF came out as
@@ -315,7 +329,8 @@ instructions.
 1. Get a table the user has confirmed, as described in "Getting a table
    from the file" above: `detect_format` directly for CSV and Stata;
    `list_excel_sheets` and `extract_excel_sheet` for Excel; or
-   `extract_pdf_table` for a PDF, whose output is always `generic-csv`.
+   `extract_pdf_table` for a PDF or `extract_define_xml` for a Define-XML
+   file, whose output is always `generic-csv`.
 2. Tell the user what `detect_format` found, as described in "Format
    detection and mapping" above. A recognized format's `mapping` says which
    columns will be read as name, description, title, type and section; if the

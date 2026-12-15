@@ -333,6 +333,51 @@ def extract_pdf_table(pdf_path: str, output_csv: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# Define-XML
+# ---------------------------------------------------------------------------
+
+
+@mcp.tool()
+def extract_define_xml(xml_path: str, output_csv: str) -> dict:
+    """Read the variables of a CDISC Define-XML file (an `.xml` file with
+    datasets, variables and code lists, as Pinnacle 21 writes) into a CSV.
+    No LLM is used and nothing leaves the server, so no approval is needed.
+
+    The CSV has one row per variable, in the columns of generic-csv (name,
+    description, section, type, choices): `section` is the dataset the
+    variable belongs to, so a variable that appears in several datasets has
+    a row in each. Allowed values come from the file's code lists. Like
+    extract_pdf_table's output, it is always generic-csv: pass
+    format_yaml="formats/generic-csv.yaml" to convert_to_vlmd afterward
+    rather than running detect_format on it.
+
+    Returns: output_csv, format_yaml, datasets, variables, columns, and
+    value_level_items_not_read: the number of value-level metadata items
+    (ValueListDef, which describe how a variable behaves for particular
+    values of another) that were not read. They are not variables; tell the
+    user if it isn't zero.
+
+    Fails, with a reason to tell the user, if the file isn't Define-XML
+    (not CDISC ODM, no datasets with variables) or isn't well-formed XML.
+    """
+    from vlmd_define_xml import COLUMNS, DefineXmlError, read, write
+
+    try:
+        xml_path = _data_file(xml_path, "xml_path")
+        output_csv = _data_file(output_csv, "output_csv")
+    except PathNotAllowed as e:
+        return _fail(str(e))
+    try:
+        rows, counts = read(xml_path)
+    except (DefineXmlError, OSError) as e:
+        return _fail(str(e))
+    write(rows, output_csv)
+    return _ok(
+        output_csv=output_csv, format_yaml="formats/generic-csv.yaml", columns=COLUMNS, **counts
+    )
+
+
+# ---------------------------------------------------------------------------
 # Clean
 # ---------------------------------------------------------------------------
 
