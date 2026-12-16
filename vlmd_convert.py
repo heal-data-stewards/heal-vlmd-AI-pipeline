@@ -527,6 +527,14 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
         if v:
             field.setdefault("constraints", {})["maximum"] = _to_number(v)
 
+    # range_labels_column → enumLabels for a field that is a min/max range, not an enum. The
+    # labels name some of the allowed values (a slider's end points); they do not limit them.
+    range_labels_col = resolved_cols.get("range_labels_column")
+    if range_labels_col:
+        _, range_labels = parse_levels(get_val(row, range_labels_col), spec.get("levels"))
+        if range_labels:
+            field["enumLabels"] = {**field.get("enumLabels", {}), **range_labels}
+
     # value_labels_column → enumLabels (overrides identity labels from levels)
     value_labels_col = resolved_cols.get("value_labels_column")
     if value_labels_col:
@@ -811,6 +819,7 @@ def resolve_all_columns(spec: dict, df_columns: set[str]) -> dict:
     r["minimum_column"] = resolve_column_spec(spec.get("minimum_column"), df_columns)
     r["maximum_column"] = resolve_column_spec(spec.get("maximum_column"), df_columns)
     r["value_labels_column"] = resolve_column_spec(spec.get("value_labels_column"), df_columns)
+    r["range_labels_column"] = resolve_column_spec(spec.get("range_labels_column"), df_columns)
     return r
 
 
@@ -913,6 +922,7 @@ def _used_columns(resolved: dict) -> set[str]:
 _OTHER_ROLES = (
     ("levels_column", "choices"),
     ("value_labels_column", "choices"),
+    ("range_labels_column", "choices"),
     ("minimum_column", "minimum"),
     ("maximum_column", "maximum"),
     ("type_override_column", "type_detail"),

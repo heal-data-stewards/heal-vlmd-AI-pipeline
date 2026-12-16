@@ -34,6 +34,10 @@ levels:
 minimum_column: minimum
 maximum_column: maximum
 
+# Labels for some values of a min/max range (a slider's end points): written as enumLabels
+# with no constraints.enum, because the range, not the labels, limits the values.
+range_labels_column: range_labels
+
 custom_columns:
   - required
   - aliases

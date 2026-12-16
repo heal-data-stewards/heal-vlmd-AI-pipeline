@@ -54,6 +54,7 @@ OUTPUT_COLUMNS = [
     "choices",
     "minimum",
     "maximum",
+    "range_labels",
     "required",
     "aliases",
 ]
@@ -176,15 +177,46 @@ def _choices_from_labelled_range(
     return choices, all(code in allowed for code in notes_kv)
 
 
+def _labels_within_range(
+    low: str, high: str, extra: str, notes: str
+) -> tuple[dict[str, str], bool]:
+    """Labels for the codes Notes gives that lie inside an integer range, or its extra values.
+
+    A range such as 0::6 with Notes '0=Completely disagree; 3=Unsure; 6=Completely agree' is a
+    slider: any integer is allowed and Notes names three of them. The range stays the constraint
+    and those three codes become labels. The second item says whether every code in Notes is
+    allowed (so Notes adds nothing the labels don't already say); a Notes code outside the range,
+    like '-9=Missing', is not an allowed value and sends Notes to the description as well.
+    """
+    if not (re.fullmatch(r"-?\d+", low) and re.fullmatch(r"-?\d+", high)):
+        return {}, False
+    lo, hi = int(low), int(high)
+    extras = set(_parse_code_list(extra))
+    notes_kv = _parse_key_equals_label(notes)
+
+    def allowed(code: str) -> bool:
+        return code in extras or (
+            re.fullmatch(r"-?\d+", code) is not None and lo <= int(code) <= hi
+        )
+
+    labels = {k: v for k, v in notes_kv.items() if allowed(k)}
+    # Notes is fully expressed only if every ';'-separated piece is a pair we labelled; a piece
+    # with no '=' ("Else", a caveat) would otherwise be dropped.
+    pieces = [c for c in notes.split(";") if c.strip()]
+    return labels, bool(labels) and len(labels) == len(pieces)
+
+
 def derive_field(data_type: str, value_range, notes) -> dict:
     """Decide VLMD type/choices/min/max from DataType + ValueRange + Notes.
 
-    Returns {"type", "choices", "minimum", "maximum", "note_suffix", "free_text_notes"}.
+    Returns {"type", "choices", "minimum", "maximum", "range_labels", "note_suffix",
+    "free_text_notes"}.
 
     ValueRange is NDA's definition of the allowed values, and Notes labels or explains it:
     1. Integer or Float with 'min::max' (or 'min::max;extra'): a numeric range. The extra
        values go to note_suffix. An Integer range whose every value Notes labels is a coded
-       scale instead: those labelled values are the choices.
+       scale instead: those labelled values are the choices. When Notes labels only some of
+       the values, the range stays and those labels go to range_labels.
     2. Integer or String with 'code=label' pairs in ValueRange: those are the choices.
     3. Integer or String with a ';' list in ValueRange: those codes are the choices, labelled
        from Notes when every code Notes names is in the list.
@@ -200,6 +232,7 @@ def derive_field(data_type: str, value_range, notes) -> dict:
         "choices": "",
         "minimum": "",
         "maximum": "",
+        "range_labels": "",
         "note_suffix": "",
         "free_text_notes": "",
     }
@@ -229,6 +262,9 @@ def derive_field(data_type: str, value_range, notes) -> dict:
                 notes_used = labelled[1]
             else:
                 out["minimum"], out["maximum"] = low, high
+                if dt == "Integer":
+                    labels, notes_used = _labels_within_range(low, high, extra, nt)
+                    out["range_labels"] = _choices_str(labels)
                 if extra:
                     out["note_suffix"] = f" (additional allowed value(s): {extra})"
         elif dt == "Integer":
@@ -260,8 +296,10 @@ def _row_to_record(row: dict) -> dict:
     label = _clean_label(row.get("ElementDescription", ""))
     # Verbatim concatenation only — no paraphrasing. Notes is real source content
     # (scoring formulas, examples, caveats) that's otherwise lost entirely.
+    # Joined with a plain " - ": every published NDA dictionary (HDP00104/00201/01069/01489)
+    # uses it and none contains an em dash.
     if derived["free_text_notes"]:
-        label = f"{label} — {derived['free_text_notes']}" if label else derived["free_text_notes"]
+        label = f"{label} - {derived['free_text_notes']}" if label else derived["free_text_notes"]
     label += derived["note_suffix"]
     return {
         "name": name,
@@ -270,6 +308,7 @@ def _row_to_record(row: dict) -> dict:
         "choices": derived["choices"],
         "minimum": derived["minimum"],
         "maximum": derived["maximum"],
+        "range_labels": derived["range_labels"],
         "required": _clean(row.get("Required", "")),
         "aliases": _clean(row.get("Aliases", "")),
     }
@@ -332,7 +371,17 @@ def extract_form(form_name: str, df: pd.DataFrame, output_csv: str) -> int:
         row_dict = row.to_dict()
         if _is_blank(row_dict.get("ElementName")):
             continue
-        records.append(_row_to_record(row_dict))
+        rec = _row_to_record(row_dict)
+        # NDA structures sometimes list one element twice with only Size differing
+        # (A2CPS heal_other_paintx01: "sex"). An exact repeat adds nothing and would
+        # trip the converter's duplicate-name check; a repeat that differs is kept.
+        if rec in records:
+            print(
+                f"    NOTE: '{rec['name']}' is listed twice with identical content; keeping one",
+                flush=True,
+            )
+            continue
+        records.append(rec)
 
     if not records:
         print(f"  ERROR: '{form_name}' produced no rows", file=sys.stderr)

@@ -5,9 +5,18 @@ the checks convert_workbook makes before it writes anything. Hand-made rows only
 touch the network or call an LLM. Fetching and batching are tested in test_ndar_lookup.py.
 """
 
+import csv
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import healdata_utils
 import pytest
 
 import vlmd_ndar
+
+REPO = Path(__file__).resolve().parent.parent
 
 # --- DataType + ValueRange + Notes -> type, choices, limits ---
 # ValueRange is NDA's definition of the allowed values and Notes labels or explains it, so a
@@ -148,12 +157,97 @@ def test_derive_field_labels_a_scale_whose_notes_also_name_a_code_outside_it():
     assert derived["free_text_notes"] == notes
 
 
-def test_derive_field_does_not_label_a_range_when_a_value_is_missing_a_label():
+def test_derive_field_keeps_a_range_when_notes_label_only_some_values():
     derived = vlmd_ndar.derive_field("Integer", "0::4", "0=Excellent;4=Poor")
 
     assert derived["choices"] == ""
     assert (derived["minimum"], derived["maximum"]) == ("0", "4")
-    assert derived["free_text_notes"] == "0=Excellent;4=Poor"
+    assert derived["range_labels"] == "0,Excellent|4,Poor"
+    assert derived["free_text_notes"] == ""
+
+
+# --- Labels on a range (a slider) ---
+# Notes naming some values of a min::max range label those values; the range still decides
+# which values are allowed, so nothing becomes an enum.
+
+
+def test_slider_with_labelled_end_points_and_midpoint():
+    derived = vlmd_ndar.derive_field(
+        "Integer", "0::6", "0=Completely disagree; 3=Unsure; 6=Completely agree"
+    )
+
+    assert derived["choices"] == ""
+    assert (derived["minimum"], derived["maximum"]) == ("0", "6")
+    assert derived["range_labels"] == "0,Completely disagree|3,Unsure|6,Completely agree"
+    assert derived["free_text_notes"] == ""
+
+
+def test_range_labels_include_a_labelled_extra_value():
+    derived = vlmd_ndar.derive_field("Integer", "0::10;999", "0=None;10=Worst;999=Not asked")
+
+    assert derived["range_labels"] == "0,None|10,Worst|999,Not asked"
+    assert derived["note_suffix"] == " (additional allowed value(s): 999)"
+    assert derived["free_text_notes"] == ""
+
+
+def test_notes_code_outside_the_range_is_kept_as_text_and_not_labelled():
+    derived = vlmd_ndar.derive_field("Integer", "0::10", "0=None;10=Worst;-9=Missing")
+
+    assert derived["range_labels"] == "0,None|10,Worst"
+    assert derived["free_text_notes"] == "0=None;10=Worst;-9=Missing"
+
+
+def test_float_range_gets_no_labels():
+    derived = vlmd_ndar.derive_field("Float", "0::1", "0=Low;1=High")
+
+    assert derived["range_labels"] == ""
+    assert derived["free_text_notes"] == "0=Low;1=High"
+
+
+def test_range_label_reaches_the_vlmd_as_enum_labels_without_an_enum(tmp_path):
+    csv_in = tmp_path / "f.csv"
+    row = vlmd_ndar._row_to_record(
+        {
+            "ElementName": "agree",
+            "DataType": "Integer",
+            "ValueRange": "0::6",
+            "Notes": "0=Completely disagree; 3=Unsure; 6=Completely agree",
+            "ElementDescription": "I agree",
+        }
+    )
+    row["section"] = "f"
+    with open(csv_in, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=vlmd_ndar.OUTPUT_COLUMNS)
+        w.writeheader()
+        w.writerow(row)
+    out = tmp_path / "out.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "vlmd_convert.py"),
+            "--input",
+            str(csv_in),
+            "--format",
+            str(REPO / "formats" / "ndar_intermediate.yaml"),
+            "--output-fields",
+            str(out),
+            "--output-lint",
+            str(tmp_path / "lint.json"),
+        ],
+        check=True,
+        cwd=REPO,
+        capture_output=True,
+    )
+    field = json.loads(out.read_text())[0]
+
+    assert field["type"] == "integer"
+    assert field["constraints"] == {"minimum": 0, "maximum": 6}
+    assert field["enumLabels"] == {
+        "0": "Completely disagree",
+        "3": "Unsure",
+        "6": "Completely agree",
+    }
+    assert healdata_utils.validate_vlmd_json({"title": "t", "fields": [field]})["report"]["valid"]
 
 
 # --- Where Notes ends up ---
@@ -163,7 +257,7 @@ def test_derive_field_does_not_label_a_range_when_a_value_is_missing_a_label():
 @pytest.mark.parametrize(
     ("data_type", "value_range", "notes", "expected_text"),
     [
-        ("Integer", "0::4;-9", "-9=Not answered", "-9=Not answered"),
+        ("Integer", "0::4;-9", "-9=Not answered; Else", "-9=Not answered; Else"),
         ("Integer", "0::27", "Total score = sum of items 1-9", "Total score = sum of items 1-9"),
         ("Float", "", "-999=Missing", "-999=Missing"),
         # A Notes code outside the ValueRange list: the codes stay as listed, Notes is text.
