@@ -77,9 +77,6 @@ NDAR_VALUE_OVERRIDES: dict[str, dict[str, str]] = {
     "Yes;No": {"1": "Yes", "0": "No"},
 }
 
-# A range with Notes labelling every value is read as a coded scale only up to this many values.
-MAX_LABELLED_RANGE = 50
-
 _RANGE_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*::\s*(-?\d+(?:\.\d+)?)\s*$")
 _RANGE_WITH_EXTRA_RE = re.compile(r"^\s*(-?\d+(?:\.\d+)?)\s*::\s*(-?\d+(?:\.\d+)?)\s*;\s*(.+)$")
 
@@ -162,9 +159,11 @@ def _choices_from_labelled_range(
     """
     if not (re.fullmatch(r"-?\d+", low) and re.fullmatch(r"-?\d+", high)):
         return None
-    if int(high) - int(low) >= MAX_LABELLED_RANGE:
-        return None
     notes_kv = _parse_key_equals_label(notes)
+    # Every value needs its own label, so a range wider than Notes' list cannot qualify. Checked
+    # first so a huge range ('0::1000000') is never expanded.
+    if int(high) - int(low) + 1 > len(notes_kv):
+        return None
     in_range = [str(i) for i in range(int(low), int(high) + 1)]
     extras = _parse_code_list(extra)
     if not notes_kv or not all(code in notes_kv for code in in_range):

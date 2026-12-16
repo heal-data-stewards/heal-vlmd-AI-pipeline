@@ -117,6 +117,21 @@ def test_derive_field_labels_a_coded_scale_from_notes():
     assert derived["free_text_notes"] == ""
 
 
+def test_derive_field_labels_a_long_coded_list_from_notes():
+    # A language list: 75 codes, every one labelled.
+    notes = "; ".join(f"{i} = Language {i}" for i in range(1, 76))
+    derived = vlmd_ndar.derive_field("Integer", "1::75", notes)
+
+    assert derived["choices"].count("|") == 74
+    assert derived["minimum"] == derived["maximum"] == ""
+
+
+def test_derive_field_does_not_expand_a_huge_range():
+    derived = vlmd_ndar.derive_field("Integer", "0::1000000", "0=None;1000000=Max")
+
+    assert (derived["minimum"], derived["maximum"]) == ("0", "1000000")
+
+
 def test_derive_field_keeps_an_extra_value_of_a_labelled_scale():
     derived = vlmd_ndar.derive_field("Integer", "0::2;-9", "0=No;1=Maybe;2=Yes;-9=Unknown")
 
