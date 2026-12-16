@@ -148,14 +148,17 @@ def _choices_from_value_range(vr: str, notes: str) -> tuple[dict[str, str], bool
 
 def _choices_from_labelled_range(
     low: str, high: str, extra: str, notes: str
-) -> dict[str, str] | None:
+) -> tuple[dict[str, str], bool] | None:
     """Choices for an integer range whose Notes label every value in it, else None.
 
-    'Excellent' to 'Poor' for 0::4 is a coded scale, not a free integer, so Notes supplies the
-    labels. That needs every integer from low to high labelled, and no Notes code outside the
-    range and its extra values; a lone missing-value code ('-9=Not answered') or a formula
-    ('Total score = sum of items') doesn't qualify, and stays a range with Notes in the
-    description.
+    'None' to 'Extreme' for 0::4 is a coded scale, not a free integer, so Notes supplies the
+    labels. That needs every integer from low to high labelled; a lone missing-value code
+    ('-9=Not answered') or a formula ('Total score = sum of items') doesn't qualify, and stays a
+    range with Notes in the description.
+
+    The choices are the range's values plus its extra values, so a Notes code outside both
+    ('blank = Not expected') is not an allowed value. The second item says whether Notes had no
+    such code; if it did, the caller keeps Notes in the description too.
     """
     if not (re.fullmatch(r"-?\d+", low) and re.fullmatch(r"-?\d+", high)):
         return None
@@ -165,12 +168,12 @@ def _choices_from_labelled_range(
     if int(high) - int(low) + 1 > len(notes_kv):
         return None
     in_range = [str(i) for i in range(int(low), int(high) + 1)]
+    if not all(code in notes_kv for code in in_range):
+        return None
     extras = _parse_code_list(extra)
-    if not notes_kv or not all(code in notes_kv for code in in_range):
-        return None
-    if not all(code in in_range or code in extras for code in notes_kv):
-        return None
-    return {code: notes_kv.get(code, code) for code in in_range + extras}
+    allowed = in_range + extras
+    choices = {code: notes_kv.get(code, code) for code in allowed}
+    return choices, all(code in allowed for code in notes_kv)
 
 
 def derive_field(data_type: str, value_range, notes) -> dict:
@@ -180,7 +183,8 @@ def derive_field(data_type: str, value_range, notes) -> dict:
 
     ValueRange is NDA's definition of the allowed values, and Notes labels or explains it:
     1. Integer or Float with 'min::max' (or 'min::max;extra'): a numeric range. The extra
-       values go to note_suffix.
+       values go to note_suffix. An Integer range whose every value Notes labels is a coded
+       scale instead: those labelled values are the choices.
     2. Integer or String with 'code=label' pairs in ValueRange: those are the choices.
     3. Integer or String with a ';' list in ValueRange: those codes are the choices, labelled
        from Notes when every code Notes names is in the list.
@@ -221,8 +225,8 @@ def derive_field(data_type: str, value_range, notes) -> dict:
             )
             if labelled:
                 out["type"] = "string"  # vlmd_convert.py upgrades it to "integer"
-                out["choices"] = _choices_str(labelled)
-                notes_used = True
+                out["choices"] = _choices_str(labelled[0])
+                notes_used = labelled[1]
             else:
                 out["minimum"], out["maximum"] = low, high
                 if extra:

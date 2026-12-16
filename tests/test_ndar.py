@@ -138,6 +138,16 @@ def test_derive_field_keeps_an_extra_value_of_a_labelled_scale():
     assert derived["choices"] == "0,No|1,Maybe|2,Yes|-9,Unknown"
 
 
+def test_derive_field_labels_a_scale_whose_notes_also_name_a_code_outside_it():
+    # 'blank' is not an allowed value of 0::4, but the five labels are still the scale's labels.
+    notes = "0 = None; 1 = Mild; 2 = Moderate; 3 = Severe; 4 = Extreme; blank = Not expected"
+    derived = vlmd_ndar.derive_field("Integer", "0::4", notes)
+
+    assert derived["choices"] == "0,None|1,Mild|2,Moderate|3,Severe|4,Extreme"
+    # The outside code is not an allowed value, and the full Notes text stays in the description.
+    assert derived["free_text_notes"] == notes
+
+
 def test_derive_field_does_not_label_a_range_when_a_value_is_missing_a_label():
     derived = vlmd_ndar.derive_field("Integer", "0::4", "0=Excellent;4=Poor")
 
