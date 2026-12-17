@@ -307,7 +307,7 @@ How a row becomes a type, choices and limits (`derive_field` in `vlmd_ndar.py`).
 | Integer or String | `code;code;...` | those codes as choices, labelled from `Notes` when every code `Notes` names is in the list |
 | anything else | none | no constraint |
 
-A `Notes` code that means "no answer" (a number whose label says NA, missing, refused, don't know, unknown and the like, such as `996=NA; 997=Do not know`) and that the field doesn't already allow is written as `missingValues`, with its label in `enumLabels`, and is not repeated in the description. A field with no `ValueRange` gets no limits from this: only what NDA states is used, never a range guessed from the description.
+A `Notes` code that means "no answer" (a number whose label says NA, missing, refused, don't know, unknown and the like, such as `996=NA; 997=Do not know`) and that the field doesn't already allow is written as `missingValues`, with its label in `enumLabels`, and, because HSS and the CDE mapping do not read `missingValues` yet, is also kept in the description. A code that can sit in an enum stays there: `missingValues` is used only when the field has no enum to hold it (no ValueRange, or a range). A field with no `ValueRange` gets no limits from this: only what NDA states is used, never a range guessed from the description.
 
 The description is the element's description, then ` - ` and any `Notes` text the choices or labels didn't use. An element NDA lists twice with identical content is written once. Names are kept as NDA gives them, including `__`: NDA has distinct elements `ace__q6` and `ace_q6`.
 

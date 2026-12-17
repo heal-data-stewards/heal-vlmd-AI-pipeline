@@ -200,7 +200,7 @@ def test_notes_code_outside_the_range_that_is_not_a_missing_code_is_kept_as_text
 
 # --- Missing-value codes ---
 # A numeric Notes code whose label says "no answer" is a missing value, not an allowed answer:
-# it goes to missing_values with its label, and Notes is not repeated in the description.
+# it goes to missing_values with its label, and Notes also stays in the description.
 
 
 def test_missing_codes_with_no_valuerange_become_missing_values():
@@ -209,7 +209,8 @@ def test_missing_codes_with_no_valuerange_become_missing_values():
     assert derived["type"] == "integer"
     assert (derived["minimum"], derived["maximum"], derived["choices"]) == ("", "", "")
     assert derived["missing_values"] == "996,NA|997,Do not know"
-    assert derived["free_text_notes"] == ""
+    # Notes stays in the description too: HSS and the CDE mapping do not read missingValues.
+    assert derived["free_text_notes"] == "996=NA; 997=Do not know"
 
 
 def test_missing_codes_outside_a_range_become_missing_values():
@@ -218,7 +219,7 @@ def test_missing_codes_outside_a_range_become_missing_values():
     assert (derived["minimum"], derived["maximum"]) == ("0", "100")
     assert derived["range_labels"] == "0,None|100,Max"
     assert derived["missing_values"] == "-9,Missing|999,Refused"
-    assert derived["free_text_notes"] == ""
+    assert derived["free_text_notes"] == "0=None;100=Max;-9=Missing;999=Refused"
 
 
 def test_missing_code_does_not_stop_notes_labelling_a_code_list():
@@ -226,7 +227,7 @@ def test_missing_code_does_not_stop_notes_labelling_a_code_list():
 
     assert derived["choices"] == "1,Yes|2,No"
     assert derived["missing_values"] == "9,Unknown"
-    assert derived["free_text_notes"] == ""
+    assert derived["free_text_notes"] == "1=Yes;2=No;9=Unknown"
 
 
 def test_notes_with_text_besides_the_missing_codes_is_kept():
@@ -394,7 +395,9 @@ def test_missing_values_reach_the_vlmd_with_their_labels(tmp_path):
     assert "constraints" not in field
     assert field["missingValues"] == ["996", "997"]
     assert field["enumLabels"] == {"996": "NA", "997": "Do not know"}
-    assert field["description"] == "How old were you when this first happened? (years)"
+    assert field["description"] == (
+        "How old were you when this first happened? (years) - 996=NA; 997=Do not know"
+    )
     assert healdata_utils.validate_vlmd_json({"title": "t", "fields": [field]})["report"]["valid"]
 
 

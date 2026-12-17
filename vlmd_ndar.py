@@ -230,26 +230,20 @@ def _labels_within_range(
     return labels, bool(labels) and len(labels) == len(pieces)
 
 
-def _missing_codes(notes: str, is_allowed) -> tuple[dict[str, str], bool]:
+def _missing_codes(notes: str, is_allowed) -> dict[str, str]:
     """Numeric Notes codes that mean "no answer" and that the field does not already allow.
 
-    '996=NA; 997=Do not know' on an Integer with no ValueRange are not ages or counts, so they
-    become missing values with their labels instead of text in the description. is_allowed says
-    whether a code is already a choice, a labelled value or in the range. The second item says
-    whether every piece of Notes is now accounted for (a missing code or an allowed one), so the
-    caller need not repeat Notes in the description; any other piece keeps it.
+    '996=NA; 997=Do not know' on an Integer with no ValueRange are not ages or counts, and there
+    is no enum to hold them (an enum of only those would forbid every real answer), so they
+    become missing values with their labels. is_allowed says whether a code is already a choice,
+    a labelled value or in the range; those stay where they are.
     """
     kv = _parse_key_equals_label(notes)
-    missing = {
+    return {
         k: v
         for k, v in kv.items()
         if re.fullmatch(r"-?\d+(?:\.\d+)?", k) and not is_allowed(k) and _MISSING_LABEL_RE.search(v)
     }
-    pieces = [c for c in notes.split(";") if c.strip()]
-    return missing, bool(missing) and all(
-        "=" in c and (c.split("=")[0].strip() in missing or is_allowed(c.split("=")[0].strip()))
-        for c in pieces
-    )
 
 
 def derive_field(data_type: str, value_range, notes) -> dict:
@@ -345,10 +339,11 @@ def derive_field(data_type: str, value_range, notes) -> dict:
                 return float(out["minimum"]) <= float(code) <= float(out["maximum"])
             return False
 
-        missing, covered = _missing_codes(nt, is_allowed)
+        missing = _missing_codes(nt, is_allowed)
         if missing:
+            # Notes stays in the description as well: HSS and the CDE mapping do not read
+            # missingValues yet, and the description is then the only place they see the codes.
             out["missing_values"] = _choices_str(missing)
-            notes_used = covered
     if nt and not notes_used:
         out["free_text_notes"] = nt
     return out
