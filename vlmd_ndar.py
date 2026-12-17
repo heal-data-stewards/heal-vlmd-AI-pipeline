@@ -105,7 +105,9 @@ def _parse_key_equals_label(text: str) -> dict[str, str]:
     pairs: dict[str, str] = {}
     if not text:
         return pairs
-    for chunk in text.split(";"):
+    # ';' ends a pair. So does a ',' that is followed by a numeric code and '=', because NDA
+    # Notes sometimes use one by mistake ("997=Do not know, 998 = Prefer not to answer").
+    for chunk in re.split(r";|,\s*(?=-?\d+(?:\.\d+)?\s*=)", text):
         chunk = chunk.strip()
         if not chunk or "=" not in chunk:
             continue

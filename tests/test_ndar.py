@@ -396,3 +396,31 @@ def test_missing_values_reach_the_vlmd_with_their_labels(tmp_path):
     assert field["enumLabels"] == {"996": "NA", "997": "Do not know"}
     assert field["description"] == "How old were you when this first happened? (years)"
     assert healdata_utils.validate_vlmd_json({"title": "t", "fields": [field]})["report"]["valid"]
+
+
+def test_a_comma_before_the_next_numeric_code_ends_a_notes_pair():
+    assert vlmd_ndar._parse_key_equals_label("1=Mild, 2=Moderate; 3 = Severe") == {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+    }
+
+
+def test_a_comma_inside_a_label_is_kept():
+    assert vlmd_ndar._parse_key_equals_label("1=Yes, definitely; 2=No") == {
+        "1": "Yes, definitely",
+        "2": "No",
+    }
+
+
+def test_a_code_list_whose_notes_have_a_comma_typo_is_labelled_in_full():
+    notes = (
+        "0=No; 1=Yes; -2=Not collected at this time point; -9=Missing; "
+        "997=Do not know, 998 = Prefer not to answer"
+    )
+    derived = vlmd_ndar.derive_field("Integer", "0;1;-2;-9;997;998", notes)
+
+    assert derived["choices"] == (
+        "0,No|1,Yes|-2,Not collected at this time point|-9,Missing|997,Do not know|998,Prefer not to answer"
+    )
+    assert derived["free_text_notes"] == ""
