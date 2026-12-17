@@ -190,11 +190,57 @@ def test_range_labels_include_a_labelled_extra_value():
     assert derived["free_text_notes"] == ""
 
 
-def test_notes_code_outside_the_range_is_kept_as_text_and_not_labelled():
-    derived = vlmd_ndar.derive_field("Integer", "0::10", "0=None;10=Worst;-9=Missing")
+def test_notes_code_outside_the_range_that_is_not_a_missing_code_is_kept_as_text():
+    derived = vlmd_ndar.derive_field("Integer", "0::10", "0=None;10=Worst;77=Subject was sedated")
 
     assert derived["range_labels"] == "0,None|10,Worst"
-    assert derived["free_text_notes"] == "0=None;10=Worst;-9=Missing"
+    assert derived["missing_values"] == ""
+    assert derived["free_text_notes"] == "0=None;10=Worst;77=Subject was sedated"
+
+
+# --- Missing-value codes ---
+# A numeric Notes code whose label says "no answer" is a missing value, not an allowed answer:
+# it goes to missing_values with its label, and Notes is not repeated in the description.
+
+
+def test_missing_codes_with_no_valuerange_become_missing_values():
+    derived = vlmd_ndar.derive_field("Integer", "", "996=NA; 997=Do not know")
+
+    assert derived["type"] == "integer"
+    assert (derived["minimum"], derived["maximum"], derived["choices"]) == ("", "", "")
+    assert derived["missing_values"] == "996,NA|997,Do not know"
+    assert derived["free_text_notes"] == ""
+
+
+def test_missing_codes_outside_a_range_become_missing_values():
+    derived = vlmd_ndar.derive_field("Integer", "0::100", "0=None;100=Max;-9=Missing;999=Refused")
+
+    assert (derived["minimum"], derived["maximum"]) == ("0", "100")
+    assert derived["range_labels"] == "0,None|100,Max"
+    assert derived["missing_values"] == "-9,Missing|999,Refused"
+    assert derived["free_text_notes"] == ""
+
+
+def test_missing_code_does_not_stop_notes_labelling_a_code_list():
+    derived = vlmd_ndar.derive_field("String", "1;2", "1=Yes;2=No;9=Unknown")
+
+    assert derived["choices"] == "1,Yes|2,No"
+    assert derived["missing_values"] == "9,Unknown"
+    assert derived["free_text_notes"] == ""
+
+
+def test_notes_with_text_besides_the_missing_codes_is_kept():
+    derived = vlmd_ndar.derive_field("Integer", "", "996=NA; Ask only if age is known")
+
+    assert derived["missing_values"] == "996,NA"
+    assert derived["free_text_notes"] == "996=NA; Ask only if age is known"
+
+
+def test_answer_like_codes_are_not_missing_values():
+    derived = vlmd_ndar.derive_field("Integer", "", "0=No; 1=Yes")
+
+    assert derived["missing_values"] == ""
+    assert derived["free_text_notes"] == "0=No; 1=Yes"
 
 
 def test_float_range_gets_no_labels():
@@ -259,7 +305,7 @@ def test_range_label_reaches_the_vlmd_as_enum_labels_without_an_enum(tmp_path):
     [
         ("Integer", "0::4;-9", "-9=Not answered; Else", "-9=Not answered; Else"),
         ("Integer", "0::27", "Total score = sum of items 1-9", "Total score = sum of items 1-9"),
-        ("Float", "", "-999=Missing", "-999=Missing"),
+        ("Float", "", "-999=Unusable reading", "-999=Unusable reading"),
         # A Notes code outside the ValueRange list: the codes stay as listed, Notes is text.
         ("Integer", "1;2", "1=Provisional;3=Definite", "1=Provisional;3=Definite"),
         ("String", "M;F", "Gender at birth", "Gender at birth"),
@@ -306,3 +352,47 @@ def test_convert_workbook_refuses_an_hdp_id_that_is_not_a_plain_name(hdp_id, tmp
     assert rc == 1
     assert "HDP ID" in capsys.readouterr().err
     assert not (tmp_path / "out").exists()
+
+
+def test_missing_values_reach_the_vlmd_with_their_labels(tmp_path):
+    row = vlmd_ndar._row_to_record(
+        {
+            "ElementName": "adv_exp4_b",
+            "DataType": "Integer",
+            "ValueRange": "",
+            "Notes": "996=NA; 997=Do not know",
+            "ElementDescription": "How old were you when this first happened? (years)",
+        }
+    )
+    row["section"] = "f"
+    csv_in = tmp_path / "f.csv"
+    with open(csv_in, "w", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=vlmd_ndar.OUTPUT_COLUMNS)
+        w.writeheader()
+        w.writerow(row)
+    out = tmp_path / "out.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(REPO / "vlmd_convert.py"),
+            "--input",
+            str(csv_in),
+            "--format",
+            str(REPO / "formats" / "ndar_intermediate.yaml"),
+            "--output-fields",
+            str(out),
+            "--output-lint",
+            str(tmp_path / "lint.json"),
+        ],
+        check=True,
+        cwd=REPO,
+        capture_output=True,
+    )
+    field = json.loads(out.read_text())[0]
+
+    assert field["type"] == "integer"
+    assert "constraints" not in field
+    assert field["missingValues"] == ["996", "997"]
+    assert field["enumLabels"] == {"996": "NA", "997": "Do not know"}
+    assert field["description"] == "How old were you when this first happened? (years)"
+    assert healdata_utils.validate_vlmd_json({"title": "t", "fields": [field]})["report"]["valid"]

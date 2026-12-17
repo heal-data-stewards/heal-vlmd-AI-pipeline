@@ -535,6 +535,15 @@ def row_to_vlmd_field(row: dict, spec: dict, resolved_cols: dict) -> dict:
         if range_labels:
             field["enumLabels"] = {**field.get("enumLabels", {}), **range_labels}
 
+    # missing_values_column → missingValues (the codes) and enumLabels (their labels): codes that
+    # mean "no answer", so they are not part of the field's allowed answers.
+    missing_col = resolved_cols.get("missing_values_column")
+    if missing_col:
+        missing_vals, missing_labels = parse_levels(get_val(row, missing_col), spec.get("levels"))
+        if missing_vals:
+            field["missingValues"] = missing_vals
+            field["enumLabels"] = {**field.get("enumLabels", {}), **missing_labels}
+
     # value_labels_column → enumLabels (overrides identity labels from levels)
     value_labels_col = resolved_cols.get("value_labels_column")
     if value_labels_col:
@@ -820,6 +829,7 @@ def resolve_all_columns(spec: dict, df_columns: set[str]) -> dict:
     r["maximum_column"] = resolve_column_spec(spec.get("maximum_column"), df_columns)
     r["value_labels_column"] = resolve_column_spec(spec.get("value_labels_column"), df_columns)
     r["range_labels_column"] = resolve_column_spec(spec.get("range_labels_column"), df_columns)
+    r["missing_values_column"] = resolve_column_spec(spec.get("missing_values_column"), df_columns)
     return r
 
 
@@ -923,6 +933,7 @@ _OTHER_ROLES = (
     ("levels_column", "choices"),
     ("value_labels_column", "choices"),
     ("range_labels_column", "choices"),
+    ("missing_values_column", "choices"),
     ("minimum_column", "minimum"),
     ("maximum_column", "maximum"),
     ("type_override_column", "type_detail"),

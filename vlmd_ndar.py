@@ -55,6 +55,7 @@ OUTPUT_COLUMNS = [
     "minimum",
     "maximum",
     "range_labels",
+    "missing_values",
     "required",
     "aliases",
 ]
@@ -125,6 +126,23 @@ def _choices_str(kv: dict[str, str]) -> str:
     return "|".join(f"{k},{v}" for k, v in kv.items())
 
 
+# A Notes label that says a code means "no answer" rather than an answer.
+_MISSING_LABEL_RE = re.compile(
+    r"missing|unknown|\bn/?a\b|not applicable|refus|prefer not|\bskip|do not know|don't know|"
+    r"\bdk\b|\bnk\b|no data|not collected|declin|not answered|not reported|unavailable|"
+    r"not assessed|not available",
+    re.IGNORECASE,
+)
+
+
+def _is_missing_pair(code: str, label: str) -> bool:
+    """A Notes pair whose numeric code means "no answer" (996=NA, -9=Missing)."""
+    return (
+        re.fullmatch(r"-?\d+(?:\.\d+)?", code) is not None
+        and _MISSING_LABEL_RE.search(label) is not None
+    )
+
+
 def _choices_from_value_range(vr: str, notes: str) -> tuple[dict[str, str], bool]:
     """Choices that ValueRange defines, and whether Notes was used for them.
 
@@ -141,8 +159,12 @@ def _choices_from_value_range(vr: str, notes: str) -> tuple[dict[str, str], bool
         return vr_kv, bool(notes_kv) and all(k in vr_kv for k in notes_kv)
     codes = _parse_code_list(vr)
     if len(codes) > 1 and "=" not in vr:
-        if notes_kv and all(k in codes for k in notes_kv):
-            return {c: notes_kv.get(c, c) for c in codes}, True
+        # A Notes code outside the list blocks the labels, unless it is a missing-value code
+        # ('9=Unknown'): those are handled separately (see _missing_codes).
+        if any(k in codes for k in notes_kv) and all(
+            k in codes or _is_missing_pair(k, v) for k, v in notes_kv.items()
+        ):
+            return {c: notes_kv.get(c, c) for c in codes}, all(k in codes for k in notes_kv)
         return {c: c for c in codes}, False
     return {}, False
 
@@ -206,6 +228,28 @@ def _labels_within_range(
     return labels, bool(labels) and len(labels) == len(pieces)
 
 
+def _missing_codes(notes: str, is_allowed) -> tuple[dict[str, str], bool]:
+    """Numeric Notes codes that mean "no answer" and that the field does not already allow.
+
+    '996=NA; 997=Do not know' on an Integer with no ValueRange are not ages or counts, so they
+    become missing values with their labels instead of text in the description. is_allowed says
+    whether a code is already a choice, a labelled value or in the range. The second item says
+    whether every piece of Notes is now accounted for (a missing code or an allowed one), so the
+    caller need not repeat Notes in the description; any other piece keeps it.
+    """
+    kv = _parse_key_equals_label(notes)
+    missing = {
+        k: v
+        for k, v in kv.items()
+        if re.fullmatch(r"-?\d+(?:\.\d+)?", k) and not is_allowed(k) and _MISSING_LABEL_RE.search(v)
+    }
+    pieces = [c for c in notes.split(";") if c.strip()]
+    return missing, bool(missing) and all(
+        "=" in c and (c.split("=")[0].strip() in missing or is_allowed(c.split("=")[0].strip()))
+        for c in pieces
+    )
+
+
 def derive_field(data_type: str, value_range, notes) -> dict:
     """Decide VLMD type/choices/min/max from DataType + ValueRange + Notes.
 
@@ -233,6 +277,7 @@ def derive_field(data_type: str, value_range, notes) -> dict:
         "minimum": "",
         "maximum": "",
         "range_labels": "",
+        "missing_values": "",
         "note_suffix": "",
         "free_text_notes": "",
     }
@@ -278,6 +323,30 @@ def derive_field(data_type: str, value_range, notes) -> dict:
         kv, notes_used = _choices_from_value_range(vr, nt)
         out["choices"] = _choices_str(kv)
 
+    if nt and not notes_used and not (vr in NDAR_VALUE_OVERRIDES or dt in ("Date", "GUID")):
+        extras = (
+            {x.strip() for x in (_RANGE_WITH_EXTRA_RE.match(vr).group(3).split(";"))}
+            if _RANGE_WITH_EXTRA_RE.match(vr)
+            else set()
+        )
+        allowed_codes = {
+            c.split(",", 1)[0]
+            for field in ("choices", "range_labels")
+            for c in out[field].split("|")
+            if c
+        }
+
+        def is_allowed(code: str) -> bool:
+            if code in allowed_codes or code in extras:
+                return True
+            if out["minimum"] != "" and re.fullmatch(r"-?\d+(?:\.\d+)?", code):
+                return float(out["minimum"]) <= float(code) <= float(out["maximum"])
+            return False
+
+        missing, covered = _missing_codes(nt, is_allowed)
+        if missing:
+            out["missing_values"] = _choices_str(missing)
+            notes_used = covered
     if nt and not notes_used:
         out["free_text_notes"] = nt
     return out
@@ -309,6 +378,7 @@ def _row_to_record(row: dict) -> dict:
         "minimum": derived["minimum"],
         "maximum": derived["maximum"],
         "range_labels": derived["range_labels"],
+        "missing_values": derived["missing_values"],
         "required": _clean(row.get("Required", "")),
         "aliases": _clean(row.get("Aliases", "")),
     }

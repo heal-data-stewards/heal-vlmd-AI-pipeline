@@ -38,6 +38,9 @@ maximum_column: maximum
 # with no constraints.enum, because the range, not the labels, limits the values.
 range_labels_column: range_labels
 
+# Codes that mean "no answer" (996=NA): written as missingValues, with their labels.
+missing_values_column: missing_values
+
 custom_columns:
   - required
   - aliases

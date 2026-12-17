@@ -307,6 +307,8 @@ How a row becomes a type, choices and limits (`derive_field` in `vlmd_ndar.py`).
 | Integer or String | `code;code;...` | those codes as choices, labelled from `Notes` when every code `Notes` names is in the list |
 | anything else | none | no constraint |
 
+A `Notes` code that means "no answer" (a number whose label says NA, missing, refused, don't know, unknown and the like, such as `996=NA; 997=Do not know`) and that the field doesn't already allow is written as `missingValues`, with its label in `enumLabels`, and is not repeated in the description. A field with no `ValueRange` gets no limits from this: only what NDA states is used, never a range guessed from the description.
+
 The description is the element's description, then ` - ` and any `Notes` text the choices or labels didn't use. An element NDA lists twice with identical content is written once. Names are kept as NDA gives them, including `__`: NDA has distinct elements `ace__q6` and `ace_q6`.
 
 `Notes` that doesn't label the choices (a missing-value code such as `-9=Not answered`, a scoring formula, any other text) is added to the description word for word. So `Notes` alone never defines the allowed values: a field with an empty `ValueRange` and `Notes` of `1=Yes;2=No` has no choices, and its description ends with `1=Yes;2=No`.
