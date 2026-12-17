@@ -158,7 +158,10 @@ def check_extension_match(file_path: str, specs: dict) -> tuple[str, dict] | tup
 
 
 def llm_detect(columns: list[str], sample_rows: list[dict], model_key: str = DEFAULT_MODEL) -> dict:
-    system = (PROMPTS_DIR / "system_invariants_vlmd.md").read_text(encoding="utf-8")
+    # Not system_invariants_vlmd.md: that is the fixup step's prompt, and its
+    # "respond with only a JSON array of {field, justification, sources}" rule
+    # made the model sometimes answer in that shape instead of the object asked for.
+    system = (PROMPTS_DIR / "system_detect.md").read_text(encoding="utf-8")
     prompt_template = (PROMPTS_DIR / "detect_format_prompt.md").read_text(encoding="utf-8")
 
     sample_display = json.dumps(sample_rows[:3], indent=2, ensure_ascii=False)
@@ -177,6 +180,58 @@ def llm_detect(columns: list[str], sample_rows: list[dict], model_key: str = DEF
         return parse_json_response(raw)
     except (json.JSONDecodeError, ValueError) as e:
         raise RuntimeError(f"LLM returned invalid JSON: {e}\n\nRaw output:\n{raw[:500]}")
+
+
+PROPOSAL_ATTEMPTS = 2
+
+
+def _usable_proposal(llm_result, known_formats=()) -> bool:
+    """The answer is the requested object, with a column mapping or a known format in it.
+
+    An answer naming a format in `known_formats` is usable without a mapping,
+    because detection then points at that format's YAML instead.
+    """
+    if not isinstance(llm_result, dict):
+        return False
+    mapping = llm_result.get("proposed_mapping")
+    if isinstance(mapping, dict) and mapping:
+        return True
+    guess = llm_result.get("format_guess")
+    return isinstance(guess, str) and guess in known_formats
+
+
+def _propose_mapping(
+    columns: list[str], sample_rows: list[dict], model_key: str, known_formats=()
+) -> dict | None:
+    """Ask the model for a column mapping, asking again if the answer is not usable.
+
+    A model call that fails, or answers with something that isn't the requested
+    object, is retried. None means every attempt gave an answer that couldn't be
+    used. A call that raised on the last attempt still raises.
+    """
+    for attempt in range(1, PROPOSAL_ATTEMPTS + 1):
+        try:
+            llm_result = llm_detect(columns, sample_rows, model_key=model_key)
+        except RuntimeError:
+            if attempt == PROPOSAL_ATTEMPTS:
+                raise
+            print("  LLM detection failed — trying again ...", flush=True)
+            continue
+        # Models occasionally wrap the requested object in a single-element array —
+        # unwrap rather than discard a perfectly usable mapping proposal.
+        if (
+            isinstance(llm_result, list)
+            and len(llm_result) == 1
+            and isinstance(llm_result[0], dict)
+        ):
+            llm_result = llm_result[0]
+        if _usable_proposal(llm_result, known_formats):
+            return llm_result
+        print(
+            f"  WARNING: LLM answer was not a column mapping (attempt {attempt} of {PROPOSAL_ATTEMPTS})",
+            flush=True,
+        )
+    return None
 
 
 # ── mapping for review ───────────────────────────────────────────────────────
@@ -344,21 +399,26 @@ def _detect(file_path: str, fdir: Path, model_key: str, llm_fallback: bool) -> d
         }
 
     print("  No strong rule-based match — calling LLM for inference ...", flush=True)
-    llm_result = llm_detect(columns, sample_rows, model_key=model_key)
+    llm_result = _propose_mapping(columns, sample_rows, model_key, known_formats=specs)
+    if llm_result is None:
+        return {
+            "format_name": None,
+            "confidence": 0.0,
+            "method": "llm",
+            "reasoning": "The model's answers could not be used as a column mapping, so none is proposed.",
+            "format_yaml_path": None,
+            "row_count": row_count,
+            "column_count": len(columns),
+            "columns": columns,
+            "sample_rows": sample_rows,
+            "scores": dict(sorted_scores) if sorted_scores else {},
+            "proposed_mapping": None,
+            "proposal_failed": True,
+            "ambiguous": False,
+        }
 
-    # Models occasionally wrap the requested object in a single-element array —
-    # unwrap rather than discard a perfectly usable mapping proposal.
-    if isinstance(llm_result, list) and len(llm_result) == 1 and isinstance(llm_result[0], dict):
-        llm_result = llm_result[0]
-
-    if not isinstance(llm_result, dict):
-        print(
-            f"  WARNING: LLM returned unexpected type {type(llm_result).__name__} — treating as no match",
-            flush=True,
-        )
-        llm_result = {}
-
-    proposed = llm_result.get("proposed_mapping", {})
+    # `or {}`: an answer that names a known format may carry a null mapping.
+    proposed = llm_result.get("proposed_mapping") or {}
     guessed_format = llm_result.get("format_guess")
 
     # If LLM recognized a known format, point at its YAML
@@ -438,7 +498,8 @@ def format_detection_message(result: dict, interactive: bool = True) -> str:
             lines.append("\nIs this the right format, or is it something else?")
 
     elif method == "llm":
-        proposed = result.get("proposed_mapping", {})
+        # `or {}`, not a .get default: a failed proposal stores None under the key.
+        proposed = result.get("proposed_mapping") or {}
         explanations = result.get("column_explanations", {})
         if proposed:
             lines.append("I don't recognize this format. Here's what I found:\n")
