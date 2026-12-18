@@ -253,7 +253,7 @@ def cmd_sync():
         return 0
     token = os.environ.get("PROJECT_TOKEN")
     if not token:
-        # Expected for reviews on pull requests from forks, which get no secrets.
+        # Expected for Dependabot's pull requests, which don't get the repository's secrets.
         print("::warning::PROJECT_TOKEN is not set, so the board was not updated.")
         return 0
     pr = event["pull_request"]
