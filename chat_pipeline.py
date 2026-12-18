@@ -159,13 +159,25 @@ def run_conversational(
                 return
             from vlmd_interview import save_format
 
-            format_yaml = save_format(
-                applid=appl_id if appl_id != "unknown" else file_stem,
-                mapping=proposed,
-                hdp_id=hdp_id,
-                source_file=Path(input_file).name,
-                columns=detection.get("columns"),
-            )
+            # save_format refuses a mapping check_mapping finds problems in, and the
+            # LLM's proposal can have them (a null name_column, a misspelled column).
+            # Report the refusal as an error prompt, so the generator's caller gets a
+            # Prompt rather than an exception out of .send().
+            try:
+                format_yaml = save_format(
+                    applid=appl_id if appl_id != "unknown" else file_stem,
+                    mapping=proposed,
+                    hdp_id=hdp_id,
+                    source_file=Path(input_file).name,
+                    columns=detection.get("columns"),
+                )
+            except ValueError as e:
+                yield Prompt(
+                    kind="error",
+                    message=f"I couldn't save the proposed mapping, so nothing was converted. {e}",
+                    payload={"proposed_mapping": proposed},
+                )
+                return
         else:
             format_yaml = detection["format_yaml_path"]
 
