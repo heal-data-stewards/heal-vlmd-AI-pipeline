@@ -3,20 +3,30 @@
 Put tests here for the converter's functions called directly with small
 inline inputs: parse_levels(), column resolution (resolve_column_spec,
 resolve_all_columns), row_to_vlmd_field(), encoding cleanup
-(clean_field_encoding), the lint flags (flag_field) and reading a CSV already in
-the HEAL layout (read_heal_csv). A test that needs a whole input file and runs the
-pipeline belongs in test_examples.py.
+(clean_field_encoding), the lint flags (flag_field, has_unparsed_choices), column
+overrides (column_mapping, apply_column_overrides) and reading a CSV already in the HEAL
+layout (read_heal_csv). A test that needs a whole input file and runs the pipeline belongs
+in test_examples.py.
 """
 
 import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 import vlmd_convert
-from vlmd_convert import convert, parse_levels, read_heal_csv
+from vlmd_convert import (
+    ColumnOverrideError,
+    apply_column_overrides,
+    column_mapping,
+    convert,
+    parse_levels,
+    read_heal_csv,
+)
 
 ROOT = Path(__file__).parent.parent
+GENERIC = ROOT / "formats" / "generic-csv.yaml"
 
 JSON_ARRAY = {"format": "json_array", "value_key": "value", "label_key": "label"}
 PIPE = {"format": "pipe_separated", "pair_separator": ",", "choice_separator": "|"}
@@ -66,6 +76,111 @@ def test_blank_input_has_no_levels(raw):
 def test_no_spec_or_unknown_format_has_no_levels():
     assert parse_levels("1, Yes", None) == ([], {})
     assert parse_levels("1, Yes", {"format": "not-a-format"}) == ([], {})
+
+
+# --- Column overrides from the review screen ---
+# apply_column_overrides() on small specs, and convert() on a file, since the
+# override has to reach the written fields.
+
+SPEC = {
+    "name_column": "var",
+    "description_column": {"combine": ["header", "text"]},
+    "section": {"primary_column": "domain", "fallback_column": "table"},
+    "type_mapping": {"source_column": "kind", "lookup": {"num": "number"}},
+    "custom_columns": ["note"],
+    "excluded_columns": [{"column": "extra", "reason": "unused"}],
+}
+COLUMNS = ["var", "header", "text", "domain", "table", "kind", "note", "extra"]
+
+
+def test_column_mapping_reports_the_first_of_several_columns():
+    assert column_mapping(SPEC, COLUMNS) == {
+        "name": "var",
+        "description": "header",
+        "title": None,
+        "type": "kind",
+        "section": "domain",
+    }
+    assert column_mapping(SPEC, ["var", "text", "table"])["section"] == "table"
+
+
+def test_sending_the_reported_mapping_back_changes_nothing():
+    # Otherwise approving the review screen untouched would drop the joined and
+    # fallback columns.
+    assert apply_column_overrides(SPEC, column_mapping(SPEC, COLUMNS), COLUMNS) == SPEC
+
+
+def test_an_override_keeps_the_displaced_columns_and_leaves_the_spec_alone():
+    new = apply_column_overrides(SPEC, {"description": "note", "title": "extra"}, COLUMNS)
+    assert new["description_column"] == "note"
+    assert new["title_column"] == "extra"
+    assert new["custom_columns"] == ["header", "text"]
+    assert new["excluded_columns"] == []
+    assert SPEC["description_column"] == {"combine": ["header", "text"]}
+
+
+@pytest.mark.parametrize(
+    "overrides, message",
+    [
+        ({"levels": "note"}, "Unknown column_overrides key"),
+        ({"description": "nope"}, "isn't a column"),
+        ({"description": 3}, "isn't a column"),
+        ({"name": None}, "needs a name"),
+        (["description"], "must be an object"),
+    ],
+)
+def test_a_bad_override_is_refused(overrides, message):
+    with pytest.raises(ColumnOverrideError, match=message):
+        apply_column_overrides(SPEC, overrides, COLUMNS)
+
+
+def test_convert_reads_the_chosen_columns(tmp_path):
+    (tmp_path / "in.csv").write_text(
+        "Item,Wording,Kind,Group\nage,Age in years,integer,Demographics\n", encoding="utf-8"
+    )
+    rc = convert(
+        str(tmp_path / "in.csv"),
+        str(GENERIC),
+        str(tmp_path / "fields.json"),
+        str(tmp_path / "lint.json"),
+        column_overrides={
+            "name": "Item",
+            "description": "Wording",
+            "type": "Kind",
+            "section": "Group",
+        },
+    )
+    assert rc == 0
+    assert json.loads((tmp_path / "fields.json").read_text("utf-8")) == [
+        {
+            "name": "age",
+            "description": "Age in years",
+            "type": "integer",
+            "section": "Demographics",
+        }
+    ]
+
+
+def test_a_heal_csv_accepts_its_reported_mapping_but_not_a_change():
+    spec = {"input_reader": "heal_csv", "name_column": "name", "description_column": "description"}
+    columns = ["name", "description", "notes"]
+    assert apply_column_overrides(spec, column_mapping(spec, columns), columns) is spec
+    assert apply_column_overrides(spec, {"name": None, "title": None}, columns) is spec
+    with pytest.raises(ColumnOverrideError, match="don't apply"):
+        apply_column_overrides(spec, {"description": "notes"}, columns)
+
+
+def test_convert_writes_nothing_for_a_bad_override(tmp_path):
+    (tmp_path / "in.csv").write_text("name\nage\n", encoding="utf-8")
+    with pytest.raises(ColumnOverrideError):
+        convert(
+            str(tmp_path / "in.csv"),
+            str(GENERIC),
+            str(tmp_path / "fields.json"),
+            str(tmp_path / "lint.json"),
+            column_overrides={"name": "missing"},
+        )
+    assert not (tmp_path / "fields.json").exists()
 
 
 # --- A CSV already in the HEAL layout ---
@@ -254,3 +369,110 @@ def test_convert_a_heal_csv_warns_when_source_rows_cannot_be_matched_to_fields(
     assert (
         "WARNING: the file has 2 rows but healdata_utils read 1 fields" in capsys.readouterr().out
     )
+
+
+# --- Choice lists that weren't split ---
+# A cell punctuated in a way parse_levels doesn't know is flagged, not guessed at.
+
+AUTO = {"format": "auto_detect"}
+
+
+def _levels_issues(cell, levels_spec=AUTO):
+    values, labels = parse_levels(cell, levels_spec)
+    field = {"name": "x", "description": "Smoking status of the participant", "type": "string"}
+    field["constraints"] = {"enum": values}
+    if any(k != v for k, v in labels.items()):
+        field["enumLabels"] = labels
+    return vlmd_convert.flag_field(field)
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "1: Never; 2: Former; 3: Current",
+        "1=Never, 2=Former, 3=Current",
+        "1, Never; 2, Former; 3, Current",
+        "1: Never | 2: Former | 3: Current",
+        "1) Never 2) Former 3) Current",
+        "Never; Former; Current",
+        "Never, Former, Current",
+        "1: Never\n2: Former",
+        "Yes; No",
+        # A comma after each code, with no separator between choices.
+        "1, Never 2, Former 3, Current",
+        "0, No 1, Yes",
+        "1, Never / 2, Former",
+        "1. Never 2. Former",
+        # Split, but most values still carry their labels.
+        "1=Never | 2=Former | 3",
+        "a: Never | b: Former",
+        "1 - Never | 2 - Former",
+    ],
+)
+def test_unsplit_choice_list_is_flagged(cell):
+    assert _levels_issues(cell) == ["unparsed_choices"]
+
+
+@pytest.mark.parametrize(
+    "cell",
+    [
+        "1, Never | 2, Former | 3, Current",
+        "1, I agree",
+        "1, I have read; I agree",
+        "1, Yes, with limits",
+        "Yes",
+        "yes | no | unknown",
+        "1, Before 10:30 | 2, After 10:30",
+        '[{"value": "1", "label": "Never"}, {"value": "2", "label": "Former"}]',
+        # One-choice checkboxes whose label has a comma, a semicolon or numbered items.
+        "Y, Yes, I agree",
+        "UNK, Unknown, not stated",
+        "1, I agree to items 1) and 2)",
+        "I have read; I agree",
+        # Values that only look like codes.
+        "10:30 | 11:00 | 11:30",
+        "1 - 2 times a week",
+    ],
+)
+def test_split_choice_list_is_not_flagged(cell):
+    assert _levels_issues(cell) == []
+
+
+@pytest.mark.parametrize(
+    ("field_type", "cell"),
+    [
+        ("calc", "sum([q1],[q2],[q3])"),
+        ("calc", "if([x]=1, 1, 0)"),
+        ("slider", "Not at all | Somewhat | Extremely"),
+    ],
+)
+def test_redcap_cell_that_is_not_a_choice_list_has_no_levels(field_type, cell):
+    spec = yaml.safe_load((ROOT / "formats" / "redcap.yaml").read_text(encoding="utf-8"))
+    row = {
+        "Variable / Field Name": "x",
+        "Field Label": "Total score",
+        "Field Type": field_type,
+        "Choices, Calculations, OR Slider Labels": cell,
+    }
+    field = vlmd_convert.row_to_vlmd_field(
+        row, spec, vlmd_convert.resolve_all_columns(spec, set(row))
+    )
+    assert "enum" not in field.get("constraints", {})
+    assert field["custom"]["Choices, Calculations, OR Slider Labels"] == cell
+    assert vlmd_convert.flag_field(field) == []
+
+
+def test_unsplit_choices_are_flagged_by_a_conversion(tmp_path):
+    source = tmp_path / "choices.csv"
+    source.write_text(
+        "name,description,type,choices\n"
+        'smoker,Smoking status of the participant,integer,"1: Never; 2: Former; 3: Current"\n',
+        encoding="utf-8",
+    )
+    lint = tmp_path / "lint.json"
+    convert(
+        str(source), str(ROOT / "formats" / "generic-csv.yaml"), str(tmp_path / "f.json"), str(lint)
+    )
+    assert [r["issues"] for r in json.loads(lint.read_text(encoding="utf-8"))] == [
+        ["unparsed_choices"]
+    ]

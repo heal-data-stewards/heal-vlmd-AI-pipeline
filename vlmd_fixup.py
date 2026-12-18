@@ -15,6 +15,7 @@ import yaml
 
 from cli_ui import print_progress
 from llm_client import DEFAULT_MODEL, MODELS, call_llm, parse_json_response
+from vlmd_merge import PROTECTED_KEYS, REMOVE_KEY
 
 MAX_ROWS_PER_CHUNK = (
     10  # conservative: wrapper format (field+justification+sources) is ~3x bare fields
@@ -28,12 +29,6 @@ PROMPTS_DIR = Path(__file__).parent / "prompts"
 # (not just discouraged in the prompt) so there is no code path that can send one of
 # these issue codes to the model, regardless of what any upstream triage step decided.
 DESCRIPTION_CONTENT_ISSUES = {"missing_description", "description_too_short", "encoding_corruption"}
-
-# Keys a fix may never set. A field sent for another issue (e.g. missing_type) still goes
-# to the model with its whole draft, description included, and vlmd_merge.merge_fixes
-# applies every key a fix carries, so stripping the issue codes alone would not stop the
-# model rewriting a description. These keys are removed from every fix before it's written.
-PROTECTED_KEYS = ("description", "title")
 
 # Rough token budget: warn if input alone suggests the output may overflow
 # (each record ≈ 200 tokens of metadata on top of the field content)
@@ -124,14 +119,19 @@ def process_chunk(system: str, base_prompt: str, chunk: list, model_key: str) ->
     return unwrapped
 
 
-def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
+def allowed_context_columns(
+    format_yaml: str | None, column_overrides: dict | None = None
+) -> set[str] | None:
     """Source columns worth sending to the LLM as context, per the format spec.
 
     Was previously a hardcoded REDCap/HBCD-specific allowlist ("Field Label",
     "Form Name", ...) that silently matched nothing for any other format —
     e.g. cde.yaml's fields all got an empty source_row, so fixup ran on
     almost no context. Derive the allowlist from the format spec itself
-    instead: everything it explicitly maps, plus custom_columns.
+    instead: everything it explicitly maps, plus custom_columns, plus the columns
+    column_overrides chose for this conversion. Those come from a person's review
+    and aren't in the YAML (generic-csv's "Item" or "Wording", say); a column an
+    override displaced is still in the YAML's own list.
 
     Returns None (no restriction — send everything) if the spec can't be
     loaded, so an unresolvable format_yaml fails open rather than silently
@@ -155,8 +155,12 @@ def allowed_context_columns(format_yaml: str | None) -> set[str] | None:
         ("section", "primary_column"),
     ):
         v = (spec.get(section) or {}).get(key)
-        if v:
+        # generic-csv gives a list of candidate names here, as it does above.
+        if isinstance(v, str):
             cols.add(v)
+        elif isinstance(v, list):
+            cols.update(c for c in v if c)
+    cols.update(v for v in (column_overrides or {}).values() if isinstance(v, str))
     return cols
 
 
@@ -167,7 +171,9 @@ def fixup(
     format_yaml: str | None,
     model_key: str,
     cleanup_log_path: str | None = None,
+    column_overrides: dict | None = None,
 ) -> int:
+    """Ask the LLM to fix the flagged fields; column_overrides as given to convert()."""
     lint_records = json.loads(Path(lint_path).read_text(encoding="utf-8"))
     if not lint_records:
         print("No lint records to fix.", flush=True)
@@ -200,7 +206,7 @@ def fixup(
         Path(output_path).write_text("[]", encoding="utf-8")
         return 0
 
-    allowed_cols = allowed_context_columns(format_yaml)
+    allowed_cols = allowed_context_columns(format_yaml, column_overrides)
     items_for_llm = [
         {
             "name": rec["name"],
@@ -276,7 +282,10 @@ def fixup(
     print(flush=True)
 
     # Remove PROTECTED_KEYS from every fix, remembering which ones the model tried to
-    # change so the cleanup log can show it.
+    # change so the cleanup log can show it. A field sent for another issue (e.g.
+    # missing_type) goes to the model with its whole draft, description included, and
+    # merge_fixes applies every key a fix carries, so stripping the issue codes alone
+    # would not stop the model rewriting a description.
     drafts = {rec["name"]: rec["vlmd_field_draft"] for rec in fixable_records}
     rejected = {}
     for item in all_wrapped:
@@ -285,7 +294,9 @@ def fixup(
         tried = [k for k in PROTECTED_KEYS if k in field and field[k] != draft.get(k)]
         if tried:
             rejected[field.get("name")] = tried
-        item["field"] = {k: v for k, v in field.items() if k not in PROTECTED_KEYS}
+        item["field"] = {
+            k: v for k, v in field.items() if k not in PROTECTED_KEYS and k != REMOVE_KEY
+        }
     if rejected:
         print(
             f"  Ignored description/title changes the LLM proposed for {len(rejected)} "

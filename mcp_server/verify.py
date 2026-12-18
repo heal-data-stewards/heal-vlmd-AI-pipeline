@@ -49,6 +49,9 @@ async def main() -> None:
             "fixup_flagged_fields",
             "merge_vlmd",
             "save_format_mapping",
+            "clean_rows",
+            "list_flagged_fields",
+            "apply_corrections",
         }
         missing = expected - set(names)
         assert not missing, f"Missing tools: {missing}"

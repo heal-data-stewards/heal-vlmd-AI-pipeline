@@ -40,7 +40,7 @@ Every issue in both repositories belongs on the [board](https://github.com/orgs/
   | In review | A reviewer has commented, approved or requested changes | A review being submitted |
   | Done | The pull request merged into `main` and the issue closed | The merge |
 
-  The "Moved by" automation is `.github/workflows/project-status.yml`. It finds the issues a pull request closes (from `Closes #N` in its description and from the issues GitHub links to it) and moves them forward, never back, except that turning a pull request back into a draft returns its issues to In progress.
+  The "Moved by" automation is `.github/workflows/project-status.yml`. It finds the issues a pull request closes (from `Closes #N` in its description and from the issues GitHub links to it) and moves them forward, never back, except that turning a pull request back into a draft returns its issues to In progress. It doesn't run for pull requests from forks, or when a pull request changes state while it has a merge conflict; move those issues by hand.
 
 - Assign yourself when you move an item to In progress, so two people (or agents) don't pick up the same issue.
 
