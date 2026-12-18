@@ -1,4 +1,6 @@
-pandas>=2.0
+# With pandas 3.0.6, healdata_utils reads a HEAL CSV into more fields than it has rows, so
+# read_heal_csv fails (#162). 3.1.2 is the earliest release the tests are known to pass on.
+pandas>=3.1.2
 healdata_utils>=0.6
 openai>=1.30
 anthropic>=0.40
