@@ -168,8 +168,9 @@ def parse_levels(raw: str, levels_spec: dict | None) -> tuple[list[str], dict[st
     if fmt == "pipe_separated":
         return _parse_pipe_separated(
             raw,
-            levels_spec.get("pair_separator", ","),
-            levels_spec.get("choice_separator", "|"),
+            # `or`, not a default: an LLM-proposed mapping can hold "" here, and splitting on "" raises.
+            levels_spec.get("pair_separator") or ",",
+            levels_spec.get("choice_separator") or "|",
         )
     if fmt == "comma_separated":
         return _parse_comma_separated(raw)

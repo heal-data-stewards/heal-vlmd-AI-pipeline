@@ -83,8 +83,18 @@ def read_file_preview(file_path: str) -> tuple[list[str], list[dict], int]:
         )
         cols = list(df.columns)
         rows = df.head(SAMPLE_ROWS).to_dict(orient="records")
-        with open(file_path, encoding=encoding, errors="replace") as fh:
-            total = sum(1 for _ in fh) - 1
+        # Count records, not text lines: a quoted cell can hold line breaks (a code list written one choice
+        # per line), and the line count then overstates the rows the way the chat showed them to the user.
+        total = len(
+            pd.read_csv(
+                file_path,
+                dtype=str,
+                keep_default_na=False,
+                low_memory=False,
+                usecols=[0],
+                encoding=encoding,
+            )
+        )
         return cols, rows, total
 
 

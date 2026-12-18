@@ -118,15 +118,12 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `synthetic-redcap-types` | `field:intro` | HTML is left in descriptions |
 | `redcap-slider-minimal` | `field:slider_eg` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-slider-minimal` | `field:slider_mid_eg` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-html-checkbox` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `redcap-html-checkbox` | `field:patient_factsheet` | HTML is left in the description |
 | `redcap-html-checkbox` | `field:question` | HTML is left in the description |
 | `redcap-slider-formats-a` | `field:vas01_blfo` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-slider-formats-a` | `field:vas03_post` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-slider-formats-b` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `redcap-slider-formats-b` | `field:dh_vas` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-slider-formats-b` | `field:ada_smile_feel` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
-| `redcap-all-types` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `redcap-all-types` | `field:mri_vas_pre_i` | the slider range (Text Validation Min/Max, else 0-100) is not recorded |
 | `redcap-all-types` | `field:econsent_instructions_v5` | HTML is left in the description |
 | `redcap-all-types` | `field:pipe_consent1_v5` | HTML is left in the description |
@@ -147,9 +144,7 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `ndar-flat-duplicates` | `schema_valid` | no fields are produced because the format is not detected |
 | `ndar-csv` | `format` | NDAR data structures are not supported on main (vlmd_ndar.py is on the ndar-conversion branch); detection reports unknown |
 | `ndar-csv` | `schema_valid` | no fields are produced because the format is not detected |
-| `icpsr-codebook` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `tab-delimited` | `columns_include` | only comma is tried as a delimiter; the whole header is read as one column |
-| `latin1-encoding` | `rows_in` | detect counts physical lines, so cells with line breaks inflate row_count |
 | `latin1-encoding` | `field:empstat_2___1` | the file is decoded as Latin-1, so a Mac Roman non-breaking space becomes Ê |
 | `latin1-encoding` | `field:PSEQworkScl` | the file is decoded as Latin-1, so Mac Roman curly quotes become Ò and Ó |
 | `latin1-encoding` | `field:PHQFlngFailrScore` | the file is decoded as Latin-1, so a Mac Roman em dash becomes Ñ |
@@ -167,10 +162,10 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 |---|---|---|---|
 | `synthetic-redcap-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `count-parity` | Hand-written REDCap dictionary with one of each field type: text with validation, radio, yesno, checkbox, calc, three slider label shapes, descriptive with HTML, notes and a piped field. | 5 of 10 checks known to fail |
 | `redcap-slider-minimal/input.csv` | `redcap-detect`, `slider`, `calc`, `short-description`, `count-parity` | A whole small REDCap test project: two sliders (text endpoints with an empty middle label, and three text labels), both with a custom maximum of 6, plus a calc field whose formula contains a comma. | 2 of 9 checks known to fail |
-| `redcap-html-checkbox/input.csv` | `redcap-detect`, `html`, `calc`, `descriptive`, `count-parity` | REDCap survey dictionary with rich-text HTML in descriptive fields, two checkbox fields and two calc formulas (one multi-line with nested if/sum). | 3 of 8 checks known to fail |
+| `redcap-html-checkbox/input.csv` | `redcap-detect`, `html`, `calc`, `descriptive`, `count-parity` | REDCap survey dictionary with rich-text HTML in descriptive fields, two checkbox fields and two calc formulas (one multi-line with nested if/sum). | 2 of 8 checks known to fail |
 | `redcap-slider-formats-a/input.csv` | `redcap-detect`, `slider`, `count-parity` | Nine sliders with two endpoint labels (`None \| Extremely`) and the show-number flag set, next to a few ordinary fields. | 2 of 6 checks known to fail |
-| `redcap-slider-formats-b/input.csv` | `redcap-detect`, `slider`, `calc`, `count-parity` | Slider labels with numbers embedded (`0 No Pain \| 50 \| 100 Worst Pain`), and a slider with a custom 1-10 range, plus a calc with a comma-containing formula and two checkbox fields. | 3 of 7 checks known to fail |
-| `redcap-all-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `short-description`, `count-parity` | Excerpt with every REDCap field type of a large survey project: notes, dropdown, yesno, checkbox, file uploads, three sliders, calc formulas with piped arguments, and descriptive fields holding HTML (one is an empty div). Cells contain line breaks. | 4 of 11 checks known to fail |
+| `redcap-slider-formats-b/input.csv` | `redcap-detect`, `slider`, `calc`, `count-parity` | Slider labels with numbers embedded (`0 No Pain \| 50 \| 100 Worst Pain`), and a slider with a custom 1-10 range, plus a calc with a comma-containing formula and two checkbox fields. | 2 of 7 checks known to fail |
+| `redcap-all-types/input.csv` | `redcap-detect`, `slider`, `calc`, `descriptive`, `html`, `short-description`, `count-parity` | Excerpt with every REDCap field type of a large survey project: notes, dropdown, yesno, checkbox, file uploads, three sliders, calc formulas with piped arguments, and descriptive fields holding HTML (one is an empty div). Cells contain line breaks. | 3 of 11 checks known to fail |
 | `redcap-empty-descriptions/input.csv` | `redcap-detect`, `empty-description`, `short-description`, `calc`, `count-parity` | REDCap fields with an empty label, a one-character label that only repeats a number, and calc fields with very short labels. Missing and unusable descriptions must be flagged for review, never filled in. | passing |
 | `redcap-named-qualtrics/input.xlsx` | `mislabelled-format`, `redcap-detect`, `count-parity` | Workbook from a study that calls it a "Qualtrics data dictionary": the master sheet has the REDCap column layout but `Variable Name` instead of `Variable / Field Name`, and `string` as the field type. The format must be decided by the columns, not the file name. | 2 of 4 checks known to fail |
 | `redcap-messy-workbook/input.xlsx` | `redcap-detect`, `enum-variants`, `count-parity` | Workbook with a REDCap-derived dictionary that has only some of the REDCap columns (no `Field Type`, four empty trailing columns), choices written as `1: Male \| 2: Female`, plus a comparison sheet, a hidden sheet and a leftover empty sheet. The sheet is pinned because the excerpt changes which sheet is "largest". | 4 of 5 checks known to fail |
@@ -183,14 +178,14 @@ pytest's term) in `manifest.yaml`, with the reason it fails today. In a test run
 | `header-offset/input.xlsx` | `header-offset` | eClinical form sheet whose header is on row 5, under a title row and blank rows; most descriptions below it are empty. | passing |
 | `prose-first-sheet/input.xlsx` | `prose-sheet`, `not-a-dictionary` | The notes sheet of a workbook, a paragraph of prose in the first cell and a short list of system variables; the real dictionary is on another sheet. It must not be taken for a known format. | passing |
 | `custom-layout-dataset-variable/input.xlsx` | `generic-fallback` | The dictionary sheet of that workbook: Dataset Name, Variable Name, Description, Data Format and two value columns, with value codes also written into some descriptions. | passing |
-| `icpsr-codebook/input.xlsx` | `generic-fallback` | ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES). | 1 of 3 checks known to fail |
+| `icpsr-codebook/input.xlsx` | `generic-fallback` | ICPSR-style codebook sheet (FIELD NAME, FIELD LABEL, DESCRIPTION, SUBFIELD, DATA TYPE/FORMAT, DATA CODES). | passing |
 | `different-columns-per-sheet/input.xlsx` | `generic-fallback`, `multi-sheet` | Codebook workbook whose sheets have different columns: Question Items (Qualtrics item names, SAS and HPC variable names, values) and Constructed Variables (this entry: the first). | passing |
 | `different-columns-per-sheet/input.xlsx` (case `different-columns-per-sheet-constructed`) | `generic-fallback`, `multi-sheet` | The Constructed Variables sheet of the same workbook. | passing |
 | `wide-custom-columns/input.csv` | `custom-columns`, `odd-names`, `count-parity` | Study-specific layout with 17 columns (sample response, spreadsheet column number, domain, derivation, sensitive-data flag, ...) and names containing dots (`coded.linkage`, `DOC.coded`). Extra columns must be kept under `custom` and names left exactly as written. | passing |
 | `already-heal-csv/input.csv` | `already-heal`, `odd-names` | HEAL VLMD CSV (columns such as constraints.enum and schemaVersion). Names contain spaces and a percent sign (`mouse id`, `% withdrawal`). It should pass through with every HEAL column mapped to its schema property. | passing |
 | `heal-template/input.csv` | `already-heal` | The HEAL CSV submission template with example rows (module, name, constraints.*, encodings). | passing |
 | `tab-delimited/input.tab` | `delimiter` | A HEAL-layout dictionary saved tab-separated with a .tab extension. | 1 of 1 checks known to fail |
-| `latin1-encoding/input.csv` | `encoding` | CDE-layout CSV saved in Mac Roman (not UTF-8): curly quotes, an em dash and a non-breaking space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`. | 4 of 6 checks known to fail |
+| `latin1-encoding/input.csv` | `encoding` | CDE-layout CSV saved in Mac Roman (not UTF-8): curly quotes, an em dash and a non-breaking space are single high bytes. Decoded as Latin-1 they become `Ò`, `Ó`, `Ñ`, `Ê`. | 3 of 6 checks known to fail |
 | `not-dict-mapping/input.xlsx` | `not-a-dictionary` | A New/Old column-name mapping sheet, not a data dictionary. | passing |
 | `not-dict-data-file/input.csv` | `not-a-dictionary` | Rows of research data (Group, Rat_ID, Condition, Value) submitted in place of a dictionary. | passing |
 | `pdf-qualtrics-codebook/input.pdf` | `pdf` | Two pages of a Qualtrics-style PDF codebook (text layer; variable names in capitals followed by question text and numbered choices). | tier: llm |
