@@ -6,6 +6,10 @@ test_examples.py instead.
 """
 
 import json
+import shutil
+import subprocess
+
+import pytest
 
 import run_pipeline
 import vlmd_description_triage
@@ -48,6 +52,69 @@ def test_review_file_marks_fields_triage_could_not_handle(monkeypatch, tmp_path)
     assert "triage_failed" not in review["a"]
     assert review["b"]["triage_failed"] is True
     assert review["b"]["decision"] == ""
+
+
+# --- Commands printed for an unknown format ---
+# The save and re-run commands the user pastes into a shell, run through bash with
+# `python` replaced by a function that prints the arguments it was given.
+
+HOSTILE_COLUMNS = ["Participant's age", "x'; echo INJECTED; echo '", "$(echo INJECTED)", "a b"]
+
+
+def pasted_argv(command, tmp_path):
+    """The arguments `python` would get if `command` were pasted into bash in tmp_path."""
+    result = subprocess.run(
+        ["bash", "-c", 'python() { printf "%s\\0" "$@"; }\n' + command],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return result.stdout.split("\0")[:-1]
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_save_command_passes_hostile_values_through_as_single_arguments(tmp_path):
+    mapping = tmp_path / "it's mapping.json"
+    mapping.write_text('{"name_column": "x"}', encoding="utf-8")
+    input_file = "a study's $(dictionary).csv"
+
+    save_cmd, _ = run_pipeline._unknown_format_commands(
+        "1'2", "HDP'1", input_file, HOSTILE_COLUMNS, mapping
+    )
+
+    assert pasted_argv(save_cmd, tmp_path) == [
+        "vlmd_interview.py",
+        "save",
+        "--applid",
+        "1'2",
+        "--hdp-id",
+        "HDP'1",
+        "--source-file",
+        input_file,
+        "--columns",
+        ",".join(HOSTILE_COLUMNS),
+        "--mapping-json",
+        '{"name_column": "x"}',
+    ]
+
+
+@pytest.mark.skipif(shutil.which("bash") is None, reason="needs bash")
+def test_rerun_command_passes_hostile_values_through_as_single_arguments(tmp_path):
+    input_file = "x'; echo INJECTED; echo '.csv"
+
+    _, rerun_cmd = run_pipeline._unknown_format_commands(
+        "1'2", "", input_file, [], tmp_path / "m.json"
+    )
+
+    assert pasted_argv(rerun_cmd.removesuffix(" ..."), tmp_path) == [
+        "run_pipeline.py",
+        "--input",
+        input_file,
+        "--format",
+        "formats/1'2.yaml",
+        "--no-detect",
+    ]
 
 
 # --- Format detection ---

@@ -12,6 +12,7 @@ See README.md or --help for full option list.
 import argparse
 import json
 import re
+import shlex
 import shutil
 import sys
 from pathlib import Path
@@ -32,6 +33,34 @@ def _banner(text: str):
 def _derive_name(input_file: str) -> str:
     """Derive a clean file stem from the input path (spaces → underscores)."""
     return re.sub(r"[\s]+", "_", Path(input_file).stem)
+
+
+def _unknown_format_commands(
+    appl_id: str, hdp_id: str, input_file: str, columns: list[str], mapping_path: Path
+) -> tuple[str, str]:
+    """The save and re-run commands that an unknown format's ACTION REQUIRED block prints.
+
+    The user pastes these into a shell, so every value goes through shlex.quote. The column
+    names and the file name come from the uploaded file: an apostrophe ("Participant's age")
+    would break a hand-quoted command, and a crafted header would run as shell (#116).
+    """
+    q = shlex.quote
+    save_cmd = " \\\n  ".join(
+        [
+            "python vlmd_interview.py save",
+            f"--applid {q(appl_id)}",
+            f"--hdp-id {q(hdp_id or '')}",
+            f"--source-file {q(Path(input_file).name)}",
+            f"--columns {q(','.join(columns))}",
+            f'--mapping-json "$(cat {q(str(mapping_path))})"',
+        ]
+    )
+    # The trailing "..." stands for the user's other flags, so it is left unquoted.
+    rerun_cmd = (
+        f"python run_pipeline.py --input {q(input_file)} "
+        f"--format {q(f'formats/{appl_id}.yaml')} --no-detect ..."
+    )
+    return save_cmd, rerun_cmd
 
 
 DESCRIPTION_REVIEW_ISSUE = "description_too_short"
@@ -338,18 +367,8 @@ def run(
                 json.dumps(detection.get("proposed_mapping") or {}, indent=2, ensure_ascii=False),
                 encoding="utf-8",
             )
-            columns_arg = ",".join(detection.get("columns", []))
-            save_cmd = (
-                f"python vlmd_interview.py save \\\n"
-                f"  --applid '{appl_id}' \\\n"
-                f"  --hdp-id '{hdp_id}' \\\n"
-                f"  --source-file '{Path(input_file).name}' \\\n"
-                f"  --columns '{columns_arg}' \\\n"
-                f'  --mapping-json "$(cat {mapping_path})"'
-            )
-            rerun_cmd = (
-                f"python run_pipeline.py --input '{input_file}' "
-                f"--format formats/{appl_id}.yaml --no-detect ..."
+            save_cmd, rerun_cmd = _unknown_format_commands(
+                appl_id, hdp_id, input_file, detection.get("columns", []), mapping_path
             )
             if skip_llm:
                 # Nothing was proposed: the LLM that proposes a mapping didn't run.
