@@ -1,0 +1,2603 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure socrate_scale01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_1",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I really want to make changes in my drinking.",
+      "title": "I really want to make changes in my drinking.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_2",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am an alcoholic.",
+      "title": "Sometimes I wonder if I am an alcoholic.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_3",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "If I do not change my drinking soon, my problems are going to get worse.",
+      "title": "If I do not change my drinking soon, my problems are going to get worse.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_4",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already started making some changes in my drinking.",
+      "title": "I have already started making some changes in my drinking.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_5",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I was drinking too much at one time, but I have managed to change my drinking.",
+      "title": "I was drinking too much at one time, but I have managed to change my drinking.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_6",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if my drinking is hurting other people.",
+      "title": "Sometimes I wonder if my drinking is hurting other people.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_7",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am a problem drinker.",
+      "title": "I am a problem drinker.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_8",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am not just thinking about changing my drinking, I am already doing something about it.",
+      "title": "I am not just thinking about changing my drinking, I am already doing something about it.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_9",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already changed my drinking, and I am looking for ways to keep from slipping back into my old pattern.",
+      "title": "I have already changed my drinking, and I am looking for ways to keep from slipping back into my old pattern.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "soc_10",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have serious problems with drinking.",
+      "title": "I have serious problems with drinking.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ts_sum",
+      "type": "number",
+      "description": "Personal drinking taking steps sum score",
+      "title": "Personal drinking taking steps sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "recg_sum",
+      "type": "number",
+      "description": "Personal drinking recognition sum score",
+      "title": "Personal drinking recognition sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ambv_sum",
+      "type": "number",
+      "description": "Personal drinking ambivalence sum score",
+      "title": "Personal drinking ambivalence sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_1",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I really want to make changes to make sure I am engaging in safe sex.",
+      "title": "I really want to make changes to make sure I am engaging in safe sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_2",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I have a problem with risky sex.",
+      "title": "Sometimes I wonder if I have a problem with risky sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_3",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "If I do not change my behavior soon, my problems related to risky sex are going to get worse.",
+      "title": "If I do not change my behavior soon, my problems related to risky sex are going to get worse.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_4",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already started making some changes to have safer sex.",
+      "title": "I have already started making some changes to have safer sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_5",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I was engaging in risky sex before, but I have managed to change my behavior.",
+      "title": "I was engaging in risky sex before, but I have managed to change my behavior.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_6",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if my risky sexual behavior is hurting other people.",
+      "title": "Sometimes I wonder if my risky sexual behavior is hurting other people.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_7",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have a problem with risky sex.",
+      "title": "I have a problem with risky sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_8",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am not just thinking about changing my sexual behavior, I am already making changes to have safer sex.",
+      "title": "I am not just thinking about changing my sexual behavior, I am already making changes to have safer sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_9",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already changed my sexual behavior, and I am looking for ways to keep from slipping back into my old pattern of risky sex.",
+      "title": "I have already changed my sexual behavior, and I am looking for ways to keep from slipping back into my old pattern of risky sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssq_soc_10",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have serious problems with risky sex.",
+      "title": "I have serious problems with risky sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssts_sum",
+      "type": "number",
+      "description": "Safe sex taking steps sum score",
+      "title": "Safe sex taking steps sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssrcg_sum",
+      "type": "number",
+      "description": "Safe sex recognition sum score",
+      "title": "Safe sex recognition sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "ssambv_sum",
+      "type": "number",
+      "description": "Safe sex ambivalence sum score",
+      "title": "Safe sex ambivalence sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_1",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I really want to make changes to make sure that my sexual behavior is consensual",
+      "title": "I really want to make changes to make sure that my sexual behavior is consensual",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_2",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if my sexual behavior is unwanted.",
+      "title": "Sometimes I wonder if my sexual behavior is unwanted.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_3",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "If I do not change my approach to consensual sex, it might cause serious problems.",
+      "title": "If I do not change my approach to consensual sex, it might cause serious problems.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_4",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already started making some changes to make sure my sexual behavior is consensual.",
+      "title": "I have already started making some changes to make sure my sexual behavior is consensual.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_5",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I was engaging in some unwanted sexual behavior but I have managed to change the way I communicate with women.",
+      "title": "I was engaging in some unwanted sexual behavior but I have managed to change the way I communicate with women.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_6",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if my sexual behavior is hurting other people.",
+      "title": "Sometimes I wonder if my sexual behavior is hurting other people.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_7",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have a problem with nonconsensual sex with women.",
+      "title": "I have a problem with nonconsensual sex with women.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_8",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am not just thinking about making changes to avoid engaging in unwanted sex, I am already doing something about it.",
+      "title": "I am not just thinking about making changes to avoid engaging in unwanted sex, I am already doing something about it.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_9",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already changed my consensual sexual behavior, and I am looking for ways to keep from slipping back into my old pattern.",
+      "title": "I have already changed my consensual sexual behavior, and I am looking for ways to keep from slipping back into my old pattern.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "con_soc_10",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have serious problems with nonconsensual sex.",
+      "title": "I have serious problems with nonconsensual sex.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "csts_sum",
+      "type": "number",
+      "description": "Consensual sex taking steps sum score",
+      "title": "Consensual sex taking steps sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "csrcg_sum",
+      "type": "number",
+      "description": "Consensual sex recognition sum score",
+      "title": "Consensual sex recognition sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "csambv_sum",
+      "type": "number",
+      "description": "Consensual sex ambivalence sum score",
+      "title": "Consensual sex ambivalence sum score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_18",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am working hard to change my drinking.",
+      "title": "I am working hard to change my drinking.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_19",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have made some changes in my drinking, and I want some help to keep from going back to the way I used to drink",
+      "title": "I have made some changes in my drinking, and I want some help to keep from going back to the way I used to drink",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_re",
+      "type": "integer",
+      "constraints": {
+        "minimum": 7,
+        "maximum": 35
+      },
+      "description": "SOCRATES 19-Item Version 8A - Recognition Raw Score",
+      "title": "SOCRATES 19-Item Version 8A - Recognition Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_am",
+      "type": "integer",
+      "constraints": {
+        "minimum": 4,
+        "maximum": 20
+      },
+      "description": "SOCRATES 19-Item Version 8A - Ambivalence Raw Score",
+      "title": "SOCRATES 19-Item Version 8A - Ambivalence Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_ts",
+      "type": "integer",
+      "constraints": {
+        "minimum": 8,
+        "maximum": 40
+      },
+      "description": "SOCRATES 19-Item Version 8A - Taking Steps Raw Score",
+      "title": "SOCRATES 19-Item Version 8A - Taking Steps Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_dec_re",
+      "description": "SOCRATES 19-Item Version 8A - Recognition Decile Score",
+      "type": "integer",
+      "section": "socrate_scale01",
+      "constraints": {
+        "minimum": 10,
+        "maximum": 90
+      },
+      "enumLabels": {
+        "10": "Very low",
+        "30": "Low",
+        "50": "Medium",
+        "70": "High",
+        "90": "Very high"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "socrate19_8a_dec_am",
+      "description": "SOCRATES 19-Item Version 8A - Ambivalence Decile Score",
+      "type": "integer",
+      "section": "socrate_scale01",
+      "constraints": {
+        "minimum": 10,
+        "maximum": 90
+      },
+      "enumLabels": {
+        "10": "Very low",
+        "30": "Low",
+        "50": "Medium",
+        "70": "High",
+        "90": "Very high"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "socrate19_8a_dec_ts",
+      "description": "SOCRATES 19-Item Version 8A - Taking Steps Decile Score",
+      "type": "integer",
+      "section": "socrate_scale01",
+      "constraints": {
+        "minimum": 10,
+        "maximum": 90
+      },
+      "enumLabels": {
+        "10": "Very low",
+        "30": "Low",
+        "50": "Medium",
+        "70": "High",
+        "90": "Very high"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "socrate19_8d_1",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I really want to make changes in my use of drugs.",
+      "title": "I really want to make changes in my use of drugs.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_2",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am a (drug) addict.",
+      "title": "Sometimes I wonder if I am a (drug) addict.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_3",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "If I do not change my drug use soon, my problems are going to get worse.",
+      "title": "If I do not change my drug use soon, my problems are going to get worse.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_4",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already started making some changes in my use of drugs.",
+      "title": "I have already started making some changes in my use of drugs.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_5",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I was using drugs too much at one time, but I've managed to change that.",
+      "title": "I was using drugs too much at one time, but I've managed to change that.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_6",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if my drug use is hurting other people.",
+      "title": "Sometimes I wonder if my drug use is hurting other people.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_7",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have a drug problem.",
+      "title": "I have a drug problem.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_8",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I'm not just thinking about changing my drug use, I'm already dong something about it.",
+      "title": "I'm not just thinking about changing my drug use, I'm already dong something about it.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_9",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already changed my drug use, and I am looking for ways to keep from slipping back to my old pattern.",
+      "title": "I have already changed my drug use, and I am looking for ways to keep from slipping back to my old pattern.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_10",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have serious problems with drugs.",
+      "title": "I have serious problems with drugs.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_11",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am in control of my drug use.",
+      "title": "Sometimes I wonder if I am in control of my drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_12",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "My drug use is causing a lot of harm.",
+      "title": "My drug use is causing a lot of harm.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_11",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am in control of my drinking.",
+      "title": "Sometimes I wonder if I am in control of my drinking.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_13",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am actively doing things now to cut down or stop my use of drugs.",
+      "title": "I am actively doing things now to cut down or stop my use of drugs.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_14",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I want help to keep from going back to the drug problems that I had before.",
+      "title": "I want help to keep from going back to the drug problems that I had before.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_15",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I know that I have a drug problem.",
+      "title": "I know that I have a drug problem.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_16",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "There are times when I wonder if I use drugs too much.",
+      "title": "There are times when I wonder if I use drugs too much.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_17",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am a drug addict.",
+      "title": "I am a drug addict.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_18",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am working hard to change my drug use.",
+      "title": "I am working hard to change my drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_19",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have made some changes in my drug use, and I want some help to keep from going back to the way I used before.",
+      "title": "I have made some changes in my drug use, and I want some help to keep from going back to the way I used before.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_re",
+      "type": "integer",
+      "constraints": {
+        "minimum": 7,
+        "maximum": 35
+      },
+      "description": "SOCRATES 19-Item Version 8D - Recognition Raw Score",
+      "title": "SOCRATES 19-Item Version 8D - Recognition Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_am",
+      "type": "integer",
+      "constraints": {
+        "minimum": 4,
+        "maximum": 20
+      },
+      "description": "SOCRATES 19-Item Version 8D - Ambivalence Raw Score",
+      "title": "SOCRATES 19-Item Version 8D - Ambivalence Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8d_ts",
+      "type": "integer",
+      "constraints": {
+        "minimum": 8,
+        "maximum": 40
+      },
+      "description": "SOCRATES 19-Item Version 8D - Taking Steps Raw Score",
+      "title": "SOCRATES 19-Item Version 8D - Taking Steps Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_12",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "My drinking is causing a lot of harm.",
+      "title": "My drinking is causing a lot of harm.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q1",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I really want to make changes in my use of marijuana.",
+      "title": "I really want to make changes in my use of marijuana.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q2",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am an addict.",
+      "title": "Sometimes I wonder if I am an addict.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q3",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "If I don't change my marijuana use soon, my problems are going to get worse.",
+      "title": "If I don't change my marijuana use soon, my problems are going to get worse.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q4",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already started making some changes in my use of marijuana.",
+      "title": "I have already started making some changes in my use of marijuana.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q5",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I was using marijuana too much at one time but I've managed to change that",
+      "title": "I was using marijuana too much at one time but I've managed to change that",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q6",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if my marijuana use is hurting other people.",
+      "title": "Sometimes I wonder if my marijuana use is hurting other people.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q7",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have a marijuana problem",
+      "title": "I have a marijuana problem",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q8",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I'm not just thinking about changing my marijuana use, I'm already doing something about it.",
+      "title": "I'm not just thinking about changing my marijuana use, I'm already doing something about it.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q9",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already changed my use, and I am looking for ways to keep from slipping back to my old pattern.",
+      "title": "I have already changed my use, and I am looking for ways to keep from slipping back to my old pattern.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q10",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have serious problems with marijuana.",
+      "title": "I have serious problems with marijuana.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_13",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am actively doing things now to cut down or stop drinking.",
+      "title": "I am actively doing things now to cut down or stop drinking.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q11",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am in control of my marijuana use.",
+      "title": "Sometimes I wonder if I am in control of my marijuana use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q12",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "My marijuana use is causing a lot of harm.",
+      "title": "My marijuana use is causing a lot of harm.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q13",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am actively doing things now to cut down or stop my use of marijuana.",
+      "title": "I am actively doing things now to cut down or stop my use of marijuana.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q14",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I want to help to keep from going back to the marijuana problems that I had before.",
+      "title": "I want to help to keep from going back to the marijuana problems that I had before.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q15",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I know that I have a marijuana problem.",
+      "title": "I know that I have a marijuana problem.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q16",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "There are times when I wonder if I use marijuana too much.",
+      "title": "There are times when I wonder if I use marijuana too much.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q17",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am a marijuana addict.",
+      "title": "I am a marijuana addict.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q18",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am working hard to change my marijuana use.",
+      "title": "I am working hard to change my marijuana use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_q19",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have made some changes in my use, and I want some help to keep from going back to the way I used before.",
+      "title": "I have made some changes in my use, and I want some help to keep from going back to the way I used before.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_takingstep_score",
+      "type": "integer",
+      "constraints": {
+        "minimum": 8,
+        "maximum": 40
+      },
+      "description": "SOCRATES Cannabis - Taking Steps Raw Score",
+      "title": "SOCRATES Cannabis - Taking Steps Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_14",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I want help to keep from going back to the drinking problems that I had before.",
+      "title": "I want help to keep from going back to the drinking problems that I had before.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_recognition_score",
+      "type": "integer",
+      "constraints": {
+        "minimum": 7,
+        "maximum": 35
+      },
+      "description": "SOCRATES Cannabis - Recognition Raw Score",
+      "title": "SOCRATES Cannabis - Recognition Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrm_ambivalence_score",
+      "type": "integer",
+      "constraints": {
+        "minimum": 4,
+        "maximum": 20
+      },
+      "description": "SOCRATES Cannabis - Ambivalence Raw Score",
+      "title": "SOCRATES Cannabis - Ambivalence Raw Score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_15",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I know that I have a drinking problem.",
+      "title": "I know that I have a drinking problem.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_16",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "There are times when I wonder if I drink too much.",
+      "title": "There are times when I wonder if I drink too much.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrate19_8a_17",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly Disagree",
+        "2": "Disagree",
+        "3": "Undecided or unsure",
+        "4": "Agree",
+        "5": "Strongly Agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am an alcoholic.",
+      "title": "I am an alcoholic.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "aaasa_phase",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Feasibility",
+        "2": "Open",
+        "3": "Clinical"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Trial of study",
+      "title": "Trial of study",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "aaasa_session",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Baseline",
+        "1": "Session one",
+        "2": "Session two",
+        "3": "One-month follow-up"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Session of trial",
+      "title": "Session of trial",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "test_site",
+      "type": "string",
+      "description": "Location of study",
+      "title": "Location of study",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "txgroup",
+      "type": "string",
+      "description": "Treatment group",
+      "title": "Treatment group",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg8",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am not just thinking about changing my drinking and/or drug use, I am already doing something about it.",
+      "title": "I am not just thinking about changing my drinking and/or drug use, I am already doing something about it.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg9",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already changed my drinking and/or drug use, and I am looking for ways to keep from slipping back to my old pattern.",
+      "title": "I have already changed my drinking and/or drug use, and I am looking for ways to keep from slipping back to my old pattern.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg10",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have serious problems with drinking and/or drug use.",
+      "title": "I have serious problems with drinking and/or drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg11",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am in control of my drinking and/or drug use.",
+      "title": "Sometimes I wonder if I am in control of my drinking and/or drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg12",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "My drinking and/or drug use is causing a lot of harm.",
+      "title": "My drinking and/or drug use is causing a lot of harm.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg13",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am actively doing things now to cut down or stop drinking and/or drug use.",
+      "title": "I am actively doing things now to cut down or stop drinking and/or drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg14",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I want help to keep from going back to the drinking and/or drug use problems that I had before.",
+      "title": "I want help to keep from going back to the drinking and/or drug use problems that I had before.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg15",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I know that I have a drinking and/or drug use problem.",
+      "title": "I know that I have a drinking and/or drug use problem.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg16",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "There are times when I wonder if I drink and/or use drugs too much.",
+      "title": "There are times when I wonder if I drink and/or use drugs too much.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg17",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am an alcoholic and/or a drug addict.",
+      "title": "I am an alcoholic and/or a drug addict.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg18",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am working hard to change my drinking and/or drug use.",
+      "title": "I am working hard to change my drinking and/or drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg19",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have made some changes in my drinking and/or drug use, and I want some help to keep from going back to the way I used to drink and/or use drugs.",
+      "title": "I have made some changes in my drinking and/or drug use, and I want some help to keep from going back to the way I used to drink and/or use drugs.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg_total",
+      "type": "integer",
+      "constraints": {
+        "minimum": 19,
+        "maximum": 95
+      },
+      "description": "Socrates Drinking and/or Drug Use total score",
+      "title": "Socrates Drinking and/or Drug Use total score",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg_recognition",
+      "type": "integer",
+      "constraints": {
+        "minimum": 7,
+        "maximum": 35
+      },
+      "description": "Socrates Drinking and/or Drug Use Recognition Subscale",
+      "title": "Socrates Drinking and/or Drug Use Recognition Subscale",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg_ambivalence",
+      "type": "integer",
+      "constraints": {
+        "minimum": 4,
+        "maximum": 20
+      },
+      "description": "Socrates Drinking and/or Drug Use Ambivalence Subscale",
+      "title": "Socrates Drinking and/or Drug Use Ambivalence Subscale",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg_takingsteps",
+      "type": "integer",
+      "constraints": {
+        "minimum": 8,
+        "maximum": 40
+      },
+      "description": "Socrates Drinking and/or Drug Use Taking Steps Subscale",
+      "title": "Socrates Drinking and/or Drug Use Taking Steps Subscale",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg1",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I really want to make changes in my drinking and/or drug use.",
+      "title": "I really want to make changes in my drinking and/or drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg2",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if I am an alcoholic and/or drug addict.",
+      "title": "Sometimes I wonder if I am an alcoholic and/or drug addict.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg3",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "If I do not change my drinking and/or drug use soon, my problems are going to get worse.",
+      "title": "If I do not change my drinking and/or drug use soon, my problems are going to get worse.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg4",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I have already started making some changes in my drinking and/or drug use.",
+      "title": "I have already started making some changes in my drinking and/or drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg5",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I was drinking and/or using drugs too much at one time, but I have managed to change my drinking and/or drug use.",
+      "title": "I was drinking and/or using drugs too much at one time, but I have managed to change my drinking and/or drug use.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg6",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Sometimes I wonder if my drinking and/or drug use is hurting other people.",
+      "title": "Sometimes I wonder if my drinking and/or drug use is hurting other people.",
+      "section": "socrate_scale01"
+    },
+    {
+      "name": "socrates_drnkdrg7",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Strongly disagree",
+        "2": "Disagree",
+        "3": "Undecided or Unsure",
+        "4": "Agree",
+        "5": "Strongly agree"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "I am a problem drinker and/or drug user.",
+      "title": "I am a problem drinker and/or drug user.",
+      "section": "socrate_scale01"
+    }
+  ]
+}

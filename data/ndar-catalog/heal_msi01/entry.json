@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_msi01",
+  "reviewed": true,
+  "nda_definition_hash": "de59144ad4e926d3ffda9b72c6f0655a0c54c0a4fddaf25eae3cf12121eedad8",
+  "nda_element_count": 13,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 13,
+    "from_published": 6,
+    "from_extractor": 7,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

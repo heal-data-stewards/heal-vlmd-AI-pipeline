@@ -1,0 +1,1219 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure scidv_agor01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidvtp",
+      "description": "pre-treatment assessment or post-assessment",
+      "type": "string",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "Pre",
+          "Post"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "scidv_f43",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "Have you ever been very anxious about or afraid of situations like going out of the house alone, being in crowds, going to stores, standing in lines, or traveling on buses or trains?",
+      "title": "Have you ever been very anxious about or afraid of situations like going out of the house alone, being in crowds, going to stores, standing in lines, or traveling on buses or trains?",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f44",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "using public transportation",
+      "title": "using public transportation",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f45",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "being in open spaces",
+      "title": "being in open spaces",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f46",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "being in enclosed spaces",
+      "title": "being in enclosed spaces",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f47",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "standing in line or being in a crowd",
+      "title": "standing in line or being in a crowd",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f48",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "being outside of the home alone",
+      "title": "being outside of the home alone",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f49",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "at least two items are coded \"3",
+      "title": "at least two items are coded \"3",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f50",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "fears or avoids situations because of thoughts that escape might be difficult or help might not be available in the event of developing panic-like symptoms or other incapacitating or embarrassing symptoms",
+      "title": "fears or avoids situations because of thoughts that escape might be difficult or help might not be available in the event of developing panic-like symptoms or other incapacitating or embarrassing symptoms",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f51",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the agoraphobic situations almost always provoke fear or anxiety",
+      "title": "the agoraphobic situations almost always provoke fear or anxiety",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f52",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the agoraphobic situations are actively avoided, require the presence of a companion, or are endured with intense fear or anxiety",
+      "title": "the agoraphobic situations are actively avoided, require the presence of a companion, or are endured with intense fear or anxiety",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f53",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear or anxiety is out of proportion to the actual danger posed by the agoraphobic situations and the sociocultural context",
+      "title": "the fear or anxiety is out of proportion to the actual danger posed by the agoraphobic situations and the sociocultural context",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f54",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "title": "the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f55",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance causes clinically significant distress or impairment in occupational, or other important areas of functioning",
+      "title": "the fear, anxiety, or avoidance causes clinically significant distress or impairment in occupational, or other important areas of functioning",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f56",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "if another medical condition is present, the fear, anxiety, or avoidance is clearly excessive",
+      "title": "if another medical condition is present, the fear, anxiety, or avoidance is clearly excessive",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f57",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance is not better explained by the symptoms of another mental disorder",
+      "title": "the fear, anxiety, or avoidance is not better explained by the symptoms of another mental disorder",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f58",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "agorophobia criteria A,B,C,D,E,F,G,H, and I are coded \"3",
+      "title": "agorophobia criteria A,B,C,D,E,F,G,H, and I are coded \"3",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f59",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during past six months, marked fear or anxiety in two or more situations",
+      "title": "during past six months, marked fear or anxiety in two or more situations",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f60",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during past six months, the agoraphobic situations are acitvely avoided, require the presence of a companion, or are endured with intense fear or anxiety",
+      "title": "during past six months, the agoraphobic situations are acitvely avoided, require the presence of a companion, or are endured with intense fear or anxiety",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f61",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during past six months, the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "during past six months, the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f62",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "criteria A, D, and G coded \"3\" for past 6 months",
+      "title": "criteria A, D, and G coded \"3\" for past 6 months",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f64",
+      "type": "integer",
+      "description": "number of months prior to interview when last had a symptom of agoraphobia",
+      "title": "number of months prior to interview when last had a symptom of agoraphobia",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "p25i4",
+      "type": "integer",
+      "description": "Agoraphobia - Age at onset of current episode (months)",
+      "title": "Agoraphobia - Age at onset of current episode (months)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "scidv_f65",
+      "description": "past agoraphobia: age at onset of agoraphobia - 99= Unknown",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "missingValues": [
+        "99"
+      ],
+      "enumLabels": {
+        "99": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "dsm5_f63,f65,sciddv_f65"
+      }
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "anxag_f50_agoraphobia",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "AGORAPHOBIA.  - past month; significance of agoraphobia",
+      "title": "AGORAPHOBIA.  - past month; significance of agoraphobia",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "visit",
+      "type": "string",
+      "description": "Visit name",
+      "title": "Visit name",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f49n",
+      "type": "string",
+      "description": "Agoraphobia: Criterion A Notes",
+      "title": "Agoraphobia: Criterion A Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f49cnt",
+      "type": "integer",
+      "description": "Agoraphobia: Criterion A Criterion A Symptom Count",
+      "title": "Agoraphobia: Criterion A Criterion A Symptom Count",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_agora_b_cb02___f50a",
+      "description": "Agoraphobia: Criterion B unable to escape",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_agora_b_cb02___f50b",
+      "description": "Agoraphobia: Criterion B embarrassing",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_agora_b_cb02___f50c",
+      "description": "Agoraphobia: Criterion B incapacitated (falling/fainting)",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_agora_b_cb02___f50d",
+      "description": "Agoraphobia: Criterion B no help",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f50n",
+      "type": "string",
+      "description": "Agoraphobia: Criterion B Notes",
+      "title": "Agoraphobia: Criterion B Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f51n",
+      "type": "string",
+      "description": "Agoraphobia: Criterion C Notes",
+      "title": "Agoraphobia: Criterion C Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52c",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Split of parent DSM5 criterion/SCID5 F52)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Criterion D(3): Endured  (ENDURED)",
+      "title": "Agoraphobia: Criterion D(3): Endured  (ENDURED)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52cs",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Did you always feel intensely afraid or anxios if you had to endure it?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Criterion D(3): Endured Severity -  (ENDURED)",
+      "title": "Agoraphobia: Criterion D(3): Endured Severity -  (ENDURED)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52cn",
+      "type": "string",
+      "description": "Agoraphobia: Criterion D(3): Endured Notes",
+      "title": "Agoraphobia: Criterion D(3): Endured Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52b",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Split of parent DSM5 criterion/SCID5 F52)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Criterion D(2): Companion  (COMPANION)",
+      "title": "Agoraphobia: Criterion D(2): Companion  (COMPANION)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52bs",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Did you always require the presence of a compainion?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Criterion D(2): Companion Severity -  (COMPANION)",
+      "title": "Agoraphobia: Criterion D(2): Companion Severity -  (COMPANION)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52bn",
+      "type": "string",
+      "description": "Agoraphobia: Criterion D(2): Companion Notes",
+      "title": "Agoraphobia: Criterion D(2): Companion Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52a",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Split of parent DSM5 criterion/SCID5 F52)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Criterion D(1): Avoided  (AVOIDED)",
+      "title": "Agoraphobia: Criterion D(1): Avoided  (AVOIDED)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52as",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Would you always go out of your way to avoid these situations even if that avoidance caused you problems?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Criterion D(1): Avoided Severity -  (AVOIDED)",
+      "title": "Agoraphobia: Criterion D(1): Avoided Severity -  (AVOIDED)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f52an",
+      "type": "string",
+      "description": "Agoraphobia: Criterion D(1): Avoided Notes",
+      "title": "Agoraphobia: Criterion D(1): Avoided Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f53n",
+      "type": "string",
+      "description": "Agoraphobia: Criterion E Notes",
+      "title": "Agoraphobia: Criterion E Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_agora_f_cb03___f54m",
+      "description": "Agoraphobia: Criterion F Time Frame Months",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_agora_f_cb03___f54y",
+      "description": "Agoraphobia: Criterion F Time Frame Years",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_time",
+      "description": "Assessment Time",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "1": "Baseline"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_agora_f_cb03___f54age",
+      "description": "Agoraphobia: Criterion F Time Frame Since Age",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f54n",
+      "type": "string",
+      "description": "Agoraphobia: Criterion F Notes",
+      "title": "Agoraphobia: Criterion F Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f54l",
+      "type": "integer",
+      "description": "Agoraphobia: Criterion F Length of Time",
+      "title": "Agoraphobia: Criterion F Length of Time",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f55i",
+      "description": "Agoraphobia: Criterion G: Impairment Severity of IMPAIRMENT -",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Mild",
+        "4": "Moderate",
+        "5": "Severe  (What effect have (Agoraphobic SXS) had on our life?)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f55in",
+      "type": "string",
+      "description": "Agoraphobia: Criterion G: Impairment Notes",
+      "title": "Agoraphobia: Criterion G: Impairment Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f55d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Criterion G: Distress  (SIG. DISTRESS)",
+      "title": "Agoraphobia: Criterion G: Distress  (SIG. DISTRESS)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f55dn",
+      "type": "string",
+      "description": "Agoraphobia: Criterion G: Distress Notes",
+      "title": "Agoraphobia: Criterion G: Distress Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f56n",
+      "type": "string",
+      "description": "Agoraphobia: Criterion H Notes",
+      "title": "Agoraphobia: Criterion H Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f57n",
+      "type": "string",
+      "description": "Agoraphobia: Criterion I Notes",
+      "title": "Agoraphobia: Criterion I Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f58n",
+      "type": "string",
+      "description": "Agoraphobia: Diagnosis Notes",
+      "title": "Agoraphobia: Diagnosis Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f43n",
+      "type": "string",
+      "description": "Agoraphobia: Agoraphobia Branch (Screener) Notes (Have you ever been very anxious about or afraid of situations like going out of the house)",
+      "title": "Agoraphobia: Agoraphobia Branch (Screener) Notes (Have you ever been very anxious about or afraid of situations like going out of the house)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f59n",
+      "type": "string",
+      "description": "Agoraphobia: Chronology: Agora Chronology Criterion A Notes",
+      "title": "Agoraphobia: Chronology: Agora Chronology Criterion A Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f60n",
+      "type": "string",
+      "description": "Agoraphobia: Chronology: Criterion D Notes",
+      "title": "Agoraphobia: Chronology: Criterion D Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f61i",
+      "description": "Agoraphobia: Chronology: Criterion G: Impairment",
+      "type": "integer",
+      "section": "scidv_agor01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f61n",
+      "type": "string",
+      "description": "Agoraphobia: Chronology: Criterion G: Impairment Notes",
+      "title": "Agoraphobia: Chronology: Criterion G: Impairment Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f61d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Agoraphobia: Chronology: Criterion G: Distress  (SIG. DISTRESS)",
+      "title": "Agoraphobia: Chronology: Criterion G: Distress  (SIG. DISTRESS)",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f61dn",
+      "type": "string",
+      "description": "Agoraphobia: Chronology: Criterion G: Distress Notes",
+      "title": "Agoraphobia: Chronology: Criterion G: Distress Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f62n",
+      "type": "string",
+      "description": "Agoraphobia: Chronology: Current Diagnosis Notes",
+      "title": "Agoraphobia: Chronology: Current Diagnosis Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f63n",
+      "type": "string",
+      "description": "Agoraphobia: Chronology: Age at Onset Notes",
+      "title": "Agoraphobia: Chronology: Age at Onset Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f64n",
+      "type": "string",
+      "description": "Agoraphobia: Chronology: Past Agoraphobia Notes",
+      "title": "Agoraphobia: Chronology: Past Agoraphobia Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f44n",
+      "type": "string",
+      "description": "Agoraphobia: A1 Public Transportation Notes",
+      "title": "Agoraphobia: A1 Public Transportation Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f45n",
+      "type": "string",
+      "description": "Agoraphobia: A2 Open Spaces Notes",
+      "title": "Agoraphobia: A2 Open Spaces Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f46n",
+      "type": "string",
+      "description": "Agoraphobia: A3 Enclosed Places Notes",
+      "title": "Agoraphobia: A3 Enclosed Places Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f47n",
+      "type": "string",
+      "description": "Agoraphobia: A4 Standing In Line Notes",
+      "title": "Agoraphobia: A4 Standing In Line Notes",
+      "section": "scidv_agor01"
+    },
+    {
+      "name": "sciddv_f48n",
+      "type": "string",
+      "description": "Agoraphobia: A5 Outside of Home Notes",
+      "title": "Agoraphobia: A5 Outside of Home Notes",
+      "section": "scidv_agor01"
+    }
+  ]
+}

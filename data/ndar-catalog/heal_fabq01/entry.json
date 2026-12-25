@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_fabq01",
+  "reviewed": true,
+  "nda_definition_hash": "58fb4909f1a467708574a3059bccba9285a285fc000f0e3eadb18115d103b64b",
+  "nda_element_count": 23,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 23,
+    "from_published": 7,
+    "from_extractor": 16,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

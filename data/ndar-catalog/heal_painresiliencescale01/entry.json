@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_painresiliencescale01",
+  "reviewed": true,
+  "nda_definition_hash": "dcfaade32dbb846d0efbcc2566cf37aeb37677e720163f280513491009d12012",
+  "nda_element_count": 22,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 22,
+    "from_published": 22,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

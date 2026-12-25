@@ -1,0 +1,1934 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure bfi60item01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Required",
+        "aliases": "id"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Required",
+        "aliases": "date,lab_interview_date"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "lab_interview_age"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "gender"
+      }
+    },
+    {
+      "name": "bfi10_6",
+      "description": "I see myself as someone who is outgoing, sociable",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bfi2_1_1"
+      }
+    },
+    {
+      "name": "bfi2_1_2",
+      "description": "I am someone who is compassionate, has a soft heart",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_1_3",
+      "description": "I am someone who tends to be disorganized",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi10_4",
+      "description": "I see myself as someone who is relaxed, handles stress well (Reverse Scored)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bfi2_1_4,na_2"
+      }
+    },
+    {
+      "name": "bfi10_5",
+      "description": "I see myself as someone who has few artistic interests (Reverse Scored)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bfi2_1_5"
+      }
+    },
+    {
+      "name": "bfi2_1_6",
+      "description": "I am someone who has an assertive personality",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_1_7",
+      "description": "I am someone who is respectful, treats others with respect",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi10_3",
+      "description": "I see myself as someone who tends to be lazy (Reverse Scored)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bfi2_1_8"
+      }
+    },
+    {
+      "name": "bfi2_1_9",
+      "description": "I am someone who stays optimistic after experiencing a setback",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_1_10",
+      "description": "I am someone who is curious about many different things",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_2_11",
+      "description": "I am someone rarely feels excited or eager (Is reserved)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi10_7",
+      "description": "I see myself as someone who tends to find fault with others (Reverse Scored)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bfi2_2_12"
+      }
+    },
+    {
+      "name": "bfi2_2_13",
+      "description": "I am someone who is dependable, steady",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_2_14",
+      "description": "I am someone who is moody, has up and down mood swings (Can be moody)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_6"
+      }
+    },
+    {
+      "name": "bfi2_2_15",
+      "description": "I am someone who is inventive, finds clever ways to do things (Is inventive)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_2_16",
+      "description": "I am someone who tends to be quiet",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_2_17",
+      "description": "I am someone who feels little sympathy for others",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_2_18",
+      "description": "I am someone who is systematic, likes to keep things in order (Prefers work that is routine)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_2_19",
+      "description": "I am someone who can be tense",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_3"
+      }
+    },
+    {
+      "name": "bfi2_2_20",
+      "description": "I am someone who is fascinated by art, music, or literature (Is sophisticated)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_21",
+      "description": "I am someone who is dominant, acts as a leader",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_22",
+      "description": "I am someone who starts arguments with others (Starts quarrels with others)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_23",
+      "description": "I am someone who has difficulty getting started on tasks",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_24",
+      "description": "I am someone who feels secure, comfortable with self",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_25",
+      "description": "I am someone who avoids intellectual, philosophical discussions",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_26",
+      "description": "I am someone who is less active than other people",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_27",
+      "description": "I am someone who has a forgiving nature",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_28",
+      "description": "I am someone who can be somewhat careless",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_3_29",
+      "description": "I am someone who is emotionally stable, not easily upset",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_5"
+      }
+    },
+    {
+      "name": "bfi2_3_30",
+      "description": "I am someone who has little creativity",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_31",
+      "description": "I am someone who is sometimes shy, introverted (Is sometimes shy, inhibited)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_32",
+      "description": "I am someone who is helpful and unselfish with others",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_33",
+      "description": "I am someone who keeps things neat and tidy",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_34",
+      "description": "I am someone who worries a lot",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_4"
+      }
+    },
+    {
+      "name": "bfi2_4_35",
+      "description": "I am someone who values art and beauty (Values artistic, aesthetic experiences)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_36",
+      "description": "I am someone who finds it hard to influence people",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_37",
+      "description": "I am someone who is sometimes rude to others",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_38",
+      "description": "I am someone who is efficient, gets things done (Does things efficiently)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_39",
+      "description": "I am someone who often feels sad",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_4_40",
+      "description": "I am someone who is complex, a deep thinker (Is ingenious, a deep thinker)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_41",
+      "description": "I am someone who is full of energy",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_42",
+      "description": "I am someone who is suspicious of others' intentions",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_43",
+      "description": "I am someone who is reliable, can always be counted on",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_44",
+      "description": "I am someone who keeps their emotions under control",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_7"
+      }
+    },
+    {
+      "name": "bfi2_5_45",
+      "description": "I am someone who has difficulty imagining things",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_46",
+      "description": "I am someone who is talkative",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_47",
+      "description": "I am someone who can be cold and uncaring (Can be cold and aloof)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_48",
+      "description": "I am someone who leaves a mess, doesn't clean up.",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_49",
+      "description": "I am someone who rarely feels anxious or afraid",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_5_50",
+      "description": "I am someone who thinks poetry and plays are boring",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_51",
+      "description": "I am someone who prefers to have others take charge",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_52",
+      "description": "I am someone who is polite, courteous to others",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_53",
+      "description": "I am someone who is persistent, works until the task is finished (Perseveres until the task is finished)",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_54",
+      "description": "I am someone who tends to feel depressed, blue",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_1"
+      }
+    },
+    {
+      "name": "bfi2_6_55",
+      "description": "I am someone who has little interest in abstract Ideas",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_56",
+      "description": "I am someone who shows a lot of enthusiasm",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_57",
+      "description": "I am someone who assumes the best about people",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_58",
+      "description": "I am someone who sometimes behaves irresponsibly",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "Disagree strongly",
+        "4": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "2": "Agree a little",
+        "1": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_6_59",
+      "description": "I am someone who is temperamental, gets emotional easily",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_8"
+      }
+    },
+    {
+      "name": "bfi2_6_60",
+      "description": "I am someone who is original, comes up with new Ideas",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neutral (no opinion)",
+        "4": "Agree a little",
+        "5": "Agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_e",
+      "description": "BFI-2: Extraversion Domain Score",
+      "type": "integer",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_a",
+      "description": "BFI-2: Agreeableness Domain Score",
+      "type": "integer",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_c",
+      "description": "BFI-2: Conscientousness Domain Score",
+      "type": "integer",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_n",
+      "description": "BFI-2: Negative Emotionality Domain Score",
+      "type": "integer",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bfi2_o",
+      "description": "BFI-2: Open-Mindedness Domain Score",
+      "type": "integer",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "version_form",
+      "description": "Form used/assessment name - e.g., Self-Report, Parent Form, Short Form, Revised Version, Other Informant Form",
+      "type": "string",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "lassi_anxss",
+      "description": "Anxiety Sub-scale mean",
+      "type": "number",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "na_11",
+      "description": "I am NOT easily bothered by things",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "disagree strongly",
+        "4": "disagree some",
+        "3": "neither agree nor disagree",
+        "2": "agree some",
+        "1": "agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "na_12",
+      "description": "I get caught up in my problems",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "disagree strongly",
+        "2": "disagree some",
+        "3": "neither agree nor disagree",
+        "4": "agree some",
+        "5": "agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "na_13",
+      "description": "I adapt easily to new situations",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "disagree strongly",
+        "4": "disagree some",
+        "3": "neither agree nor disagree",
+        "2": "agree some",
+        "1": "agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "na_14",
+      "description": "I am easily disturbed by events",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "disagree strongly",
+        "2": "disagree some",
+        "3": "neither agree nor disagree",
+        "4": "agree some",
+        "5": "agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "na_17",
+      "description": "I do NOT worry about things that have already happened",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "5": "disagree strongly",
+        "4": "disagree some",
+        "3": "neither agree nor disagree",
+        "2": "agree some",
+        "1": "agree strongly"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dn_score",
+      "description": "Mean of items contributing to Neuroticism Mean and Anxiety Mean",
+      "type": "number",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "visit",
+      "description": "Visit name - e.g., Baseline, 6-Month Follow Up, Year 2, Daily",
+      "type": "string",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pax_timepoint"
+      }
+    },
+    {
+      "name": "neo_1",
+      "description": "Worry about things.",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "4": "Agree a little",
+        "5": "Strongly agree"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_10"
+      }
+    },
+    {
+      "name": "neo_91",
+      "description": "Get stressed out easily.",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "4": "Agree a little",
+        "5": "Strongly agree"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_15"
+      }
+    },
+    {
+      "name": "mini_ipip_9",
+      "description": "Am relaxed most of the time",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "5",
+          "4",
+          "3",
+          "2",
+          "1",
+          "9999"
+        ]
+      },
+      "enumLabels": {
+        "5": "Very Inaccurate",
+        "4": "Moderately Inaccurate",
+        "3": "Neither Inaccurate or Accurate",
+        "2": "Moderately Accurate",
+        "1": "Very Accurate",
+        "9999": "no data"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_9"
+      }
+    },
+    {
+      "name": "neo_31",
+      "description": "Fear for the worst.",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "4": "Agree a little",
+        "5": "Strongly agree"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_16"
+      }
+    },
+    {
+      "name": "neo_61",
+      "description": "Am afraid of many things.",
+      "type": "integer",
+      "section": "bfi60item01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Disagree strongly",
+        "2": "Disagree a little",
+        "3": "Neither agree nor disagree",
+        "4": "Agree a little",
+        "5": "Strongly agree"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "na_18"
+      }
+    },
+    {
+      "name": "bfi_neuroticism_mn",
+      "description": "Big Five Inventory Neuroticism Score [MEAN]",
+      "type": "number",
+      "section": "bfi60item01",
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_resolve_si01",
+  "reviewed": true,
+  "nda_definition_hash": "65b1dc46951fc202c22cfcb76318bbbccf4d30dc1b9d306d45cf034aee7b8f7b",
+  "nda_element_count": 21,
+  "base_study": "HDP01489",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 21,
+    "from_published": 19,
+    "from_extractor": 2,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

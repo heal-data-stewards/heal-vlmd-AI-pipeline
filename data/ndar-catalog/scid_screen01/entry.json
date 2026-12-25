@@ -1,0 +1,19 @@
+{
+  "short_name": "scid_screen01",
+  "reviewed": true,
+  "nda_definition_hash": "84a8f56fe7d477f0174ac191a475a5fddb6ca698f57af4fd6dfd77da8670909c",
+  "nda_element_count": 63,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 63,
+    "from_published": 63,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

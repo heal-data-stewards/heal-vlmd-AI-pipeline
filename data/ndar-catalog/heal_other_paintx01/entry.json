@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_other_paintx01",
+  "reviewed": true,
+  "nda_definition_hash": "a1d11476331e6f4b8852baa066717b343aca036976043d4afad682b0d1a3ec9a",
+  "nda_element_count": 14,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 13,
+    "from_published": 13,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same rows, different order",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

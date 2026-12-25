@@ -1,0 +1,19 @@
+{
+  "short_name": "scidv_phob01",
+  "reviewed": true,
+  "nda_definition_hash": "7ff79c506fb4a8c263048cd7fc432aa117208f7ee17587ff1286471bf50470b5",
+  "nda_element_count": 70,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 70,
+    "from_published": 62,
+    "from_extractor": 8,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

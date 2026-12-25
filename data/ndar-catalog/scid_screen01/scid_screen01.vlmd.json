@@ -1,0 +1,1167 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure scid_screen01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_11",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Panic Attack Past",
+      "title": "SCID Screen Panic Attack Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_12",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Panic Attack Current",
+      "title": "SCID Screen Panic Attack Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_21",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Social Phobia Past",
+      "title": "SCID Screen Social Phobia Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_22",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Social Phobia Current",
+      "title": "SCID Screen Social Phobia Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_31",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Specific Phobia Past",
+      "title": "SCID Screen Specific Phobia Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_32",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Specific Phobia Current",
+      "title": "SCID Screen Specific Phobia Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_41",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Agoraphobia Past",
+      "title": "SCID Screen Agoraphobia Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_42",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Agoraphobia Current",
+      "title": "SCID Screen Agoraphobia Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_51",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen GAD Past",
+      "title": "SCID Screen GAD Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_52",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen GAD Current",
+      "title": "SCID Screen GAD Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_61",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen OCD: Obsessions Past",
+      "title": "SCID Screen OCD: Obsessions Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_62",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen OCD: Obsessions Current",
+      "title": "SCID Screen OCD: Obsessions Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_71",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen OCD: Compulsions Past",
+      "title": "SCID Screen OCD: Compulsions Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_72",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen OCD: Compulsions Current",
+      "title": "SCID Screen OCD: Compulsions Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_81",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Alcohol Use Past",
+      "title": "SCID Screen Alcohol Use Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_82",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Alcohol Use Current",
+      "title": "SCID Screen Alcohol Use Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_91",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Drug Use Past",
+      "title": "SCID Screen Drug Use Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_92",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Drug Use Current",
+      "title": "SCID Screen Drug Use Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_101",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Drug Dependence Past",
+      "title": "SCID Screen Drug Dependence Past",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_screen_102",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Drug Dependence Current",
+      "title": "SCID Screen Drug Dependence Current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "visit",
+      "type": "string",
+      "description": "Visit name",
+      "title": "Visit name",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "comments1",
+      "type": "string",
+      "description": "Comments 1",
+      "title": "Comments 1",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "comments2",
+      "type": "string",
+      "description": "Comments 2",
+      "title": "Comments 2",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "comments3",
+      "type": "string",
+      "description": "Comments 3",
+      "title": "Comments 3",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_substance_pres",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen Substance use current",
+      "title": "SCID Screen Substance use current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_anorexia",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen anorexia current",
+      "title": "SCID Screen anorexia current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_bulimia",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Not present",
+        "2": "Sub-threshold",
+        "3": "Present",
+        "-99": "N/A",
+        "88": "Missing",
+        "77": "Refused"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-99",
+          "88",
+          "77"
+        ]
+      },
+      "description": "SCID Screen bulimia current",
+      "title": "SCID Screen bulimia current",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scidv_f1",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "had what someone might call a panic attack, suddenly very frightened or anxious, or suddenly developed a lot of physical symptoms",
+      "title": "had what someone might call a panic attack, suddenly very frightened or anxious, or suddenly developed a lot of physical symptoms",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scidv_f43",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "ever been very anxious about or afraid of situations like going out of the house alone, being in crowds, going to stores, standing in lines, or traveling on buses",
+      "title": "ever been very anxious about or afraid of situations like going out of the house alone, being in crowds, going to stores, standing in lines, or traveling on buses",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Have you been especially nervous or anxious in social situations like having a conversation or meeting unfamiliar people? (screening for Social Anxiety Disorder)",
+      "title": "Have you been especially nervous or anxious in social situations like having a conversation or meeting unfamiliar people? (screening for Social Anxiety Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Is there anything that you have been afraid to do or felt very uncomfortable doing in front of other people, like speaking, eating, writing, or using a public bathroom?  (screening for Social Anxiety Disorder)",
+      "title": "Is there anything that you have been afraid to do or felt very uncomfortable doing in front of other people, like speaking, eating, writing, or using a public bathroom?  (screening for Social Anxiety Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Are there any other things that have made you especially anxious or afraid, like flying, seeing blood, getting a shot, heights, closed places, or certain kinds of animals or insects? (screening for Specific Phobia)",
+      "title": "Are there any other things that have made you especially anxious or afraid, like flying, seeing blood, getting a shot, heights, closed places, or certain kinds of animals or insects? (screening for Specific Phobia)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Over the last several months have you been feeling anxious and worried for a lot of the time? (screening for current Generalized Anxiety Disorder)",
+      "title": "Over the last several months have you been feeling anxious and worried for a lot of the time? (screening for current Generalized Anxiety Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr7",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "NA"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99"
+        ]
+      },
+      "description": "Have you ever had a time lasting at least several months in which you were feeling anxious and worried for a lot of the time? (screening for past Generalized Anxiety Disorder)",
+      "title": "Have you ever had a time lasting at least several months in which you were feeling anxious and worried for a lot of the time? (screening for past Generalized Anxiety Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Have you ever been bothered with thoughts that kept coming back to you even when you didn't want them to, like being exposed to germs or dirt or needing everything to be lined up in a certain way? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "title": "Have you ever been bothered with thoughts that kept coming back to you even when you didn't want them to, like being exposed to germs or dirt or needing everything to be lined up in a certain way? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "How about having images pop into your head that you didn't want like violent or horrible scenes or something of a sexual nature? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "title": "How about having images pop into your head that you didn't want like violent or horrible scenes or something of a sexual nature? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "How about having urges to do something that kept coming back to you even though you didn't want them to, like an urge to harm a loved one? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "title": "How about having urges to do something that kept coming back to you even though you didn't want them to, like an urge to harm a loved one? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr11",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Was there ever anything that you had to do over and over again and was hard to resist doing, like washing your hands again and again, repeating something over and over again until it \"felt right\", counting up to a certain number, or checking something many times to make sure that you'd done it right? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "title": "Was there ever anything that you had to do over and over again and was hard to resist doing, like washing your hands again and again, repeating something over and over again until it \"felt right\", counting up to a certain number, or checking something many times to make sure that you'd done it right? (screening for obsessions in Obsessive-Compulsive Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr12",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Have you ever had a time when you weighed much less than other people thought you ought to weigh? (screening for Anorexia Nervosa)",
+      "title": "Have you ever had a time when you weighed much less than other people thought you ought to weigh? (screening for Anorexia Nervosa)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr13",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Have you had eating binges, that is, times when you couldn't resist eating a lot of food or stop eating once you started? (screening for binge eating in Bulimia Nervosa and Binge Eating Disorder)",
+      "title": "Have you had eating binges, that is, times when you couldn't resist eating a lot of food or stop eating once you started? (screening for binge eating in Bulimia Nervosa and Binge Eating Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr14",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Over the past several years, have you often been easily distracted or disorganized? (screening for inattention in current Attention-Deficit/Hyperactivity Disorder)",
+      "title": "Over the past several years, have you often been easily distracted or disorganized? (screening for inattention in current Attention-Deficit/Hyperactivity Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr15",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Over the past several years, have you often had a lot of difficulty sitting still or waiting your turn? (screening for hyperactivity/impulsivity in current Attention-Deficit/Hyperactivity Disorder)",
+      "title": "Over the past several years, have you often had a lot of difficulty sitting still or waiting your turn? (screening for hyperactivity/impulsivity in current Attention-Deficit/Hyperactivity Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "9. Over the last 3 months have you been feeling so good, ?high,? excited, or ?on top of the world? that other people thought you were not your normal self?(screening for Current Manic Episode)",
+      "title": "9. Over the last 3 months have you been feeling so good, ?high,? excited, or ?on top of the world? that other people thought you were not your normal self?(screening for Current Manic Episode)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "10. (scid_scn_9) Has the period when you were feeling (high/irritable/OWN WORDS), lasted for at least 4 days?(screening for Current Hypomanic Episode)",
+      "title": "10. (scid_scn_9) Has the period when you were feeling (high/irritable/OWN WORDS), lasted for at least 4 days?(screening for Current Hypomanic Episode)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_11",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "11. In the past year, have you heard things other people couldn?t hear, such as voices?(screening for Psychotic sxs)",
+      "title": "11. In the past year, have you heard things other people couldn?t hear, such as voices?(screening for Psychotic sxs)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_12",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "12. In the past year, have you had visions when you were awake or saw things other people couldn?t see?(screening for Psychotic sxs)",
+      "title": "12. In the past year, have you had visions when you were awake or saw things other people couldn?t see?(screening for Psychotic sxs)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_13",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "13. Has there been a time over the past year that your drinking has caused problems for you or someone has objected to your drinking?(screening for Alcohol Use Disorder)",
+      "title": "13. Has there been a time over the past year that your drinking has caused problems for you or someone has objected to your drinking?(screening for Alcohol Use Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_14",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "14. In the past year, have you been using any illegal or recreational drugs or taking more of your prescription drugs than was prescribed or running out early?(screening for Non-Alcohol Substance Use Disorder)",
+      "title": "14. In the past year, have you been using any illegal or recreational drugs or taking more of your prescription drugs than was prescribed or running out early?(screening for Non-Alcohol Substance Use Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_15",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "15. In the past year, have you regularly gambled or regularly bought lottery tickets?(screening for current Gambling Disorder)",
+      "title": "15. In the past year, have you regularly gambled or regularly bought lottery tickets?(screening for current Gambling Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "screen_id",
+      "type": "integer",
+      "description": "Screening ID",
+      "title": "Screening ID",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scidv_f1b",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "1b. Have you experienced these symptoms in the past 6 months?(screening for panic attacks)",
+      "title": "1b. Have you experienced these symptoms in the past 6 months?(screening for panic attacks)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scidv_f43b",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "2b. Have you experienced these symptoms in the past 6 months?(screening for Agoraphobia)",
+      "title": "2b. Have you experienced these symptoms in the past 6 months?(screening for Agoraphobia)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr3b",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "3b. Have you experienced these symptoms in the past 6 months?(screening for Social Anxiety Disorder)",
+      "title": "3b. Have you experienced these symptoms in the past 6 months?(screening for Social Anxiety Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr4b",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "4b. Have you experienced these symptoms in the past 6 months?(screening for Social Anxiety Disorder)",
+      "title": "4b. Have you experienced these symptoms in the past 6 months?(screening for Social Anxiety Disorder)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scr5b",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "5b. Have you experienced these symptoms in the past 6 months?(screening for Specific Phobia)",
+      "title": "5b. Have you experienced these symptoms in the past 6 months?(screening for Specific Phobia)",
+      "section": "scid_screen01"
+    },
+    {
+      "name": "scid_scn_8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "8. Over the last 3 months have you been feeling depressed or down for a lot of the time?(screening for Current Major Depressive Episode)",
+      "title": "8. Over the last 3 months have you been feeling depressed or down for a lot of the time?(screening for Current Major Depressive Episode)",
+      "section": "scid_screen01"
+    }
+  ]
+}

@@ -1,0 +1,514 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure heal_othmedtreat_tka01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "visit",
+      "description": "Visit name - e.g., Baseline, 6-Month Follow Up, Year 2, Daily",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relother",
+      "description": "Indicator that additional related surgery was marked as other, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relothertxt",
+      "description": "Text specifying  other additional related surgery, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1surgunr",
+      "description": "Indicator that additional surgical procedure was NOT related to the knee replacement surgery (i.e, unrelated), as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrotherknee",
+      "description": "Indicator that additional unrelated surgery was surgery on the other knee, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrsurgother",
+      "description": "Indicator that additional unrelated surgery was surgery on another area (not the knees), as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrother",
+      "description": "Indicator that additional unrelated surgery was marked as other, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrothertxt",
+      "description": "Text specifying additional procedure unrelated to original knee surgery, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1visityn",
+      "description": "Indicator that participant had unscheduled doctor or hospital visit since the prior study visit, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relvisit",
+      "description": "Indicator that unscheduled doctor or hospital visit was related to original knee surgery, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relvisited",
+      "description": "Non-scheduled visit related to original knee surgery was to the emergency room or urgent care clinic, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relvisitoffice",
+      "description": "Non-scheduled visit related to original knee surgery was to the physician office, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relvisitother",
+      "description": "Non-scheduled visit related to original knee surgery was other type of visit, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relvisitothertxt",
+      "description": "Text specifying other non-scheduled visit type, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrvisit",
+      "description": "Indicator that unscheduled doctor or hospital visit was not related to original knee surgery (i.e., unrelated), as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrvisited",
+      "description": "Non-scheduled visit unrelated to original knee surgery was to the emergency room or urgent care clinic, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrvisitoffice",
+      "description": "Non-scheduled visit unrelated to original knee surgery was to the physician office, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrvisitother",
+      "description": "Non-scheduled visit unrelated to original knee surgery was other type of visit, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1unrvisitothertxt",
+      "description": "Text specifying other unrelated non-scheduled visit type, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "string",
+      "section": "heal_othmedtreat_tka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1chemoyn",
+      "description": "Indicator that the participant received chemotherapy or immunotherapy for cancer since last visit (or at baseline, in the past 6 months), as part of the A2CPS Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1radtxyn",
+      "description": "Indicator that the participant received radiation therapy for cancer since last visit, or at basline, in the past 6 months, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1surgyn",
+      "description": "Indicator that the participant received an additional significant surgical procedure beyond the knee replacement since the prior study visit, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1surgrel",
+      "description": "Indicator that additional surgical procedure was related to the knee replacement surgery, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relmanipultn",
+      "description": "Indicator that additional related surgery was knee manipulation, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relinfection",
+      "description": "Indicator that additional related surgery was related to infection at the surgical site, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "oms1relrevision",
+      "description": "Indicator that additional related surgery was revision of the knee replacement, as part of the MCC1 Other Med-Surg Treatment assessment",
+      "type": "integer",
+      "section": "heal_othmedtreat_tka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

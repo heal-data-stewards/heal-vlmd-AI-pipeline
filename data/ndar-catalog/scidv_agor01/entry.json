@@ -1,0 +1,19 @@
+{
+  "short_name": "scidv_agor01",
+  "reviewed": true,
+  "nda_definition_hash": "2515f345215b7ebaaac1f20f0418cd02a68ad67bae7dd5adfae496c4cc63b679",
+  "nda_element_count": 79,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 79,
+    "from_published": 67,
+    "from_extractor": 12,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

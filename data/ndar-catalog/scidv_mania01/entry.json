@@ -1,0 +1,19 @@
+{
+  "short_name": "scidv_mania01",
+  "reviewed": true,
+  "nda_definition_hash": "a970265b85e4d2474053b75d78a89572900e3f318e95dd1fd6992209e79bc1dc",
+  "nda_element_count": 567,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 567,
+    "from_published": 488,
+    "from_extractor": 74,
+    "from_fix_note": 5
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

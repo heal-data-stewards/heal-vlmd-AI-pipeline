@@ -1,0 +1,19 @@
+{
+  "short_name": "vrand01",
+  "reviewed": true,
+  "nda_definition_hash": "d0db1b895c92b2d56e6056039eb400da42ea256512943abf8d26714f3dd4949d",
+  "nda_element_count": 22,
+  "base_study": "HDP00201",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 22,
+    "from_published": 20,
+    "from_extractor": 2,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

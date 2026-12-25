@@ -1,0 +1,21 @@
+{
+  "short_name": "cde_phq901",
+  "reviewed": true,
+  "nda_definition_hash": "3b97dea674396d86a9d4311b0d7ee2180bba8dafddb1fb1e74bebd34129c1e7b",
+  "nda_element_count": 16,
+  "base_study": "HDP01069",
+  "also_in_studies": [
+    "HDP00104"
+  ],
+  "other_versions_differ": 11,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 16,
+    "from_published": 16,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

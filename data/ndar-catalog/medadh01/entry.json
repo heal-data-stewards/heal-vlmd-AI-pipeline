@@ -1,0 +1,19 @@
+{
+  "short_name": "medadh01",
+  "reviewed": true,
+  "nda_definition_hash": "aba62feb070cc9d21d473502abae9ad594c5b51521fee120fb687ae2d7d19eb8",
+  "nda_element_count": 21,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 21,
+    "from_published": 20,
+    "from_extractor": 1,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

@@ -1,0 +1,21 @@
+{
+  "short_name": "brief_pi01",
+  "reviewed": true,
+  "nda_definition_hash": "f10284901cd34b0d5f9b091dbf924c9ad8ef4475544f7a1cc020ba9249702982",
+  "nda_element_count": 252,
+  "base_study": "HDP01069",
+  "also_in_studies": [
+    "HDP00104"
+  ],
+  "other_versions_differ": 7,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 252,
+    "from_published": 212,
+    "from_extractor": 40,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

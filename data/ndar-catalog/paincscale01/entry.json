@@ -1,0 +1,19 @@
+{
+  "short_name": "paincscale01",
+  "reviewed": true,
+  "nda_definition_hash": "15e59d44fe9e3b4fb177148a5a7ae14de478b51d5cd89e54b6fd235963bd995f",
+  "nda_element_count": 28,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 28,
+    "from_published": 25,
+    "from_extractor": 3,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

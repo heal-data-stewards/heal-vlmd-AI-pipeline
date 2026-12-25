@@ -10,7 +10,7 @@ Captured from a design discussion on 2026-09-03 that was interrupted before impl
 
 One known divergence from the old hand-converted ground truth: enum fields whose keys are all-numeric (e.g. `sf1`'s `1,2,3,4,5,888,-999`) get auto-upgraded from `type: string` to `type: integer` by `vlmd_convert.py`'s existing generic logic (not NDAR-specific — this runs for every format). The ground truth kept these as `string`. Not treated as a bug; flagged here in case it surprises someone diffing against old conversions.
 
-Not yet built: the reuse catalog itself (location decided — `heal-vlmd-AI-pipeline/data/`, see below — but no catalog code/content yet), and wiring NDAR auto-detection into `run_pipeline.py`'s normal dispatch (`vlmd_ndar.py` currently runs standalone via `--run-pipeline`, calling `run_pipeline.run()` directly per form rather than being one of the `.xlsx`/`.pdf` branches `run_pipeline.py` itself auto-detects).
+Not yet built: wiring NDAR auto-detection into `run_pipeline.py`'s normal dispatch (`vlmd_ndar.py` currently runs standalone via `--run-pipeline`, calling `run_pipeline.run()` directly per form rather than being one of the `.xlsx`/`.pdf` branches `run_pipeline.py` itself auto-detects).
 
 ## Goal
 
@@ -115,6 +115,8 @@ Workflow for a new collection (given a `short_name` list):
 **Flagged, not solved:** NDA structures can get versioned/updated over time. A catalog entry should probably record which version it was converted from, so a future NDA update doesn't silently get masked by a stale cached entry. Noted as a real gap; "detect staleness" logic deliberately deferred rather than built speculatively.
 
 **Where should the catalog live? — DECIDED (2026-10-01).** Catalog lives in this repo (`heal-vlmd-AI-pipeline`), in a top-level `data/` folder (e.g. `data/ndar-catalog/phq01/phq01.vlmd.json` + `.vlmd.csv` + provenance file). Hinashah's call: keep it here for now since size isn't a real concern (a few dozen to a couple hundred files is trivial for git), with the explicit option to move it to `heal-data-dictionaries` later if the tool/content split argument ends up mattering more once there's real catalog content to look at. `vlmd_ndar.py` should read the catalog path as a configurable location (e.g. default to `data/ndar-catalog`, overridable via flag/env) rather than hardcoding it, so a future move doesn't require a code rewrite.
+
+**Built (2026-12-25).** `vlmd_ndar_catalog.py` and `data/ndar-catalog/`, read by `vlmd_ndar_lookup.fetch_and_convert`. The first 62 entries come from a field-by-field review of the 69 structures published for HDP01069, HDP01489, HDP00201 and HDP00104 (five structures are published in more than one study; one study's version is the entry's, chosen by a person). Entries are made at the structure level, keyed by NDA `short_name`, each with a `reviewed` flag. Staleness is handled by a stamp: a hash of the NDA definition's rows (the columns that reach the output, in NDA's order). A fetched definition with a different hash is `catalog_stale`, is converted afresh and needs approval. When the review's NDA download is not what NDA serves today, the entry is stamped with the review's definition and so reads as stale at once: 27 of the 62 did when the catalog was built. Not built: a diff of what changed in a stale structure (the entry doesn't keep the definition it was stamped from), and a way for a deployed tool to turn an approval into a pull request.
 
 ## Immediate next step when resuming
 

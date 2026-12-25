@@ -1,0 +1,383 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure eq5d01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "eq5d01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "eq5d01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "eq5d01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "eq5d01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "eq5d01"
+    },
+    {
+      "name": "comments_misc",
+      "type": "string",
+      "description": "Miscellaneous comments on study, interview, methodology relevant to this form data",
+      "title": "Miscellaneous comments on study, interview, methodology relevant to this form data",
+      "section": "eq5d01"
+    },
+    {
+      "name": "cg_mobility",
+      "type": "integer",
+      "enumLabels": {
+        "1": "No problems",
+        "2": "Some problems",
+        "3": "Unable to perform"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Current Mobility",
+      "title": "Current Mobility",
+      "section": "eq5d01"
+    },
+    {
+      "name": "cg_selfcare",
+      "type": "integer",
+      "enumLabels": {
+        "1": "No problems",
+        "2": "Some problems",
+        "3": "Unable to perform"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Current Self-Care",
+      "title": "Current Self-Care",
+      "section": "eq5d01"
+    },
+    {
+      "name": "cg_usual",
+      "type": "integer",
+      "enumLabels": {
+        "1": "No problems",
+        "2": "Some problems",
+        "3": "Unable to perform"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Current Usual Activities",
+      "title": "Current Usual Activities",
+      "section": "eq5d01"
+    },
+    {
+      "name": "cg_discomf",
+      "type": "integer",
+      "enumLabels": {
+        "1": "No problems",
+        "2": "Some problems",
+        "3": "Unable to perform"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Current Pain/Discomfort",
+      "title": "Current Pain/Discomfort",
+      "section": "eq5d01"
+    },
+    {
+      "name": "cg_anx",
+      "type": "integer",
+      "enumLabels": {
+        "1": "No problems",
+        "2": "Some problems",
+        "3": "Unable to perform"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Current Anxiety/Depression",
+      "title": "Current Anxiety/Depression",
+      "section": "eq5d01"
+    },
+    {
+      "name": "cg_eqvas",
+      "type": "number",
+      "description": "EQVAS Scale - Scale is marked from 0 to 10.0 by 0.1; caregiver ranked health state",
+      "title": "EQVAS Scale",
+      "section": "eq5d01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      }
+    },
+    {
+      "name": "site",
+      "type": "string",
+      "description": "Site",
+      "title": "Site",
+      "section": "eq5d01"
+    },
+    {
+      "name": "clinicid",
+      "type": "integer",
+      "description": "Clinic ID",
+      "title": "Clinic ID",
+      "section": "eq5d01"
+    },
+    {
+      "name": "interv",
+      "description": "Intervention Status",
+      "type": "integer",
+      "section": "eq5d01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "TAU, treatment as usual",
+        "1": "ITV, intervention"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "visit",
+      "type": "string",
+      "description": "Visit name",
+      "title": "Visit name",
+      "section": "eq5d01"
+    },
+    {
+      "name": "days_baseline",
+      "type": "integer",
+      "description": "Days since baseline",
+      "title": "Days since baseline",
+      "section": "eq5d01"
+    },
+    {
+      "name": "eq5d",
+      "type": "number",
+      "description": "EQ-5D Index Score",
+      "title": "EQ-5D Index Score",
+      "section": "eq5d01"
+    },
+    {
+      "name": "ieq5d",
+      "description": "Imputed Eq5D",
+      "type": "integer",
+      "section": "eq5d01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "moblty",
+      "type": "integer",
+      "enumLabels": {
+        "1": "I have no problems walking",
+        "2": "I have slight problems walking",
+        "3": "I have moderate problems walking",
+        "4": "I have severe problems walking",
+        "5": "I am unable to walk"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Mobility",
+      "title": "Mobility",
+      "section": "eq5d01"
+    },
+    {
+      "name": "self_care",
+      "type": "integer",
+      "enumLabels": {
+        "1": "I have no problems washing or dressing myself",
+        "2": "I have slight problems washing or dressing myself",
+        "3": "I have moderate problems washing or dressing myself",
+        "4": "I have severe problems washing or dressing myself",
+        "5": "I am unable to wash or dress myself"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Self-Care",
+      "title": "Self-Care",
+      "section": "eq5d01"
+    },
+    {
+      "name": "usactvt",
+      "type": "integer",
+      "enumLabels": {
+        "1": "I have no problems doing my usual activities",
+        "2": "I have slight problems doing my usual activities",
+        "3": "I have moderate problems doing my usual activities",
+        "4": "I have severe problems doing my usual activities",
+        "5": "I am unable to do my usual activities"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Usual Activities",
+      "title": "Usual Activities",
+      "section": "eq5d01"
+    },
+    {
+      "name": "paindisc",
+      "type": "integer",
+      "enumLabels": {
+        "1": "I have no pain or discomfort",
+        "2": "I have slight pain or discomfort",
+        "3": "I have moderate pain or discomfort",
+        "4": "I have severe pain or discomfort",
+        "5": "I have extreme pain or discomfort"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Pain/Discomfort",
+      "title": "Pain/Discomfort",
+      "section": "eq5d01"
+    },
+    {
+      "name": "anxdepr",
+      "type": "integer",
+      "enumLabels": {
+        "1": "I am not anxious or depressed",
+        "2": "I am slightly anxious or depressed",
+        "3": "I am moderately anxious or depressed",
+        "4": "I am severely anxious or depressed",
+        "5": "I am extremely anxious or depressed"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Anxiety/Depression",
+      "title": "Anxiety/Depression",
+      "section": "eq5d01"
+    },
+    {
+      "name": "totalhealth",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "description": "Your Health Today",
+      "title": "Your Health Today",
+      "section": "eq5d01"
+    },
+    {
+      "name": "eq5d5lprofile",
+      "type": "number",
+      "description": "Derived. Concatonate the scores for questions 1 - 5 to a 5 digit profile code. See user manual.",
+      "title": "Derived. Concatonate the scores for questions 1 - 5 to a 5 digit profile code. See user manual.",
+      "section": "eq5d01"
+    },
+    {
+      "name": "eq5d5lindexval",
+      "type": "number",
+      "description": "Calculated, based on country and current table of values/weights. See the EuroQOL website",
+      "title": "Calculated, based on country and current table of values/weights. See the EuroQOL website",
+      "section": "eq5d01"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "short_name": "bfi60item01",
+  "reviewed": true,
+  "nda_definition_hash": "0645ec8cf5da01dac0fe1526c2ed2742596d4ca69575624ca5a370e15b72d2e5",
+  "nda_element_count": 85,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 85,
+    "from_published": 85,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

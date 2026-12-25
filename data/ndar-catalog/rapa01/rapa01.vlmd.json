@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure rapa01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "rapa01",
+      "custom": {
+        "required": "Required",
+        "aliases": "pseduo_guids,pseudo_guids"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "rapa01",
+      "custom": {
+        "required": "Required",
+        "aliases": "id"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "rapa01",
+      "custom": {
+        "required": "Required",
+        "aliases": "interview_dt_t1,interview_dt_t2,interview_dt_t4"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "age_t1_mos,age_t2_mos,age_t3_mos,age_t4_mos"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "gender,gender_t1,gender_t2,gender_t3,gender_t4"
+      }
+    },
+    {
+      "name": "rapa1_t4",
+      "description": "I rarely or never do any physical activities.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa2_t4",
+      "description": "I do some light (ex: leisurely walking, stretching, vacuuming) or moderate (ex: fast walking, weight training, swimming gently) physical activities, but not every week.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa3_t4",
+      "description": "I do some light physical activity every week.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa4_t4",
+      "description": "I do moderate physical activities every week, but less than 30 minutes a day or 5 days a week.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa5_t4",
+      "description": "I do vigorous (ex: stair machine, jogging, tennis) physical activities every week, but less than 20 minutes a day or 3 days a week.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa6_t4",
+      "description": "I do 30 minutes or more a day of moderate physical activities, 5 or more days a week.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa7_t4",
+      "description": "I do 20 minutes or more a day of vigorous physical activities, 3 or more days a week.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa8_t4",
+      "description": "I do activities to increase muscle strength, such as lifting weights or calisthenics, one a week or more.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa9_t4",
+      "description": "I do activities to improve flexibility, such as stretching or yoga, once a week or more.",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa1tot_t4",
+      "description": "RAPA 1 total score, taking highest number with affirmative response",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "1": "Sedentary",
+        "2": "Under-active",
+        "3": "Under-active regular",
+        "4": "Active"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rapa2tot_t4",
+      "description": "RAPA 2 total score",
+      "type": "integer",
+      "section": "rapa01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "Neither strength nor flexibility",
+        "1": "Just strength",
+        "2": "Just flexibility",
+        "3": "Both strength and flexibility."
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

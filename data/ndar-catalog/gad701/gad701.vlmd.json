@@ -1,0 +1,517 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure gad701",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "gad701"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "gad701"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "gad701"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "gad701"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "gad701"
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "gad701"
+    },
+    {
+      "name": "gad_7_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 4 weeks, how often have you been bothered by feeling nervous, anxious or on edge?",
+      "title": "Over the last 4 weeks, how often have you been bothered by feeling nervous, anxious or on edge?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad2",
+      "description": "Over the last 4 weeks, how often have you been bothered by not being able to stop or control worrying? - Decimals: answered between two values - 0 = Not at all; 1 = Several days; 2 = More than half the days; 3 = Nearly every day; 999 = Missing (additional allowed value(s): 999)",
+      "type": "number",
+      "section": "gad701",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "gad02,gad7_q_2,gad_2"
+      }
+    },
+    {
+      "name": "gad3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 4 weeks, how often have you been bothered by worrying too much about different things?",
+      "title": "Over the last 4 weeks, how often have you been bothered by worrying too much about different things?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 4 weeks, how often have you been bothered by trouble relaxing?",
+      "title": "Over the last 4 weeks, how often have you been bothered by trouble relaxing?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 4 weeks, how often have you been bothered by being so restless that it is hard to sit still?",
+      "title": "Over the last 4 weeks, how often have you been bothered by being so restless that it is hard to sit still?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 4 weeks, how often have you been bothered by becoming easily annoyed or irritable?",
+      "title": "Over the last 4 weeks, how often have you been bothered by becoming easily annoyed or irritable?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 4 weeks, how often have you been bothered by feeling afraid as if something awful might happen?",
+      "title": "Over the last 4 weeks, how often have you been bothered by feeling afraid as if something awful might happen?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad2_total",
+      "description": "GAD-2 score - 0-2=None; 3-6=Probable Anxiety Disorder",
+      "type": "integer",
+      "section": "gad701",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 6
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "gad2totalscore"
+      }
+    },
+    {
+      "name": "gad7_total",
+      "description": "GAD-7 total score - 5=Mild Anxiety; 10=Moderate Anxiety; 15=Severe Anxiety; >=10 - Probable diagnosis of GAD, confirm by further evaluation; 999 = Missing (additional allowed value(s): 999)",
+      "type": "number",
+      "section": "gad701",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 21
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "gad7_score"
+      }
+    },
+    {
+      "name": "gad_subj",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not difficult at all",
+        "1": "Somewhat difficult",
+        "2": "Very difficult",
+        "3": "Extremely difficult",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "GAD-7 Subjective Rating of Impairment: If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "title": "GAD-7 Subjective Rating of Impairment: If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad_sx",
+      "type": "string",
+      "description": "When did the GAD symptoms begin?",
+      "title": "When did the GAD symptoms begin?",
+      "section": "gad701"
+    },
+    {
+      "name": "visit",
+      "type": "string",
+      "description": "Visit name",
+      "title": "Visit name",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7_01",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious or on edge?",
+      "title": "Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious or on edge?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7_02",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by not being able to stop or control worrying?",
+      "title": "Over the last 2 weeks, how often have you been bothered by not being able to stop or control worrying?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7_03",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by worrying too much about different things?",
+      "title": "Over the last 2 weeks, how often have you been bothered by worrying too much about different things?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7_04",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by trouble relaxing?",
+      "title": "Over the last 2 weeks, how often have you been bothered by trouble relaxing?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7_05",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by being so restless that it is hard to sit still?",
+      "title": "Over the last 2 weeks, how often have you been bothered by being so restless that it is hard to sit still?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7_06",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by becoming easily annoyed or irritable?",
+      "title": "Over the last 2 weeks, how often have you been bothered by becoming easily annoyed or irritable?",
+      "section": "gad701"
+    },
+    {
+      "name": "gad7_07",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by feeling afraid as if something awful might happen?",
+      "title": "Over the last 2 weeks, how often have you been bothered by feeling afraid as if something awful might happen?",
+      "section": "gad701"
+    },
+    {
+      "name": "site",
+      "type": "string",
+      "description": "Site",
+      "title": "Site",
+      "section": "gad701"
+    },
+    {
+      "name": "rt",
+      "type": "number",
+      "description": "The number of milliseconds since the start of the questionnaire until completed",
+      "title": "The number of milliseconds since the start of the questionnaire until completed",
+      "section": "gad701"
+    },
+    {
+      "name": "time_elapsed",
+      "type": "number",
+      "description": "The number of milliseconds since the start of the experiment until the questionnaire was completed",
+      "title": "The number of milliseconds since the start of the experiment until the questionnaire was completed",
+      "section": "gad701"
+    },
+    {
+      "name": "month_interview",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Baseline",
+        "1": "Month 1",
+        "2": "Month 2",
+        "3": "Month 3",
+        "4": "Month 4",
+        "5": "Month 5",
+        "6": "Month 6"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "description": "Month of the interview",
+      "title": "Month of the interview",
+      "section": "gad701"
+    },
+    {
+      "name": "respondent",
+      "description": "Respondent",
+      "type": "string",
+      "section": "gad701",
+      "constraints": {
+        "enum": [
+          "Mother",
+          "Father",
+          "Parent",
+          "Guardian",
+          "Teacher",
+          "Child",
+          "Self",
+          "Caregiver",
+          "Partner",
+          "Other"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

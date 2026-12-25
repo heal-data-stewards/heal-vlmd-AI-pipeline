@@ -1,0 +1,21 @@
+{
+  "short_name": "cde_gad701",
+  "reviewed": true,
+  "nda_definition_hash": "810bd8e1722a8230f60ecc61bce6824dcd0732afbbc458b60e1a4cb42bc53844",
+  "nda_element_count": 14,
+  "base_study": "HDP01069",
+  "also_in_studies": [
+    "HDP00104"
+  ],
+  "other_versions_differ": 9,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 14,
+    "from_published": 14,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

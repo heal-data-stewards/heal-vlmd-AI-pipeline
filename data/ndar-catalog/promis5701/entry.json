@@ -1,0 +1,19 @@
+{
+  "short_name": "promis5701",
+  "reviewed": true,
+  "nda_definition_hash": "c3ca93d28ca5d194964dd386a0c39331c6b8657f22725b458ee916676880a669",
+  "nda_element_count": 74,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 74,
+    "from_published": 71,
+    "from_extractor": 3,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

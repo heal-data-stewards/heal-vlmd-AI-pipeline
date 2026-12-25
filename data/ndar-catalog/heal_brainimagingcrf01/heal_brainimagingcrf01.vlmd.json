@@ -1,0 +1,677 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure heal_brainimagingcrf01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "visit",
+      "description": "Visit name - e.g., Baseline, 6-Month Follow Up, Year 2, Daily",
+      "type": "string",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "fmrimagnet",
+      "description": "Indicator of which magnet was used for the fMRI scan if participant scanned at University of Michigan",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Explorer MRI (BIRB)",
+        "2": "Discovery MRI (Modular Unit)"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmri_magnet_name"
+      }
+    },
+    {
+      "name": "fmricontraindic",
+      "description": "Indicator of whether cuff pressure is contraindicated for this participant/patient; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcontrayn"
+      }
+    },
+    {
+      "name": "fmricuffpressure1",
+      "description": "Value for the contralateral calf pressure, in mmHg, needed to achieve 4/10 pain rating - pressure 1; as part of A2CPS imaging",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcalfpressure"
+      }
+    },
+    {
+      "name": "fmricufflegrl",
+      "description": "Indicator showing on which leg the cuff was applied; should be same as MCC2 non-dominant leg; as part of A2CPS MCC2 imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Right",
+        "2": "Left"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffleg"
+      }
+    },
+    {
+      "name": "fmricuffrecalibrateyn",
+      "description": "Indicator of whether recalibration of the  pressure was needed for the contralateral calf pressure, in mmHg, needed to achieve 4/10 pain rating; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcontrarecal"
+      }
+    },
+    {
+      "name": "fmricuffpressure2",
+      "description": "Value for the contralateral calf pressure, in mmHg, needed to achieve 4/10 pain rating - pressure 2; as part of A2CPS imaging",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcalfpressurerecal"
+      }
+    },
+    {
+      "name": "fmriqualt1",
+      "description": "Technologist quality rating for the T1 scan; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "3": "Green - Good, Class 3",
+        "2": "Yellow - Borderline, Class 2",
+        "1": "Red - Unusable, Class 1"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricufft1techrating"
+      }
+    },
+    {
+      "name": "fmrirepeatt1yn",
+      "description": "Indicator of whether T1 scan was repeated due to quality rating of red (unusable, class 1); as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricufft1repeated"
+      }
+    },
+    {
+      "name": "fmriqualt1repeat",
+      "description": "Technologist quality rating for the 2nd (repeated) T1 scan; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "3",
+          "2",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "3": "Green - Good, Class 3",
+        "2": "Yellow - Borderline, Class 2",
+        "1": "Red - Unusable, Class 1"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricufft1techrating2"
+      }
+    },
+    {
+      "name": "fmrirest1painbefsurg",
+      "description": "Pain rating before first resting fMRI scan, current pain at the surgical site using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffrestpainss"
+      }
+    },
+    {
+      "name": "fmrirest1painbefgen",
+      "description": "Pain rating before first resting fMRI scan, pain overall anywhere in the body using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffrestpainovrall"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest1painaftsurg",
+      "description": "Pain rating after first resting fMRI scan, current pain at the surgical site using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcurrpainaftfirstscanss"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest1painaftgen",
+      "description": "Pain rating after first resting fMRI scan, pain overall anywhere in the body using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcurrpainaftfirstscanovrall"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest1cuffpain",
+      "description": "Pain rating after first resting fMRI scan, current pain at the cuff site using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcurrpainaftfirstscancuff"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmricuff1painbegin",
+      "description": "Pain rating for after first cuff fMRI scan (using personalized cuff pressure), for pain at the beginning of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainbegin"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmricuff1painmid",
+      "description": "Pain rating for after first cuff fMRI scan (using personalized cuff pressure), for pain during the middle of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainmid"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmricuff1painend",
+      "description": "Pain rating for after first cuff fMRI scan (using personalized cuff pressure), for pain at the end of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainend"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmricuff2painbegin",
+      "description": "Pain rating for after second cuff fMRI scan (using constant 120mmHg pressure), for pain at the beginning of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpaincpbegin"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmricuff2painmid",
+      "description": "Pain rating for after second cuff fMRI scan (using constant 120mmHg pressure), for pain during the middle of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpaincpmid"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmricuff2painend",
+      "description": "Pain rating for after second cuff fMRI scan (using constant 120mmHg pressure), for pain at the end of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpaincpend"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest2painaftsurg",
+      "description": "Pain rating after last resting fMRI scan, current pain at the surgical site using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainaftlastscanss"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest2painaftgen",
+      "description": "Pain rating after last resting fMRI scan, pain overall anywhere in the body using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainaftlastscanany"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest2painbegin",
+      "description": "Pain rating after last resting fMRI scan, for pain at the beginning of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainrestscanbegin"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest2painmid",
+      "description": "Pain rating after last resting fMRI scan, for pain during the middle of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainrestscanmid"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmrirest2painend",
+      "description": "Pain rating after last resting fMRI scan, for pain at the end of the scan, using 0 to 10 scale with 0.5 increments; as part of A2CPS imaging - 0 = No Pain; 10=Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffpainrestscanend"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "fmricompletescl",
+      "description": "Indicator of completion of the fMRI test; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes, all scans were completed",
+        "2": "Yes, but only the following scans were completed",
+        "3": "No, no scans were completed"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "fmridonet1",
+      "description": "Indicator that the T1 scan was completed as part of the fMRI test; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricufft1yn"
+      }
+    },
+    {
+      "name": "fmridonedwi",
+      "description": "Indicator that the DWI scan was completed as part of the fMRI test; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffdwiyn"
+      }
+    },
+    {
+      "name": "fmridonerest1",
+      "description": "Indicator that the 1st resting state scan was completed as part of the fMRI test; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffrest1yn"
+      }
+    },
+    {
+      "name": "fmridonecuff1",
+      "description": "Indicator that the cuff fMRI individualized pressure scan was completed as part of the fMRI test; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcuffiyn"
+      }
+    },
+    {
+      "name": "fmridonecuff2",
+      "description": "Indicator that the cuff fMRI constant pressure scan was completed as part of the fMRI test; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffcuffsyn"
+      }
+    },
+    {
+      "name": "fmridonerest2",
+      "description": "Indicator that the 2nd (final) resting state scan was completed as part of the fMRI test; as part of A2CPS imaging",
+      "type": "integer",
+      "section": "heal_brainimagingcrf01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "fmricuffrest2yn"
+      }
+    },
+    {
+      "name": "fmricuffnotes",
+      "description": "Additional notes; as part of A2CPS imaging",
+      "type": "string",
+      "section": "heal_brainimagingcrf01",
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

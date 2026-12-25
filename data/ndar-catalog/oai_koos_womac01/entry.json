@@ -1,0 +1,19 @@
+{
+  "short_name": "oai_koos_womac01",
+  "reviewed": true,
+  "nda_definition_hash": "c34d9e7c9700350dcffcde7363f65e8fdef6fbc1c26a1e82008e4d484cb37a1d",
+  "nda_element_count": 97,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 97,
+    "from_published": 51,
+    "from_extractor": 46,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

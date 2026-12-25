@@ -5,10 +5,21 @@ vlmd_ndar_lookup.fetch_structures and vlmd_ndar.convert_workbook replaced by stu
 touch the network or call an LLM.
 """
 
+from pathlib import Path
+
+import pandas as pd
 import pytest
 
 import vlmd_ndar
+import vlmd_ndar_catalog
 import vlmd_ndar_lookup
+
+
+@pytest.fixture(autouse=True)
+def empty_catalog(tmp_path, monkeypatch):
+    """No test here reads the committed catalog: an empty one unless a test builds its own."""
+    monkeypatch.setenv(vlmd_ndar_catalog.CATALOG_ENV, str(tmp_path / "no-catalog"))
+
 
 # --- Which structures count as converted ---
 # fetch_and_convert() learns from convert_workbook's return value whether every form succeeded,
@@ -115,3 +126,141 @@ def test_fetch_and_convert_removes_definitions_an_earlier_batch_fetched(tmp_path
     vlmd_ndar_lookup.fetch_and_convert(["phq901"], "HDP00001", "1", "T", str(tmp_path))
 
     assert seen == {"old_present": False}
+
+
+# --- Reusing the catalog ---
+# A structure whose reviewed entry matches NDA's current definition is written from the entry and
+# is not handed to convert_workbook.
+
+DEFINITION = pd.DataFrame(
+    [["q1", "Integer", "", "Recommended", "", "Question 1", "0;1", "0=No; 1=Yes", ""]],
+    columns=vlmd_ndar.NDA_COLUMNS,
+)
+ENTRY_FIELDS = [
+    {
+        "name": "q1",
+        "description": "Question 1",
+        "type": "integer",
+        "section": "phq01",
+        "constraints": {"enum": ["0", "1"]},
+        "enumLabels": {"0": "No", "1": "Yes"},
+    }
+]
+
+
+def _stub_fetch_writing(monkeypatch, changed=()):
+    """fetch_structures that writes each short_name's definition file; those in changed differ."""
+
+    def fetch(names, dest):
+        dest.mkdir(parents=True, exist_ok=True)
+        results = []
+        for n in names:
+            df = DEFINITION.copy()
+            if n in changed:
+                df.loc[0, "ValueRange"] = "0;1;2"
+            path = dest / f"{n}_definitions.csv"
+            df.to_csv(path, index=False)
+            results.append({"short_name": n, "success": True, "path": str(path)})
+        return results
+
+    monkeypatch.setattr(vlmd_ndar_lookup, "fetch_structures", fetch)
+
+
+def _add_entry(tmp_path, short_name, reviewed=True):
+    catalog = tmp_path / "catalog"
+    rc = vlmd_ndar_catalog.write_entry(
+        short_name, ENTRY_FIELDS, DEFINITION, {}, reviewed=reviewed, catalog=catalog
+    )
+    assert rc == 0
+    return str(catalog)
+
+
+def test_a_reviewed_entry_is_written_without_converting(tmp_path, monkeypatch):
+    _stub_fetch_writing(monkeypatch)
+    catalog = _add_entry(tmp_path, "phq01")
+    calls = []
+    monkeypatch.setattr(vlmd_ndar, "convert_workbook", lambda *a, **k: calls.append(a) or 0)
+
+    result = vlmd_ndar_lookup.fetch_and_convert(
+        ["phq01"], "HDP00009", "7", "Study", str(tmp_path / "out"), catalog=catalog
+    )
+
+    assert calls == []
+    assert result["converted"] == ["phq01"]
+    assert result["failed"] == []
+    assert result["catalog"] == {
+        "phq01": {
+            "status": "catalog_reviewed",
+            "needs_approval": False,
+            "reason": "reviewed entry",
+        }
+    }
+    assert (tmp_path / "out" / "vlmd" / "HDP00009_phq01" / "HDP00009_phq01.vlmd.json").exists()
+
+
+def test_the_rest_of_a_batch_is_converted_and_the_hit_is_not(tmp_path, monkeypatch):
+    _stub_fetch_writing(monkeypatch)
+    catalog = _add_entry(tmp_path, "phq01")
+    seen = {}
+
+    def convert(input_path, *args, **kwargs):
+        seen["files"] = sorted(p.name for p in Path(input_path).iterdir())
+        return 0
+
+    monkeypatch.setattr(vlmd_ndar, "convert_workbook", convert)
+
+    result = vlmd_ndar_lookup.fetch_and_convert(
+        ["phq01", "other01"], "HDP00009", "7", "Study", str(tmp_path / "out"), catalog=catalog
+    )
+
+    assert seen["files"] == ["other01_definitions.csv"]
+    assert result["converted"] == ["phq01", "other01"]
+    assert result["catalog"]["phq01"]["needs_approval"] is False
+    assert result["catalog"]["other01"] == {
+        "status": "new",
+        "needs_approval": True,
+        "reason": "not in the catalog",
+    }
+
+
+def test_a_stale_entry_is_converted_afresh_and_needs_approval(tmp_path, monkeypatch):
+    _stub_fetch_writing(monkeypatch, changed=("phq01",))
+    catalog = _add_entry(tmp_path, "phq01")
+    monkeypatch.setattr(vlmd_ndar, "convert_workbook", lambda *a, **k: 0)
+
+    result = vlmd_ndar_lookup.fetch_and_convert(
+        ["phq01"], "", "7", "Study", str(tmp_path / "out"), catalog=catalog
+    )
+
+    assert result["catalog"]["phq01"]["status"] == "catalog_stale"
+    assert result["catalog"]["phq01"]["needs_approval"] is True
+    assert not (tmp_path / "out" / "vlmd").exists()
+
+
+def test_an_unreviewed_entry_is_used_and_flagged(tmp_path, monkeypatch):
+    _stub_fetch_writing(monkeypatch)
+    catalog = _add_entry(tmp_path, "phq01", reviewed=False)
+    monkeypatch.setattr(vlmd_ndar, "convert_workbook", lambda *a, **k: 1 / 0)
+
+    result = vlmd_ndar_lookup.fetch_and_convert(
+        ["phq01"], "", "7", "Study", str(tmp_path / "out"), catalog=catalog
+    )
+
+    assert result["converted"] == ["phq01"]
+    assert result["catalog"]["phq01"]["status"] == "catalog_unreviewed"
+    assert result["catalog"]["phq01"]["needs_approval"] is True
+
+
+def test_use_catalog_false_converts_everything(tmp_path, monkeypatch):
+    _stub_fetch_writing(monkeypatch)
+    catalog = _add_entry(tmp_path, "phq01")
+    calls = []
+    monkeypatch.setattr(vlmd_ndar, "convert_workbook", lambda *a, **k: calls.append(a) or 0)
+
+    result = vlmd_ndar_lookup.fetch_and_convert(
+        ["phq01"], "", "7", "Study", str(tmp_path / "out"), use_catalog=False, catalog=catalog
+    )
+
+    assert len(calls) == 1
+    assert result["catalog"]["phq01"]["status"] == "new"
+    assert result["catalog"]["phq01"]["needs_approval"] is True

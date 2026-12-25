@@ -1,0 +1,22 @@
+{
+  "short_name": "ndar_subject01",
+  "reviewed": true,
+  "nda_definition_hash": "174143e7d56045f7dde8c88d1807693ec96fc6b7825bb00c1ead7ec278af010d",
+  "nda_element_count": 176,
+  "base_study": "HDP01489",
+  "also_in_studies": [
+    "HDP00104",
+    "HDP00201"
+  ],
+  "other_versions_differ": 21,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 176,
+    "from_published": 155,
+    "from_extractor": 10,
+    "from_fix_note": 11
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

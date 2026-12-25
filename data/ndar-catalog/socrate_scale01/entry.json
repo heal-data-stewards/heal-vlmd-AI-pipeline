@@ -1,0 +1,19 @@
+{
+  "short_name": "socrate_scale01",
+  "reviewed": true,
+  "nda_definition_hash": "9979416a27c45309ce77d56a8c462f8d2bad2c7ef0d69547cdc07ac507d86178",
+  "nda_element_count": 132,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 132,
+    "from_published": 129,
+    "from_extractor": 3,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

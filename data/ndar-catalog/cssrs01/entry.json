@@ -1,0 +1,19 @@
+{
+  "short_name": "cssrs01",
+  "reviewed": true,
+  "nda_definition_hash": "7da6005ee952c437c0d98847389d56d3907e6511dae2d0a729f9d0d12a802aa7",
+  "nda_element_count": 606,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 606,
+    "from_published": 582,
+    "from_extractor": 23,
+    "from_fix_note": 1
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

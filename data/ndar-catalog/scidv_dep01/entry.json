@@ -1,0 +1,19 @@
+{
+  "short_name": "scidv_dep01",
+  "reviewed": true,
+  "nda_definition_hash": "e94797329b28d4f7b178bf69f9e4a30f3667443fc49a615e100ed25352ee5319",
+  "nda_element_count": 797,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 797,
+    "from_published": 715,
+    "from_extractor": 73,
+    "from_fix_note": 9
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

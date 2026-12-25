@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure scidv_phob01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidvtp",
+      "description": "pre-treatment assessment or post-assessment",
+      "type": "string",
+      "section": "scidv_phob01",
+      "constraints": {
+        "enum": [
+          "Pre",
+          "Post"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "scidv_f88",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "Screen Question 5: Are there any other things that have made you especially anxious or afraid, like flying, seeing blood, getting a shot, heights, closed places, or certain kinds of animals or insects?",
+      "title": "Screen Question 5: Are there any other things that have made you especially anxious or afraid, like flying, seeing blood, getting a shot, heights, closed places, or certain kinds of animals or insects?",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f89",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "marked fear or anxiety about a specific object or situation",
+      "title": "marked fear or anxiety about a specific object or situation",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f90",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "phobic object or situation almost always provokes immediate fear or anxiety",
+      "title": "phobic object or situation almost always provokes immediate fear or anxiety",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f91",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "phobic situation(s) is actively avoided or endured with intese fear or anxiety",
+      "title": "phobic situation(s) is actively avoided or endured with intese fear or anxiety",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f92",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "fear or anxiety is out of proportion to the actual danger posed by the specific object or situation and to the sociocultural context",
+      "title": "fear or anxiety is out of proportion to the actual danger posed by the specific object or situation and to the sociocultural context",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f54",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "title": "the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f55",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance causes clinically significant distress or impairment in occupational, or other important areas of functioning",
+      "title": "the fear, anxiety, or avoidance causes clinically significant distress or impairment in occupational, or other important areas of functioning",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f123",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "disturbance is not better explained by another mental disorder",
+      "title": "disturbance is not better explained by another mental disorder",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scid_f74",
+      "type": "integer",
+      "enumLabels": {
+        "1": "False",
+        "3": "True"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "Criteria A, B, C, D, E, F, & G coded 3",
+      "title": "Criteria A, B, C, D, E, F, & G coded 3",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f79",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during past 6 months marked fear or anxiety about one or more social situations",
+      "title": "during past 6 months marked fear or anxiety about one or more social situations",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f98",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during past 6 months phobic situation(s) is actively avoided or endured with intense fear or anxiety",
+      "title": "during past 6 months phobic situation(s) is actively avoided or endured with intense fear or anxiety",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f81",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during the past 6 months fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "during the past 6 months fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f100",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "criteria A, C, and F coded \"3\" for past 6 months",
+      "title": "criteria A, C, and F coded \"3\" for past 6 months",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "p30i3",
+      "description": "Specific Phobia - Age at onset of first episode (months) - 99= Unknown",
+      "type": "integer",
+      "section": "scidv_phob01",
+      "missingValues": [
+        "99"
+      ],
+      "enumLabels": {
+        "99": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "dsm5_f101,f101,sciddv_f101,scidv_f101"
+      }
+    },
+    {
+      "name": "scidv_f102",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "specific phobia. animal",
+      "title": "specific phobia. animal",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f103",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "specific phobia. natural environment",
+      "title": "specific phobia. natural environment",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f104",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "specific phobia. blood-injection-injury",
+      "title": "specific phobia. blood-injection-injury",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f105",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "specific phobia. situational",
+      "title": "specific phobia. situational",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f106",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "specific phobia. other type",
+      "title": "specific phobia. other type",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f107",
+      "type": "string",
+      "description": "specific phobia. specify other",
+      "title": "specific phobia. specify other",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f108",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "specific phobia. with panic attacks",
+      "title": "specific phobia. with panic attacks",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f109",
+      "type": "integer",
+      "description": "number of months prior to interview when last had a symptom of specific phobia",
+      "title": "number of months prior to interview when last had a symptom of specific phobia",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "dsm5_f97",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Inadequate Information",
+        "1": "Absent or false",
+        "3": "Threshold or true"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "3"
+        ]
+      },
+      "description": "during past 6 months marked fear or anxiety  about a specific object or situation",
+      "title": "during past 6 months marked fear or anxiety  about a specific object or situation",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_91bs",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Did you always feel intensely afraid or anxios if you had to endure it?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Specific Phobia: Criterion C, Endured Severity -  (ENDURED)",
+      "title": "Specific Phobia: Criterion C, Endured Severity -  (ENDURED)",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f91bn",
+      "type": "string",
+      "description": "Specific Phobia: Criterion C, Endured Notes",
+      "title": "Specific Phobia: Criterion C, Endured Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f92n",
+      "type": "string",
+      "description": "Specific Phobia: Criterion D Notes",
+      "title": "Specific Phobia: Criterion D Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_sp_e_cb04___f93m",
+      "description": "Specific Phobia: Criterion E Time frame Months",
+      "type": "integer",
+      "section": "scidv_phob01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_sp_e_cb04___f93y",
+      "description": "Specific Phobia: Criterion E Time frame Years",
+      "type": "integer",
+      "section": "scidv_phob01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_sp_e_cb04___f93age",
+      "description": "Specific Phobia: Criterion E Time frame Since Age",
+      "type": "integer",
+      "section": "scidv_phob01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f93l",
+      "type": "string",
+      "description": "Specific Phobia: Criterion E Length of Time",
+      "title": "Specific Phobia: Criterion E Length of Time",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f93n",
+      "type": "string",
+      "description": "Specific Phobia: Criterion E Notes",
+      "title": "Specific Phobia: Criterion E Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f94i",
+      "description": "Specific Phobia: Criterion F: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_phob01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f94in",
+      "type": "string",
+      "description": "Specific Phobia: Criterion F: Impairment Notes",
+      "title": "Specific Phobia: Criterion F: Impairment Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f94d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Specific Phobia: Criterion F: Distress  (SIG. DISTRESS)",
+      "title": "Specific Phobia: Criterion F: Distress  (SIG. DISTRESS)",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f94dn",
+      "type": "string",
+      "description": "Specific Phobia: Criterion F: Distress Notes",
+      "title": "Specific Phobia: Criterion F: Distress Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f95n",
+      "type": "string",
+      "description": "Specific Phobia: Criterion G Notes",
+      "title": "Specific Phobia: Criterion G Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f96n",
+      "type": "string",
+      "description": "Specific Phobia: Diagnosis Notes",
+      "title": "Specific Phobia: Diagnosis Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f97n",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Criterion A Notes",
+      "title": "Specific Phobia: Chronology: Criterion A Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f98n",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Criterion C Notes",
+      "title": "Specific Phobia: Chronology: Criterion C Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f99i",
+      "description": "Specific Phobia: Chronology: Criterion F: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_phob01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f99n",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Criterion F: Impairment Notes",
+      "title": "Specific Phobia: Chronology: Criterion F: Impairment Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f99d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Specific Phobia: Chronology: Criterion F: Distress  (SIG. DISTRESS)",
+      "title": "Specific Phobia: Chronology: Criterion F: Distress  (SIG. DISTRESS)",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f99dn",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Criterion F: Distress Notes",
+      "title": "Specific Phobia: Chronology: Criterion F: Distress Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_time",
+      "description": "Assessment Time",
+      "type": "integer",
+      "section": "scidv_phob01",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "1": "Baseline"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f100n",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Current Diagnosis Notes",
+      "title": "Specific Phobia: Chronology: Current Diagnosis Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f101n",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Age at Onset Notes",
+      "title": "Specific Phobia: Chronology: Age at Onset Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f108n",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Panic Attacks Notes",
+      "title": "Specific Phobia: Chronology: Panic Attacks Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f102past",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Animal",
+      "title": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Animal",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f103past",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Natural Environment",
+      "title": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Natural Environment",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f104past",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Blood-Injection-Injury",
+      "title": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Blood-Injection-Injury",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f105past",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Situational",
+      "title": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Situational",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "scidv_f106past",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Other Type",
+      "title": "Specific Phobia: Chronology: Past Specific Phobia Check all that apply Other Type",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f110",
+      "type": "integer",
+      "description": "Specific Phobia: Chronology: Past Specific Phobia Age at Onset",
+      "title": "Specific Phobia: Chronology: Past Specific Phobia Age at Onset",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f107past",
+      "type": "string",
+      "description": "Specific Phobia: Chronology: Past Specific Phobia If Other Type, Please Describe",
+      "title": "Specific Phobia: Chronology: Past Specific Phobia If Other Type, Please Describe",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f89n",
+      "type": "string",
+      "description": "Specific Phobia: Specific Phobia Criterion A Notes",
+      "title": "Specific Phobia: Specific Phobia Criterion A Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f90n",
+      "type": "string",
+      "description": "Specific Phobia: Criterion B Notes",
+      "title": "Specific Phobia: Criterion B Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f91a",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Split of parent DSM5 criterion/SCID5 F91)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Specific Phobia: Criterion C, Avoided  (AVOIDED)",
+      "title": "Specific Phobia: Criterion C, Avoided  (AVOIDED)",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f91as",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Would you always go out of your way to avoid these situations even if that avoidance caused you problems?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Specific Phobia: Criterion C, Avoided Severity -  (AVOIDED)",
+      "title": "Specific Phobia: Criterion C, Avoided Severity -  (AVOIDED)",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f91n",
+      "type": "string",
+      "description": "Specific Phobia: Criterion C, Avoided Notes",
+      "title": "Specific Phobia: Criterion C, Avoided Notes",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "sciddv_f91b",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Split of parent DSM5 criterion/SCID5 F91)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Specific Phobia: Criterion C, Endured  (ENDURED)",
+      "title": "Specific Phobia: Criterion C, Endured  (ENDURED)",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "anxphob_f93_persistent",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SPECIFIC PHOBIA.  - the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "title": "SPECIFIC PHOBIA.  - the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "section": "scidv_phob01"
+    },
+    {
+      "name": "anxphob_f94_distressimpairment",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SPECIFIC PHOBIA- past month; the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "SPECIFIC PHOBIA- past month; the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_phob01"
+    }
+  ]
+}

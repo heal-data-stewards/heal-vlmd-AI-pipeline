@@ -1,0 +1,215 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure heal_symptomseverityindex01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "heal_symptomseverityindex01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "heal_symptomseverityindex01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "heal_symptomseverityindex01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "ssi_fatigue",
+      "description": "Fatigue rating past week",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "No problem",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ssi_cognitive",
+      "description": "Cognitive symptoms rating past week",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "No problem",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ssi_tired",
+      "description": "Waking tired (unrefreshed) symptoms rating past week",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "No problem",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ssi_chronicyn",
+      "description": "Symptoms last 3 months or more",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ssi_abdpainyn",
+      "description": "Past 6 months, had pain or cramps in lower abdomen",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ssi_depressyn",
+      "description": "Past 6 months, had depression",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ssi_headacheyn",
+      "description": "Past 6 months, had headache",
+      "type": "integer",
+      "section": "heal_symptomseverityindex01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

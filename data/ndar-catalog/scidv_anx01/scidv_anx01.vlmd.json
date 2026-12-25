@@ -1,0 +1,3551 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure scidv_anx01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidvtp",
+      "description": "pre-treatment assessment or post-assessment",
+      "type": "string",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "Pre",
+          "Post"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "scidv_f66",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "answer to screen question 3",
+      "title": "answer to screen question 3",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f67",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "Screen Question 4: Have you been especially nervous or anxious in social situations like having a conversation or meeting unfamiliar people?",
+      "title": "Screen Question 4: Have you been especially nervous or anxious in social situations like having a conversation or meeting unfamiliar people?",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f68",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "marked fear or anxiety about one or more social situation in which the person is exposed to possible scrutiny by others",
+      "title": "marked fear or anxiety about one or more social situation in which the person is exposed to possible scrutiny by others",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f69",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "fears that he or she will act in a way or show anxiety symptoms that will be negatively evaluated",
+      "title": "fears that he or she will act in a way or show anxiety symptoms that will be negatively evaluated",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f70",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "social situations almost always provoke fear or anxiety",
+      "title": "social situations almost always provoke fear or anxiety",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f71",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "social situations are avoided or endured with intense fear or anxiety",
+      "title": "social situations are avoided or endured with intense fear or anxiety",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f72",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "fear or anxiety is out of proportion to the actual threat posed by the social situation and to sociocultural context",
+      "title": "fear or anxiety is out of proportion to the actual threat posed by the social situation and to sociocultural context",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f54",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "title": "the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f55",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance causes clinically significant distress or impairment in occupational, or other important areas of functioning",
+      "title": "the fear, anxiety, or avoidance causes clinically significant distress or impairment in occupational, or other important areas of functioning",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f75",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "fear, anxiety, or avoidance is not attributable to the physiological effects of a substance or another medical condition",
+      "title": "fear, anxiety, or avoidance is not attributable to the physiological effects of a substance or another medical condition",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f57",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "the fear, anxiety, or avoidance is not better explained by the symptoms of another mental disorder",
+      "title": "the fear, anxiety, or avoidance is not better explained by the symptoms of another mental disorder",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f77",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "if another medical condition or potentially embarrassing mental disorder is present, the fear, anxiety, or avoidance is clearly unrelated or excessive",
+      "title": "if another medical condition or potentially embarrassing mental disorder is present, the fear, anxiety, or avoidance is clearly unrelated or excessive",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f78",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "social anxiety disorder criteria A,B,C,D,E,F,G,H,I, and J are coded \"3",
+      "title": "social anxiety disorder criteria A,B,C,D,E,F,G,H,I, and J are coded \"3",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f79",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during past 6 months marked fear or anxiety about one or more social situations",
+      "title": "during past 6 months marked fear or anxiety about one or more social situations",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f80",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during the past 6 months social situations are avoided or endured with intense fear or anxiety",
+      "title": "during the past 6 months social situations are avoided or endured with intense fear or anxiety",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f81",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "during the past 6 months fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "during the past 6 months fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f82",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "criteria A, D, and G coded \"3\" for past 6 months",
+      "title": "criteria A, D, and G coded \"3\" for past 6 months",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sldc90",
+      "description": "Social Anxiety DO. Current, age of onset - 99= Unknown",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "missingValues": [
+        "99"
+      ],
+      "enumLabels": {
+        "99": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "dsm5_f83,f83,sciddv_f83,scidv_f83"
+      }
+    },
+    {
+      "name": "scidv_f84",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "SAD; performance only",
+      "title": "SAD; performance only",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f85",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "SAD with panic attacks",
+      "title": "SAD with panic attacks",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f86",
+      "type": "integer",
+      "description": "number of months prior to interview when last had a symptom of social anxiety disorder",
+      "title": "number of months prior to interview when last had a symptom of social anxiety disorder",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f111",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "Screen Question 6: Over the last several months, have you been feeling anxious and worried for a lot of the time?",
+      "title": "Screen Question 6: Over the last several months, have you been feeling anxious and worried for a lot of the time?",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f127",
+      "type": "string",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-7": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-7"
+        ]
+      },
+      "description": "answer to screen question 7",
+      "title": "answer to screen question 7",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f112",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "excessive anxiety and worry occuring more days than not for at least 6 months about a number of events or activities",
+      "title": "excessive anxiety and worry occuring more days than not for at least 6 months about a number of events or activities",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f113",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "person finds it difficult to control the worry",
+      "title": "person finds it difficult to control the worry",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f114",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "anxiety and worry are associated with three or more of the following 6 symptoms with at least some symptoms present more days than not over past 6 months",
+      "title": "anxiety and worry are associated with three or more of the following 6 symptoms with at least some symptoms present more days than not over past 6 months",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f115",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "restlessness or feeling keyed up or on edge",
+      "title": "restlessness or feeling keyed up or on edge",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f116",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "being easily fatigued",
+      "title": "being easily fatigued",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f117",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "irritability",
+      "title": "irritability",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f118",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "muscle tension",
+      "title": "muscle tension",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f119",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "sleep disturbance",
+      "title": "sleep disturbance",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f120",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "at least three \"C\" sxs are coded \"3\" and at least some occurred more days than not for the past 6 months",
+      "title": "at least three \"C\" sxs are coded \"3\" and at least some occurred more days than not for the past 6 months",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f121",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "4": "Severe",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "anxiety, worry, or physical symptoms cause clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "anxiety, worry, or physical symptoms cause clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f122",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "disturbance is not attributable to the physiological effects of a substance or to another medical condition",
+      "title": "disturbance is not attributable to the physiological effects of a substance or to another medical condition",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f123",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "disturbance is not better explained by another mental disorder",
+      "title": "disturbance is not better explained by another mental disorder",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f124",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "generalized anxiety criteria A,B,C,D,E, and F are coded \"3",
+      "title": "generalized anxiety criteria A,B,C,D,E, and F are coded \"3",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "axgadage",
+      "description": "Age at onset of Generalized Anxiety Disorder - 99 = Unknown",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "missingValues": [
+        "99"
+      ],
+      "enumLabels": {
+        "99": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "dsm5_f125,f125,sciddv_f125,scidv_f125"
+      }
+    },
+    {
+      "name": "scidv_f126",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9"
+        ]
+      },
+      "description": "GAD with panic attacks",
+      "title": "GAD with panic attacks",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f87",
+      "type": "integer",
+      "description": "past SAD: age at onset of social anxiety disorder",
+      "title": "past SAD: age at onset of social anxiety disorder",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f128",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: excessive anxiety and worry occuring more days than not for at least 6 months about a number of events or activities",
+      "title": "past GAD: excessive anxiety and worry occuring more days than not for at least 6 months about a number of events or activities",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f129",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: person finds it difficult to control the worry",
+      "title": "past GAD: person finds it difficult to control the worry",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f130",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: restlessness or feeling keyed up or on edge",
+      "title": "past GAD: restlessness or feeling keyed up or on edge",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f131",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: being easily fatigued",
+      "title": "past GAD: being easily fatigued",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f132",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: difficulty concentrating or mind going blank",
+      "title": "past GAD: difficulty concentrating or mind going blank",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f133",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: irritability",
+      "title": "past GAD: irritability",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f134",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: muscle tension",
+      "title": "past GAD: muscle tension",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f135",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: sleep disturbance",
+      "title": "past GAD: sleep disturbance",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f136",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: at least three \"C\" sxs are coded \"3\"",
+      "title": "past GAD: at least three \"C\" sxs are coded \"3\"",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f137",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "2": "subthreshold",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: anxiety, worry, or physical symptoms cause clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "past GAD: anxiety, worry, or physical symptoms cause clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f138",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: disturbance is not attributable to the physiological effects of a substance or to another medical condition",
+      "title": "past GAD: disturbance is not attributable to the physiological effects of a substance or to another medical condition",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f139",
+      "type": "string",
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported",
+        "-1": "Inadequate Information/Unknown"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7",
+          "-9",
+          "-1"
+        ]
+      },
+      "description": "past GAD: disturbance is not better explained by another mental disorder",
+      "title": "past GAD: disturbance is not better explained by another mental disorder",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f140",
+      "description": "past GAD: generalized anxiety criteria A,B,C,D,E, and F are coded \"3 - 1= absent or false; 3 = threshold or true; -7 = N/A; -9 = missing or not reported",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-7"
+        ]
+      },
+      "enumLabels": {
+        "1": "absent or false",
+        "3": "threshold or true",
+        "-7": "N/A",
+        "-9": "missing or not reported"
+      },
+      "missingValues": [
+        "-9"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "f140,sciddv_f140"
+      }
+    },
+    {
+      "name": "scidv_f141",
+      "type": "integer",
+      "description": "past GAD: age at onset of generalized anxiety disorder",
+      "title": "past GAD: age at onset of generalized anxiety disorder",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxpan_f2_panicattack",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "MODULE F. Dimensional Symptom Ratings, Anxiety Disorders Module - past month; significance of panic attacks if present",
+      "title": "MODULE F. Dimensional Symptom Ratings, Anxiety Disorders Module - past month; significance of panic attacks if present",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxgad_f116_concentration",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Inadequate Information",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold or true",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "Generalized Anxiety Disorder.  - past month; difficulty concentrating or mind going blank",
+      "title": "Generalized Anxiety Disorder.  - past month; difficulty concentrating or mind going blank",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anx_details",
+      "type": "string",
+      "description": "Dimensional Symptom Ratings - ANXIETY DISORDERS - Any other comments?",
+      "title": "Dimensional Symptom Ratings - ANXIETY DISORDERS - Any other comments?",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxsad_f73_persistence",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SOCIAL ANXIETY.  - the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "title": "SOCIAL ANXIETY.  - the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxsad_f74_distressimpairment",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SOCIAL ANXIETY.  -  past month; the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "SOCIAL ANXIETY.  -  past month; the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxphob_f93_persistent",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SPECIFIC PHOBIA.  - the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "title": "SPECIFIC PHOBIA.  - the fear, anxiety, or avoidance is persistent, typically lasting for 6 months or more",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxphob_f94_distressimpairment",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SPECIFIC PHOBIA- past month; the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "title": "SPECIFIC PHOBIA- past month; the fear, anxiety, or avoidance causes clinically significant distress or impairment in social, occupational, or other important areas of functioning",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxphob_f89_phobia",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SPECIFIC PHOBIA.  - past month; marked fear or anxiety about a specific object or situation (e.g., flying, heights, animals, receiving an injection, seeing blood)",
+      "title": "SPECIFIC PHOBIA.  - past month; marked fear or anxiety about a specific object or situation (e.g., flying, heights, animals, receiving an injection, seeing blood)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxphob_f90_consistency",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SPECIFIC PHOBIA. - past month; the phobic object or situation almost always provokes immediate fear or anxiety",
+      "title": "SPECIFIC PHOBIA. - past month; the phobic object or situation almost always provokes immediate fear or anxiety",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "anxphob_f91_phobicavoidance",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "4": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "SPECIFIC PHOBIA.  - past month; the phobic situation(s) is actively avoided, or endured with intense fear or anxiety",
+      "title": "SPECIFIC PHOBIA.  - past month; the phobic situation(s) is actively avoided, or endured with intense fear or anxiety",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "visit",
+      "type": "string",
+      "description": "Visit name",
+      "title": "Visit name",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_sad_a_cb02___f68e",
+      "description": "Social Anxiety Disorder: Social Anxiety Disorder Criterion A Performing/public speaking",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f136s",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "Severe  (Did you experience some combination of each of these every day for the full (6 month period od anxiety and worry?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Past Generalized Anxiety Disorder: Criterion C Severity -  (FREQUENT)",
+      "title": "Past Generalized Anxiety Disorder: Criterion C Severity -  (FREQUENT)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f136cnt",
+      "type": "integer",
+      "description": "Past Generalized Anxiety Disorder: Criterion C Criterion C Symptom Count",
+      "title": "Past Generalized Anxiety Disorder: Criterion C Criterion C Symptom Count",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f136n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Criterion C Notes",
+      "title": "Past Generalized Anxiety Disorder: Criterion C Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f137i",
+      "description": "Past Generalized Anxiety Disorder: Criterion D: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f137n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Criterion D: Impairment Notes",
+      "title": "Past Generalized Anxiety Disorder: Criterion D: Impairment Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f137d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Past Generalized Anxiety Disorder: Criterion D: Distress  (SIG. DISTRESS)",
+      "title": "Past Generalized Anxiety Disorder: Criterion D: Distress  (SIG. DISTRESS)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f137dn",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Criterion D: Distress Notes",
+      "title": "Past Generalized Anxiety Disorder: Criterion D: Distress Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f138n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Criterion E Notes",
+      "title": "Past Generalized Anxiety Disorder: Criterion E Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f139n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Criterion F Notes",
+      "title": "Past Generalized Anxiety Disorder: Criterion F Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f140n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Diagnosis Notes",
+      "title": "Past Generalized Anxiety Disorder: Diagnosis Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f68n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Social Anxiety Disorder Criterion A Notes",
+      "title": "Social Anxiety Disorder: Social Anxiety Disorder Criterion A Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f141n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Age at Onset Notes",
+      "title": "Past Generalized Anxiety Disorder: Age at Onset Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f142",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent or False",
+        "3": "Threshold or True"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "Other Specified Anxiety Disorder: Other Specific Anxiety Disorders Branch (Symptoms characteristic of an anxiety disorder but do not meet full criteria)",
+      "title": "Other Specified Anxiety Disorder: Other Specific Anxiety Disorders Branch (Symptoms characteristic of an anxiety disorder but do not meet full criteria)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f142n",
+      "type": "string",
+      "description": "Other Specified Anxiety Disorder: Other Specific Anxiety Disorders Branch Notes (Symptoms characteristic of an anxiety disorder but do not meet full criteria)",
+      "title": "Other Specified Anxiety Disorder: Other Specific Anxiety Disorders Branch Notes (Symptoms characteristic of an anxiety disorder but do not meet full criteria)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f143i",
+      "description": "Other Specified Anxiety Disorder: Criterion: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f143n",
+      "type": "string",
+      "description": "Other Specified Anxiety Disorder: Criterion: Impairment Notes",
+      "title": "Other Specified Anxiety Disorder: Criterion: Impairment Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f143d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Other Specified Anxiety Disorder: Criterion: Distress  (SIG. DISTRESS)",
+      "title": "Other Specified Anxiety Disorder: Criterion: Distress  (SIG. DISTRESS)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f143dn",
+      "type": "string",
+      "description": "Other Specified Anxiety Disorder: Criterion: Distress Notes",
+      "title": "Other Specified Anxiety Disorder: Criterion: Distress Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f144",
+      "description": "Other Specified Anxiety Disorder: Criterion (Not due to direct physiological effects of a substance, medication , or to another medical condition)",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f144n",
+      "type": "string",
+      "description": "Other Specified Anxiety Disorder: Criterion Notes",
+      "title": "Other Specified Anxiety Disorder: Criterion Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f145",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other Specified Anxiety Disorder: Current  Current in the Past Month",
+      "title": "Other Specified Anxiety Disorder: Current  Current in the Past Month",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_sad_b_cb02___f69a",
+      "description": "Social Anxiety Disorder: Criterion B Embarrassed/humiliated",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F69)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f145n",
+      "type": "string",
+      "description": "Other Specified Anxiety Disorder: Current Notes",
+      "title": "Other Specified Anxiety Disorder: Current Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f146",
+      "type": "integer",
+      "description": "Other Specified Anxiety Disorder: Type Enter the number corresponding to the type",
+      "title": "Other Specified Anxiety Disorder: Type Enter the number corresponding to the type",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f146desc",
+      "type": "string",
+      "description": "Other Specified Anxiety Disorder: Type If Other, Please Describe",
+      "title": "Other Specified Anxiety Disorder: Type If Other, Please Describe",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f147",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Probe GMC AD",
+        "1": "Probe Substance-Induced AD"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "GMC Causing Anxiety Disorder: Branch (GMC vs SUBSTANCE)",
+      "title": "GMC Causing Anxiety Disorder: Branch (GMC vs SUBSTANCE)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f147n",
+      "type": "string",
+      "description": "GMC Causing Anxiety Disorder: Branch (GMC vs SUBSTANCE) Notes",
+      "title": "GMC Causing Anxiety Disorder: Branch (GMC vs SUBSTANCE) Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f148",
+      "description": "GMC Causing Anxiety Disorder: Criterion A (Panic attacks is predominantly in the clinical picture)",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f148n",
+      "type": "string",
+      "description": "GMC Causing Anxiety Disorder: Criterion A Notes",
+      "title": "GMC Causing Anxiety Disorder: Criterion A Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f149",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "GMC Causing Anxiety Disorder: Criterion B/C (Evidence that the disturbance is the direct physiological consequence of another medical condition and not better accounted for by another mental disorder)",
+      "title": "GMC Causing Anxiety Disorder: Criterion B/C (Evidence that the disturbance is the direct physiological consequence of another medical condition and not better accounted for by another mental disorder)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f149n",
+      "type": "string",
+      "description": "GMC Causing Anxiety Disorder: Criterion B/C Notes",
+      "title": "GMC Causing Anxiety Disorder: Criterion B/C Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f150i",
+      "description": "GMC Causing Anxiety Disorder: Criterion E: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_sad_b_cb02___f69b",
+      "description": "Social Anxiety Disorder: Criterion B Rejected",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F69)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f150n",
+      "type": "string",
+      "description": "GMC Causing Anxiety Disorder: Criterion E: Impairment Notes",
+      "title": "GMC Causing Anxiety Disorder: Criterion E: Impairment Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f150d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "GMC Causing Anxiety Disorder: Criterion E: Distress  (SIG. DISTRESS)",
+      "title": "GMC Causing Anxiety Disorder: Criterion E: Distress  (SIG. DISTRESS)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f151",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent or False",
+        "3": "Threshold or True"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "GMC Causing Anxiety Disorder: Diagnosis",
+      "title": "GMC Causing Anxiety Disorder: Diagnosis",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f151n",
+      "type": "string",
+      "description": "GMC Causing Anxiety Disorder: Diagnosis Notes",
+      "title": "GMC Causing Anxiety Disorder: Diagnosis Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_gcad_curr_cb01___f152",
+      "description": "GMC Causing Anxiety Disorder: Current  Current in the Past Month",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f152n",
+      "type": "string",
+      "description": "GMC Causing Anxiety Disorder: Current Notes",
+      "title": "GMC Causing Anxiety Disorder: Current Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_gcad_panic_cb01___f153",
+      "description": "GMC Causing Anxiety Disorder: Panic Attacks  With Panic Attacks",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f153n",
+      "type": "string",
+      "description": "GMC Causing Anxiety Disorder: Panic Attacks Notes",
+      "title": "GMC Causing Anxiety Disorder: Panic Attacks Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f154",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Possibly Substance Related",
+        "1": "Not temporally related to Substance"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder: Branch",
+      "title": "Substance-Induced Anxiety Disorder: Branch",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f154n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Branch Notes",
+      "title": "Substance-Induced Anxiety Disorder: Branch Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_sad_b_cb02___f69c",
+      "description": "Social Anxiety Disorder: Criterion B Offend Someone",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F69)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f155",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder: Criterion A (Panic attacks or anxiety predominant in the clinical picture)",
+      "title": "Substance-Induced Anxiety Disorder: Criterion A (Panic attacks or anxiety predominant in the clinical picture)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f155n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Criterion A Notes",
+      "title": "Substance-Induced Anxiety Disorder: Criterion A Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f156",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder: Criterion B  (Evidence that the symptoms developed during or soon after substance intoxication or withdrawal or exposure to a medication)",
+      "title": "Substance-Induced Anxiety Disorder: Criterion B  (Evidence that the symptoms developed during or soon after substance intoxication or withdrawal or exposure to a medication)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f156n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Criterion B Notes",
+      "title": "Substance-Induced Anxiety Disorder: Criterion B Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f157",
+      "description": "Substance-Induced Anxiety Disorder: Criterion C (The disturbance is not better accounted for by an anxiety disorder that is not substance-induced)",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f157n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Criterion C Notes",
+      "title": "Substance-Induced Anxiety Disorder: Criterion C Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f158i",
+      "description": "Substance-Induced Anxiety Disorder: Criterion E: Impairment",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f158n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Criterion E: Impairment Notes",
+      "title": "Substance-Induced Anxiety Disorder: Criterion E: Impairment Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f158d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder: Criterion E: Distress  (DISTRESS)",
+      "title": "Substance-Induced Anxiety Disorder: Criterion E: Distress  (DISTRESS)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_158d",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Criterion E: Distress Notes",
+      "title": "Substance-Induced Anxiety Disorder: Criterion E: Distress Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f69n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion B Notes",
+      "title": "Social Anxiety Disorder: Criterion B Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f159",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent or False",
+        "3": "Threshold or True"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder: Diagnosis",
+      "title": "Substance-Induced Anxiety Disorder: Diagnosis",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f159n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Diagnosis Notes",
+      "title": "Substance-Induced Anxiety Disorder: Diagnosis Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_siad_curr_cb01___f160",
+      "description": "Substance-Induced Anxiety Disorder: Current  Current in Past Month",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f160n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Current Notes",
+      "title": "Substance-Induced Anxiety Disorder: Current Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f161",
+      "type": "integer",
+      "enumLabels": {
+        "1": "With onset during intoxication",
+        "2": "With onset during withdrawal",
+        "3": "With onset after medication use"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder: Context of Development",
+      "title": "Substance-Induced Anxiety Disorder: Context of Development",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f161n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Context of Development Notes",
+      "title": "Substance-Induced Anxiety Disorder: Context of Development Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_siad_panic_cb01___f162",
+      "description": "Substance-Induced Anxiety Disorder: Panic Attacks  With Panic Attacks",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f162n",
+      "type": "string",
+      "description": "Substance-Induced Anxiety Disorder: Panic Attacks Notes",
+      "title": "Substance-Induced Anxiety Disorder: Panic Attacks Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f70n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion C Notes",
+      "title": "Social Anxiety Disorder: Criterion C Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f71a",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Social Anxiety Disorder: Criterion D, Avoided  (AVOIDED)",
+      "title": "Social Anxiety Disorder: Criterion D, Avoided  (AVOIDED)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f71as",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Would you always go out of your way to avoid these situations even if that avoidance caused you problems?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Social Anxiety Disorder: Criterion D, Avoided Severity -  (AVOIDED)",
+      "title": "Social Anxiety Disorder: Criterion D, Avoided Severity -  (AVOIDED)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f71an",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion D, Avoided Notes",
+      "title": "Social Anxiety Disorder: Criterion D, Avoided Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f71b",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Social Anxiety Disorder: Criterion D, Endured  (ENDURED)",
+      "title": "Social Anxiety Disorder: Criterion D, Endured  (ENDURED)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f71bs",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Did you always feel intensely afraid for the whole time if you had to endure it?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Social Anxiety Disorder: Criterion D, Endured Severity -  (ENDURED)",
+      "title": "Social Anxiety Disorder: Criterion D, Endured Severity -  (ENDURED)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f71bn",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion D, Endured Notes",
+      "title": "Social Anxiety Disorder: Criterion D, Endured Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f72n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion E Notes",
+      "title": "Social Anxiety Disorder: Criterion E Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_sad_f_cb03___f73age",
+      "description": "Social Anxiety Disorder: Criterion F Select time since age",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_sad_f_cb03___f73m",
+      "description": "Social Anxiety Disorder: Criterion F Select time months",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_sad_f_cb03___f73y",
+      "description": "Social Anxiety Disorder: Criterion F Select time years",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f73l",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion F Length of time",
+      "title": "Social Anxiety Disorder: Criterion F Length of time",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f74i",
+      "description": "Social Anxiety Disorder: Criterion G: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f74in",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion G: Impairment Notes",
+      "title": "Social Anxiety Disorder: Criterion G: Impairment Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_time",
+      "description": "Assessment Time",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "1": "Baseline"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f74d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Social Anxiety Disorder: Criterion G: Distress  (SIG. DISTRESS)",
+      "title": "Social Anxiety Disorder: Criterion G: Distress  (SIG. DISTRESS)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f74dn",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion G: Distress Notes",
+      "title": "Social Anxiety Disorder: Criterion G: Distress Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f75n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion H Notes",
+      "title": "Social Anxiety Disorder: Criterion H Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f76n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion I Notes",
+      "title": "Social Anxiety Disorder: Criterion I Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f77n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Criterion J Notes",
+      "title": "Social Anxiety Disorder: Criterion J Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f79n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Criterion A Notes",
+      "title": "Social Anxiety Disorder: Chronology: Criterion A Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f80n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Criterion D Notes",
+      "title": "Social Anxiety Disorder: Chronology: Criterion D Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f81i",
+      "description": "Social Anxiety Disorder: Chronology: Criterion G: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f81in",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Criterion G: Impairment Notes",
+      "title": "Social Anxiety Disorder: Chronology: Criterion G: Impairment Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f81d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Social Anxiety Disorder: Chronology: Criterion G: Distress  (SIG. DISTRESS)",
+      "title": "Social Anxiety Disorder: Chronology: Criterion G: Distress  (SIG. DISTRESS)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f66n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Social Anxiety Branch (Screener A) Notes (Have you been especially nervous or anxious in social situations)",
+      "title": "Social Anxiety Disorder: Social Anxiety Branch (Screener A) Notes (Have you been especially nervous or anxious in social situations)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f81dn",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Criterion G: Distress Notes",
+      "title": "Social Anxiety Disorder: Chronology: Criterion G: Distress Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f83n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Age at Onset Notes",
+      "title": "Social Anxiety Disorder: Chronology: Age at Onset Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f84n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Performance Only Notes",
+      "title": "Social Anxiety Disorder: Chronology: Performance Only Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f85n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: With Panic Attacks Notes",
+      "title": "Social Anxiety Disorder: Chronology: With Panic Attacks Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f87n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Past Social Anxiety Disorder Notes",
+      "title": "Social Anxiety Disorder: Chronology: Past Social Anxiety Disorder Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f86n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Chronology: Past Social Anxiety Disorder Notes",
+      "title": "Social Anxiety Disorder: Chronology: Past Social Anxiety Disorder Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f111n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Generalized Anxiety Branch (Screener) Notes (Over the last several months, have you been feeling anxious and worried for a lot of the time)",
+      "title": "Current Generalized Anxiety Disorder: Generalized Anxiety Branch (Screener) Notes (Over the last several months, have you been feeling anxious and worried for a lot of the time)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f112ltype",
+      "type": "integer",
+      "enumLabels": {
+        "1": "months",
+        "2": "years",
+        "3": "since age"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Criterion A",
+      "title": "Current Generalized Anxiety Disorder: Criterion A",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_cgad_a_cb03___f112a",
+      "description": "Current Generalized Anxiety Disorder: Criterion A worries without reason",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F112)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_cgad_a_cb03___f112b",
+      "description": "Current Generalized Anxiety Disorder: Criterion A more than others/should",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F112)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f67n",
+      "type": "string",
+      "description": "Social Anxiety Disorder: Social Anxiety Branch (Screener B) Notes (Is there anything that you have been afraid to do or felt very uncomfortable)",
+      "title": "Social Anxiety Disorder: Social Anxiety Branch (Screener B) Notes (Is there anything that you have been afraid to do or felt very uncomfortable)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_cgad_a_cb03___f112c",
+      "description": "Current Generalized Anxiety Disorder: Criterion A others think worries too much",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F112)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f112n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Criterion A Notes",
+      "title": "Current Generalized Anxiety Disorder: Criterion A Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f112l",
+      "type": "integer",
+      "description": "Current Generalized Anxiety Disorder: Criterion A Length",
+      "title": "Current Generalized Anxiety Disorder: Criterion A Length",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f113s",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Most of the time do you find it so difficult to control the worry that once you start worrying you cannot stop even if you try to?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Criterion B Severity -  (DIFFICULT)",
+      "title": "Current Generalized Anxiety Disorder: Criterion B Severity -  (DIFFICULT)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f113n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Criterion B Notes",
+      "title": "Current Generalized Anxiety Disorder: Criterion B Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f114n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: C1 Restlessness Notes",
+      "title": "Current Generalized Anxiety Disorder: C1 Restlessness Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f115n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: C2 Tired Notes",
+      "title": "Current Generalized Anxiety Disorder: C2 Tired Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f116n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: C3 Difficulty Concentrating Notes",
+      "title": "Current Generalized Anxiety Disorder: C3 Difficulty Concentrating Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f117n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: C4 Irritability Notes",
+      "title": "Current Generalized Anxiety Disorder: C4 Irritability Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f118n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: C5 Muscle Tension Notes",
+      "title": "Current Generalized Anxiety Disorder: C5 Muscle Tension Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_sad_a_cb02___f68a",
+      "description": "Social Anxiety Disorder: Social Anxiety Disorder Criterion A Conversations",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F68)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f119n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: C6 Sleep Disturbance Notes",
+      "title": "Current Generalized Anxiety Disorder: C6 Sleep Disturbance Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f120s",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Did you experience some combination of each of these every day dor the past 6 months?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Criterion C Severity -  (FREQUENT)",
+      "title": "Current Generalized Anxiety Disorder: Criterion C Severity -  (FREQUENT)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f120n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Criterion C Notes",
+      "title": "Current Generalized Anxiety Disorder: Criterion C Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f120cnt",
+      "type": "integer",
+      "description": "Current Generalized Anxiety Disorder: Criterion C Criterion C Symptom Count",
+      "title": "Current Generalized Anxiety Disorder: Criterion C Criterion C Symptom Count",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f121i",
+      "description": "Current Generalized Anxiety Disorder: Criterion D: Impairment Severity of IMPAIRMENT",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999",
+          "-8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold (marginal evidence of impairment)",
+        "3": "Mild (Impairment limited to one domain)",
+        "4": "Moderate (Impairment in multiple domains)",
+        "5": "Severe (Clear impairment across 2 or more domains)",
+        "-999": "Inadequate Information",
+        "-8": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f121in",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Criterion D: Impairment Notes",
+      "title": "Current Generalized Anxiety Disorder: Criterion D: Impairment Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f121d",
+      "type": "string",
+      "enumLabels": {
+        "1": "Absent or False",
+        "2": "Subthreshold",
+        "3": "Threshold or True",
+        "-999": "Inadequate Information",
+        "-8": "Not applicable or Missing  (Distress only asked if no impairment)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999",
+          "-8"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Criterion D: Distress  (SIG. DISTRESS)",
+      "title": "Current Generalized Anxiety Disorder: Criterion D: Distress  (SIG. DISTRESS)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f121dn",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Criterion D: Distress Notes",
+      "title": "Current Generalized Anxiety Disorder: Criterion D: Distress Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f122n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Criterion E Notes",
+      "title": "Current Generalized Anxiety Disorder: Criterion E Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f123n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Criterion F Notes",
+      "title": "Current Generalized Anxiety Disorder: Criterion F Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_sad_a_cb02___f68b",
+      "description": "Social Anxiety Disorder: Social Anxiety Disorder Criterion A Meeting People",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F86)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f124n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Diagnosis Notes",
+      "title": "Current Generalized Anxiety Disorder: Diagnosis Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f125n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Age at Onset Notes",
+      "title": "Current Generalized Anxiety Disorder: Age at Onset Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f126n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Panic Attacks Notes",
+      "title": "Current Generalized Anxiety Disorder: Panic Attacks Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_fp1",
+      "type": "integer",
+      "enumLabels": {
+        "1": "False",
+        "3": "True"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Branch - Worst Period of Time",
+      "title": "Current Generalized Anxiety Disorder: Branch - Worst Period of Time",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_fp1n",
+      "type": "string",
+      "description": "Current Generalized Anxiety Disorder: Branch - Worst Period of Time Notes",
+      "title": "Current Generalized Anxiety Disorder: Branch - Worst Period of Time Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f137iv1",
+      "type": "integer",
+      "enumLabels": {
+        "3": "Mild",
+        "4": "Moderate",
+        "5": "Severe  (During that worst time period? Did you worry with no reason?)"
+      },
+      "constraints": {
+        "enum": [
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check  (IMPAIRMENT)",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check  (IMPAIRMENT)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f130v1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check restless",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check restless",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f131v1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check easily fatigued",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check easily fatigued",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f132v1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check irritable",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check irritable",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f133v1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check trouble concentrating",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check trouble concentrating",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_sad_a_cb02___f68c",
+      "description": "Social Anxiety Disorder: Social Anxiety Disorder Criterion A Being observed eating or drinking",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F68)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "scidv_f134v1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check muscle tension",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check muscle tension",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f135v1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check sleep problems",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check sleep problems",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f136sv1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check worry and symptoms everyday",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check worry and symptoms everyday",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f128av1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check worries without reason",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check worries without reason",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "scidv_f129sv1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (During that worst time period Did you worry with no reason?)"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check unable to stop worrying",
+      "title": "Current Generalized Anxiety Disorder: Quick Past PGAD Severity Check unable to stop worrying",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f127n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Past Generalized Anxiety Branch Notes (Have you ever had a time lasting at least several months in which you were feeling anxious and worried for a lot of the time)",
+      "title": "Past Generalized Anxiety Disorder: Past Generalized Anxiety Branch Notes (Have you ever had a time lasting at least several months in which you were feeling anxious and worried for a lot of the time)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f128ltype",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Months",
+        "2": "Years",
+        "3": "Since Age"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Past Generalized Anxiety Disorder: Criterion A  (LENGTH TYPE)",
+      "title": "Past Generalized Anxiety Disorder: Criterion A  (LENGTH TYPE)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_pgad_a_cb03___f128a",
+      "description": "Past Generalized Anxiety Disorder: Criterion A worries without reason",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F128)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_pgad_a_cb03___f128b",
+      "description": "Past Generalized Anxiety Disorder: Criterion A more than others or should have",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F128)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_pgad_a_cb03___f128c",
+      "description": "Past Generalized Anxiety Disorder: Criterion A others thought too much",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present  (Split of parent DSM5 criterion/SCID5 F128)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_sad_a_cb02___f68d",
+      "description": "Social Anxiety Disorder: Social Anxiety Disorder Criterion A Going to the bathroom",
+      "type": "integer",
+      "section": "scidv_anx01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Unchecked",
+        "1": "Checked/Present"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sciddv_f128n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Criterion A Notes",
+      "title": "Past Generalized Anxiety Disorder: Criterion A Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f128l",
+      "type": "integer",
+      "description": "Past Generalized Anxiety Disorder: Criterion A Length",
+      "title": "Past Generalized Anxiety Disorder: Criterion A Length",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f129s",
+      "type": "string",
+      "enumLabels": {
+        "1": "False",
+        "4": "True  (Most of the time did you find it so difficult to control the worry such that once you started worrying you could not stop even if you tried?)",
+        "-8": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "4",
+          "-8"
+        ]
+      },
+      "description": "Past Generalized Anxiety Disorder: Criterion B Severity -  (CONTROL)",
+      "title": "Past Generalized Anxiety Disorder: Criterion B Severity -  (CONTROL)",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f129n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: Criterion B Notes",
+      "title": "Past Generalized Anxiety Disorder: Criterion B Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f130n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: C1 Restlessness Notes",
+      "title": "Past Generalized Anxiety Disorder: C1 Restlessness Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f131n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: C2 Tired Notes",
+      "title": "Past Generalized Anxiety Disorder: C2 Tired Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f132n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: C3 Difficulty Concentrating Notes",
+      "title": "Past Generalized Anxiety Disorder: C3 Difficulty Concentrating Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f133n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: C4 Irritability Notes",
+      "title": "Past Generalized Anxiety Disorder: C4 Irritability Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f134n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: C5 Muscle Tension Notes",
+      "title": "Past Generalized Anxiety Disorder: C5 Muscle Tension Notes",
+      "section": "scidv_anx01"
+    },
+    {
+      "name": "sciddv_f135n",
+      "type": "string",
+      "description": "Past Generalized Anxiety Disorder: C6 Sleep Disturbance Notes",
+      "title": "Past Generalized Anxiety Disorder: C6 Sleep Disturbance Notes",
+      "section": "scidv_anx01"
+    }
+  ]
+}

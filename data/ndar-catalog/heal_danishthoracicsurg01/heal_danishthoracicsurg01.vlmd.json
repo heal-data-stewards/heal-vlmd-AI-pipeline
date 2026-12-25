@@ -1,0 +1,555 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure heal_danishthoracicsurg01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "heal_danishthoracicsurg01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "heal_danishthoracicsurg01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "heal_danishthoracicsurg01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "dtsrunningscl",
+      "description": "Pain affect when running",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtscarryingscl",
+      "description": "Pain affect when carrying",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtswashingscl",
+      "description": "Pain affect when washing self",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtscleaningscl",
+      "description": "Pain affect when cleaning",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtswalkingscl",
+      "description": "Pain affect when walking",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtsstairsscl",
+      "description": "Pain affect when ascending stairs",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtskneelingscl",
+      "description": "Pain affect when kneeling",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtsstandingscl",
+      "description": "Pain affect when standing",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtsoutofbedscl",
+      "description": "Pain affect when getting out of bed",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtsswimmingscl",
+      "description": "Pain affect when swimming",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtscyclingscl",
+      "description": "Pain affect when cycling",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtsdrivingscl",
+      "description": "Pain affect when driving",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtslyingopsidescl",
+      "description": "Pain affect when lying on operative side",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtscoughingscl",
+      "description": "Pain affect when coughing",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtssittingscl",
+      "description": "Pain affect when sitting",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtswatchtvscl",
+      "description": "Pain affect when watching TV",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtssleepscl",
+      "description": "Pain affect when sleeping",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "96"
+        ]
+      },
+      "enumLabels": {
+        "0": "Pain impairs me not at all",
+        "1": "Pain impairs me a little",
+        "2": "Pain impairs me somewhat",
+        "3": "Pain impairs me a lot",
+        "4": "I never do this activity due to pain",
+        "96": "I never do this activity"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dtssumscore",
+      "description": "Sum score - Calculate summary score as sum of all 17 item responses. Omit any answers scored as 96.",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 68
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dts2ndsumscore",
+      "description": "2nd sum score - Calculate the second summary score of items 2-9, 11, and 13. Omit any answers scored as 96.",
+      "type": "integer",
+      "section": "heal_danishthoracicsurg01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 36
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

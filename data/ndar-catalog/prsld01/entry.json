@@ -1,0 +1,19 @@
+{
+  "short_name": "prsld01",
+  "reviewed": true,
+  "nda_definition_hash": "2bb2c86c9346e2fe37a3b57a740f34ca49fdc945cc8c0a35fa8824b9ba00ccb7",
+  "nda_element_count": 94,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 94,
+    "from_published": 88,
+    "from_extractor": 6,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}
