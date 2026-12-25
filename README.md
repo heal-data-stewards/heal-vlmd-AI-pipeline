@@ -467,6 +467,10 @@ mapping file itself looks like:
 ```
 
 This writes `formats/12345678.yaml`. Future files from this study are auto-detected.
+`--applid` is optional: without it, the file is named after `--hdp-id` (`formats/HDP01234.yaml`),
+and one of the two is required. The name can't contain `/` or `\` or start with `.`. The
+command also refuses a mapping without `name_column`, or whose `type_mapping`, `levels`,
+`section` or `enum_ordered` isn't an object, and exits 1 with a message saying what to fix.
 
 #### 3. Convert
 
@@ -654,7 +658,7 @@ A bot or developer then:
 - Collects corrections through conversation
 - Runs `vlmd_interview.py save` with the confirmed mapping
 
-The result is `formats/{applid}.yaml`. Next time a file from this study arrives, it scores at the top of detection automatically — the YAML's `detection.signature_columns` is set to the study's known column names.
+The result is `formats/{applid}.yaml` (or `formats/{hdp-id}.yaml` when there's no APPL_ID). Next time a file from this study arrives, it scores at the top of detection automatically — the YAML's `detection.signature_columns` is set to the study's known column names.
 
 ---
 
@@ -708,7 +712,7 @@ The pipeline is designed from the start to be driven by a conversational interfa
 |--------|------------------------|-------------------|
 | `vlmd_lookup.py --json` | Fetch study info and APPL_ID before asking the user anything | stdout JSON |
 | `vlmd_detect.py --input FILE --output-json PATH` | Identify the file format | JSON at `PATH` (`run_pipeline.py` uses `work/{hdp-id}/vlmd_detection.json`) |
-| `vlmd_interview.py save` | Save a user-confirmed mapping after conversation | `formats/{applid}.yaml` |
+| `vlmd_interview.py save` | Save a user-confirmed mapping after conversation | `formats/{applid}.yaml`, or `formats/{hdp-id}.yaml` without an APPL_ID |
 | `run_pipeline.py` | Run the full conversion once study and format are confirmed | Files in `output/`, exit code (table above) |
 | `chat_pipeline.py` | The earlier conversational prototype: the same stages as a Python generator that pauses at checkpoints and resumes via `.send()`. vlmd-app's frontend no longer uses it (see [MCP server](#mcp-server)) | `Prompt` objects |
 
@@ -768,7 +772,7 @@ python chat_pipeline.py --input demo/demo_dd.csv --hdp-id DEMO001
 | `list_flagged_fields` | `vlmd_review.list_flagged_fields` | Flagged fields with what fixup proposes |
 | `apply_corrections` | `vlmd_review.apply_corrections` | For the client application, not the model |
 | `merge_vlmd` | `vlmd_merge.merge` | Final write; returns `valid`, `error_count` and `errors` |
-| `save_format_mapping` | `vlmd_interview.save_format` | |
+| `save_format_mapping` | `vlmd_interview.save_format` | `applid` is optional; without it the format is named after `hdp_id`. Returns `success: false` with a reason, never a bare tool error |
 
 `validate_vlmd` and `merge_vlmd` return `{valid, error_count, errors, truncated}`. Errors are strings, at most 10, with `truncated` set when there were more. The resource `skill://vlmd-conversion` (`mcp_server/skill.md`) holds the instructions for driving the tools conversationally, including which calls need the user's confirmation first.
 
@@ -792,7 +796,7 @@ python mcp_server/verify.py                      # manual smoke test against a r
 docker build -f mcp_server/Dockerfile .          # build context is the repo root
 ```
 
-File paths are resolved on the server's filesystem, and every one must be under the data root, `MCP_DATA_ROOT` (default `work/mcp`, created at startup; `/data` in the Docker image, the volume it shares with vlmd-app's `ai-pipeline`). A relative path is taken relative to the data root. A file argument must name something inside the data root rather than the data root itself; only `merge_vlmd`'s `output_dir` may be the data root. The server refuses to start if the data root is the repo or a directory above it, since tools could then read `.env`, or a directory inside the repo other than `work/` or one under it, since tools could then rewrite the code, formats or prompts. `format_yaml` arguments must instead be under the repo's `formats/`, and a relative one is taken relative to the repo root, so `formats/generic-csv.yaml` works. A tool given any other path returns `success: false` without reading or writing anything. `save_format_mapping` refuses an `applid` that isn't a plain file name or that already has a format YAML, whether a built-in one such as `generic-csv` or a saved study format such as `10154341` (`python vlmd_interview.py save` replaces a saved one, keeping the old one as `.bak`), and `merge_vlmd` refuses an `appl_id`, `study_label` or `file_stem` that would put its output outside `output_dir`. LLM tools read credentials from the server's `.env` or environment.
+File paths are resolved on the server's filesystem, and every one must be under the data root, `MCP_DATA_ROOT` (default `work/mcp`, created at startup; `/data` in the Docker image, the volume it shares with vlmd-app's `ai-pipeline`). A relative path is taken relative to the data root. A file argument must name something inside the data root rather than the data root itself; only `merge_vlmd`'s `output_dir` may be the data root. The server refuses to start if the data root is the repo or a directory above it, since tools could then read `.env`, or a directory inside the repo other than `work/` or one under it, since tools could then rewrite the code, formats or prompts. `format_yaml` arguments must instead be under the repo's `formats/`, and a relative one is taken relative to the repo root, so `formats/generic-csv.yaml` works. A tool given any other path returns `success: false` without reading or writing anything. `save_format_mapping` refuses an `applid` (or, without one, an `hdp_id`) that isn't a plain file name or that already has a format YAML, whether a built-in one such as `generic-csv` or a saved study format such as `10154341` (`python vlmd_interview.py save` replaces a saved one, keeping the old one as `.bak`), and `merge_vlmd` refuses an `appl_id`, `study_label` or `file_stem` that would put its output outside `output_dir`. LLM tools read credentials from the server's `.env` or environment.
 
 The server listens on `127.0.0.1` unless `MCP_SERVER_HOST` says otherwise, so other machines can't reach it, and the [MCP SDK's DNS-rebinding protection](https://py.sdk.modelcontextprotocol.io/run/deploy/#before-anything-else-the-host-allowlist) is on. The Docker image sets `0.0.0.0`, because the calling container has to reach it across the container network; keep it private there by not publishing the port beyond the host's loopback, and in Kubernetes by a ClusterIP Service with no ingress. On a non-loopback address the SDK checks no `Host` header unless `MCP_ALLOWED_HOSTS` lists the names callers use (comma-separated, `name:*` for any port, e.g. `mcp-server:*`); other requests then get 421. Browser pages served from one of those names, such as MCP Inspector on `localhost` when `localhost:*` is listed, may call the server; pages on any other site get 403. The image doesn't set it, since the name depends on the deployment, and the server warns at startup when it is missing.
 
@@ -866,7 +870,7 @@ heal-vlmd-AI-pipeline/
 ├── vlmd_detect.py               Format detection (rule-based + LLM fallback)
 ├── vlmd_clean.py                HTML, encoding and choice-list cleanup of a CSV (no LLM)
 ├── vlmd_convert.py              YAML-driven field mapper (no LLM)
-├── vlmd_interview.py            Save unknown format as formats/{applid}.yaml
+├── vlmd_interview.py            Save unknown format as formats/{applid or hdp-id}.yaml
 ├── vlmd_lint.py                 Schema validation via healdata_utils
 ├── vlmd_fixup.py                LLM fixup for flagged rows (chunked, checkpointed)
 ├── vlmd_description_triage.py   LLM triage for short/placeholder descriptions (proposes, doesn't decide)

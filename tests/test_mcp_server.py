@@ -201,7 +201,10 @@ NOT_DATA_PATH_ARGS = {
     ("merge_vlmd", "format_name"): "recorded in metadata.yaml",
     ("merge_vlmd", "input_filename"): "recorded in metadata.yaml, never opened",
     ("save_format_mapping", "mapping"): "the mapping itself",
-    ("save_format_mapping", "hdp_id"): "recorded in the saved YAML",
+    (
+        "save_format_mapping",
+        "hdp_id",
+    ): "the formats/ file name without an applid; see test_interview",
     ("save_format_mapping", "source_file"): "recorded in the saved YAML, never opened",
     ("save_format_mapping", "columns"): "column names",
 }

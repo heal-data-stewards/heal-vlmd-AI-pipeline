@@ -1,14 +1,18 @@
-"""Unit tests for vlmd_interview: saving a confirmed mapping as formats/{applid}.yaml.
+"""Unit tests for vlmd_interview: saving a confirmed mapping as a format YAML.
 
-Put tests here for save_format() and build_format_yaml(), called with a tmp_path
-formats_dir so nothing is written into the repo's formats/.
+Put tests here for save_format() and its helpers, and for how the MCP tool that wraps it,
+save_format_mapping in mcp_server/server.py, reports their errors (which names that tool
+may write is tested in test_mcp_server.py). Every test writes into tmp_path, never into
+the repo's formats/.
 """
 
 import sys
 
 import pytest
+import yaml
 
 import vlmd_interview
+from mcp_server import server
 from vlmd_interview import save_format
 
 MAPPING = {"name_column": "Variable", "description_column": "Label"}
@@ -31,9 +35,7 @@ def test_save_format_writes_applid_yaml(tmp_path, applid):
     assert (tmp_path / f"{applid}.yaml").exists()
 
 
-@pytest.mark.parametrize(
-    "applid", ["../escaped", "sub/escaped", "sub\\escaped", ".hidden", "..", ""]
-)
+@pytest.mark.parametrize("applid", ["../escaped", "sub/escaped", "sub\\escaped", ".hidden", ".."])
 def test_save_format_refuses_an_applid_that_isnt_a_plain_file_name(tmp_path, applid):
     formats_dir = tmp_path / "formats"
     formats_dir.mkdir()
@@ -118,3 +120,155 @@ def test_cli_save_exits_1_for_an_unsafe_applid(tmp_path, monkeypatch, capsys):
     assert exc.value.code == 1
     assert "can't be used as a file name" in capsys.readouterr().err
     assert list(tmp_path.parent.rglob("escaped*")) == []
+
+
+# --- Naming the saved format ---
+# The file is formats/{APPL_ID}.yaml, or formats/{HDP ID}.yaml without an APPL_ID (#74).
+
+
+def test_saved_under_the_appl_id(tmp_path):
+    path = vlmd_interview.save_format("12345678", MAPPING, hdp_id="HDP01234", formats_dir=tmp_path)
+
+    doc = yaml.safe_load((tmp_path / "12345678.yaml").read_text(encoding="utf-8"))
+    assert path == str(tmp_path / "12345678.yaml")
+    assert doc["format_name"] == "12345678"
+    assert doc["_source"]["appl_id"] == "12345678"
+
+
+def test_numeric_appl_id_is_accepted(tmp_path):
+    vlmd_interview.save_format(12345678, MAPPING, formats_dir=tmp_path)
+
+    assert (tmp_path / "12345678.yaml").exists()
+
+
+@pytest.mark.parametrize("applid", [None, ""])
+def test_without_an_appl_id_the_hdp_id_names_it(tmp_path, applid):
+    path = vlmd_interview.save_format(applid, MAPPING, hdp_id="HDP99996", formats_dir=tmp_path)
+
+    doc = yaml.safe_load((tmp_path / "HDP99996.yaml").read_text(encoding="utf-8"))
+    assert path == str(tmp_path / "HDP99996.yaml")
+    assert doc["format_name"] == "HDP99996"
+    assert doc["_source"]["appl_id"] == ""
+    assert doc["_source"]["hdp_id"] == "HDP99996"
+
+
+def test_neither_id_is_an_error(tmp_path):
+    with pytest.raises(ValueError, match="APPL_ID or an HDP ID"):
+        vlmd_interview.save_format("", MAPPING, formats_dir=tmp_path)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_an_hdp_id_that_isnt_a_plain_file_name_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="hdp_id '../escape' can't be used as a file name"):
+        save_format(None, MAPPING, hdp_id="../escape", formats_dir=tmp_path / "formats")
+    assert not (tmp_path / "escape.yaml").exists()
+
+
+@pytest.mark.parametrize("applid", [None, ""])
+def test_saving_again_under_an_hdp_id_backs_up_under_that_name(tmp_path, applid):
+    for _ in range(2):
+        save_format(applid, MAPPING, hdp_id="HDP99996", formats_dir=tmp_path)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["HDP99996.yaml", "HDP99996.yaml.bak"]
+
+
+# --- Checking the mapping ---
+# A mapping that can't be saved is refused with a message saying what to fix.
+
+
+def test_mapping_without_a_name_column_is_refused(tmp_path):
+    with pytest.raises(ValueError, match="name_column"):
+        vlmd_interview.save_format("1", {"description_column": "d"}, formats_dir=tmp_path)
+
+
+@pytest.mark.parametrize(
+    "mapping",
+    [
+        {"name": "var_key", "description": "human_label", "type": "kind", "section": "group_name"},
+        # A retry that adds only name_column would save a format without descriptions.
+        {"name": "var_key", "description": "human_label", "name_column": "var_key"},
+    ],
+)
+def test_the_short_review_mapping_is_refused_by_name(tmp_path, mapping):
+    with pytest.raises(ValueError, match="Pass its `proposed_mapping` instead.*description_column"):
+        save_format("1", mapping, formats_dir=tmp_path)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_review_mapping_keys_match_what_detection_returns():
+    """The short mapping's keys, apart from section, which proposed_mapping has too."""
+    from vlmd_detect import review_mapping
+
+    spec = {"format_yaml_path": None, "proposed_mapping": MAPPING, "columns": ["Variable", "Label"]}
+    short = review_mapping(spec, vlmd_interview.FORMATS_DIR)
+    assert set(short) - {"section"} == set(vlmd_interview.REVIEW_MAPPING_KEYS)
+
+
+@pytest.mark.parametrize("key", vlmd_interview.MAPPING_OBJECT_KEYS)
+def test_parts_that_must_be_objects_are_checked(tmp_path, key):
+    with pytest.raises(TypeError, match=rf"mapping\['{key}'\] must be an object"):
+        vlmd_interview.save_format("1", {**MAPPING, key: "group_name"}, formats_dir=tmp_path)
+
+
+# --- The save_format_mapping MCP tool ---
+# The tool must return success false with a reason, never raise: a raised exception
+# reaches the model as a bare "Error executing tool", which it then explains by guessing.
+
+
+@pytest.fixture
+def save_into_tmp(tmp_path, monkeypatch):
+    monkeypatch.setattr(vlmd_interview, "FORMATS_DIR", tmp_path)
+    return tmp_path
+
+
+def test_tool_saves_under_the_hdp_id_without_an_appl_id(save_into_tmp):
+    result = server.save_format_mapping(MAPPING, hdp_id="HDP99996")
+
+    assert result == {"success": True, "format_yaml": str(save_into_tmp / "HDP99996.yaml")}
+
+
+def test_tool_does_not_replace_a_format_saved_under_the_hdp_id(save_into_tmp):
+    assert server.save_format_mapping(MAPPING, hdp_id="HDP99996")["success"] is True
+
+    result = server.save_format_mapping({"name_column": "other"}, hdp_id="HDP99996")
+
+    assert result["success"] is False
+    assert "already holds a saved mapping" in result["error"]
+    assert [p.name for p in save_into_tmp.iterdir()] == ["HDP99996.yaml"]
+
+
+def test_tool_accepts_columns_as_a_comma_separated_string(save_into_tmp, monkeypatch):
+    seen = {}
+    real = vlmd_interview.save_format
+
+    def spy(*args, **kwargs):
+        seen["columns"] = kwargs["columns"]
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(vlmd_interview, "save_format", spy)
+
+    result = server.save_format_mapping(MAPPING, applid="1", columns="var_key, human_label")
+
+    assert result["success"] is True
+    assert seen["columns"] == ["var_key", "human_label"]
+
+
+def test_tool_reports_a_bad_mapping_as_a_failure(save_into_tmp):
+    result = server.save_format_mapping({**MAPPING, "section": "group_name"}, applid="1")
+
+    assert result["success"] is False
+    assert "mapping['section'] must be an object" in result["error"]
+
+
+def test_tool_reports_an_unexpected_error_with_its_text(monkeypatch):
+    def broken(*args, **kwargs):
+        raise PermissionError("[Errno 13] Permission denied: 'formats/1.yaml'")
+
+    monkeypatch.setattr(vlmd_interview, "save_format", broken)
+
+    result = server.save_format_mapping(MAPPING, applid="1")
+
+    assert result == {
+        "success": False,
+        "error": "Saving the format failed: PermissionError: "
+        "[Errno 13] Permission denied: 'formats/1.yaml'",
+    }

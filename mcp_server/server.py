@@ -814,25 +814,38 @@ def merge_vlmd(
 
 @mcp.tool()
 def save_format_mapping(
-    applid: str,
     mapping: dict,
+    applid: str | int | None = None,
     hdp_id: str = "",
     source_file: str = "",
-    columns: list[str] | None = None,
+    columns: list[str] | str | None = None,
 ) -> dict:
     """Save a confirmed column mapping (from detect_format's proposed_mapping,
     after the user has reviewed and approved it) as a reusable format YAML,
     so this study's format is recognized automatically next time.
 
     Only call this after the user has explicitly confirmed the proposed
-    mapping is correct — never save an unconfirmed guess. Refuses an applid
+    mapping is correct — never save an unconfirmed guess. Refuses a name
     that already has a format YAML, built-in or saved: this tool never
     replaces one.
 
-    Returns: format_yaml (the saved path — pass this to convert_to_vlmd).
+    mapping is detect_format's `proposed_mapping`, whole and unchanged apart from
+    corrections the user asked for (keys such as name_column, description_column,
+    type_mapping, levels). Don't pass its shorter `mapping` (name, description,
+    type), which is only for showing the user.
+
+    Give applid (the study's APPL_ID) if you know it, otherwise hdp_id (e.g.
+    HDP01234): the format is saved as formats/{applid}.yaml, or
+    formats/{hdp_id}.yaml when there is no applid. Don't make up an APPL_ID.
+    columns is the file's column names, as a list or comma-separated.
+
+    Returns: format_yaml (the saved path — pass this to convert_to_vlmd), or
+    success false with an error saying what was wrong.
     """
     from vlmd_interview import save_format
 
+    if isinstance(columns, str):
+        columns = [c.strip() for c in columns.split(",") if c.strip()]
     try:
         path = save_format(
             applid,
@@ -842,8 +855,12 @@ def save_format_mapping(
             columns=columns,
             replace_saved=False,
         )
-    except ValueError as e:  # not a plain file name, or a format YAML already exists
+    except (TypeError, ValueError) as e:
         return _fail(str(e))
+    # Anything else would reach the model as a bare "Error executing tool", with no
+    # reason it could pass on, so return the exception's own text instead.
+    except Exception as e:  # noqa: BLE001
+        return _fail(f"Saving the format failed: {type(e).__name__}: {e}")
     return _ok(format_yaml=path)
 
 
