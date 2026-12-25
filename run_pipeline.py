@@ -19,6 +19,7 @@ from pathlib import Path
 import yaml
 
 from cli_ui import bold, print_action_required
+from llm_client import DEFAULT_MODEL
 
 PIPELINE_DIR = Path(__file__).parent
 WORK_DIR = PIPELINE_DIR / "work"
@@ -226,7 +227,7 @@ def run(
     title: str,
     study_label: str,
     name: str | None = None,
-    model: str = "azure-gpt-4.1-mini",
+    model: str = DEFAULT_MODEL,
     skip_llm: bool = False,
     no_detect: bool = False,
     output_dir: Path = OUTPUT_DIR,
@@ -584,7 +585,7 @@ Examples:
         "Example: --name HBCD_datadictionary → HDP01258_HBCD_datadictionary.vlmd.json",
     )
     ap.add_argument(
-        "--model", default="azure-gpt-4.1-mini", help="LLM model key (default: azure-gpt-4.1-mini)"
+        "--model", default=DEFAULT_MODEL, help=f"LLM model key (default: {DEFAULT_MODEL})"
     )
     ap.add_argument(
         "--output-dir",

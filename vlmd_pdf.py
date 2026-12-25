@@ -9,7 +9,7 @@ detect → convert → fixup pipeline handles the rest.
 
 Usage (standalone):
     python vlmd_pdf.py --input codebook.pdf --output work/extracted.csv
-    python vlmd_pdf.py --input codebook.pdf --output work/extracted.csv --model azure-gpt-4.1-mini
+    python vlmd_pdf.py --input codebook.pdf --output work/extracted.csv --model azure-gpt-6-luna
 
 Called automatically by run_pipeline.py when --input ends in .pdf.
 """
