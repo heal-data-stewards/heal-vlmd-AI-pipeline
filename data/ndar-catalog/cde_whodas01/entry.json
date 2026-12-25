@@ -1,0 +1,19 @@
+{
+  "short_name": "cde_whodas01",
+  "reviewed": true,
+  "nda_definition_hash": "88886f48b601e95149ec133f8948591b7c4e4b0b5670a4ce814326df1be4a1dc",
+  "nda_element_count": 18,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 18,
+    "from_published": 18,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

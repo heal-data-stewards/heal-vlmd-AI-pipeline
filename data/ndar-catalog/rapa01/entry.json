@@ -1,0 +1,19 @@
+{
+  "short_name": "rapa01",
+  "reviewed": true,
+  "nda_definition_hash": "6f35178c08e598bdea33b7206bf11a523b3f5f755c1cf07e67abce078e81c7cb",
+  "nda_element_count": 16,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 16,
+    "from_published": 16,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

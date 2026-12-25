@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_gss801",
+  "reviewed": true,
+  "nda_definition_hash": "d9a2ef0b0a7bda1abe9f02901355a34207432d5373b4405ebed8552acf33942f",
+  "nda_element_count": 16,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 16,
+    "from_published": 16,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

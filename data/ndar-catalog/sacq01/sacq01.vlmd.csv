@@ -1,0 +1,338 @@
+schemaVersion,section,name,title,description,type,format,constraints.required,constraints.maxLength,constraints.enum,constraints.pattern,constraints.maximum,constraints.minimum,enumLabels,enumOrdered,missingValues,trueValues,falseValues,standardsMappings[0].instrument.url,standardsMappings[0].instrument.source,standardsMappings[0].instrument.title,standardsMappings[0].instrument.id,standardsMappings[0].item.url,standardsMappings[0].item.source,standardsMappings[0].item.id,relatedConcepts[0].url,relatedConcepts[0].title,relatedConcepts[0].source,custom
+0.3.2,sacq01,subjectkey,,The NDAR Global Unique Identifier (GUID) for research subject,string,,,,,,,,,,,,,,,,,,,,,,,required=Required
+0.3.2,sacq01,src_subject_id,,Subject ID how it's defined in lab/project,string,,,,,,,,,,,,,,,,,,,,,,,"required=Required|aliases=id,newid,subject_id"
+0.3.2,sacq01,interview_date,,Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY,date,,,,,,,,,,,,,,,,,,,,,,,required=Required
+0.3.2,sacq01,interview_age,,"Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",integer,,,,,,1440,0,,,,,,,,,,,,,,,,required=Required
+0.3.2,sacq01,sex,,Sex of subject at birth,string,,,,M|F|O|NR,,,,M=Male|F=Female|O=Other|NR=Not reported,,,,,,,,,,,,,,,required=Required|aliases=gender
+0.3.2,sacq01,strconheartdis,,Does the child/patient have heart disease?,string,,,,Yes|No|999|Ref,,,,Yes=Yes|No=No|999=NA/NK/missing|Ref=refused,,,,,,,,,,,,,,,"required=Required|aliases=como_heart,heart,mc1t,scq_01,scqheartdx"
+0.3.2,sacq01,scq_01_a,,Heart Disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_heart_tx,hrt_trt,mc2t,scqheartdxtreat"
+0.3.2,sacq01,scq_01_b,,Heart Disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_heart_limit,hrt_lmt"
+0.3.2,sacq01,quesmoth_probhighbp,,Hypertension (High blood pressure),string,,,,Yes|No|Don't Know,,,,,,,,,,,,,,,,,,,"required=Recommended|aliases=bp,cmb_qn1b,como_high_bp,mc1q,scq_02,scqhtndx"
+0.3.2,sacq01,scq_02_a,,High Blood pressure treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=bp_trt,cmb_qn2b,como_high_bp_tx,mc2q,scqhtntreat"
+0.3.2,sacq01,scq_02_b,,High Blood Pressure limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=bp_lmt,como_high_bp_limit"
+0.3.2,sacq01,rev_lung,,Lung disease,string,,,,Yes|No|NK,,,,Yes=Yes|No=No|NK=Not known,,,,,,,,,,,,,,,"required=Recommended|aliases=como_lung,lung,scq_03,scqlungdx"
+0.3.2,sacq01,scq_03_a,,Lung Disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_lung_tx,lung_trt,scqlungdxtreat"
+0.3.2,sacq01,scq_03_b,,Lung Disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_lung_limit,lung_lmt"
+0.3.2,sacq01,rev_endodiabetes,,Diabetes,string,,,,Yes|No|NK,,,,Yes=Yes|No=No|NK=Not known,,,,,,,,,,,,,,,"required=Required|aliases=cmb_qn1a,como_diabetes,diabetes,mc1g,scq_04,scqdm"
+0.3.2,sacq01,scq_04_a,,Diabetes treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=cmb_qn2a,como_diabetes_tx,diab_trt,mc2g,scqdmtreat"
+0.3.2,sacq01,scq_04_b,,Diabetes limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_diabetes_limit,diab_lmt"
+0.3.2,sacq01,scq_05,,Ulcer or Stomach Disease,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_ulcer,mc1l,ulcer"
+0.3.2,sacq01,scq_05_a,,Ulcer or Stomach disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_ulcer_tx,mc2l,ulc_trt"
+0.3.2,sacq01,scq_05_b,,Ulcer or Stomach disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_ulcer_limit,ulc_lmt"
+0.3.2,sacq01,strconkidney,,Does the child/patient have kidney disease?,string,,,,Yes|No,,,,,,,,,,,,,,,,,,,"required=Recommended|aliases=como_kidney,kidney,mc1n,scq_06,scqkidneydx"
+0.3.2,sacq01,scq_06_a,,Kidney disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_kidney_tx,kid_trt,mc2n,scqkidneydxtreat"
+0.3.2,sacq01,scq_06_b,,Kidney disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_kidney_limit,kid_lmt"
+0.3.2,sacq01,scq_07,,Liver Disease,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_liver,liver,mc1o,scqliverdx"
+0.3.2,sacq01,scq_07_a,,Liver disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_liver_tx,liv_trt,mc2o,scqliverdxtreat"
+0.3.2,sacq01,scq_07_b,,Liver disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_liver_limit,liv_lmt"
+0.3.2,sacq01,rev_hemanemia,,Anemia,string,,,,Yes|No|NK,,,,Yes=Yes|No=No|NK=Not known,,,,,,,,,,,,,,,"required=Recommended|aliases=anemia,como_anemia,scq_08,scqblooddx"
+0.3.2,sacq01,scq_08_a,,Anemia or other blood disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=ane_trt,como_anemia_tx,scqblooddxtreat"
+0.3.2,sacq01,scq_08_b,,Anemia or other blood disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=ane_lmt,como_anemia_limit"
+0.3.2,sacq01,cfmh_othr_cancer,,Cancer,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=cancer,como_cancer,mc1z,scq_09,scqcancer"
+0.3.2,sacq01,scq_09_a,,Cancer treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=canc_trt,como_cancer_tx,mc2z,scqcancertreat"
+0.3.2,sacq01,scq_09_b,,Cancer limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=can_lmt,como_cancer_limit"
+0.3.2,sacq01,rev_headseizure,,Seizures,string,,,,Yes|No|NK|NS,,,,Yes=Yes|No=No|NK=Not known|NS=Not sure,,,,,,,,,,,,,,,"required=Required|aliases=como_seizure,scq_10,seizure"
+0.3.2,sacq01,scq_10_a,,Seizure disorder treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_seizure_tx,seiz_trt"
+0.3.2,sacq01,scq_10_b,,Seizure limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_seizure_limit,seiz_lmt"
+0.3.2,sacq01,condition_neurological,,Other Neurological Disorder - Y = Checked,string,,,,Yes|No,,,,,,,,,,,,,,,,,,,"required=Recommended|aliases=como_neurological,neuro,scq_11,scqdneuro"
+0.3.2,sacq01,scq_11_a,,Other neurological disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_neurological_tx,neur_trt,scqdneurotreat"
+0.3.2,sacq01,scq_11_b,,Other neurological disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_neurological_limit,neur_lmt"
+0.3.2,sacq01,thyroid,,Thyroid disease,integer,,,,1|0|-7,,,,1=Yes|0=No|-7=Refused,,,,,,,,,,,,,,,"required=Recommended|aliases=como_thyroid,scq_12,scqdthyroid"
+0.3.2,sacq01,scq_12_a,,Thyroid disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_thyroid_tx,scqdthyroidtreat,thyr_trt"
+0.3.2,sacq01,scq_12_b,,Thyroid disease limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_thyroid_limit,thyr_lmt"
+0.3.2,sacq01,scq_13,,"Osteoarthritis, degenerative arthritis",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_osteoarthritis,mc1b,osteo"
+0.3.2,sacq01,scq_13_a,,"Osteoarthritis, degenerative arthritis treatment",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_osteoarthritis_tx,mc2b,ost_trt"
+0.3.2,sacq01,scq_13_b,,"Osteoarthritis, degenerative arthritis limit activities",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_osteoarthritis_limit,ost_lmt"
+0.3.2,sacq01,wk_backpain,,Back pain,string,,,,No|Yes,,,,No=0|Yes=1,,,,,,,,,,,,,,,"required=Recommended|aliases=backpain,como_backpain,scq_14"
+0.3.2,sacq01,scq_14_a,,Back pain treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=back_trt,como_backpain_tx"
+0.3.2,sacq01,scq_14_b,,Back pain limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=back_lmt,como_backpain_limit"
+0.3.2,sacq01,scq_15,,Rheumatoid arthritis,integer,,,,0|1|-900|-300,,,,0=No|1=Yes|-900=Missing|-300=N/A,,,,,,,,,,,,,,,"required=Recommended|aliases=como_rheumatoid,mc1a,rheuma"
+0.3.2,sacq01,scq_15_a,,Rheumatoid arthritis treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_rheumatoid_tx,mc2a,rheu_trt"
+0.3.2,sacq01,scq_15_b,,Rheumatoid arthritis limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=como_rheumatoid_limit,rheu_lmt"
+0.3.2,sacq01,scq_16_a,,Other medical problems treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=mc2aa,scq_oth"
+0.3.2,sacq01,scq_16_a1,,Other medical problems treatment specify,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=oth_trt
+0.3.2,sacq01,scq_16_b,,Other medical problems limit activities,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=oth_lmt
+0.3.2,sacq01,scq_score_anemia,,scores anemia sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_back,,scores back sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_bp,,scores high blood pressure sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_cancer,,scores cancer sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_diabetes,,scores diabetes sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_heartdisease,,Heart disease sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_kidney,,scores kidney disease sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_liver,,scores liver disease sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_lung,,scores lung disease sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_osteo,,scores osteo sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_othermed1,,scores other medical issues sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_otherneuro,,scores Other neuro problems sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_rheuma,,scores rheumatism sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_seizure,,scores seizure sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_thyroid,,scores thyroid sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_score_ulcer,,scores ulcers sum of (present+treatment+limit activities),number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_total_score,,SCQ total score,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,subject_description,,"Subject related information (e.g the affection, phenotype, disease information, etc.).",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,site,,Site - Study Site,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,study,,"Study; The code for each individual study - e.g., the name of the study in multi-grant collections",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mcdays
+0.3.2,sacq01,week,,Week in level/study - 99=week 10-week 14,number,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,days_baseline,,Days since baseline,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=date
+0.3.2,sacq01,vis_type,,Visit type,integer,,,,0|1|2,,,,"0=doctor's office/In person|1=Phone/remote|2=No, not phone interview",,,,,,,,,,,,,,,required=Recommended|aliases=phone
+0.3.2,sacq01,visit,,"Visit name - e.g., Baseline, 6-Month Follow Up, Year 2, Daily",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=timept
+0.3.2,sacq01,scq_17_sp,,Specify any other bone or joint problems,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1c_sp
+0.3.2,sacq01,scq_17_a,,Has a doctor ever told you that you have-Any other bone or joint problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1c
+0.3.2,sacq01,scq_17_b,,Are you currently receiving tx for this condition- Any other bone or joint problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2c
+0.3.2,sacq01,scq_18_a,,Has a doctor ever told you that you have-Asthma,integer,,,,0|1|9,,,,0=No|1=Yes|9=Not Sure,,,,,,,,,,,,,,,required=Recommended|aliases=mc1d
+0.3.2,sacq01,scq_18_b,,Are you currently receiving treatment for this condition- Asthma,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2d
+0.3.2,sacq01,scq_19_a,,Has a doctor ever told you that you have-Chronic bronchitis,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1e
+0.3.2,sacq01,scq_19_b,,Are you currently receiving treatment for this condition- Chronic bronchitis,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2e
+0.3.2,sacq01,scq_20_sp,,Specify any other respiratory problems,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1f_sp
+0.3.2,sacq01,scq_20_a,,Has a doctor ever told you that you have-Any other respiratory problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1f
+0.3.2,sacq01,scq_20_b,,Are you currently receiving treatment for this condition- Any other respiratory problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2f
+0.3.2,sacq01,scq_21_a,,Has a doctor ever told you that you have-Gestational diabetes,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1h
+0.3.2,sacq01,scq_21_b,,Are you currently receiving treatment for this condition- Gestational diabetes,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2h
+0.3.2,sacq01,scq_22_sp,,Specify problems with menstrual cycle,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1i_sp
+0.3.2,sacq01,scq_22_a,,Has a doctor ever told you that you have-Problems with menstrual cycle,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1i
+0.3.2,sacq01,scq_22_b,,Are you currently receiving treatment for this condition- Problems with menstrual cycle,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2i
+0.3.2,sacq01,scq_23_sp,,Specify any other gynecological problem,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1j_sp
+0.3.2,sacq01,scq_23_a,,Has a doctor ever told you that you have-Any other gynecological problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1j
+0.3.2,sacq01,scq_23_b,,Are you currently receiving treatment for this condition- Any other gynecological problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2j
+0.3.2,sacq01,scq_24_sp,,Specify any other endocrine or hormone problem,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1k_sp
+0.3.2,sacq01,scq_24_a,,Has a doctor ever told you that you have-Any other endocrine or hormone problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1k
+0.3.2,sacq01,scq_24_b,,Are you currently receiving treatment for this condition- Any other endocrine or hormone problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2k
+0.3.2,sacq01,scq_25_sp,,Specify any other gastrointestinal problem,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1m_sp
+0.3.2,sacq01,scq_25_a,,Has a doctor ever told you that you have-Any other gastrointestinal problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1m
+0.3.2,sacq01,scq_25_b,,Are you currently receiving treatment for this condition-Any other gastrointestinal problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2m
+0.3.2,sacq01,scq_26_sp,,Specify any kind of problem with bladder or kidney or urination,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1n_sp
+0.3.2,sacq01,scq_27_sp,,Specify any kind of liver condition,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1o_sp
+0.3.2,sacq01,scq_28_a,,Has a doctor ever told you that you have-Congestive heart failure,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1p
+0.3.2,sacq01,scq_28_b,,Are you currently receiving treatment for this condition-Congestive heart fail,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2p
+0.3.2,sacq01,scq_29_a,,Has a doctor ever told you that you have-A problem with obesity or a weight problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1r
+0.3.2,sacq01,scq_29_b,,Are you currently receiving treatment for this condition- A problem with obesity or a weight problem,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2r
+0.3.2,sacq01,scq_30_a,,Has a doctor ever told you that you have-High cholesterol or lipids,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=mc1s,scqdhighcholes"
+0.3.2,sacq01,scq_30_b,,Are you currently receiving treatment for this condition-High cholesterol or lipids,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,"required=Recommended|aliases=mc2s,scqdhicholestx"
+0.3.2,sacq01,scq_31_a,,Has a doctor ever told you that you have-Angina or angina pectoris,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1u
+0.3.2,sacq01,scq_31_b,,Are you currently receiving treatment for this condition-Angina or angina pectoris,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2u
+0.3.2,sacq01,scq_32_a,,Has a doctor ever told you that you have-Heart attack or myocardial infarction,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1v
+0.3.2,sacq01,scq_32_b,,Are you currently receiving treatment for this condition-Heart attack or myocardial infarction,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2v
+0.3.2,sacq01,scq_33_sp,,Specify any kind of heart condition or heart disease that we have not talked about,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1w_sp
+0.3.2,sacq01,scq_33_a,,Has a doctor ever told you that you have-Any kind of heart conditionor heart disease that we have not talked about,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1w
+0.3.2,sacq01,scq_33_b,,Are you currently receiving treatment for this condition-Any kind heart conditionor heart disease that we have not talked about,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2w
+0.3.2,sacq01,scq_34_a,,Has a doctor ever told you that you have-Breast cancer,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1x
+0.3.2,sacq01,scq_34_b,,Are you currently receiving treatment for this condition-Breast cancer,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2x
+0.3.2,sacq01,scq_35_a,,Has a doctor ever told you that you have-Lung cancer,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1y
+0.3.2,sacq01,scq_35_b,,Are you currently receiving treatment for this condition-Lung cancer,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc2y
+0.3.2,sacq01,scq_36_sp,,Specify any other kind of cancer,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1z_sp
+0.3.2,sacq01,scq_37_sp,,Specify any other medical condition,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=mc1aa_sp
+0.3.2,sacq01,cdmedhx38,,Any other medical problems?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=mc1aa
+0.3.2,sacq01,sum_mc,,Sum of Comorbid Medical conditions,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=summc1
+0.3.2,sacq01,scqautoimmunetx,,Autoimmune disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqotherchronic,,Other chronic pain,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqfibromy,,Fibromyalgia,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,cfmh_othr_migraine,,Migraine headaches,integer,,,,0|1|-9|-900|-300,,,,0=No|1=Yes|-9=unknown|-900=Missing|-300=N/A,,,,,,,,,,,,,,,required=Recommended|aliases=scqmigraine
+0.3.2,sacq01,scqbackpain,,Back or neck pain,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqtmj,,Temporomandibular disorder,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqothjointpain,,"Other isolated, joint specific pains",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,chrhealth_gastcond___4,,Specific GI condition - Irritable bowel syndrome (IBS),integer,,,,0|1|-900|-300,,,,0=No|1=Yes|-900=Missing|-300=N/A,,,,,,,,,,,,,,,required=Recommended|aliases=sqlibs
+0.3.2,sacq01,scqotherchronictx,,Other conditions treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqdneurop,,Neuropathy,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqdneuroptreat,,Neuropathy treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqother1,,Other medical problem 1 name,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqother1treat,,Other medical problem 1 treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqother2,,Other medical problem 2,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqother2treat,,Other medical problem 2 treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqtotalallscore,,"Calculated total score for the Self-Administered Comorbidity Questionnaire, including the two open-ended questions - Sum all yes/no responses on the HEAL Self-Administered Comorbidity Questionnaire (SCQ) . An individual can receive a maximum of 2 points for each medical condition: 1 point for the presence of the problem, another point if he/she receives treatment for it",integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqtotallistedscore,,"Calculated total score for the Self-Administered Comorbidity Questionnaire, including only the items with problem listed - Sum yes/no responses to questions with a defined problem listed (Questions 1 - 18) on the HEAL Self-Administered Comorbidity Questionnaire (SCQ).",integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqcervasc,,Cerebrovascular disease,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqcervasctx,,Cerebrovascular disease treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqdepressn,,Depression,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqdepressntreat,,Depression treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqanxiety,,Anxiety,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqdanxietytreat,,Anxiety treatment,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scqautoimmune,,Autoimmune disease,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,cad_yoo,,Coronary Artery Disease - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid5,,Do you have any of the following conditions? Herpes simplex (HSV1 or 2),integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid5a,,Herpes simplex (HSV1 or 2): Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid6,,Do you have any of the following conditions? HPV,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid6a,,HPV: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid7,,Do you have any of the following conditions? Syphilis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid7a,,Syphilis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid8,,Do you have any of the following conditions? Autoimmune Thyroid Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid8a,,Autoimmune Thyroid Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid9,,Do you have any of the following conditions? Lupus,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid9a,,Lupus: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart4,,Do you have any of the following conditions? Congestive Heart Failure,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid10,,Do you have any of the following conditions? Psoriasis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid10a,,Psoriasis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid11,,Do you have any of the following conditions? Other - Immunologic or Infectious Diseases,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_immun1a,,Other - Immunologic or Infectious Diseases: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd1,,Do you have any of the following conditions? High Cholesterol,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,chol_yoo,,Have you ever had any of the following general medical problems? - High Cholesterol - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd2,,Do you have any of the following conditions? Hypothyroidism,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_hypothyroid_year,,Hypothyroidism Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd3,,Do you have any of the following conditions? Hyperthyroidism,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_hyperthyroid_year,,Hyperthyroidism Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,heart_fail_yoo,,Heart Failure - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd4,,Do you have any of the following conditions? Vitamin D Deficiency,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd4a,,Vitamin D Deficiency: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd5,,Do you have any of the following conditions? Cushing's Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,medic_cush_yr,,Cushings Disorder  Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd6,,Do you have any of the following conditions? Addison's Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd6a,,Addison's Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd7,,Do you have any of the following conditions? Other - Endocrine/Metabolic Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_emd7a,,Other - Endocrine/Metabolic Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney2,,Do you have any of the following conditions? Chronic Kidney Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney2a,,Chronic Kidney Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart5,,Do you have any of the following conditions? Myocardial Infarction (heart attack),integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney3,,Do you have any of the following conditions? End Stage Renal Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney3a,,End Stage Renal Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney4,,Do you have any of the following conditions? Other - Chronic Kidney Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney4a,,Other - Chronic Kidney Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn1,,Do you have any of the following conditions? Fibroids,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn1a,,Fibroids: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn2,,Do you have any of the following conditions? Endometriosis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn2a,,Endometriosis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn3,,Do you have any of the following conditions? Polycystic Ovarian Syndrome (PCOS),integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn3a,,Polycystic Ovarian Syndrome (PCOS): Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,heart_att_yoo,,Heart Attack - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn4,,Do you have any of the following conditions? Pelvic Inflammatory Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn4a,,Pelvic Inflammatory Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn5,,Do you have any of the following conditions? Other - Gynecologic Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_gyn5a,,Other - Gynecologic Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro1,,Do you have any of the following conditions? Migraines,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro1b,,"Migraines: Approximately how many migraines do you have per month? If less than one, please enter zero.",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,migraine_year,,Year of Diagnosis: Migraine,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro2,,Do you have any of the following conditions? Neurodevelopmental problems,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro2a,,Neurodevelopmental problems: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro3,,Do you have any of the following conditions? Stroke,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart5e,,Myocardial Infarction (heart attack): Do you have continued symptoms as a result?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,gi_year_of_onset_stroke,,Stroke - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro3b,,Stroke: Did you require physical rehab after?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro3bb,,Stroke: Do you have continued symptoms as a result?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro4,,Do you have any of the following conditions? Multiple Sclerosis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,medic_3_h_1,,Multiple Sclerosis Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro5,,Do you have any of the following conditions? Epilepsy or Seizure Disorder,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro5a,,Epilepsy or Seizure Disorder: Approximately (within a year) when was your last seizure?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro5b,,Epilepsy or Seizure Disorder: Approximately how many lifetime seizures have you had?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro5c,,"Epilepsy or Seizure Disorder: Were all of your seizures provoked or caused by an event, medical illness (e.g. fever), drug/medication?",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro5d,,Epilepsy or Seizure Disorder: Do you currently take a medication to treat your seizure disorder?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart6,,Do you have any of the following conditions? Other - Heart Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro5e,,Epilepsy or Seizure Disorder: Do you know what type of seizure disorder you have?,integer,,,,1|2|3|4|5,,,,1=Epileptic seizures only|2=Nonepileptic seizures only|3=Both epileptic and nonepileptic seizures|4=Unknown or unsure|5=Other,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro6,,Do you have any of the following conditions? Parkinson's Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_parkinsons_year,,Parkinson''s Disease Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro7,,Do you have any of the following conditions? Huntington's Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,medic_3_i_1,,Huntington's Disease Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro8,,Do you have any of the following conditions? Vascular Dementia,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro8a,,Vascular Dementia: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro9,,Do you have any of the following conditions? Frontotemporal Dementia,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro9a,,Frontotemporal Dementia: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro14,,Do you have any of the following conditions? Alzheimer's Dementia,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_heartdisease_year,,Heart Disease Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro14a,,Alzheimer's Dementia : Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro10,,Do you have any of the following conditions? Myasthenia Gravis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro10a,,Myasthenia Gravis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro10b,,Myasthenia Gravis: When was the last time you required hospitalization for this?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro11,,Do you have any of the following conditions? History of brain surgery,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro11c,,History of brain surgery: What kind of surgery?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro11d,,History of brain surgery: Do you have any ongoing problems as a result of this?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro11a,,History of brain surgery: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro12,,Do you have any of the following conditions? History of traumatic brain injury,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro12c,,History of traumatic brain injury: What kind of injury?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_blood1,,Do you have any of the following conditions? High Blood Pressure,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro12d,,History of traumatic brain injury: Do you have any ongoing problems as a result of this?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro12a,,History of traumatic brain injury: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro13,,Do you have any of the following conditions? Other - neurologic conditions,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_neuro13a,,Other - neurologic conditions: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_misc1,,Do you have any of the following conditions? Osteoporosis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_osteoporosis_year,,Osteoporosis Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_misc2,,Do you have any of the following conditions? Fibromyalgia,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,fibromyalgia_year,,Year of Diagnosis: Fibromyalgia,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_misc3,,Do you have any of the following conditions? Erectile Dysfunction,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_misc3a,,Erectile Dysfunction: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_highbloodpressure_year,,High Blood Pressure Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_other1,,Do you have any of the following conditions? Other,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,other_unusual_year,,Year of Diagnosis: Other,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia1,,Do you have any of the following conditions? Type 1 Diabetes,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia1a,,Type 1 Diabetes: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia2,,Do you have any of the following conditions? Type 2 Diabetes,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia2a,,Type 2 Diabetes: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia3,,Do you have any of the following conditions? Neuropathy due to Diabetes,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,diabetic_neuro_year,,Year of Diagnosis: Diabetic Neuropathy,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia3b,,Neuropathy due to Diabetes: Where in your body is your neuropathy?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia4,,Do you have any of the following conditions? Diabetic Retinopathy,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dia4a,,Diabetic Retinopathy: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_lung1,,Do you have any of the following conditions? Asthma,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart1,,Do you have any of the following conditions? Arrhythmia or Atrial Fibrillation,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_asthma_year,,Asthma Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_lung2,,Do you have any of the following conditions? COPD (Chronic obstructive pulmonary disease or emphysema),integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_copd_year,,COPD Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_lung3,,Do you have any of the following conditions? Obstructive Sleep Apnea,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_lung3a,,Obstructive Sleep Apnea: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_lung3b,,Obstructive Sleep Apnea: Do you wear a CPAP device most nights (>50%)?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_lung4,,Do you have any of the following conditions? Other - Lung Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_lung4a,,Other - Lung Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer1,,"Do you have any of the following conditions? Gastric Reflux (acid reflux, heartburn)",integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_acidreflux_year,,Acid Reflux Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart1a,,Arrhythmia or Atrial Fibrillation: Is this problem on going or only in the past?,integer,,,,1|2,,,,1=On going|2=Only in the past,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer2,,Do you have any of the following conditions? Stomach Ulcer,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer2a,,Stomach Ulcer: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer3,,Do you have any of the following conditions? Gallstones,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer3a,,Gallstones: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer4,,Do you have any of the following conditions? Irritable Bowel Syndrome,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,irritable_bowel_year,,Year of Diagnosis: Irritable Bowel Syndrome,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer4b,,Irritable Bowel Syndrome: Do you know what type of IBS you have?,integer,,,,1|2|3|4|5,,,,1=Constipation predominant type|2=Diarrhea predominant type|3=Alternating type|4=Pain predominant type|5=Unknown or other type,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer5,,Do you have any of the following conditions? Crohn's Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,medic_crohn_yr,,Crohn's Disease Type Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer6,,Do you have any of the following conditions? Ulcerative Colitis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart1b,,Arrhythmia or Atrial Fibrillation: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,medic_ulcer_yr,,Ulcerative Colitis  Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer7,,Do you have any of the following conditions? Diverticulitis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer7a,,Diverticulitis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer8,,Do you have any of the following conditions? Other - Digestive Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_ulcer8a,,Other - Digestive Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney1,,Do you have any of the following conditions? Kidney Stone,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_kidney1a,,Kidney Stone: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_liver1,,Do you have any of the following conditions? Cirrhosis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,pmh_livercirrhosis_year,,Liver Cirrhosis Year of Onset,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_liver2,,Do you have any of the following conditions? Hepatitis B,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart2,,Do you have any of the following conditions? Murmur,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,hep_b_yoo,,Have you ever had any of the following general medical problems? - Hepatitis B - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_liver3,,Do you have any of the following conditions? Hepatitis C,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,hep_c_yoo,,Have you ever had any of the following general medical problems? - Hepatitis C - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_liver4,,Do you have any of the following conditions? Non-alcoholic Fatty Liver Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_liver4a,,Non-alcoholic Fatty Liver Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_liver5,,Do you have any of the following conditions? Other - Liver Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_liver5a,,Other - Liver Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia1,,Do you have any of the following conditions? Sickle Cell Anemia,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia1a,,Sickle Cell Anemia: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia2,,Do you have any of the following conditions? Sickle Cell Trait,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart2a,,Murmur: Is this problem on going or only in the past?,integer,,,,1|2,,,,1=On going|2=Only in the past,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia2a,,Sickle Cell Trait: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia3,,Do you have any of the following conditions? Iron Deficiency,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia3a,,Iron Deficiency: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia4,,Do you have any of the following conditions? Hemochromatosis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia4a,,Hemochromatosis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia5,,Do you have any of the following conditions? B12 Deficiency,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia5a,,B12 Deficiency : Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia6,,Do you have any of the following conditions? Other - Anemia or Other Blood Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_anemia6a,,Other - Anemia or Other Blood Disease: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_cancer1,,Do you have any of the following conditions? Cancer,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart2b,,Murmur: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,cancer_yoo,,Cancer - Year of Onset: - Enter year only,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_cancer1e,,Cancer: What type(s) of cancer were you diagnosed with?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_cancer1f,,Cancer: Are you currently or in the past 6 months received chemotherapy or radiation?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_dep1,,Do you have any of the following conditions? Depression,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,gi_year_of_onset_depress,,Depression - Year of Onset:,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_osteo1,,Do you have any of the following conditions? Osteoarthritis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_osteo1a,,Osteoarthritis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_bp1,,Do you have any of the following conditions? Back Pain,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,back_pain_year,,Year of Diagnosis: Back Pain,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_rheum1,,Do you have any of the following conditions? Rheumatoid Arthritis,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_heart3,,Do you have any of the following conditions? Coronary Artery Disease,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_rheum1a,,Rheumatoid Arthritis: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid1,,Do you have any of the following conditions? Eczema,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_eczema1a,,Eczema: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid2,,Do you have any of the following conditions? Seasonal Allergies,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid2a,,Seasonal Allergies: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid3,,Do you have any of the following conditions? Shingles,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid3a,,Shingles: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid4,,Do you have any of the following conditions? HIV,integer,,,,0|1|2,,,,0=No|1=Yes|2=Unsure,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid4b,,HIV: Have you ever had a diagnosis of AIDS?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,sacq01,scq_iid4a,,HIV: Approximately what year were you first given this diagnosis? Please give your best guess if you are unsure.,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended

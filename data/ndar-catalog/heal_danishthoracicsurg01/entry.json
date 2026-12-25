@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_danishthoracicsurg01",
+  "reviewed": true,
+  "nda_definition_hash": "356a55f940a45d32d0771d1fd0f671c8d1d4601abc267621c79d08e1f8fe386d",
+  "nda_element_count": 24,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 24,
+    "from_published": 24,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

@@ -1,0 +1,19 @@
+{
+  "short_name": "fmriresults01",
+  "reviewed": true,
+  "nda_definition_hash": "01fdce29723e31d7bba2bea8255ef4bdb7857b02e641fce0b2c50ec65b379b1c",
+  "nda_element_count": 33,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 33,
+    "from_published": 33,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

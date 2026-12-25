@@ -1,0 +1,455 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure vrand01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "vrand01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "vrand01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "vrand01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "vrand01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "vrand01"
+    },
+    {
+      "name": "sf1",
+      "type": "string",
+      "enumLabels": {
+        "1": "Excellent",
+        "2": "Very Good",
+        "3": "Good",
+        "4": "Fair",
+        "5": "Poor",
+        "888": "Don't Know/not sure",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "888",
+          "-999"
+        ]
+      },
+      "description": "In general, would you say your health is:",
+      "title": "In general, would you say your health is:",
+      "section": "vrand01"
+    },
+    {
+      "name": "sfmodact",
+      "type": "string",
+      "enumLabels": {
+        "1": "Yes, limited a lot",
+        "2": "Yes, limited a little",
+        "3": "No, not limited at all",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999"
+        ]
+      },
+      "description": "Moderate activities, such as moving a table, pushing a vacuum cleaner, bowling, or playing golf. Does your health now limit you a lot, limit you a little, or not limit you at all?",
+      "title": "Moderate activities, such as moving a table, pushing a vacuum cleaner, bowling, or playing golf. Does your health now limit you a lot, limit you a little, or not limit you at all?",
+      "section": "vrand01"
+    },
+    {
+      "name": "sf3",
+      "type": "string",
+      "enumLabels": {
+        "1": "Yes, limited a lot",
+        "2": "Yes, limited a little",
+        "3": "No, not limited at all",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "-999"
+        ]
+      },
+      "description": "Climbing several flights of stairs. Does your health now limit you a lot, limit you a little, or not limit you at all?",
+      "title": "Climbing several flights of stairs. Does your health now limit you a lot, limit you a little, or not limit you at all?",
+      "section": "vrand01"
+    },
+    {
+      "name": "sf12_3a",
+      "type": "string",
+      "enumLabels": {
+        "1": "None of the time",
+        "2": "A little of the time",
+        "3": "Some of the time",
+        "4": "Most of the time",
+        "5": "All of the time",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999"
+        ]
+      },
+      "description": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of your physical health? Accomplished less than you would like",
+      "title": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of your physical health? Accomplished less than you would like",
+      "section": "vrand01"
+    },
+    {
+      "name": "sf12_3b",
+      "type": "string",
+      "enumLabels": {
+        "1": "None of the time",
+        "2": "A little of the time",
+        "3": "Some of the time",
+        "4": "Most of the time",
+        "5": "All of the time",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999"
+        ]
+      },
+      "description": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of your physical health? Were limited in the kind of work or other activities",
+      "title": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of your physical health? Were limited in the kind of work or other activities",
+      "section": "vrand01"
+    },
+    {
+      "name": "sf12_4a",
+      "type": "string",
+      "enumLabels": {
+        "1": "None of the time",
+        "2": "A little of the time",
+        "3": "Some of the time",
+        "4": "Most of the time",
+        "5": "All of the time",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999"
+        ]
+      },
+      "description": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of any emotional problems  (such as feeling depressed or anxious)?  Accomplished less than you would like",
+      "title": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of any emotional problems  (such as feeling depressed or anxious)?  Accomplished less than you would like",
+      "section": "vrand01"
+    },
+    {
+      "name": "sf12_4b",
+      "type": "string",
+      "enumLabels": {
+        "1": "None of the time",
+        "2": "A little of the time",
+        "3": "Some of the time",
+        "4": "Most of the time",
+        "5": "All of the time",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999"
+        ]
+      },
+      "description": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of any emotional problems  (such as feeling depressed or anxious)? Didn't do work or other activities as carefully as usual",
+      "title": "During the past 4 weeks,  how much of the time have you had any of the following problems with your work or other regular daily activities as a result of any emotional problems  (such as feeling depressed or anxious)? Didn't do work or other activities as carefully as usual",
+      "section": "vrand01"
+    },
+    {
+      "name": "sfea5",
+      "type": "string",
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Moderately",
+        "4": "Quite a bit",
+        "5": "Extremely",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999"
+        ]
+      },
+      "description": "During the past 4 weeks, how much did pain interfere with your normal work (including both work outside the home and housework)?",
+      "title": "During the past 4 weeks, how much did pain interfere with your normal work (including both work outside the home and housework)?",
+      "section": "vrand01"
+    },
+    {
+      "name": "vr12_6a",
+      "type": "string",
+      "enumLabels": {
+        "1": "All of the time",
+        "2": "Most of the time",
+        "3": "A good bit of the time",
+        "4": "Some of the time",
+        "5": "A little of the time",
+        "6": "None of the time",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "-999"
+        ]
+      },
+      "description": "How much of the time during the past 4 weeks: have you felt calm and peaceful?",
+      "title": "How much of the time during the past 4 weeks: have you felt calm and peaceful?",
+      "section": "vrand01"
+    },
+    {
+      "name": "vr12_6b",
+      "type": "string",
+      "enumLabels": {
+        "1": "All of the time",
+        "2": "Most of the time",
+        "3": "A good bit of the time",
+        "4": "Some of the time",
+        "5": "A little of the time",
+        "6": "None of the time",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "-999"
+        ]
+      },
+      "description": "How much of the time during the past 4 weeks: did you have a lot of energy?",
+      "title": "How much of the time during the past 4 weeks: did you have a lot of energy?",
+      "section": "vrand01"
+    },
+    {
+      "name": "vr12_6c",
+      "type": "string",
+      "enumLabels": {
+        "1": "All of the time",
+        "2": "Most of the time",
+        "3": "A good bit of the time",
+        "4": "Some of the time",
+        "5": "A little of the time",
+        "6": "None of the time",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "-999"
+        ]
+      },
+      "description": "How much of the time during the past 4 weeks: have you felt downhearted and blue?",
+      "title": "How much of the time during the past 4 weeks: have you felt downhearted and blue?",
+      "section": "vrand01"
+    },
+    {
+      "name": "baseline_l_006",
+      "type": "string",
+      "enumLabels": {
+        "1": "All of the time",
+        "2": "Most of the time",
+        "3": "Some of the time",
+        "4": "A little of the time",
+        "5": "None of the time",
+        "-888": "Not Applicable",
+        "-999": "Missing",
+        "-97": "Missing Online",
+        "-98": "Purposely Skipped Online"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-888",
+          "-999",
+          "-97",
+          "-98"
+        ]
+      },
+      "description": "During the past 4 weeks, how much of the time has your physical health or emotional problems interfered with your social activities (like visiting friends, relatives, etc.)?",
+      "title": "During the past 4 weeks, how much of the time has your physical health or emotional problems interfered with your social activities (like visiting friends, relatives, etc.)?",
+      "section": "vrand01"
+    },
+    {
+      "name": "vr12menttot_t1",
+      "description": "Mental health composite score - -999=Missing",
+      "type": "number",
+      "section": "vrand01",
+      "missingValues": [
+        "-999"
+      ],
+      "enumLabels": {
+        "-999": "Missing"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "mcs"
+      }
+    },
+    {
+      "name": "vr12phystot_t1",
+      "description": "Physical health composite score - -999=Missing",
+      "type": "number",
+      "section": "vrand01",
+      "missingValues": [
+        "-999"
+      ],
+      "enumLabels": {
+        "-999": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "vr12_8",
+      "type": "string",
+      "enumLabels": {
+        "1": "Much Better",
+        "2": "Slightly better",
+        "3": "About the same",
+        "4": "Slightly worse",
+        "5": "Much worse",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999"
+        ]
+      },
+      "description": "Since your last visit, how would you rate your physical health in general now?",
+      "title": "Since your last visit, how would you rate your physical health in general now?",
+      "section": "vrand01"
+    },
+    {
+      "name": "vr12_9",
+      "type": "string",
+      "enumLabels": {
+        "1": "Much Better",
+        "2": "Slightly better",
+        "3": "About the same",
+        "4": "Slightly worse",
+        "5": "Much worse",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "-999"
+        ]
+      },
+      "description": "Since your last visit, how would you rate your emotional problems (such as feeling anxious, depressed or irritable) now?",
+      "title": "Since your last visit, how would you rate your emotional problems (such as feeling anxious, depressed or irritable) now?",
+      "section": "vrand01"
+    },
+    {
+      "name": "visit",
+      "type": "string",
+      "description": "Visit name",
+      "title": "Visit name",
+      "section": "vrand01"
+    }
+  ]
+}

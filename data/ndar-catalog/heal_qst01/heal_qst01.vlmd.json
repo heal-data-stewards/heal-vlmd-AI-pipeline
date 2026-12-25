@@ -1,0 +1,1323 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure heal_qst01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "visit",
+      "description": "Visit name - e.g., Baseline, 6-Month Follow Up, Year 2, Daily",
+      "type": "string",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pmachgchestpainyn",
+      "description": "Pain Mapping Assessment (PMA) indicator of whether there has been a change in chest pain; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pmapainregion",
+      "description": "Pain Mapping Assessment (PMA) indicator of the general region of pain; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Anterior chest",
+        "2": "Axillary/lateral",
+        "3": "Posterior chest"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pmahighestloc",
+      "description": "Pain Mapping Assessment (PMA) highest pain location as indicated by which of the thoracic vertebrae (T1 - T12); as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ]
+      },
+      "enumLabels": {
+        "1": "T1",
+        "2": "T2",
+        "3": "T3",
+        "4": "T4",
+        "5": "T5",
+        "6": "T6",
+        "7": "T7",
+        "8": "T8",
+        "9": "T9",
+        "10": "T10",
+        "11": "T11",
+        "12": "T12",
+        "13": "Above or below thoracic levels"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pmalowestloc",
+      "description": "Pain Mapping Assessment (PMA) lowest pain location as indicated by which of the thoracic vertebrae (T1 - T12); as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13"
+        ]
+      },
+      "enumLabels": {
+        "1": "T1",
+        "2": "T2",
+        "3": "T3",
+        "4": "T4",
+        "5": "T5",
+        "6": "T6",
+        "7": "T7",
+        "8": "T8",
+        "9": "T9",
+        "10": "T10",
+        "11": "T11",
+        "12": "T12",
+        "13": "Above or below thoracic levels"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pmamostpain",
+      "description": "Pain Mapping Assessment (PMA) indicator of the specific area that is most painful, relative to the surgical scar; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "At the scar",
+        "2": "Immediately around the scar (less than or equal to 4 cm)",
+        "3": "Distant from the scar (greater than 4 cm)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptremoter1val",
+      "description": "Pressure Pain Threshold (PPT) value indicating rep 1 PPT in kg for the shoulders; as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptremoter2val",
+      "description": "Pressure Pain Threshold (PPT) value indicating rep 2 PPT in kg for the shoulders; as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptremoter3val",
+      "description": "Pressure Pain Threshold (PPT) value indicating rep 3 PPT in kg for the shoulders; as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dmacontr1pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 1 pain level at the control site (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmacontr2pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 2 pain level at the control site (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmacontr3pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 3 pain level at the control site (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmacontr4pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 4 pain level at the control site (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmacontr5pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 5 pain level at the control site (contralateral); as part of the QST for the A2CPS thoracic cohortj",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaindxr1pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 1 pain level at the index site (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaindxr2pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 2 pain level at the index site (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaindxr3pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 3 pain level at the index site (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaindxr4pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 4 pain level at the index site (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaindxr5pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 5 pain level at the index site (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmasenscompare",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for sensation comparison standardized site; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Equal on both sides",
+        "2": "Stronger on surgery side",
+        "3": "Stronger on contralateral side"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dmaptcontr1pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 1 pain level at the patient specific control side (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptcontr2pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 2 pain level at the patient specific control side (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptcontr3pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 3 pain level at the patient specific control side (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptcontr4pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 4 pain level at the patient specific control side (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptcontr5pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 5 pain level at the patient specific control side (contralateral); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptindxr1pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 1 pain level at the patient specific index side (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptindxr2pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 2 pain level at the patient specific index side (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptindxr3pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 3 pain level at the patient specific index side (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptindxr4pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 4 pain level at the patient specific index side (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptindxr5pain",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for rep 5 pain level at the patient specific index side (surgical); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "dmaptspecsite",
+      "description": "Indicator of Dynamic Mechanical Allodynia (DMA) patient specific site assessed; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "No, no new pain site or less than 4 cm from standardized site",
+        "2": "Yes, tested pt-specific site"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dmaptsenscompare",
+      "description": "Dynamic Mechanical Allodynia (DMA) value for sensation comparison patient specific site; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Equal on both sides",
+        "2": "Stronger on surgery side",
+        "3": "Stronger on contralateral side"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dmatestcompyn",
+      "description": "Dynamic Mechanical Allodynia (DMA) indicator of test completion status; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Yes all 4 sites",
+        "2": "Yes but only some sites"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dmatestcompwhich",
+      "description": "Dynamic Mechanical Allodynia (DMA) test completion on only some sites, indicator of which site completed; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "1": "Standardized control site (contralateral)",
+        "2": "Standardized surgical site (index)",
+        "3": "Patient-specific control site",
+        "4": "Patient-specific surgical site (index)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "dmanotes",
+      "description": "Dynamic Mechanical Allodynia (DMA) additional notes; as part of the QST for the A2CPS thoracic cohort",
+      "type": "string",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptindxr1val",
+      "description": "Pressure Pain Threshold (PPT) value indicating rep 1 PPT in kg at the standardized site (5-6th ICS) on the surgical side (index site); as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptindxr2val",
+      "description": "Pressure Pain Threshold (PPT) value indicating rep 2 PPT in kg at the standardized site (5-6th ICS) on the surgical side (index site); as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptindxr3val",
+      "description": "Pressure Pain Threshold (PPT) value indicating rep 3 PPT in kg at the standardized site (5-6th ICS) on the surgical side (index site); as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptcompleteyn",
+      "description": "Pressure Pain Threshold (PPT) Indicator of test completion; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "No, neither site",
+        "1": "Yes, both sites",
+        "2": "Only remote (shoulder)",
+        "3": "Only index (chest)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptnotes",
+      "description": "Pressure Pain Threshold (PPT) additional notes; as part of the QST for the A2CPS thoracic cohort",
+      "type": "string",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tsremoter1initial",
+      "description": "Temporal Summation scale of the extent of participant rep 1 initial pain rating at the remote site (contralateral deltoid); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsremoter1final",
+      "description": "Temporal Summation scale of the extent of participant rep 1 final pain rating at the remote site (contralateral deltoid); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsremoter2initial",
+      "description": "Temporal Summation scale of the extent of participant rep 2 initial pain rating at the remote site (contralateral deltoid); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsremoter2final",
+      "description": "Temporal Summation scale of the extent of participant rep 2 final pain rating at the remote site (contralateral deltoid); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsremoter3initial",
+      "description": "Temporal Summation scale of the extent of participant rep 3 initial pain rating at the remote site (contralateral deltoid); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsremoter3final",
+      "description": "Temporal Summation scale of the extent of participant rep 3 final pain rating at the remote site (contralateral deltoid); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsremoteafter15",
+      "description": "Temporal Summation scale of the extent of remote site (contralateral deltoid) pain rating after sensations at 15 seconds; as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsremoteafter30",
+      "description": "Temporal Summation scale of the extent of remote site (contralateral deltoid) pain rating  after sensations at 30 seconds; as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxr1initial",
+      "description": "Temporal Summation scale of the extent of participant rep 1 initial pain rating at the standardized index site (5-6th ICS); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxr1final",
+      "description": "Temporal Summation scale of the extent of participant rep 1 final pain rating at the standardized index site (5-6th ICS); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxr2initial",
+      "description": "Temporal Summation scale of the extent of participant rep 2 initial pain rating at the standardized index site (5-6th ICS); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxr2final",
+      "description": "Temporal Summation scale of the extent of participant rep 2 final pain rating at the standardized index site (5-6th ICS); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxr3initial",
+      "description": "Temporal Summation scale of the extent of participant rep 3 initial pain rating at the standardized index site (5-6th ICS); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxr3final",
+      "description": "Temporal Summation scale of the extent of participant rep 3 final pain rating at the standardized index site (5-6th ICS); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxafter15",
+      "description": "Temporal Summation scale of the extent of standardized index site (5-6th ICS) after sensations at 15 seconds; as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsindxafter30",
+      "description": "Temporal Summation scale of the extent of standardized index site (5-6th ICS) after sensations at 30 seconds; as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tscompleted",
+      "description": "Temporal Summation Indicator of completed test; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "No, neither site",
+        "1": "Yes, at least 1 repetition for both sites",
+        "2": "Only remote (shoulder)",
+        "3": "Only index (chest)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tsnotes",
+      "description": "Temporal Summation additional notes; as part of the QST for the A2CPS thoracic cohort",
+      "type": "string",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmcoldwatertemp",
+      "description": "Conditioned Pain Modulation - Confirmation of water temp at 10 deg C (+/- 1 deg); as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmcoldwaterpain30",
+      "description": "Conditioned Pain Modulation scale rating how much pain the participant perceives at 30 sec after immersion in cold water; as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "cpmcoldwaterpain60",
+      "description": "Conditioned Pain Modulation scale rating how much pain the participant perceives at 60 sec after immersion in cold water (or at the time of withdrawal); as part of the QST for the A2CPS thoracic cohort - 0 = No pain; 10 = Worst pain possible",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "cpmbathrangeyn",
+      "description": "Conditioned Pain Modulation Indicator of water bath duration compared to standard duration; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Standard range (60 sec +/- 5 sec)",
+        "2": "Outside of range (less than 55 sec or greater than 65 sec)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmoutrangetime",
+      "description": "Conditioned Pain Modulation Value of outside range water bath duration time (in sec); as part of the QST for the A2CPS thoracic cohort",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmpptremr1val",
+      "description": "Conditioned Pain Modulation Value indicating rep 1 pain pressure threshold for remote site; as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmpptremr2val",
+      "description": "Conditioned Pain Modulation Value indicating rep 2 pain pressure threshold for remote site; as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmpptremr3val",
+      "description": "Conditioned Pain Modulation Value indicating rep 3 pain pressure threshold for remote site; as part of the QST for the A2CPS thoracic cohort - Measured in kg, to 2 decimal places",
+      "type": "number",
+      "section": "heal_qst01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmcompleteyn",
+      "description": "Conditioned Pain Modulation indicator of test completion as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmnotes",
+      "description": "Conditioned Pain Modulation additional notes; as part of the QST for the A2CPS thoracic cohort",
+      "type": "string",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cuffpfmricontraindyn",
+      "description": "Cuff Pressure for fMRI - indicator that cuff pressure is contraindicated on non-dominant leg; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cuffpfmrinondomleg",
+      "description": "Cuff Pressure for fMRI - indicator of non-dominant leg; as part of the QST for the A2CPS thoracic cohort",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Right",
+        "2": "Left"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cuffpfmricontrainddomyn",
+      "description": "Cuff Pressure for fMRI - indicator that cuff pressure is contraindicated on dominant leg",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cuffappliedto",
+      "description": "Which leg was cuff applied to?",
+      "type": "integer",
+      "section": "heal_qst01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Right",
+        "2": "default, dominant leg only if non-dominant is contraindicated)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cuffpfmripressure",
+      "description": "Cuff Pressure for fMRI - cuff pressure in mmHg needed to achieve a 4 out of 10 pain rating in the calf of the non-dominant leg; as part of the QST for the A2CPS thoracic cohort",
+      "type": "number",
+      "section": "heal_qst01",
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

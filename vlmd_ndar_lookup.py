@@ -253,6 +253,68 @@ def fetch_structures(short_names: list[str], dest_dir: Path) -> list[dict]:
     return results
 
 
+def _use_catalog(
+    fetch_results: list[dict],
+    hdp_id: str,
+    appl_id: str,
+    title: str,
+    output_dir: str,
+    dest_dir: str | None,
+    use_catalog: bool,
+    catalog: str | None,
+) -> tuple[dict, dict[str, bool]]:
+    """Look every fetched structure up in the catalog and write the ones it can supply.
+
+    Returns (report, from_catalog): report maps each fetched short_name to its catalog status,
+    whether it needs approval and why; from_catalog maps each short_name written from the
+    catalog (and so removed from the fetch directory) to whether that succeeded.
+    """
+    import vlmd_ndar_catalog as cat
+    from vlmd_ndar import _read_definitions_file, _select_nda_columns
+
+    report: dict[str, dict] = {}
+    from_catalog: dict[str, bool] = {}
+    for result in fetch_results:
+        if not result["success"]:
+            continue
+        short_name = result["short_name"]
+        status = {"status": cat.NEW, "reason": "catalog not used" if not use_catalog else ""}
+        definition = Path(result["path"])
+        if use_catalog:
+            try:
+                status = cat.check(
+                    short_name, _select_nda_columns(_read_definitions_file(definition)), catalog
+                )
+            except Exception as e:  # noqa: BLE001 — a catalog problem must not stop the batch
+                status = {
+                    "status": cat.NEW,
+                    "reason": f"catalog not usable: {type(e).__name__}: {e}",
+                }
+        report[short_name] = {
+            "status": status["status"],
+            "needs_approval": cat.needs_approval(status["status"]),
+            "reason": status["reason"],
+        }
+        if status["status"] in (cat.REVIEWED, cat.UNREVIEWED):
+            rc = cat.write_from_catalog(
+                short_name,
+                hdp_id,
+                appl_id,
+                f"{title} - {short_name}",
+                title,
+                output_dir,
+                dest_dir,
+                definition_file=definition,
+                catalog=catalog,
+            )
+            # 2 means the files were written but failed validation, as for a converted form.
+            from_catalog[short_name] = rc in (0, 2)
+            if rc == 2:
+                report[short_name]["validation_failed"] = True
+            definition.unlink(missing_ok=True)  # so convert_workbook does not convert it again
+    return report, from_catalog
+
+
 def fetch_and_convert(
     short_names: list[str],
     hdp_id: str,
@@ -263,6 +325,8 @@ def fetch_and_convert(
     model: str = "azure-gpt-4.1-mini",
     dest_dir: str | None = None,
     on_progress: Any = None,
+    use_catalog: bool = True,
+    catalog: str | None = None,
 ) -> dict:
     """Fetch every short_name's definition, then run the whole batch through
     vlmd_ndar.convert_workbook (extract -> convert -> validate -> fixup ->
@@ -273,9 +337,17 @@ def fetch_and_convert(
     caller (e.g. an async job wrapper) can report incremental progress
     without this function knowing anything about jobs/polling.
 
-    Returns: {fetch_results, converted, failed} — converted/failed are lists
+    Before converting, each fetched structure is looked up in the reuse catalog
+    (vlmd_ndar_catalog; use_catalog=False skips this, catalog overrides its directory).
+    A structure whose catalog entry matches NDA's current definition is written from the
+    entry instead of being converted again. Reviewed entries are used as they are; the
+    others, and everything converted afresh, are marked as needing a person's approval.
+
+    Returns: {fetch_results, converted, failed, catalog} — converted/failed are lists
     of short_name/form names; a short_name that failed to fetch never reaches
     the convert step, so it shows up in fetch_results but not in either list.
+    catalog maps every fetched short_name to {status, needs_approval, reason}, where
+    status is catalog_reviewed, catalog_unreviewed, catalog_stale or new.
     """
     from vlmd_ndar import (  # _clean_name: the rule convert_workbook uses
         _clean_name,
@@ -299,18 +371,30 @@ def fetch_and_convert(
 
     fetched_ok = [r["short_name"] for r in fetch_results if r["success"]]
     if not fetched_ok:
-        return {"fetch_results": fetch_results, "converted": [], "failed": []}
+        return {"fetch_results": fetch_results, "converted": [], "failed": [], "catalog": {}}
 
-    rc = convert_workbook(
-        str(fetch_dir),
-        hdp_id,
-        appl_id,
-        title,
-        output_dir,
-        skip_llm,
-        model,
-        dest_dir,
+    report, from_catalog = _use_catalog(
+        fetch_results, hdp_id, appl_id, title, output_dir, dest_dir, use_catalog, catalog
     )
+    to_convert = [n for n in fetched_ok if n not in from_catalog]
+    if on_progress:
+        for short_name in from_catalog:
+            on_progress("catalog", short_name, report[short_name])
+
+    # convert_workbook converts every definitions file in fetch_dir, so the ones already
+    # written from the catalog must not be there.
+    rc = 0
+    if to_convert:
+        rc = convert_workbook(
+            str(fetch_dir),
+            hdp_id,
+            appl_id,
+            title,
+            output_dir,
+            skip_llm,
+            model,
+            dest_dir,
+        )
     # convert_workbook returns 0 only when every form succeeded, but when it returns non-zero
     # it doesn't say which forms failed (it only prints them). Then fall back to what was
     # written out, which can't tell a form that failed validation from one that passed:
@@ -318,6 +402,9 @@ def fetch_and_convert(
     converted, failed = [], []
     vlmd_dir = Path(output_dir) / "vlmd"
     for short_name in fetched_ok:
+        if short_name in from_catalog:
+            (converted if from_catalog[short_name] else failed).append(short_name)
+            continue
         clean = _clean_name(short_name)
         matches = list(vlmd_dir.glob(f"*{clean}*")) if vlmd_dir.exists() else []
         ok = rc == 0 or bool(matches)
@@ -325,7 +412,12 @@ def fetch_and_convert(
         if on_progress:
             on_progress("convert", short_name, {"success": ok})
 
-    return {"fetch_results": fetch_results, "converted": converted, "failed": failed}
+    return {
+        "fetch_results": fetch_results,
+        "converted": converted,
+        "failed": failed,
+        "catalog": report,
+    }
 
 
 def main():
@@ -354,6 +446,14 @@ def main():
     p_convert.add_argument("--output-dir", required=True)
     p_convert.add_argument("--skip-llm", action="store_true")
     p_convert.add_argument("--dest-dir", default=None)
+    p_convert.add_argument(
+        "--no-catalog",
+        action="store_true",
+        help="Convert every structure; do not reuse the catalog",
+    )
+    p_convert.add_argument(
+        "--catalog-dir", default=None, help="Catalog directory (default data/ndar-catalog)"
+    )
 
     args = ap.parse_args()
 
@@ -381,6 +481,8 @@ def main():
             args.output_dir,
             args.skip_llm,
             dest_dir=args.dest_dir,
+            use_catalog=not args.no_catalog,
+            catalog=args.catalog_dir,
         )
         print(json.dumps(result, indent=2))
         sys.exit(0 if not result["failed"] else 1)

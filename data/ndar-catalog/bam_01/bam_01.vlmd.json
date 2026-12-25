@@ -1,0 +1,727 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure bam_01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "bam_01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "bam_01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "bam_01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "bam_01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Excellent",
+        "1": "Very good",
+        "2": "Good",
+        "3": "Fair",
+        "4": "Poor"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, would you say your physical health has been?",
+      "title": "In the past 30 days, would you say your physical health has been?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many nights did you have trouble falling asleep or staying asleep?",
+      "title": "In the past 30 days, how many nights did you have trouble falling asleep or staying asleep?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days have you felt depressed, anxious, angry or very upset throughout most of the day?",
+      "title": "In the past 30 days, how many days have you felt depressed, anxious, angry or very upset throughout most of the day?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you drink ANY alcohol? (This question may be filled using information from the prior drinking questions).",
+      "title": "In the past 30 days, how many days did you drink ANY alcohol? (This question may be filled using information from the prior drinking questions).",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you have at least 5 drinks (4 if patient is female or over 65)? (This question may be filled using information from the prior drinking questions).",
+      "title": "In the past 30 days, how many days did you have at least 5 drinks (4 if patient is female or over 65)? (This question may be filled using information from the prior drinking questions).",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any illegal/street drugs or abuse any prescription medications?",
+      "title": "In the past 30 days, how many days did you use any illegal/street drugs or abuse any prescription medications?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7a",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any of the following drugs: Marijuana (cannabis, pot, weed)?",
+      "title": "In the past 30 days, how many days did you use any of the following drugs: Marijuana (cannabis, pot, weed)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7b",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any of the following drugs: Sedatives/Tranquilizers (e.g., benzos\", Valium, Xanax, Ativan, Ambien, \"barbs\", Phenobarbital, downers, etc.)?",
+      "title": "In the past 30 days, how many days did you use any of the following drugs: Sedatives/Tranquilizers (e.g., benzos\", Valium, Xanax, Ativan, Ambien, \"barbs\", Phenobarbital, downers, etc.)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7c",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any of the following drugs: Cocaine/Crack?",
+      "title": "In the past 30 days, how many days did you use any of the following drugs: Cocaine/Crack?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7d",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any of the following drugs: Other Stimulants (e.g., amphetamine, methamphetamine, Dexedrine, Ritalin, Adderall, \"speed\", \"crystal meth\", \"ice\", etc.)?",
+      "title": "In the past 30 days, how many days did you use any of the following drugs: Other Stimulants (e.g., amphetamine, methamphetamine, Dexedrine, Ritalin, Adderall, \"speed\", \"crystal meth\", \"ice\", etc.)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7e",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any of the following drugs: Opiates (e.g., Heroin, Morphine, Dilaudid, Demerol, OxyContin, oxcy, codeine (Tylenol 2,3,4), Percocet, Vicodin, Fentanyl, etc.)?",
+      "title": "In the past 30 days, how many days did you use any of the following drugs: Opiates (e.g., Heroin, Morphine, Dilaudid, Demerol, OxyContin, oxcy, codeine (Tylenol 2,3,4), Percocet, Vicodin, Fentanyl, etc.)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7f",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any of the following drugs: Inhalants (glues/adhesives, nail polish remover, paint thinner, etc.)?",
+      "title": "In the past 30 days, how many days did you use any of the following drugs: Inhalants (glues/adhesives, nail polish remover, paint thinner, etc.)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7g",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you use any of the following drugs: Other drugs (steroids, non-prescription sleep/diet pills, Benadryl, Ephedra, other over-the-counter/unknown medications)?",
+      "title": "In the past 30 days, how many days did you use any of the following drugs: Other drugs (steroids, non-prescription sleep/diet pills, Benadryl, Ephedra, other over-the-counter/unknown medications)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderate",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how much were you bothered by cravings or urges to drink alcohol or use drugs?",
+      "title": "In the past 30 days, how much were you bothered by cravings or urges to drink alcohol or use drugs?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderate",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "How confident are you in your ability to be completely abstinent (clean) from alcohol and drugs in the next 30 days?",
+      "title": "How confident are you in your ability to be completely abstinent (clean) from alcohol and drugs in the next 30 days?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you attend self-help meetings like AA or NA to support your recovery?",
+      "title": "In the past 30 days, how many days did you attend self-help meetings like AA or NA to support your recovery?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_11",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days were you in any situations or with any people that might put you at an increased risk for using alcohol or drugs (i.e., around risky people, places or things)?",
+      "title": "In the past 30 days, how many days were you in any situations or with any people that might put you at an increased risk for using alcohol or drugs (i.e., around risky people, places or things)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_12",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderate",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "Does your religion or spirituality help support your recovery?",
+      "title": "Does your religion or spirituality help support your recovery?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_13",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days did you spend much of the time at work, school, or doing volunteer work?",
+      "title": "In the past 30 days, how many days did you spend much of the time at work, school, or doing volunteer work?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_14",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "4": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "4"
+        ]
+      },
+      "description": "Do you have enough income (from legal sources) to pay for necessities such as housing, transportation, food and clothing for yourself and your dependents?",
+      "title": "Do you have enough income (from legal sources) to pay for necessities such as housing, transportation, food and clothing for yourself and your dependents?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_15",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderate",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how much have you been bothered by arguments or problems getting along with any family members or friends?",
+      "title": "In the past 30 days, how much have you been bothered by arguments or problems getting along with any family members or friends?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_16",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0",
+        "1": "1-3",
+        "2": "4-8",
+        "3": "9-15",
+        "4": "16-30"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past 30 days, how many days were you in contact or spend time with any family members or friends who are supportive of your recovery?",
+      "title": "In the past 30 days, how many days were you in contact or spend time with any family members or friends who are supportive of your recovery?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_17",
+      "description": "How satisfied are you with your progress toward achieving your recovery goals? (reverse coded)",
+      "type": "integer",
+      "section": "bam_01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Extremely",
+        "1": "Considerably",
+        "2": "Moderate",
+        "3": "Slightly",
+        "4": "Not at all"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bam_risk",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 24
+      },
+      "description": "Risk factor",
+      "title": "Risk factor",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_use",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 12
+      },
+      "description": "Use factor score",
+      "title": "Use factor score",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_protect",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 24
+      },
+      "description": "Protective factor",
+      "title": "Protective factor",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_7e_alt",
+      "description": "In the past 30 days, how many days did you use opioids such as Heroin, Morphine, Dilaudid, Demerol, Oxycontin, oxy, codeine (e.g., Tylenol 2,3,4), Percocet, Vicodin, Fentanyl, etc.? Do not count times you used buprenorphine, suboxone, or methadone as directed by a healthcare provider. - Number of days; -9=Missing (additional allowed value(s): -9)",
+      "type": "integer",
+      "section": "bam_01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 30
+      },
+      "enumLabels": {
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bam_crave_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderately",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past month, how much were you bothered by cravings or urges to drink alcohol?",
+      "title": "In the past month, how much were you bothered by cravings or urges to drink alcohol?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_crave_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderately",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past month, how much were you bothered by cravings or urges to use drugs?",
+      "title": "In the past month, how much were you bothered by cravings or urges to use drugs?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_crave_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderately",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past month, how much were you bothered by cravings or urges to use marijuana/cannabis (e.g., joint, edible, tinctures, etc.)?",
+      "title": "In the past month, how much were you bothered by cravings or urges to use marijuana/cannabis (e.g., joint, edible, tinctures, etc.)?",
+      "section": "bam_01"
+    },
+    {
+      "name": "bam_crave_4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Slightly",
+        "2": "Moderately",
+        "3": "Considerably",
+        "4": "Extremely"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "In the past month, how much were you bothered by cravings or urges to use tobacco (e.g., cigarettes, smokeless tobacco, cigars, etc.)?",
+      "title": "In the past month, how much were you bothered by cravings or urges to use tobacco (e.g., cigarettes, smokeless tobacco, cigars, etc.)?",
+      "section": "bam_01"
+    }
+  ]
+}

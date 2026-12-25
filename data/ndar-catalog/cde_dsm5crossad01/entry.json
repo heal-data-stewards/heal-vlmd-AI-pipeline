@@ -1,0 +1,19 @@
+{
+  "short_name": "cde_dsm5crossad01",
+  "reviewed": true,
+  "nda_definition_hash": "d8c4d20858d74a7504176bf2044b086db5f8cc8c8140439b361b130978187fed",
+  "nda_element_count": 29,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 29,
+    "from_published": 29,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

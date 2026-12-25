@@ -1,0 +1,13 @@
+schemaVersion,section,name,title,description,type,format,constraints.required,constraints.maxLength,constraints.enum,constraints.pattern,constraints.maximum,constraints.minimum,enumLabels,enumOrdered,missingValues,trueValues,falseValues,standardsMappings[0].instrument.url,standardsMappings[0].instrument.source,standardsMappings[0].instrument.title,standardsMappings[0].instrument.id,standardsMappings[0].item.url,standardsMappings[0].item.source,standardsMappings[0].item.id,relatedConcepts[0].url,relatedConcepts[0].title,relatedConcepts[0].source,custom
+0.3.2,heal_symptomseverityindex01,subjectkey,,The NDAR Global Unique Identifier (GUID) for research subject,string,,,,,,,,,,,,,,,,,,,,,,,required=Required
+0.3.2,heal_symptomseverityindex01,src_subject_id,,Subject ID how it's defined in lab/project,string,,,,,,,,,,,,,,,,,,,,,,,required=Required
+0.3.2,heal_symptomseverityindex01,interview_date,,Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY,date,,,,,,,,,,,,,,,,,,,,,,,required=Required
+0.3.2,heal_symptomseverityindex01,interview_age,,"Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",integer,,,,,,1440,0,,,,,,,,,,,,,,,,required=Required
+0.3.2,heal_symptomseverityindex01,sex,,Sex of subject at birth,string,,,,M|F|O|NR,,,,M=Male|F=Female|O=Other|NR=Not reported,,,,,,,,,,,,,,,required=Required
+0.3.2,heal_symptomseverityindex01,ssi_fatigue,,Fatigue rating past week,integer,,,,0|1|2|3,,,,0=No problem|1=Mild|2=Moderate|3=Severe,,,,,,,,,,,,,,,required=Recommended
+0.3.2,heal_symptomseverityindex01,ssi_cognitive,,Cognitive symptoms rating past week,integer,,,,0|1|2|3,,,,0=No problem|1=Mild|2=Moderate|3=Severe,,,,,,,,,,,,,,,required=Recommended
+0.3.2,heal_symptomseverityindex01,ssi_tired,,Waking tired (unrefreshed) symptoms rating past week,integer,,,,0|1|2|3,,,,0=No problem|1=Mild|2=Moderate|3=Severe,,,,,,,,,,,,,,,required=Recommended
+0.3.2,heal_symptomseverityindex01,ssi_chronicyn,,Symptoms last 3 months or more,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,heal_symptomseverityindex01,ssi_abdpainyn,,"Past 6 months, had pain or cramps in lower abdomen",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,heal_symptomseverityindex01,ssi_depressyn,,"Past 6 months, had depression",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,heal_symptomseverityindex01,ssi_headacheyn,,"Past 6 months, had headache",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended

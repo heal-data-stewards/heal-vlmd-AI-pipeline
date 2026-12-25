@@ -1,0 +1,687 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure heal_qsttka01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "visit",
+      "description": "Visit name - e.g., Baseline, 6-Month Follow Up, Year 2, Daily",
+      "type": "string",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptpainlocation",
+      "description": "Indicator of location of greater knee pain (index site) as part of the A2CPS baseline PPT evaluation",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Medial",
+        "2": "Lateral",
+        "3": "Equal"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptremote1val",
+      "description": "Value indicating rep 1 pain pressure threshold (PPT) in kg at the remote site (contralateral deltoid) as part of the A2CPS baseline PPT evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptremote2val",
+      "description": "Value indicating rep 2 pain pressure threshold in kg at the remote site (contralateral deltoid) as part of A2CPS   baseline PPT evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptremtoe3val",
+      "description": "Value indicating rep 3 pain pressure threshold in kg at the remote site (contralateral deltoid) as part of A2CPS  baseline PPT evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptindex1val",
+      "description": "Value indicating rep 1 pain pressure threshold in kg at the index site (med/lat joint line) as part of A2CPS baseline PPT evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptindex2val",
+      "description": "Value indicating rep 2 pain pressure threshold in kg at the index site (med/lat joint line) as part of A2CPS baseline PPT evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptindex3val",
+      "description": "Value indicating rep 3 pain pressure threshold in kg at the index site (med/lat joint line) as part of A2CPS baseline PPT evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptcompleteyn_tka",
+      "description": "Indicator of test completion as part of A2CPS baseline PPT evaluation",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "No, neither site",
+        "1": "Yes, both sites",
+        "2": "Only remote (shoulder)",
+        "3": "Only index (knee)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pptnotes_tka",
+      "description": "Free-text of additional notes as part of the A2CPS baseline PPT evaluation",
+      "type": "string",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tsrep1initialpainrem",
+      "description": "Scale of the extent of participant initial pain at the remote site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep1 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep1finalpainrem",
+      "description": "Scale of the extent of participant final pain at the remote site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep1 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep1initialpainindex",
+      "description": "Scale of the extent of participant initial pain at the index site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep1 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep1finalpainindex",
+      "description": "Scale of the extent of participant final pain at the index site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep1 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep2initialpainrem",
+      "description": "Scale of the extent of participant initial pain at the remote site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep2 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep2finalpainrem",
+      "description": "Scale of the extent of participant final pain at the remote site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep2 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep2initialpainindex",
+      "description": "Scale of the extent of participant initial pain at the index site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep2 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsinitialpainindexsclr2"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep2finalpainindex",
+      "description": "Scale of the extent of participant final pain at the index site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep2 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsfinalpainindexsclr2"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep3initialpainrem",
+      "description": "Scale of the extent of participant initial pain at the remote site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep3 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsinitialpainremsclr3"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep3finalpainrem",
+      "description": "Scale of the extent of participant final pain at the remote site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep3 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsfinalpainremsclr3"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsaftersensrem15",
+      "description": "After sensations at the remote site (contralateral deltoid) at 15 sec; as part of the A2CPS Temporal Summation evaluation. - Measured  to 1 decimal place",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsfinalpainremafts15"
+      }
+    },
+    {
+      "name": "tsaftersensrem30",
+      "description": "After sensations at the remote site (contralateral deltoid) at 30 sec; as part of the A2CPS Temporal Summation evaluation. - Measured  to 1 decimal place",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsfinalpainremafts30"
+      }
+    },
+    {
+      "name": "tsrep3initialpainindex",
+      "description": "Scale of the extent of participant initial pain at the index site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep3 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsinitialpainindexsclr3"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsrep3finalpainindex",
+      "description": "Scale of the extent of participant final pain at the index site (contralateral deltoid); as part of the A2CPS Temporal Summation evaluation rep3 - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsfinalpainindexsclr3"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "tsaftersensindex15",
+      "description": "After sensations at the index site (contralateral deltoid) at 15 sec; as part of the A2CPS Temporal Summation evaluation. - Measured  to 1 decimal place",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsfinalpainindafts15"
+      }
+    },
+    {
+      "name": "tsaftersensindex30",
+      "description": "After sensations at the index site (contralateral deltoid) at 30 sec; as part of the A2CPS Temporal Summation evaluation. - Measured  to 1 decimal place",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tsfinalpainindafts30"
+      }
+    },
+    {
+      "name": "tscompleted_tka",
+      "description": "Indicator of completed test as part of the A2CPS Temporal Summation evaluation",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "0": "No, neither side",
+        "1": "Yes, at least 1 repetition for both sides",
+        "2": "Only remote (shoulder)",
+        "3": "Only index (knee)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tsnotes_tka",
+      "description": "Free-text of additional notes as part of A2CPS Temporal Summation evaluation",
+      "type": "string",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmcoldwatertemp_tka",
+      "description": "Confirmation of water temp at 10 deg C (+/- 1 deg); as part of the A2CPS Conditioned Pain Modulation evaluation",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cpmcoldwatertempc"
+      }
+    },
+    {
+      "name": "cpmcoldwaterpain30_tka",
+      "description": "Scale rating how much pain the participant perceives at 30 sec after immersion in cold water; as part of the A2CPS Conditioned Pain Modulation evaluation - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cpmcoldwaterpain30sscl"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "cpmcoldwaterpain60_tka",
+      "description": "Scale rating how much pain the participant perceives at 60 sec after immersion in cold water; as part of the A2CPS Conditioned Pain Modulation evaluation - 0 = No Pain; 10 = Worst Pain Imaginable",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cpmcoldwaterpain60sscl"
+      },
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Worst Pain Imaginable"
+      }
+    },
+    {
+      "name": "cpmbathrangeyn_tka",
+      "description": "Indicator of water bath duration compared to standard duration; as part of the A2CPS Conditioned Pain Modulation evaluation",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Standard range",
+        "2": "Outside of range"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmoutrangetime_tka",
+      "description": "Value of outside range water bath duration time, in sec) as part of the A2CPS Conditioned Pain Modulation evaluation",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmppt1val",
+      "description": "Value indicating rep 1 pain pressure threshold for remote site as part of A2CPS Conditioned Pain Modulation evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmppt2val",
+      "description": "Value indicating rep 2 pain pressure threshold for remote site as part of A2CPS Conditioned Pain Modulation evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmppt3val",
+      "description": "Value indicating rep 3 pain pressure threshold for remote site as part of A2CPS Conditioned Pain Modulation evaluation - Measured in kg to 2 decimal places",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmcompleteyn_tka",
+      "description": "Indicator of test completion as part of A2CPS Conditioned Pain Modulation evaluation",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpmnotes_tka",
+      "description": "Free-text of additional notes as part of the A2CPS Conditioned Pain Modulation evaluation",
+      "type": "string",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "fmricuffcontrayn",
+      "description": "Cuff Pressure for fMRI - indicator that cuff pressure is contraindicated; as part of the QST for the A2CPS TKA cohort",
+      "type": "integer",
+      "section": "heal_qsttka01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "fmricuffcalfpressure",
+      "description": "Cuff Pressure for fMRI - cuff pressure in mmHg needed to achieve a 4 out of 10 pain rating in the calf of the non-dominant leg; as part of the QST for the A2CPS thoracic cohort",
+      "type": "number",
+      "section": "heal_qsttka01",
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

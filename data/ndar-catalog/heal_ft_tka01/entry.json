@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_ft_tka01",
+  "reviewed": true,
+  "nda_definition_hash": "dbf0ee7414645817bace79fad4aa33d775f1697ac9d03b06518369a49e2e995b",
+  "nda_element_count": 30,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 30,
+    "from_published": 26,
+    "from_extractor": 0,
+    "from_fix_note": 4
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

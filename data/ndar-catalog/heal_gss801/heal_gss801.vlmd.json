@@ -1,0 +1,261 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure heal_gss801",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "heal_gss801",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "heal_gss801",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "heal_gss801",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "gss8photophobia",
+      "description": "Sensitivity to bright lights",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8phonophobia",
+      "description": "Sensitivity to sounds",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8odorsensitiv",
+      "description": "Odor sensitivity",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8flavorsensitiv",
+      "description": "Flavor sensitivity",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8touchsensitiv",
+      "description": "Touch sensitivity",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8balance",
+      "description": "Balance problems",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8nausea",
+      "description": "Nausea problems",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8rapidhr",
+      "description": "Rapid heart rate problems",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8extsenssensub",
+      "description": "External sensory sub-score - Sum of items 1-5",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 5
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gssinteroceptionsub",
+      "description": "Interoception sub-score - Sum of items 6-8",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "gss8totalscore",
+      "description": "General Sensory Sensitivity (GSS-8) Total score",
+      "type": "integer",
+      "section": "heal_gss801",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 8
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

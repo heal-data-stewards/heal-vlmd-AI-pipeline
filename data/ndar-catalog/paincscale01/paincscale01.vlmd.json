@@ -1,0 +1,528 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure paincscale01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Required",
+        "aliases": "record_id"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "sex"
+      }
+    },
+    {
+      "name": "pcs_01",
+      "description": "When I'm in pain, I worry all the time about whether the pain will end.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqworrypainendscl"
+      }
+    },
+    {
+      "name": "pcs_02",
+      "description": "When I'm in pain, I feel I can't go on",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqcannotgoonscl"
+      }
+    },
+    {
+      "name": "pcs_03",
+      "description": "When I'm in pain, It's terrible and I think it's never going to get any better",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqpainneverbetterscl"
+      }
+    },
+    {
+      "name": "pcs_04",
+      "description": "When I'm in pain, It's awful and I feel that it overwhelms me.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqpainawfulovrwhlmscl"
+      }
+    },
+    {
+      "name": "pcs_05",
+      "description": "When I'm in pain, I feel I can't stand it anymore.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqfeelcantwithstandscl"
+      }
+    },
+    {
+      "name": "pcs_06",
+      "description": "When I am in pain, I become afraid that the pain will get worse.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqafraidpainworsescl"
+      }
+    },
+    {
+      "name": "pcs_07",
+      "description": "When I'm in pain, I keep thinking of other painful events.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqotherpaineventscl"
+      }
+    },
+    {
+      "name": "pcs_08",
+      "description": "When I'm in pain, I anxiously want the pain to go away.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqanxiouspainawayscl"
+      }
+    },
+    {
+      "name": "pcs_09",
+      "description": "When I'm in pain, I can't seem to get it out of my mind.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqmindscl"
+      }
+    },
+    {
+      "name": "pcs_10",
+      "description": "When I'm in pain, I keep thinking about how much it hurts.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqhurtscl"
+      }
+    },
+    {
+      "name": "pcs_11",
+      "description": "When I'm in pain, I keep thinking about how badly I want the pain to stop.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqpainstopscl"
+      }
+    },
+    {
+      "name": "pcs_12",
+      "description": "When I'm in pain, There's nothing I can do to reduce the intensity of the pain",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqreduceintensityscl"
+      }
+    },
+    {
+      "name": "pcs_13",
+      "description": "When I'm in pain, I wonder whether something serious may happen.",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "To a slight degree",
+        "2": "To a moderate degree",
+        "3": "To a great degree",
+        "4": "All the time"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcqseriousscl"
+      }
+    },
+    {
+      "name": "pcs_totalscore",
+      "description": "PCS total score",
+      "type": "integer",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pcs_rumination",
+      "description": "Rumination score",
+      "type": "integer",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pcs_magnification",
+      "description": "Magnification score",
+      "type": "integer",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pcs_helplessness",
+      "description": "Helplessness score",
+      "type": "integer",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pcs_pctl",
+      "description": "PCS Percentile",
+      "type": "number",
+      "section": "paincscale01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "timepoint_label",
+      "description": "Timepoint/visit label - e.g., Baseline, 6-Month Follow Up, Year 2; Morning, At Bedtime",
+      "type": "string",
+      "section": "paincscale01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "redcap_event_name"
+      }
+    },
+    {
+      "name": "paincatastrophizing",
+      "description": "HEAL pain catastrophizing summary score - Sum of 6 items pcs_04-06, 10, 11, 13 with missing value imputation",
+      "type": "number",
+      "section": "paincscale01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 24
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pcq_sum"
+      }
+    },
+    {
+      "name": "pcqtotalscoreval",
+      "description": "Pain Catastrophizing Scale-Short Form 6-Item (PCS-SF) score - Scored as sum of 6 items; utilize mean imputation for missing items to obtain sum score if at least 4 items answered; blank otherwise",
+      "type": "number",
+      "section": "paincscale01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 24
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "survey_language",
+      "description": "Language of survey",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "English",
+        "2": "Spanish"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pcqtotalscoreval_alt",
+      "description": "Pain Catastrophizing Questionnaire 13 item total score - Scored as sum of 13 items (pcs_01, pcs_02, pcs_03, pcs_04, pcs_05, pcs_06, pcs_07, pcs_08, pcs_09, pcs_10, pcs_11, pcs_12, pcs_13); blank if any items are missing",
+      "type": "integer",
+      "section": "paincscale01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 52
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

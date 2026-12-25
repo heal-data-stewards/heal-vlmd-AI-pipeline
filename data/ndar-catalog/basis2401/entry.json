@@ -1,0 +1,19 @@
+{
+  "short_name": "basis2401",
+  "reviewed": true,
+  "nda_definition_hash": "7b9a3bc6f26709527dd7d8b57c744ced09647c3d09c4f8c7318d007a0eed606a",
+  "nda_element_count": 32,
+  "base_study": "HDP00104",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "ok",
+    "fields": 32,
+    "from_published": 32,
+    "from_extractor": 0,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

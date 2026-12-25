@@ -1,0 +1,5441 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure phq01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "phq01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "phq01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "phq01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "phq01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Little interest or pleasure in doing things",
+      "title": "Little interest or pleasure in doing things",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Feeling down, depressed, or hopeless",
+      "title": "Feeling down, depressed, or hopeless",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Trouble falling or staying asleep, or sleeping too much",
+      "title": "Trouble falling or staying asleep, or sleeping too much",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Feeling tired or having little energy",
+      "title": "Feeling tired or having little energy",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Poor appetite or overeating",
+      "title": "Poor appetite or overeating",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Feeling bad about yourself  or that you are a failure or have let yourself or your family down",
+      "title": "Feeling bad about yourself  or that you are a failure or have let yourself or your family down",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_7",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Trouble concentrating on things, such as reading the newspaper or watching television",
+      "title": "Trouble concentrating on things, such as reading the newspaper or watching television",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Moving or speaking so slowly that other people could have noticed. Or the opposite  being so fidgety or restless that you have been moving around a lot more than usual",
+      "title": "Moving or speaking so slowly that other people could have noticed. Or the opposite  being so fidgety or restless that you have been moving around a lot more than usual",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Thoughts that you would be better off dead, or of hurting yourself",
+      "title": "Thoughts that you would be better off dead, or of hurting yourself",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "If you circled any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people",
+      "title": "If you circled any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people",
+      "section": "phq01"
+    },
+    {
+      "name": "phqscore",
+      "description": "Total Score PHQ - phq_1+phq_2+phq_3+phq_4+phq_5+phq_6+phq_7+phq_8; greater than or equal to 10 consistent with current depression. The 15-item version has a score ceiling of 30.",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 30
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "c_phq_calc,lw_phq8score,total,total_phq9_score"
+      }
+    },
+    {
+      "name": "site",
+      "type": "string",
+      "description": "Site",
+      "title": "Site",
+      "section": "phq01"
+    },
+    {
+      "name": "clinicid",
+      "type": "integer",
+      "description": "Clinic ID",
+      "title": "Clinic ID",
+      "section": "phq01"
+    },
+    {
+      "name": "ran002",
+      "description": "Was the subject randomized?",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "No meds",
+        "3": "No community care",
+        "-9": "unknown"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "rand"
+      }
+    },
+    {
+      "name": "days_baseline",
+      "type": "integer",
+      "description": "Days since baseline",
+      "title": "Days since baseline",
+      "section": "phq01"
+    },
+    {
+      "name": "suicidalityharmself_scale",
+      "type": "string",
+      "enumLabels": {
+        "1": "lower",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "high",
+        "-1": "N/A"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "-1"
+        ]
+      },
+      "description": "On a scale of 1 to 7, what is your intent to harm yourself right now",
+      "title": "On a scale of 1 to 7, what is your intent to harm yourself right now",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9afl",
+      "type": "integer",
+      "constraints": {
+        "minimum": -1,
+        "maximum": 1
+      },
+      "description": "Triggers Intent to Harm flag on",
+      "title": "Triggers Intent to Harm flag on",
+      "section": "phq01"
+    },
+    {
+      "name": "suicidalitycontrolimpulse",
+      "description": "Do you believe you could control your impulses?",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-1": "N/A"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "phq",
+      "type": "number",
+      "description": "Sum Of PHQ 1-9",
+      "title": "Sum Of PHQ 1-9",
+      "section": "phq01"
+    },
+    {
+      "name": "iphq",
+      "description": "Imputed Phq - (Patient Health Questionnaire) 1-9",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-1"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "xphq",
+      "type": "number",
+      "description": "Sum of PHQ 1-8",
+      "title": "Sum of PHQ 1-8",
+      "section": "phq01"
+    },
+    {
+      "name": "ixphq",
+      "description": "Imputed Sum of  (Patient Health Questionnaire) 1-8 - (Patient Health Questionnaire) 1-8",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-1"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "interv",
+      "description": "Intervention Status",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "TAU, treatment as usual",
+        "1": "ITV, intervention"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "phq01"
+    },
+    {
+      "name": "week",
+      "type": "number",
+      "description": "Week in level/study",
+      "title": "Week in level/study",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you felt little interest or pleasure in doing things?",
+      "title": "Over the past week, how often have you felt little interest or pleasure in doing things?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you bothered by feeling down, depressed, or hopeless?",
+      "title": "Over the past week, how often have you bothered by feeling down, depressed, or hopeless?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you bothered by  trouble falling or staying asleep, or sleeping too much?",
+      "title": "Over the past week, how often have you bothered by  trouble falling or staying asleep, or sleeping too much?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you bothered by feeling tired or having little energy?",
+      "title": "Over the past week, how often have you bothered by feeling tired or having little energy?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you bothered by a poor appetite or overeating?",
+      "title": "Over the past week, how often have you bothered by a poor appetite or overeating?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you bothered by feeling bad about yourself- or that you are a failure or have let yourself or your family down?",
+      "title": "Over the past week, how often have you bothered by feeling bad about yourself- or that you are a failure or have let yourself or your family down?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_7",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you bothered by trouble concentrating on things, such as reading the newspaper or watching the television?",
+      "title": "Over the past week, how often have you bothered by trouble concentrating on things, such as reading the newspaper or watching the television?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v8_8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing/NA/NK"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the past week, how often have you bothered by moving or speaking so slowly that other people could have noticed? Or the opposite- being so fidgety or restless that you have been moving around a lot more than usual?",
+      "title": "Over the past week, how often have you bothered by moving or speaking so slowly that other people could have noticed? Or the opposite- being so fidgety or restless that you have been moving around a lot more than usual?",
+      "section": "phq01"
+    },
+    {
+      "name": "subject_description",
+      "type": "string",
+      "description": "Subject related information (e.g the affection, phenotype, disease information, etc.).",
+      "title": "Subject related information (e.g the affection, phenotype, disease information, etc.).",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_v9_9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Thoughts that you would be better off dead or of hurting yourself in some way.",
+      "title": "Thoughts that you would be better off dead or of hurting yourself in some way.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_9_total",
+      "description": "PHQ-9 Score - Total of all PHQ-9 items; 999 = Missing",
+      "type": "integer",
+      "section": "phq01",
+      "missingValues": [
+        "999"
+      ],
+      "enumLabels": {
+        "999": "Missing"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "phq9_nepal_12,phq9_score,phq_score,score_2,total_phq9_score"
+      }
+    },
+    {
+      "name": "visit",
+      "type": "string",
+      "description": "Visit name",
+      "title": "Visit name",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_10_severity",
+      "type": "number",
+      "description": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "title": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "section": "phq01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "Not at all difficult",
+        "1": "Somewhat difficult",
+        "2": "Very difficult",
+        "3": "Extremely difficult",
+        "999": "Missing"
+      }
+    },
+    {
+      "name": "anhedonia",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Little interest or pleasure in doing things",
+      "title": "Over the past 2 weeks, how often have you bothered by: Little interest or pleasure in doing things",
+      "section": "phq01"
+    },
+    {
+      "name": "down",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Feeling down, depressed, or hopeless",
+      "title": "Over the past 2 weeks, how often have you bothered by: Feeling down, depressed, or hopeless",
+      "section": "phq01"
+    },
+    {
+      "name": "sleep_trouble",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Trouble falling or staying asleep or sleeping too much",
+      "title": "Over the past 2 weeks, how often have you bothered by: Trouble falling or staying asleep or sleeping too much",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_tired",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Feeling tired or having little energy",
+      "title": "Over the past 2 weeks, how often have you bothered by: Feeling tired or having little energy",
+      "section": "phq01"
+    },
+    {
+      "name": "appetite",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Poor appetite or overeating",
+      "title": "Over the past 2 weeks, how often have you bothered by: Poor appetite or overeating",
+      "section": "phq01"
+    },
+    {
+      "name": "failure",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Feeling bad about yourself - or that you are a failure or have let yourself or your family down",
+      "title": "Over the past 2 weeks, how often have you bothered by: Feeling bad about yourself - or that you are a failure or have let yourself or your family down",
+      "section": "phq01"
+    },
+    {
+      "name": "concentration_problems",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Trouble concentrating on things, such as reading the newspaper or watching television",
+      "title": "Over the past 2 weeks, how often have you bothered by: Trouble concentrating on things, such as reading the newspaper or watching television",
+      "section": "phq01"
+    },
+    {
+      "name": "psychomotor_retardation",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual",
+      "title": "Over the past 2 weeks, how often have you bothered by: Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual",
+      "section": "phq01"
+    },
+    {
+      "name": "si_hi",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "888": "Don't know",
+        "999": "Missing/Refuse"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "888",
+          "999"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you: Thoughts that you would be better off dead or of hurting yourself in some way",
+      "title": "Over the past 2 weeks, how often have you: Thoughts that you would be better off dead or of hurting yourself in some way",
+      "section": "phq01"
+    },
+    {
+      "name": "difficulty_functioning",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Somewhat difficult",
+        "2": "Very difficult",
+        "3": "Extremely difficult",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "If you checked off ANY problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "title": "If you checked off ANY problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1a_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Stomach pain",
+      "title": "Stomach pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1b_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Back pain",
+      "title": "Back pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1c_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Pain in arms, legs, or joints",
+      "title": "Pain in arms, legs, or joints",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1d_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Menstrual cramps/period-related problems",
+      "title": "Menstrual cramps/period-related problems",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_11",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Pain or problems during sexual intercourse",
+      "title": "Pain or problems during sexual intercourse",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1f_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Headaches",
+      "title": "Headaches",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1g_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Chest pain",
+      "title": "Chest pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1h_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Dizziness",
+      "title": "Dizziness",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1i_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Fainting spells",
+      "title": "Fainting spells",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1j_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Feeling your heart pound or race",
+      "title": "Feeling your heart pound or race",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1k_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Shortness or breath",
+      "title": "Shortness or breath",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_12",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Constipation, loose bowels, or diarrhea",
+      "title": "Constipation, loose bowels, or diarrhea",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_13",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Nausea, gas, or indigestion",
+      "title": "Nausea, gas, or indigestion",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2a_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Little interest or pleasure in doing things",
+      "title": "Little interest or pleasure in doing things",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2b_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Feeling down, depressed, or hopeless",
+      "title": "Feeling down, depressed, or hopeless",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2c_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Trouble falling or staying asleep, or sleeping too much",
+      "title": "Trouble falling or staying asleep, or sleeping too much",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2d_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Feeling tired or having little energy",
+      "title": "Feeling tired or having little energy",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2e_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Poor appetite or overeating",
+      "title": "Poor appetite or overeating",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2f_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Feeling bad about yourself",
+      "title": "Feeling bad about yourself",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2g_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Trouble concentrating on things",
+      "title": "Trouble concentrating on things",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2h_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Abnormal pace of speaking and moving (too fast or too slow) that others have noticed",
+      "title": "Abnormal pace of speaking and moving (too fast or too slow) that others have noticed",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2i_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Thoughts that you would be better off dead or of hurting yourself in some way",
+      "title": "Thoughts that you would be better off dead or of hurting yourself in some way",
+      "section": "phq01"
+    },
+    {
+      "name": "phq3a_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Anxiety attack",
+      "title": "Anxiety attack",
+      "section": "phq01"
+    },
+    {
+      "name": "phq3b_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Has an anxiety attack happened before?",
+      "title": "Has an anxiety attack happened before?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq3c_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Do the anxiety attacks come out of the blue?",
+      "title": "Do the anxiety attacks come out of the blue?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq3d_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Do the anxiety attacks bother you/worried about another?",
+      "title": "Do the anxiety attacks bother you/worried about another?",
+      "section": "phq01"
+    },
+    {
+      "name": "aaq_5f",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Short breath",
+      "title": "Short breath",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd_attack_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Did your heart race, pound, or skip?",
+      "title": "Did your heart race, pound, or skip?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd_e4f",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Did you have chest pain, pressure, or discomfort?",
+      "title": "Did you have chest pain, pressure, or discomfort?",
+      "section": "phq01"
+    },
+    {
+      "name": "pas_40c",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Do you sweat?",
+      "title": "Do you sweat?",
+      "section": "phq01"
+    },
+    {
+      "name": "dawba_d3_f",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Panic - Do you feel that you are choking?",
+      "title": "Panic - Do you feel that you are choking?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd_e4m",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Did you have hot flashes or chills?",
+      "title": "Did you have hot flashes or chills?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq4g_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Nausea, upset stomach, feeling of diarrhea",
+      "title": "Nausea, upset stomach, feeling of diarrhea",
+      "section": "phq01"
+    },
+    {
+      "name": "dawba_d3_i",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Panic - Do you feel dizzy, unsteady, faint or light-headed?",
+      "title": "Panic - Do you feel dizzy, unsteady, faint or light-headed?",
+      "section": "phq01"
+    },
+    {
+      "name": "dawba_d3_n",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Panic - Do you feel numbness or tingling feelings in your body?",
+      "title": "Panic - Do you feel numbness or tingling feelings in your body?",
+      "section": "phq01"
+    },
+    {
+      "name": "midusiipan92d",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "When you have attacks d. you tremble or shake",
+      "title": "When you have attacks d. you tremble or shake",
+      "section": "phq01"
+    },
+    {
+      "name": "dawba_d3_l",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Panic - Do you feel afraid you might die?",
+      "title": "Panic - Do you feel afraid you might die?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5a_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bothered by feeling nervous, anxious, on edge, worrying a lot",
+      "title": "Bothered by feeling nervous, anxious, on edge, worrying a lot",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5b_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bothered by feeling restless so that it is hard to sit still",
+      "title": "Bothered by feeling restless so that it is hard to sit still",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5c_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bothered by getting tired easily",
+      "title": "Bothered by getting tired easily",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5d_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bothered by muscle tension, aches, soreness",
+      "title": "Bothered by muscle tension, aches, soreness",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5e_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bothered by trouble falling asleep or staying asleep",
+      "title": "Bothered by trouble falling asleep or staying asleep",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5f_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bothered by trouble concentrating",
+      "title": "Bothered by trouble concentrating",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5g_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bothered by becoming easily annoyed or irritable",
+      "title": "Bothered by becoming easily annoyed or irritable",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12a_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Worrying about your health",
+      "title": "Worrying about your health",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12b_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Your weight or how you look",
+      "title": "Your weight or how you look",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12c_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Little or no sexual desire or pleasure during sex",
+      "title": "Little or no sexual desire or pleasure during sex",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12d_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Difficulties with husband/wife, partner/lover, or boyfriend/girlfriend",
+      "title": "Difficulties with husband/wife, partner/lover, or boyfriend/girlfriend",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12e_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "The stress of taking care of children, parents, or other family members",
+      "title": "The stress of taking care of children, parents, or other family members",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12f_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Stress at work or outside of the home or at school",
+      "title": "Stress at work or outside of the home or at school",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12g_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Financial problems or worries",
+      "title": "Financial problems or worries",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12h_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Having no one to turn to when you have a problem",
+      "title": "Having no one to turn to when you have a problem",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12i_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Something bad that happened recently",
+      "title": "Something bad that happened recently",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12j_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Thinking or dreaming about something that happened to you IN THE PAST- like your house being destroyed, a severe accident, being hit or assaulted, or being forced to commit a sexual act",
+      "title": "Thinking or dreaming about something that happened to you IN THE PAST- like your house being destroyed, a severe accident, being hit or assaulted, or being forced to commit a sexual act",
+      "section": "phq01"
+    },
+    {
+      "name": "phq13_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Physically harmed (sexual included)",
+      "title": "Physically harmed (sexual included)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq14_t1",
+      "type": "integer",
+      "description": "Most stressful thing in your life right now",
+      "title": "Most stressful thing in your life right now",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Taking Rx for anxiety, depression or stress",
+      "title": "Taking Rx for anxiety, depression or stress",
+      "section": "phq01"
+    },
+    {
+      "name": "phqsomamiss_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 13
+      },
+      "description": "Number of missing items on Somatoform PHQ",
+      "title": "Number of missing items on Somatoform PHQ",
+      "section": "phq01"
+    },
+    {
+      "name": "phqsomasev_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 26
+      },
+      "description": "PHQ somatoform symptom severity",
+      "title": "PHQ somatoform symptom severity",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1a_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Stomach pain (dichotomous)",
+      "title": "Stomach pain (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1b_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Back pain (dichotomous)",
+      "title": "Back pain (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1c_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Pain in your arms, legs, or joints (dichotomous)",
+      "title": "Pain in your arms, legs, or joints (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1d_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Menstrual cramps or other problems with your periods (dichotomous)",
+      "title": "Menstrual cramps or other problems with your periods (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1e_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Pain or problems during sexual intercourse (dichotomous)",
+      "title": "Pain or problems during sexual intercourse (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1f_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Headaches (dichotomous)",
+      "title": "Headaches (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1g_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Chest pain (dichotomous)",
+      "title": "Chest pain (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1h_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Dizziness (dichotomous)",
+      "title": "Dizziness (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "dem_53_p_faint",
+      "description": "Do you have a history of fainting spells (passing out)?",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "phq1i_t1x,phq1i_t2x,phq1i_t3x,phq1i_t4x"
+      }
+    },
+    {
+      "name": "phq1j_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Feeling your heart pound or race (dichotomous)",
+      "title": "Feeling your heart pound or race (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1k_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Shortness of breath (dichotomous)",
+      "title": "Shortness of breath (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1l_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Constipation, loose bowels, or diarrhea (dichotomous)",
+      "title": "Constipation, loose bowels, or diarrhea (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1m_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Nausea, gas, or indigestion (dichotomous)",
+      "title": "Nausea, gas, or indigestion (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqsomavalid_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 13
+      },
+      "description": "Number of somatoform symptoms that are valid yes/no (not missing)",
+      "title": "Number of somatoform symptoms that are valid yes/no (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqsomacount_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 13
+      },
+      "description": "Number of somatoform symptoms",
+      "title": "Number of somatoform symptoms",
+      "section": "phq01"
+    },
+    {
+      "name": "phqsomadx_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ Somatoform dx",
+      "title": "PHQ Somatoform dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmddmiss_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "description": "Number of missing items on MDD PHQ",
+      "title": "Number of missing items on MDD PHQ",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmddsev_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 27
+      },
+      "description": "PHQ MDD symptom severity",
+      "title": "PHQ MDD symptom severity",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Little interest or pleasure in doing things?",
+      "title": "Little interest or pleasure in doing things?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Feeling down, depressed, or hopeless?",
+      "title": "Feeling down, depressed, or hopeless?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Trouble falling or staying asleep, or sleeping too much?",
+      "title": "Trouble falling or staying asleep, or sleeping too much?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Feeling tired or having little energy?",
+      "title": "Feeling tired or having little energy?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Poor appetite or overeating?",
+      "title": "Poor appetite or overeating?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Feeling bad about yourself - or that you are a failure or have let yourself or your family down?",
+      "title": "Feeling bad about yourself - or that you are a failure or have let yourself or your family down?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd7",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Trouble concentrating on things, such as reading the newspaper or watching television?",
+      "title": "Trouble concentrating on things, such as reading the newspaper or watching television?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Being so fidgety or restless that you were moving around a lot more than usual?",
+      "title": "Being so fidgety or restless that you were moving around a lot more than usual?",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "In the last two weeks, have you had thoughts that you would be better off dead or of hurting yourself in some way?",
+      "title": "In the last two weeks, have you had thoughts that you would be better off dead or of hurting yourself in some way?",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmdd2a2bvalid_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 2
+      },
+      "description": "Number of 2a and 2b MDD symptoms that are valid yes/no (not missing)",
+      "title": "Number of 2a and 2b MDD symptoms that are valid yes/no (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmdd2a2bcount_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 2
+      },
+      "description": "Sum of 2a and 2b",
+      "title": "Sum of 2a and 2b",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmddvalid_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "description": "Number of MDD symptoms that are valid yes/no (not missing)",
+      "title": "Number of MDD symptoms that are valid yes/no (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmddcount_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 9
+      },
+      "description": "Number of MDD symptoms that are endorsed as yes",
+      "title": "Number of MDD symptoms that are endorsed as yes",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmdddx_2a2b_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ MDD items 2a and 2b for dx",
+      "title": "PHQ MDD items 2a and 2b for dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmdddx_2ato2i_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ MDD items 2a-2i for dx",
+      "title": "PHQ MDD items 2a-2i for dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmdddx_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ MDD dx",
+      "title": "PHQ MDD dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanicmiss_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 15
+      },
+      "description": "Number of missing items on Panic PHQ",
+      "title": "Number of missing items on Panic PHQ",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanicsev_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 15
+      },
+      "description": "PHQ Panic severity",
+      "title": "PHQ Panic severity",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanic3valid_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 4
+      },
+      "description": "Number of Panic symptoms 3a-3d that are valid yes/no (not missing)",
+      "title": "Number of Panic symptoms 3a-3d that are valid yes/no (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanic3count_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 4
+      },
+      "description": "Number of Panic symptoms 3a-3d that are endorsed as yes",
+      "title": "Number of Panic symptoms 3a-3d that are endorsed as yes",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanic4valid_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 11
+      },
+      "description": "Number of Panic symptoms 4a-4k that are valid yes/no (not missing)",
+      "title": "Number of Panic symptoms 4a-4k that are valid yes/no (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanic4count_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 11
+      },
+      "description": "Number of PHQ Panic symptoms 4a-4k that are endorsed as yes",
+      "title": "Number of PHQ Panic symptoms 4a-4k that are endorsed as yes",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanicdx_3ato3d_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ Panic items 3a-3d for dx",
+      "title": "PHQ Panic items 3a-3d for dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanicdx_4ato4k_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ Panic items 4a-4kfor dx",
+      "title": "PHQ Panic items 4a-4kfor dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqpanicdx_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ Panic dx",
+      "title": "PHQ Panic dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgadmiss_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 7
+      },
+      "description": "Number of missing items on GAD PHQ",
+      "title": "Number of missing items on GAD PHQ",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgadsev_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 14
+      },
+      "description": "PHQ GAD severity",
+      "title": "PHQ GAD severity",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5a_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Feeling nervous, anxious, on edge, or worrying a lot about different things (dichotomous)",
+      "title": "Feeling nervous, anxious, on edge, or worrying a lot about different things (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5b_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Feeling restless so that it is hard to sit still (dichotomous)",
+      "title": "Feeling restless so that it is hard to sit still (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5c_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Getting tired very easily (dichotomous)",
+      "title": "Getting tired very easily (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd_anxiety_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Muscle tension, aches, or soreness?",
+      "title": "Muscle tension, aches, or soreness?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5e_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Trouble falling asleep or staying asleep (dichotomous)",
+      "title": "Trouble falling asleep or staying asleep (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "primemd_anxiety_5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Trouble concentrating on things, such as reading a book or watching TV?",
+      "title": "Trouble concentrating on things, such as reading a book or watching TV?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5g_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Becoming easily annoyed or irritable (dichotomous)",
+      "title": "Becoming easily annoyed or irritable (dichotomous)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgad5avalid_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Whether PHQ GAD symptom 5a was valid (not missing)",
+      "title": "Whether PHQ GAD symptom 5a was valid (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgadvalid_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 6
+      },
+      "description": "number of GAD symptoms that are valid (not missing)",
+      "title": "number of GAD symptoms that are valid (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgadcount_t1",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 6
+      },
+      "description": "Number of PHQ GAD symptoms that are endorsed as \"yes",
+      "title": "Number of PHQ GAD symptoms that are endorsed as \"yes",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgad5adx_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ GAD item 5a for dx",
+      "title": "PHQ GAD item 5a for dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgaddx_5bto5g_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ GAD items 5b to 5g for dx",
+      "title": "PHQ GAD items 5b to 5g for dx",
+      "section": "phq01"
+    },
+    {
+      "name": "phqgaddx_t1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PHQ GAD dx",
+      "title": "PHQ GAD dx",
+      "section": "phq01"
+    },
+    {
+      "name": "study",
+      "type": "string",
+      "description": "Study; The code for each individual study",
+      "title": "Study; The code for each individual study",
+      "section": "phq01"
+    },
+    {
+      "name": "respond",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Parent",
+        "2": "Teacher",
+        "3": "Self",
+        "4": "Other",
+        "5": "Significant other",
+        "6": "Parent 1",
+        "7": "Parent 2",
+        "999": "Not available"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "999"
+        ]
+      },
+      "description": "Respondent",
+      "title": "Respondent",
+      "section": "phq01"
+    },
+    {
+      "name": "comments_misc",
+      "type": "string",
+      "description": "Miscellaneous comments on study, interview, methodology relevant to this form data",
+      "title": "Miscellaneous comments on study, interview, methodology relevant to this form data",
+      "section": "phq01"
+    },
+    {
+      "name": "dode",
+      "type": "string",
+      "description": "Date of Data Entry",
+      "title": "Date of Data Entry",
+      "section": "phq01"
+    },
+    {
+      "name": "weekterm",
+      "type": "string",
+      "description": "Last visit attended",
+      "title": "Last visit attended",
+      "section": "phq01"
+    },
+    {
+      "name": "aescode",
+      "description": "Staff code number of person completing this form - 999= Missing Data",
+      "type": "integer",
+      "section": "phq01",
+      "missingValues": [
+        "999"
+      ],
+      "enumLabels": {
+        "999": "Missing Data"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "userid"
+      }
+    },
+    {
+      "name": "phq_8_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Moving or speaking so slowly that other people could have noticed. Or the opposite  being so fidgety or restless that you have been moving around a lot more than usual.",
+      "title": "Over the past week, have you experienced: Moving or speaking so slowly that other people could have noticed. Or the opposite  being so fidgety or restless that you have been moving around a lot more than usual.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_9_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Thoughts that you would be better off dead, or of hurting yourself.",
+      "title": "Over the past week, have you experienced: Thoughts that you would be better off dead, or of hurting yourself.",
+      "section": "phq01"
+    },
+    {
+      "name": "phqscore_1wk",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 30
+      },
+      "description": "Total Score PHQ over the past week (phq_1+phq_2+phq_3+phq_4+phq_5+phq_6+phq_7+phq_8). Greater than or equal to 10 is consistent with current depression. The 15-item version has a score ceiling of 30.",
+      "title": "Total Score PHQ over the past week (phq_1+phq_2+phq_3+phq_4+phq_5+phq_6+phq_7+phq_8). Greater than or equal to 10 is consistent with current depression. The 15-item version has a score ceiling of 30.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_10_severity_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all difficult",
+        "1": "Somewhat difficult",
+        "2": "Very difficult",
+        "3": "Extremely difficult",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people over the past week?",
+      "title": "If you checked off any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people over the past week?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_1_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Little interest or pleasure in doing things.",
+      "title": "Over the past week, have you experienced: Little interest or pleasure in doing things.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_2_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Feeling down, depressed, or hopeless.",
+      "title": "Over the past week, have you experienced: Feeling down, depressed, or hopeless.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_3_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Trouble falling or staying asleep, or sleeping too much.",
+      "title": "Over the past week, have you experienced: Trouble falling or staying asleep, or sleeping too much.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_4_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Feeling tired or having little energy.",
+      "title": "Over the past week, have you experienced: Feeling tired or having little energy.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_5_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Poor appetite or overeating.",
+      "title": "Over the past week, have you experienced: Poor appetite or overeating.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_6_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Feeling bad about yourself  or that you are a failure or have let yourself or your family down.",
+      "title": "Over the past week, have you experienced: Feeling bad about yourself  or that you are a failure or have let yourself or your family down.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_7_1wk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Trouble concentrating on things, such as reading the newspaper or watching television.",
+      "title": "Over the past week, have you experienced: Trouble concentrating on things, such as reading the newspaper or watching television.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15h_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Fainting spells",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Fainting spells",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15i_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling your heart pound or race",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling your heart pound or race",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15j_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Shortness of breath",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Shortness of breath",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15k_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain or problems during sexual intercourse",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain or problems during sexual intercourse",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15l_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Constipation, loose bowels, or diarrhea",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Constipation, loose bowels, or diarrhea",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15m_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Nausea, gas, or indigestion",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Nausea, gas, or indigestion",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15n_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling tired or having low energy",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling tired or having low energy",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15o_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Trouble sleeping",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Trouble sleeping",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15a_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Stomach Pain",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Stomach Pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15b_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Back pain",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Back pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15c_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain in your arms, legs, or joints (knees, hips, etc.)",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain in your arms, legs, or joints (knees, hips, etc.)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15d_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Menstrual cramps or other problems with your periods (Women only)",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Menstrual cramps or other problems with your periods (Women only)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15e_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Headaches",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Headaches",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15f_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Chest pain",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Chest pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15g_t1x",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not bothered at all",
+        "1": "Bothered a little",
+        "2": "Bothered a lot"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Dizziness",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Dizziness",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12c_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Little or no sexual desire or pleasure during sex",
+      "title": "Little or no sexual desire or pleasure during sex",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1d_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Menstrual cramps/period-related problems",
+      "title": "Menstrual cramps/period-related problems",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_8_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Moving or speaking so slowly that other people could have noticed. Or the opposite  being so fidgety or restless that you have been moving around a lot more than usual",
+      "title": "Moving or speaking so slowly that other people could have noticed. Or the opposite  being so fidgety or restless that you have been moving around a lot more than usual",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_13_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Nausea, gas, or indigestion",
+      "title": "Nausea, gas, or indigestion",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmdd2a2bvalid_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Number of 2a and 2b MDD symptoms that are valid yes/no (not missing)",
+      "title": "Number of 2a and 2b MDD symptoms that are valid yes/no (not missing)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_9_1wk_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past week, have you experienced: Thoughts that you would be better off dead, or of hurting yourself.",
+      "title": "Over the past week, have you experienced: Thoughts that you would be better off dead, or of hurting yourself.",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1c_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Pain in arms, legs, or joints",
+      "title": "Pain in arms, legs, or joints",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_11_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Pain or problems during sexual intercourse",
+      "title": "Pain or problems during sexual intercourse",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1k_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Shortness or breath",
+      "title": "Shortness or breath",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12i_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Something bad that happened recently",
+      "title": "Something bad that happened recently",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1a_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Stomach pain",
+      "title": "Stomach pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12f_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Stress at work or outside of the home or at school",
+      "title": "Stress at work or outside of the home or at school",
+      "section": "phq01"
+    },
+    {
+      "name": "phqmdd2a2bcount_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Sum of 2a and 2b",
+      "title": "Sum of 2a and 2b",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12e_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "The stress of taking care of children, parents, or other family members",
+      "title": "The stress of taking care of children, parents, or other family members",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12j_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Thinking or dreaming about something that happened to you IN THE PAST- like your house being destroyed, a severe accident, being hit or assaulted, or being forced to commit a sexual act",
+      "title": "Thinking or dreaming about something that happened to you IN THE PAST- like your house being destroyed, a severe accident, being hit or assaulted, or being forced to commit a sexual act",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12a_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Worrying about your health",
+      "title": "Worrying about your health",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12b_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Your weight or how you look",
+      "title": "Your weight or how you look",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15o_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Trouble sleeping",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Trouble sleeping",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1i_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Fainting spells",
+      "title": "Fainting spells",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1j_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Feeling your heart pound or race",
+      "title": "Feeling your heart pound or race",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12g_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Financial problems or worries",
+      "title": "Financial problems or worries",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12h_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Having no one to turn to when you have a problem",
+      "title": "Having no one to turn to when you have a problem",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1f_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Headaches",
+      "title": "Headaches",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_10_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "If you circled any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people",
+      "title": "If you circled any problems, how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5e_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Bothered by trouble falling asleep or staying asleep",
+      "title": "Bothered by trouble falling asleep or staying asleep",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1g_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Chest pain",
+      "title": "Chest pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_12_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Constipation, loose bowels, or diarrhea",
+      "title": "Constipation, loose bowels, or diarrhea",
+      "section": "phq01"
+    },
+    {
+      "name": "phq12d_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Difficulties with husband/wife, partner/lover, or boyfriend/girlfriend",
+      "title": "Difficulties with husband/wife, partner/lover, or boyfriend/girlfriend",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1h_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Dizziness",
+      "title": "Dizziness",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15b_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Back pain",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Back pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15f_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Chest pain",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Chest pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15l_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Constipation, loose bowels, or diarrhea",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Constipation, loose bowels, or diarrhea",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15g_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Dizziness",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Dizziness",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15h_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Fainting spells",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Fainting spells",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15n_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling tired or having low energy",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling tired or having low energy",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15i_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling your heart pound or race",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Feeling your heart pound or race",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15e_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Headaches",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Headaches",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15d_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Menstrual cramps or other problems with your periods (Women only)",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Menstrual cramps or other problems with your periods (Women only)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15m_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Nausea, gas, or indigestion",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Nausea, gas, or indigestion",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15c_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain in your arms, legs, or joints (knees, hips, etc.)",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain in your arms, legs, or joints (knees, hips, etc.)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15k_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain or problems during sexual intercourse",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Pain or problems during sexual intercourse",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15j_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Shortness of breath",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Shortness of breath",
+      "section": "phq01"
+    },
+    {
+      "name": "phq15a_t1x_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "During the past 4 weeks, how much have you been bothered by any of the following problems? Stomach Pain",
+      "title": "During the past 4 weeks, how much have you been bothered by any of the following problems? Stomach Pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq1b_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Back pain",
+      "title": "Back pain",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5g_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Bothered by becoming easily annoyed or irritable",
+      "title": "Bothered by becoming easily annoyed or irritable",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5a_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Bothered by feeling nervous, anxious, on edge, worrying a lot",
+      "title": "Bothered by feeling nervous, anxious, on edge, worrying a lot",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5b_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Bothered by feeling restless so that it is hard to sit still",
+      "title": "Bothered by feeling restless so that it is hard to sit still",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5c_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Bothered by getting tired easily",
+      "title": "Bothered by getting tired easily",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5d_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Bothered by muscle tension, aches, soreness",
+      "title": "Bothered by muscle tension, aches, soreness",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5f_t1_v2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Bothered by trouble concentrating",
+      "title": "Bothered by trouble concentrating",
+      "section": "phq01"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you were moving around a lot more than usual?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you were moving around a lot more than usual?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Thoughts that you would be better off dead, or of hurting yourself in some way?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Thoughts that you would be better off dead, or of hurting yourself in some way?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not difficult at all",
+        "1": "Somewhat difficult",
+        "2": "Very difficult",
+        "3": "Extremely difficult",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "If you are experiencing any of the problems above, how difficult have these problems made it for you to do your work, take care of things at home or school, or get along with other people?",
+      "title": "If you are experiencing any of the problems above, how difficult have these problems made it for you to do your work, take care of things at home or school, or get along with other people?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Feeling down, depressed, irritable, or hopeless?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Feeling down, depressed, irritable, or hopeless?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Little interest or pleasure in doing things?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Little interest or pleasure in doing things?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Trouble falling asleep, staying asleep, or sleeping too much?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Trouble falling asleep, staying asleep, or sleeping too much?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Poor appetite, weight loss, or overeating?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Poor appetite, weight loss, or overeating?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Feeling tired, or having little energy?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Feeling tired, or having little energy?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Feeling bad about yourself; feeling that you are a failure, or that you have let yourself or your family down?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Feeling bad about yourself; feeling that you are a failure, or that you have let yourself or your family down?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq_month_7",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several Days",
+        "2": "More than half of the days",
+        "3": "Nearly every day",
+        "999": "N/A or Prefer Not to Answer"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Trouble concentrating on things like school work, reading, or watching TV?",
+      "title": "How often have you been bothered by each of the following thoughts or feelings during the PAST MONTH: Trouble concentrating on things like school work, reading, or watching TV?",
+      "section": "phq01"
+    },
+    {
+      "name": "month_interview",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Baseline",
+        "1": "Month 1",
+        "2": "Month 2",
+        "3": "Month 3",
+        "4": "Month 4",
+        "5": "Month 5",
+        "6": "Month 6"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "description": "Month of the interview",
+      "title": "Month of the interview",
+      "section": "phq01"
+    },
+    {
+      "name": "studyphase",
+      "type": "string",
+      "enumLabels": {
+        "1": "Phase 1: Treatment as Usual(TAU)",
+        "2": "Phase 2: Screening Only",
+        "3": "Phase 3: Intervention",
+        "4": "Focus Groups",
+        "5": "Open Trial",
+        "6": "Randomized Trial",
+        "-888": "Not Applicable",
+        "-999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "-888",
+          "-999"
+        ]
+      },
+      "description": "Study Phase",
+      "title": "Study Phase",
+      "section": "phq01"
+    },
+    {
+      "name": "treatmentgroup",
+      "type": "string",
+      "description": "Treatment condition",
+      "title": "Treatment condition",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_08",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual",
+      "title": "Over the past 2 weeks, how often have you bothered by: Moving or speaking so slowly that other people could have noticed? Or the opposite - being so fidgety or restless that you have been moving around a lot more than usual",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_09",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you: Thoughts that you would be better off dead or of hurting yourself in some way",
+      "title": "Over the past 2 weeks, how often have you: Thoughts that you would be better off dead or of hurting yourself in some way",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_01",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Little interest or pleasure in doing things",
+      "title": "Over the past 2 weeks, how often have you bothered by: Little interest or pleasure in doing things",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_02",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Feeling down, depressed, or hopeless",
+      "title": "Over the past 2 weeks, how often have you bothered by: Feeling down, depressed, or hopeless",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_03",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Trouble falling or staying asleep or sleeping too much",
+      "title": "Over the past 2 weeks, how often have you bothered by: Trouble falling or staying asleep or sleeping too much",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_04",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Feeling tired or having little energy",
+      "title": "Over the past 2 weeks, how often have you bothered by: Feeling tired or having little energy",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_05",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Poor appetite or overeating",
+      "title": "Over the past 2 weeks, how often have you bothered by: Poor appetite or overeating",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_06",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Feeling bad about yourself - or that you are a failure or have let yourself or your family down",
+      "title": "Over the past 2 weeks, how often have you bothered by: Feeling bad about yourself - or that you are a failure or have let yourself or your family down",
+      "section": "phq01"
+    },
+    {
+      "name": "smhint_phq9_07",
+      "type": "integer",
+      "enumLabels": {
+        "0": "0 days",
+        "1": "1-7 days",
+        "2": "8-11 days",
+        "3": "12-14 days"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Over the past 2 weeks, how often have you bothered by: Trouble concentrating on things, such as reading the newspaper or watching television",
+      "title": "Over the past 2 weeks, how often have you bothered by: Trouble concentrating on things, such as reading the newspaper or watching television",
+      "section": "phq01"
+    },
+    {
+      "name": "phq8_score",
+      "description": "Total Score PHQ-8 - anhedonia + down + sleep_trouble + phq_tired + appetite + failure + concentration_problems + psychomotor_retardation; 0-4= Minimal Depression, 5-9: Mild Depression, 10-14: Moderate Depression, 15-19: Moderately Severe Depression, 20-24: Severe Depression",
+      "type": "integer",
+      "section": "phq01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 24
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "phq9_nepal_08",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have you blamed yourself for something or felt that you have let you and your family down? (For example, because of you, you and your family have lost respect in the society.)",
+      "title": "During the past two weeks, how much have you blamed yourself for something or felt that you have let you and your family down? (For example, because of you, you and your family have lost respect in the society.)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_09",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have you been having difficulty being able to focus or concentrate? (For example, not being able to concentrate while watching TV, reading newspaper, cleaning rice, cooking, cutting grass, or working.)",
+      "title": "During the past two weeks, how much have you been having difficulty being able to focus or concentrate? (For example, not being able to concentrate while watching TV, reading newspaper, cleaning rice, cooking, cutting grass, or working.)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have people commented that you have been talking very softly, walking slowly, moving around needlessly, or acting restless?",
+      "title": "During the past two weeks, how much have people commented that you have been talking very softly, walking slowly, moving around needlessly, or acting restless?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_11",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have you had the feeling of hurting yourself, dying, or commiting suicide? (For example, cutting your hands, taking poison, jumping from somewhere, hitting your head against the wall.)",
+      "title": "During the past two weeks, how much have you had the feeling of hurting yourself, dying, or commiting suicide? (For example, cutting your hands, taking poison, jumping from somewhere, hitting your head against the wall.)",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_13",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not had an impact at all",
+        "1": "Somewhat had an impact",
+        "2": "Had quite an impact",
+        "3": "Extreme impact",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "In the past two weeks, if you had the problems just mentioned (loss of interest in working, feeling sad, feeling down, depressed or hopeless, feeling tired, being unable to concentrate, wanting to die etc.), how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "title": "In the past two weeks, if you had the problems just mentioned (loss of interest in working, feeling sad, feeling down, depressed or hopeless, feeling tired, being unable to concentrate, wanting to die etc.), how difficult have these problems made it for you to do your work, take care of things at home, or get along with other people?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_01",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "description": "Have you had heart-mind problems in the past two weeks, for example thoughts playing in your heart-mind, sadness in your heart-mind, or worry in your heart-mind?",
+      "title": "Have you had heart-mind problems in the past two weeks, for example thoughts playing in your heart-mind, sadness in your heart-mind, or worry in your heart-mind?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_02",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, have you experienced problems in your work, taking care of yourself and your family, or in your relationship with other people because of the problems that we talked about heart-mind problems?",
+      "title": "During the past two weeks, have you experienced problems in your work, taking care of yourself and your family, or in your relationship with other people because of the problems that we talked about heart-mind problems?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_03",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, compared to other people, how much have you felt that you are not able to be happy or do not enjoy doing work/activities?",
+      "title": "During the past two weeks, compared to other people, how much have you felt that you are not able to be happy or do not enjoy doing work/activities?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_04",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have you felt frustrated, despairing, or incapable of doing anything?",
+      "title": "During the past two weeks, how much have you felt frustrated, despairing, or incapable of doing anything?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_05",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have you had problems with your sleep, such as not being able to sleep properly and peacefully, or feeling sleepier than before?",
+      "title": "During the past two weeks, how much have you had problems with your sleep, such as not being able to sleep properly and peacefully, or feeling sleepier than before?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_06",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have you felt tired and lacking energy?",
+      "title": "During the past two weeks, how much have you felt tired and lacking energy?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq9_nepal_07",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not At all",
+        "1": "Sometimes",
+        "2": "Usually",
+        "3": "Always",
+        "999": "Missing/Not Reported"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "During the past two weeks, how much have you lost your appetite or experienced increased appetite?",
+      "title": "During the past two weeks, how much have you lost your appetite or experienced increased appetite?",
+      "section": "phq01"
+    },
+    {
+      "name": "gad7_02",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by not being able to stop or control worrying?",
+      "title": "Over the last 2 weeks, how often have you been bothered by not being able to stop or control worrying?",
+      "section": "phq01"
+    },
+    {
+      "name": "gad7_01",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not at all",
+        "1": "Several days",
+        "2": "More than half the days",
+        "3": "Nearly every day",
+        "999": "Missing"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious or on edge?",
+      "title": "Over the last 2 weeks, how often have you been bothered by feeling nervous, anxious or on edge?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq2totalscore",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 6
+      },
+      "description": "Patient Health Questionnaire 2 (PHQ-2) - total score",
+      "title": "Patient Health Questionnaire 2 (PHQ-2) - total score",
+      "section": "phq01"
+    },
+    {
+      "name": "whooley2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "During the past month, have you often been bothered by little interest or pleasure in doing things?",
+      "title": "During the past month, have you often been bothered by little interest or pleasure in doing things?",
+      "section": "phq01"
+    },
+    {
+      "name": "whooley1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "During the past month, have you often been bothered by feeling down, depressed, or hopeless?",
+      "title": "During the past month, have you often been bothered by feeling down, depressed, or hopeless?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5_mo_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "In the last month, have you been bothered a lot by worrying about many different things?",
+      "title": "In the last month, have you been bothered a lot by worrying about many different things?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5_mo_4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "In the last month, have you been bothered a lot by nerves or feeling anxious or on edge?",
+      "title": "In the last month, have you been bothered a lot by nerves or feeling anxious or on edge?",
+      "section": "phq01"
+    },
+    {
+      "name": "phq5_mo_5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "In the last month, have you had an anxiety attack or suddenly felt fear or panic?",
+      "title": "In the last month, have you had an anxiety attack or suddenly felt fear or panic?",
+      "section": "phq01"
+    }
+  ]
+}

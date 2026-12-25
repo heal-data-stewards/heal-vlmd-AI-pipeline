@@ -1,0 +1,4974 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure brief_pi01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Required",
+        "aliases": "subject_id"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "gender"
+      }
+    },
+    {
+      "name": "version_form",
+      "description": "Form used/assessment name - e.g., Self-Report, Parent Form, Short Form, Revised Version, Other Informant Form",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q1",
+      "description": "Throughout our lives, most of us have had pain from time to time (such as minor headaches,sprains, and toothaches). Have you had pain other than these everyday kinds of pain today?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi_yn"
+      }
+    },
+    {
+      "name": "bpi_q2_regions",
+      "description": "Select all regions the subject indicated to have pain",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16"
+        ]
+      },
+      "enumLabels": {
+        "1": "Right Head",
+        "2": "Left Head",
+        "3": "Right Shoulder",
+        "4": "Left Shoulder",
+        "5": "Right Upper Arm",
+        "6": "Left Upper Arm",
+        "7": "Right Lower Arm",
+        "8": "Left Lower Arm",
+        "9": "Right Chest",
+        "10": "Left Chest",
+        "11": "Right Abdomen",
+        "12": "Left Abdomen",
+        "13": "Right Upper Leg",
+        "14": "Left Upper Leg",
+        "15": "Right Lower Leg",
+        "16": "Left Lower Leg"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_other",
+      "description": "Other regions",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "flash_pain_rateworst",
+      "description": "Worst Rating in last 24 hours",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "-5"
+        ]
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "Severe Pain",
+        "-5": "SKIPPED"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi_1,bpi_q3_worst"
+      }
+    },
+    {
+      "name": "bpi_q4_least",
+      "description": "Rate your pain at its least in the last 24 hours.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "0 None",
+        "10": "Worst"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi_2"
+      }
+    },
+    {
+      "name": "flash_pain_rateavg",
+      "description": "Average Rating in last 24 hours",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "-5"
+        ]
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5",
+        "6": "6",
+        "7": "7",
+        "8": "8",
+        "9": "9",
+        "10": "Severe Pain",
+        "-5": "SKIPPED"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi_3,bpi_q5_average"
+      }
+    },
+    {
+      "name": "pssr13_17_01",
+      "description": "How would you rate your pain right now?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi_4,bpi_q6_now"
+      }
+    },
+    {
+      "name": "bpi_q7_treatments",
+      "description": "What treatments or medications are you receiving for your pain?",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q8_relief",
+      "description": "In the last 24 hours, how much relief have pain treatments or medications provided?  Please circle the one percentage that most shows how much relief you have received.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "10",
+          "20",
+          "30",
+          "40",
+          "50",
+          "60",
+          "70",
+          "80",
+          "90",
+          "100"
+        ]
+      },
+      "enumLabels": {
+        "0": "0%",
+        "10": "10%",
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%",
+        "100": "100%"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q9a_activity",
+      "description": "How much does your pain interfere with: General Activity",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi5a"
+      }
+    },
+    {
+      "name": "bpi_q9b_mood",
+      "description": "How much does your pain interfere with: Mood",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi5b"
+      }
+    },
+    {
+      "name": "bpi_q9c_walking",
+      "description": "How much does your pain interfere with: Walking Ability",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi5c"
+      }
+    },
+    {
+      "name": "bpi_q9d_work",
+      "description": "How much does your pain interfere with: Normal Work (includes both work outside the home and housework)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi5d"
+      }
+    },
+    {
+      "name": "bpi_q9e_relations",
+      "description": "How much does your pain interfere with: Relations with other people",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi5e"
+      }
+    },
+    {
+      "name": "bpi_q9f_sleep",
+      "description": "How much does your pain interfere with: Sleep",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi5f"
+      }
+    },
+    {
+      "name": "bpi_q9g_life",
+      "description": "How much does your pain interfere with: Enjoyment of life",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi5g"
+      }
+    },
+    {
+      "name": "time_assess",
+      "description": "Time of day the assessment was taken. Hour:minutes",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "bpi_time"
+      }
+    },
+    {
+      "name": "psychosis_demo3",
+      "description": "Marital Status: What is your current marital status?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "enumLabels": {
+        "1": "Presently Married (or in conjugal relationship)",
+        "2": "Widowed",
+        "3": "Divorced / Separated",
+        "4": "Never Married/Single",
+        "5": "Separated",
+        "6": "Remarried",
+        "7": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "demo_p_part_grade_comp_2",
+      "description": "Respondent highest grade completed:",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "degree_sp",
+      "description": "Specify other type of college degree",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "spc_ptcu",
+      "description": "Specify Occupation and Size of Business- Patient current",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "demo_partner_occupation",
+      "description": "Spouse/partner Occupation",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "employcur",
+      "description": "current employment status",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "-7"
+        ]
+      },
+      "enumLabels": {
+        "1": "Full time",
+        "2": "Part time for pay",
+        "3": "Homemaker",
+        "4": "Incarcerated",
+        "5": "Disabled",
+        "6": "Leave of absence",
+        "7": "Unemployed",
+        "8": "Retired",
+        "9": "Other",
+        "10": "Student",
+        "11": "Volunteer",
+        "12": "Maternity leave",
+        "13": "Employed Occasionally",
+        "-7": "Refused"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_16",
+      "description": "How long has it been since you first learned your diagnosis? (in months)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_17",
+      "description": "Have you ever had pain due to your present disease?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Uncertain"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_18",
+      "description": "When you first received your diagnosis, was pain one of your symptoms?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Uncertain"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "mh_surg",
+      "description": "Have you recently (within last month) had surgery",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_20",
+      "description": "If you have had surgery in the past month, what kind?",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_21",
+      "description": "Did you take pain medications in the last 7 days?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_22",
+      "description": "I feel I have some form of pain now that requires medication each and every day",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_23",
+      "description": "On the diagram, put an x on the area that hurts the most",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_24",
+      "description": "What kinds of things make your pain feel better?",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_25",
+      "description": "What kinds of things make your pain feel worse?",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_26",
+      "description": "In the last week, how much relief have pain treatments or medications provided?  Please circle the one percentage that most shows how much relief you have received.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "10",
+          "20",
+          "30",
+          "40",
+          "50",
+          "60",
+          "70",
+          "80",
+          "90",
+          "100"
+        ]
+      },
+      "enumLabels": {
+        "0": "0%",
+        "10": "10%",
+        "20": "20%",
+        "30": "30%",
+        "40": "40%",
+        "50": "50%",
+        "60": "60%",
+        "70": "70%",
+        "80": "80%",
+        "90": "90%",
+        "100": "100%"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_27",
+      "description": "If you take pain medication, how many hours does it take before the pain returns",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8"
+        ]
+      },
+      "enumLabels": {
+        "1": "Pain medication doesn't help at all",
+        "2": "One hour",
+        "3": "Two hours",
+        "4": "Three hours",
+        "5": "Four Hours",
+        "6": "Five to Twelve Hours",
+        "7": "More than Twelve Hours",
+        "8": "I do not take pain medication"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_28",
+      "description": "I believe my pain is due to: The effects of treatment (for example, medication, surgery, radiation, prosthetic device).",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_29",
+      "description": "I believe my pain is due to: My primary disease (meaning the disease currently being treated and evaluated)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_30",
+      "description": "I believe my pain is due to: A medical condition unrelated to my primary disease (for example, arthritis)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_31",
+      "description": "Describe medical condition unrealted to primary disease",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_32",
+      "description": "Type of Pain: Aching",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_33",
+      "description": "Type of Pain: Throbbing",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_34",
+      "description": "Type of Pain: Shooting",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_35",
+      "description": "Type of Pain: Stabbing",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_36",
+      "description": "Type of Pain: Gnawing",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_37",
+      "description": "Type of Pain: Sharp",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_38",
+      "description": "Type of Pain: Tender",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_39",
+      "description": "Type of Pain: Burning",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_40",
+      "description": "Type of Pain: Exhausting",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_41",
+      "description": "Type of Pain: Tiring",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_42",
+      "description": "Type of Pain: Penetrating",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_43",
+      "description": "Type of Pain: Nagging",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_44",
+      "description": "Type of Pain: Numb",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_45",
+      "description": "Type of Pain: Miserable",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_46",
+      "description": "Type of Pain: Unbearable",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_47",
+      "description": "I prefer to take my pain medicine",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "On a regular basis",
+        "2": "Only when necessary",
+        "3": "Do not take pain medicine"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_48",
+      "description": "I take my pain medicine (in a 24 hour period):",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not every day",
+        "2": "1 to 2 times per day",
+        "3": "3 to 4 times per day",
+        "4": "5 to 6 times per day",
+        "5": "More than 6 times per day"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_49",
+      "description": "Do you feel you need a stronger type of pain medication?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Uncertain"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_50",
+      "description": "Do you feel you need to take more of the pain medication than your doctor has prescribed?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Uncertain"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_51",
+      "description": "Are you concerned that you use too much pain medicaiton?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No",
+        "3": "Uncertain"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_52",
+      "description": "If you are concerned, explain why",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_53",
+      "description": "Are you having problems with side effects from your pain medication?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_54",
+      "description": "Explain side effects from pain medication",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_55",
+      "description": "Do you feel you need to receive further information about your pain medication",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_56",
+      "description": "Other methods I use to relieve my pain include: Warm Compress",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_57",
+      "description": "Other methods I use to relieve my pain include: Cold Compress",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_58",
+      "description": "Other methods I use to relieve my pain include: Distraction",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_59",
+      "description": "Other methods I use to relieve my pain include: Relaxation Techniques",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_60",
+      "description": "Other methods I use to relieve my pain include: Biofeedback",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_61",
+      "description": "Other methods I use to relieve my pain include: Hypnosis",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_62",
+      "description": "Other methods I use to relieve my pain include: Other",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_63",
+      "description": "Specify other method used to releive pain",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_64",
+      "description": "Medications not prescribed by my doctor include:",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rateworst1wk",
+      "description": "Worst Rating in last 1 week (additional allowed value(s): -5)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Severe Pain",
+        "-5": "SKIPPED"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q4_least1wk",
+      "description": "Rate your pain at its least in the Last 1 week",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "None",
+        "10": "Worst"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "rateavg1wk",
+      "description": "Average Rating in last 1 week (additional allowed value(s): -5)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Severe Pain",
+        "-5": "SKIPPED"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "c_pain1",
+      "description": "What number best describes your pain, on average? - 0 = No Pain;1;2;3;4;5;6;7;8;9; 10 = Pain as bad as you can imagine; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Pain as bad as you can imagine",
+        "888": "Don't Know",
+        "999": "Refuse"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pegavgpainpastweekscl"
+      }
+    },
+    {
+      "name": "c_pain2",
+      "description": "During the past 7 days, what number best describes how pain has interfered with your enjoyment of life? - 0 = Does not interfere;1;2;3;4;5;6;7;8;9; 10 = Completely interferes; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not interfere",
+        "10": "Completely interferes",
+        "888": "Don't Know",
+        "999": "Refuse"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pegpainpastwkenjoylifescl"
+      }
+    },
+    {
+      "name": "c_pain3",
+      "description": "During the past 7 days, what number best describes how pain has interfered with your general activity? - 0 = Does not interfere;1;2;3;4;5;6;7;8;9; 10 = Completely interferes; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does not interfere",
+        "10": "Completely interferes",
+        "888": "Don't Know",
+        "999": "Refuse"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "pegpainpastwkgenrlactscl"
+      }
+    },
+    {
+      "name": "timepoint_label",
+      "description": "Timepoint/visit label - e.g., Baseline, 6-Month Follow Up, Year 2; Morning, At Bedtime",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cp_screener_1",
+      "description": "1. How long has pain been an ongoing problem for you?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "1": "Less than 1 month",
+        "2": "1-3 months",
+        "3": "3-6 months",
+        "4": "6 months-1 year",
+        "5": "1-5 years",
+        "6": "more than 5 years"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cp_screener_2",
+      "description": "2. How often has pain been an ongoing problem for you over past 6 months?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "enumLabels": {
+        "1": "Every day or nearly every  day in the past 6 months",
+        "2": "At least half the days in the past 6 months",
+        "3": "Less than half the days in the past 6 months"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cp_screener_threshold",
+      "description": "Threshold Value: Ongoing pain problem for 3-6 month or greater and at least half the day in the past 6 month or greater - (cp_screener_1 >= 3) or (cp_screener_2) <= 2)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pegoverallscore",
+      "description": "PEG - overall score",
+      "type": "integer",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "c_pain1_3months",
+      "description": "Over the PAST 3 MONTHS, on a scale of 0 - 10, with 0 representing 'no pain' and 10 representing 'pain as bad as you can imagine' what number best describes your pain, on average? - 0 = No Pain;1;2;3;4;5;6;7;8;9; 10 = Pain as bad as you can imagine; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Pain as bad as you can imagine",
+        "888": "Don't Know",
+        "999": "Refuse"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_7_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with your household chores?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_8_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with the things you usually do for fun?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_9_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with your enjoyment of social activities?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_10_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with your enjoyment of life?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_11_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with your family life?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_0_2w",
+      "description": "Do you have pain?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_1_2w",
+      "description": "In the past 2 weeks: How intense is your pain at its worst?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Had no pain",
+        "2": "Mild",
+        "3": "Moderate",
+        "4": "Severe",
+        "5": "Very Severe"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_2_2w",
+      "description": "In the past 2 weeks: How intense is your average pain?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Had no pain",
+        "2": "Mild",
+        "3": "Moderate",
+        "4": "Severe",
+        "5": "Very Severe"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_3_2w",
+      "description": "In the past 2 weeks: What is your pain level at right now?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Had no pain",
+        "2": "Mild",
+        "3": "Moderate",
+        "4": "Severe",
+        "5": "Very Severe"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_4_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with your day to day activities?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_5_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with work around the home?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pi_short_6_2w",
+      "description": "In the past 2 weeks: How much does pain interfere with your ability to participate in social activities?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Not at all",
+        "2": "A little bit",
+        "3": "Somewhat",
+        "4": "Quite a bit",
+        "5": "Very much"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_chest_front_r",
+      "description": "Select all regions the subject indicated to have pain: Chest, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_chest_front_l",
+      "description": "Select all regions the subject indicated to have pain: Chest, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_shoulder_front_l",
+      "description": "Select all regions the subject indicated to have pain: Shoulder, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_bicep_front_r",
+      "description": "Select all regions the subject indicated to have pain: Bicep, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_bicep_front_l",
+      "description": "Select all regions the subject indicated to have pain: Bicep, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_elbow_front_r",
+      "description": "Select all regions the subject indicated to have pain: Elbow, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_elbow_front_l",
+      "description": "Select all regions the subject indicated to have pain: Elbow, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_forearm_front_r",
+      "description": "Select all regions the subject indicated to have pain: Forearm, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_abdomen_front_r",
+      "description": "Select all regions the subject indicated to have pain: Abdomen, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_abdomen_front_l",
+      "description": "Select all regions the subject indicated to have pain: Abdomen, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_forearm_front_l",
+      "description": "Select all regions the subject indicated to have pain: Forearm, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_wrist_front_r",
+      "description": "Select all regions the subject indicated to have pain: Wrist, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_hip_front_r",
+      "description": "Select all regions the subject indicated to have pain: Hip, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_pubic_front_r",
+      "description": "Select all regions the subject indicated to have pain: Pubic, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_pubic_front_l",
+      "description": "Select all regions the subject indicated to have pain: Pubic, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_hip_front_l",
+      "description": "Select all regions the subject indicated to have pain: Hip, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_wrist_front_l",
+      "description": "Select all regions the subject indicated to have pain: Wrist, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_palm_r_hand",
+      "description": "Select all regions the subject indicated to have pain: Palm, Right Hand",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_upper_front_r",
+      "description": "Select all regions the subject indicated to have pain: Leg, Upper, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_upper_front_l",
+      "description": "Select all regions the subject indicated to have pain: Leg, Upper, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_cranium_front_r",
+      "description": "Select all regions the subject indicated to have pain: Cranium, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_palm_l_hand",
+      "description": "Select all regions the subject indicated to have pain: Palm, Left Hand",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_knee_front_r",
+      "description": "Select all regions the subject indicated to have pain: Knee, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_knee_front_l",
+      "description": "Select all regions the subject indicated to have pain: Knee, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_low__front_r",
+      "description": "Select all regions the subject indicated to have pain: Leg, Lower, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_low__front_l",
+      "description": "Select all regions the subject indicated to have pain: Leg, Lower, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_ankle_front_r",
+      "description": "Select all regions the subject indicated to have pain: Ankle, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_ankle_front_l",
+      "description": "Select all regions the subject indicated to have pain: Ankle, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_foot_top_r",
+      "description": "Select all regions the subject indicated to have pain: Foot, Top-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_foot_top_l",
+      "description": "Select all regions the subject indicated to have pain: Foot, Top-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_cranium_back_l",
+      "description": "Select all regions the subject indicated to have pain: Cranium, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_cranium_front_l",
+      "description": "Select all regions the subject indicated to have pain: Cranium, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_cranium_back_r",
+      "description": "Select all regions the subject indicated to have pain: Cranium, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_head_back_l",
+      "description": "Select all regions the subject indicated to have pain: Head, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_head_back_r",
+      "description": "Select all regions the subject indicated to have pain: Head, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_neck_back_l",
+      "description": "Select all regions the subject indicated to have pain: Neck, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_neck_back_r",
+      "description": "Select all regions the subject indicated to have pain: Neck, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_shoulder_back_l",
+      "description": "Select all regions the subject indicated to have pain: Shoulder, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_back_upper_l",
+      "description": "Select all regions the subject indicated to have pain: Back, Upper-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_back_upper_r",
+      "description": "Select all regions the subject indicated to have pain: Back, Upper-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_shoulder_back_r",
+      "description": "Select all regions the subject indicated to have pain: Shoulder, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_bicep_back_l",
+      "description": "Select all regions the subject indicated to have pain: Bicep, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_face_front_r",
+      "description": "Select all regions the subject indicated to have pain: Face, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_back_mid_l",
+      "description": "Select all regions the subject indicated to have pain: Back, Middle-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_back_mid_r",
+      "description": "Select all regions the subject indicated to have pain: Back, Middle-right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_bicep_back_r",
+      "description": "Select all regions the subject indicated to have pain: Bicep, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_elbow_back_l",
+      "description": "Select all regions the subject indicated to have pain: Elbow, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_elbow_back_r",
+      "description": "Select all regions the subject indicated to have pain: Elbow, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_forearm_back_l",
+      "description": "Select all regions the subject indicated to have pain: Forearm, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_back_low__l",
+      "description": "Select all regions the subject indicated to have pain: Back, Lower-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_back_low__r",
+      "description": "Select all regions the subject indicated to have pain: Back, Lower-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_forearm_back_r",
+      "description": "Select all regions the subject indicated to have pain: Forearm, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_wrist_back_l",
+      "description": "Select all regions the subject indicated to have pain: Wrist, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_face_front_l",
+      "description": "Select all regions the subject indicated to have pain: Face, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_hip_back_l",
+      "description": "Select all regions the subject indicated to have pain: Hip, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_buttocks_back_l",
+      "description": "Select all regions the subject indicated to have pain: Buttocks, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_buttocks_back_r",
+      "description": "Select all regions the subject indicated to have pain: Buttocks, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_hip_back_r",
+      "description": "Select all regions the subject indicated to have pain: Hip, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_wrist_back_r",
+      "description": "Select all regions the subject indicated to have pain: Wrist, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_hand_top_l",
+      "description": "Select all regions the subject indicated to have pain: Hand, Top-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_upper_back_l",
+      "description": "Select all regions the subject indicated to have pain: Leg, Upper, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_upper_back_r",
+      "description": "Select all regions the subject indicated to have pain: Leg, Upper, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_hand_top_r",
+      "description": "Select all regions the subject indicated to have pain: Hand, Top-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_knee_back_l",
+      "description": "Select all regions the subject indicated to have pain: Knee, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_neck_front_r",
+      "description": "Select all regions the subject indicated to have pain: Neck, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_knee_back_r",
+      "description": "Select all regions the subject indicated to have pain: Knee, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_low__back_l",
+      "description": "Select all regions the subject indicated to have pain: Leg, Lower, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_leg_low__back_r",
+      "description": "Select all regions the subject indicated to have pain: Leg, Lower, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_ankle_back_l",
+      "description": "Select all regions the subject indicated to have pain: Ankle, Back-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_ankle_back_r",
+      "description": "Select all regions the subject indicated to have pain: Ankle, Back-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_foot_bttm__l",
+      "description": "Select all regions the subject indicated to have pain: Foot, Bottom-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_foot_bttm__r",
+      "description": "Select all regions the subject indicated to have pain: Foot, Bottom-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_neck_front_l",
+      "description": "Select all regions the subject indicated to have pain: Neck, Front-Left",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_shoulder_front_r",
+      "description": "Select all regions the subject indicated to have pain: Shoulder, Front-Right",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/Unchecked",
+        "1": "Yes/Checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_week",
+      "description": "Have you had any bodily pain in the last week?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Declined"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_length",
+      "description": "The pain that you experienced in the last week, how long have you had it?",
+      "type": "number",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 99
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_length_unit",
+      "description": "Units for pain experienced in last week",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "1": "Days",
+        "2": "Weeks",
+        "3": "Months",
+        "4": "Years"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_pain_now",
+      "description": "Your pain right now",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Pain as bad as you can imagine"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_neck",
+      "description": "Maximum intensity of pain in the last 7 days: Neck",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_shoulders",
+      "description": "Maximum intensity of pain in the last 7 days: Shoulders",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_upper_back",
+      "description": "Maximum intensity of pain in the last 7 days: Upper back",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_chest",
+      "description": "Maximum intensity of pain in the last 7 days: Chest",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_lower_back",
+      "description": "Maximum intensity of pain in the last 7 days: Lower back",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_upper_arms",
+      "description": "Maximum intensity of pain in the last 7 days: Upper arms",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_elbows",
+      "description": "Maximum intensity of pain in the last 7 days: Elbows",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_lower_arms",
+      "description": "Maximum intensity of pain in the last 7 days: Lower arms",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_hands",
+      "description": "Maximum intensity of pain in the last 7 days: Hands",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_fingers",
+      "description": "Maximum intensity of pain in the last 7 days: Fingers",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_stomach",
+      "description": "Maximum intensity of pain in the last 7 days: Stomach",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_intestines",
+      "description": "Maximum intensity of pain in the last 7 days: Intestines",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_rectum",
+      "description": "Maximum intensity of pain in the last 7 days: Rectum",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_pelvis",
+      "description": "Maximum intensity of pain in the last 7 days: Pelvis",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_buttocks",
+      "description": "Maximum intensity of pain in the last 7 days: Buttocks",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_genitals",
+      "description": "Maximum intensity of pain in the last 7 days: Genitals",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_thighs",
+      "description": "Maximum intensity of pain in the last 7 days: Thighs",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_knees",
+      "description": "Maximum intensity of pain in the last 7 days: Knees",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_calves",
+      "description": "Maximum intensity of pain in the last 7 days: Calves",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_feet",
+      "description": "Maximum intensity of pain in the last 7 days: Feet",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_scalp",
+      "description": "Maximum intensity of pain in the last 7 days: Scalp",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_toes",
+      "description": "Maximum intensity of pain in the last 7 days: Toes",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "pcnt_time_in_pain",
+      "description": "What percentage of your total daily waking time have you typically had pain anywhere in your body in the past 7 days? (additional allowed value(s): -99)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 100
+      },
+      "enumLabels": {
+        "0": "None of the time",
+        "100": "Always have pain",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_eyes",
+      "description": "Maximum intensity of pain in the last 7 days: Eyes",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_ears",
+      "description": "Maximum intensity of pain in the last 7 days: Ears",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_nose_sinuses",
+      "description": "Maximum intensity of pain in the last 7 days: Nose/Sinuses",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_head_inside",
+      "description": "Maximum intensity of pain in the last 7 days: Head (inside)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_face",
+      "description": "Maximum intensity of pain in the last 7 days: Face",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "wbps_throat",
+      "description": "Maximum intensity of pain in the last 7 days: Throat",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "-99"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe",
+        "-99": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_8",
+      "description": "Select all regions the subject indicated to have pain: Left lower arm",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_9",
+      "description": "Select all regions the subject indicated to have pain: Right chest",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_10",
+      "description": "Select all regions the subject indicated to have pain: Left chest",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_11",
+      "description": "Select all regions the subject indicated to have pain: Right abdomen",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_12",
+      "description": "Select all regions the subject indicated to have pain: Left abdomen",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_13",
+      "description": "Select all regions the subject indicated to have pain: Right upper leg",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_14",
+      "description": "Select all regions the subject indicated to have pain: Left upper leg",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_15",
+      "description": "Select all regions the subject indicated to have pain: Right lower leg",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_16",
+      "description": "Select all regions the subject indicated to have pain: Left lower leg",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_1",
+      "description": "Select all regions the subject indicated to have pain: Right head",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_2",
+      "description": "Select all regions the subject indicated to have pain: Left head",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_3",
+      "description": "Select all regions the subject indicated to have pain: Right shoulder",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_4",
+      "description": "Select all regions the subject indicated to have pain: Left shoulder",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_5",
+      "description": "Select all regions the subject indicated to have pain: Right upper arm",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_6",
+      "description": "Select all regions the subject indicated to have pain: Left upper arm",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpi_q2_regions_7",
+      "description": "Select all regions the subject indicated to have pain: Right lower arm",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No/unchecked",
+        "1": "Yes/checked"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_8",
+      "description": "My worries and fears about what pain will do to me are true.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_willing",
+      "description": "Pain Willingness Scale - Sum of cpaq_2, cpaq_4, cpaq_7, cpaq_8",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 24
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_engagement",
+      "description": "Activity Engagement Scale - Sum of cpaq_1, cpaq_3, cpaq_5, cpaq_6",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 24
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_total",
+      "description": "CPAQ Total Score - Sum of cpaq_1, cpaq_2, cpaq_3, cpaq_4, cpaq_5, cpaq_6, cpaq_7, cpaq_8",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 48
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_1",
+      "description": "I am getting on with the business of living, no matter what my level of pain is.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_2",
+      "description": "Keeping my pain level under control takes first priority whenever I am doing something.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_3",
+      "description": "Although things have changed, I am living a normal life despite my chronic pain.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_4",
+      "description": "Before I can make any serious plans, I have to get some control over my pain.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_5",
+      "description": "I lead a full life even though I have chronic pain.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_6",
+      "description": "When my pain increases, I can still take care of my responsibilities.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpaq_7",
+      "description": "I avoid putting myself in situations where my pain might increase.",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never true",
+        "1": "Very rarely true",
+        "2": "Seldom true",
+        "3": "Sometimes true",
+        "4": "Often true",
+        "5": "Almost always true",
+        "6": "Always true"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainintfrmoodscl",
+      "description": "Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Mood",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does Not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainintfrwlkablscl",
+      "description": "Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Walking Ability",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does Not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainnrmlwrkintrfrscl",
+      "description": "Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Normal Work (includes both work outside the home and housework)",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does Not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainrelationsintrfrscl",
+      "description": "Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Relations with other people",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does Not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainsleepintrfrscl",
+      "description": "Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Sleep",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does Not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainenjoymntintrfrscl",
+      "description": "Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Enjoyment of life",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does Not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainseverityscore",
+      "description": "Brief Pain Inventory (BPI) Pain Severity Subscale Score - Scored as mean of 4 severity items (bpiworstpainratingscl, bpileastpainratingscl, bpiavgpainratingscl, bpicurrentpainratingscl); blank if any item is missing",
+      "type": "number",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainintrfravgscore",
+      "description": "Brief Pain Inventory (BPI) Pain Interference Score - Scored as mean of 7 interference items (bpipainintfrgnrlactvtyscl, bpipainintfrmoodscl, bpipainintfrwlkablscl, bpipainnrmlwrkintrfrscl, bpipainrelationsintrfrscl, bpipainsleepintrfrscl, bpipainenjoymntintrfrscl); blank if more than 3 of the 7 items are missing",
+      "type": "number",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "survey_language",
+      "description": "Language of survey",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "English",
+        "2": "Spanish"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipaintodayyn",
+      "description": "Have you had pain today related to your recent surgery (mastectomy)?",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainanatsiteareafemaled",
+      "description": "On the diagram, please note on the areas of the body where you have pain.",
+      "type": "string",
+      "section": "brief_pi01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpiworstpainratingscl",
+      "description": "Please rate your pain by marking the number that best describes your pain at its worst in the last 24 hours",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Pain As Bad As You Can Imagine"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpileastpainratingscl",
+      "description": "Please rate your pain by marking the number that best describes your pain at its least in the last 24 hours",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Pain As Bad As You Can Imagine"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpiavgpainratingscl",
+      "description": "Please rate your pain by marking the number that describes your pain on average in the last 24 hours",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Pain As Bad As You Can Imagine"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpicurrentpainratingscl",
+      "description": "Please rate your pain by marking the number that tells how much pain you have right now",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "No Pain",
+        "10": "Pain As Bad As You Can Imagine"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bpipainintfrgnrlactvtyscl",
+      "description": "Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: General Activity",
+      "type": "integer",
+      "section": "brief_pi01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 10
+      },
+      "enumLabels": {
+        "0": "Does Not Interfere",
+        "10": "Completely Interferes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

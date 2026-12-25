@@ -1,0 +1,5193 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure scidv_rv01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_bipolar_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Bipolar Disporders  - Lifetime Prevalence",
+      "title": "Bipolar Disporders  - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_bipolar_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Bipolar Disporders - Current Diagnosis",
+      "title": "Bipolar Disporders - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_mdd_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Major Depresive Disorders - Lifetime Prevalence",
+      "title": "Major Depresive Disorders - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_mdd_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Major Depresive Disorders - Current Diagnosis",
+      "title": "Major Depresive Disorders - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_mdd_ep",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Single",
+        "2": "Recurrent"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Depressive Episodes - Single or Recurrent",
+      "title": "Depressive Episodes - Single or Recurrent",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_mdd_ep_num",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Depressive Episodes - Number of Episodes",
+      "title": "Depressive Episodes - Number of Episodes",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_mdd_1st",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Year of the first Major Depressive Episode",
+      "title": "Year of the first Major Depressive Episode",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_mdd_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Date of onset of last Major Depressive Episode - Month",
+      "title": "Date of onset of last Major Depressive Episode - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_mdd_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Date of onset of last Major Depressive Episode - Year",
+      "title": "Date of onset of last Major Depressive Episode - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pers_depr_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Persistent Depressive Disorder - Checkbox (check if not assessed)",
+      "title": "Persistent Depressive Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pers_depr_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Persistent Depressive Disorder - Lifetime Prevalence",
+      "title": "Persistent Depressive Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pers_depr_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Persistent Depressive Disorder - Current Diagnosis",
+      "title": "Persistent Depressive Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_menst_depr_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Premenstrual Dysphoric Disorder - Checkbox (check if not assessed)",
+      "title": "Premenstrual Dysphoric Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_menst_depr_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Premenstrual Dysphoric Disorder - Current Diagnosis",
+      "title": "Premenstrual Dysphoric Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_depr_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other specified Depressive Disorder - Checkbox (check if not assessed)",
+      "title": "Other specified Depressive Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_depr_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other Specified Depressive Disorder - Lifetime Prevalence",
+      "title": "Other Specified Depressive Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_depr_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other Specified Depressive Disorder - Current Diagnosis",
+      "title": "Other Specified Depressive Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_depr_amc_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Depressive Disorder due to AMC - Lifetime Prevalence",
+      "title": "Depressive Disorder due to AMC - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_depr_amc_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Depressive Disorder due to AMC - Current Diagnosis",
+      "title": "Depressive Disorder due to AMC - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_depr_subst_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance / Medication-Induced Depressive Disorder - Lifetime Prevalence",
+      "title": "Substance / Medication-Induced Depressive Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_depr_subst_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance / Medication-Induced Depressive Disorder - Current Diagnosis",
+      "title": "Substance / Medication-Induced Depressive Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_psyc_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Psychotic Disorders - Lifetime Prevalence",
+      "title": "Psychotic Disorders - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_psyc_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Psychotic Disorders - Current Diagnosis",
+      "title": "Psychotic Disorders - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Alcohol - Absent (Checkbox)",
+      "title": "Alcohol - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Alcohol - Mild (Checkbox)",
+      "title": "Alcohol - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Alcohol - Moderate (Checkbox)",
+      "title": "Alcohol - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Alcohol - Severe (Checkbox)",
+      "title": "Alcohol - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Alcohol Mild - Year of onset",
+      "title": "Alcohol Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Alcohol - Date of last Mild Disorder - Month",
+      "title": "Alcohol - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Alcohol - Date of last Mild Disorder - Year",
+      "title": "Alcohol - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Alcohol Moderate - Year of onset",
+      "title": "Alcohol Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Alcohol - Date of last Moderate Disorder - Month",
+      "title": "Alcohol - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Alcohol - Date of last Moderate Disorder - Year",
+      "title": "Alcohol - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Alcohol Severe - Year of onset",
+      "title": "Alcohol Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Alcohol - Date of last Severe Disorder - Month",
+      "title": "Alcohol - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_alc_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Alcohol - Date of last Severe Disorder - Year",
+      "title": "Alcohol - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Cannabis - Absent (Checkbox)",
+      "title": "Cannabis - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Cannabis - Mild (Checkbox)",
+      "title": "Cannabis - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Cannabis - Moderate (Checkbox)",
+      "title": "Cannabis - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Cannabis - Severe (Checkbox)",
+      "title": "Cannabis - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Cannabis Mild - Year of onset",
+      "title": "Cannabis Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Cannabis - Date of last Mild Disorder - Month",
+      "title": "Cannabis - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Cannabis - Date of last Mild Disorder - Year",
+      "title": "Cannabis - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Cannabis Moderate - Year of onset",
+      "title": "Cannabis Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Cannabis - Date of last Moderate Disorder - Month",
+      "title": "Cannabis - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Cannabis - Date of last Moderate Disorder - Year",
+      "title": "Cannabis - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Cannabis Severe - Year of onset",
+      "title": "Cannabis Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Cannabis - Date of last Severe Disorder - Month",
+      "title": "Cannabis - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_can_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Cannabis - Date of last Severe Disorder - Year",
+      "title": "Cannabis - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Opioids - Absent (Checkbox)",
+      "title": "Opioids - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Opioids - Mild (Checkbox)",
+      "title": "Opioids - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Opioids - Moderate (Checkbox)",
+      "title": "Opioids - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Opioids - Severe (Checkbox)",
+      "title": "Opioids - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Opioids Mild - Year of onset",
+      "title": "Opioids Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Opioids - Date of last Mild Disorder - Month",
+      "title": "Opioids - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Opioids - Date of last Mild Disorder - Year",
+      "title": "Opioids - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Opioids Moderate - Year of onset",
+      "title": "Opioids Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Opioids - Date of last Moderate Disorder - Month",
+      "title": "Opioids - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Opioids - Date of last Moderate Disorder - Year",
+      "title": "Opioids - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Opioids Severe - Year of onset",
+      "title": "Opioids Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Opioids - Date of last Severe Disorder - Month",
+      "title": "Opioids - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_opio_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Opioids - Date of last Severe Disorder - Year",
+      "title": "Opioids - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Hallucinogens - Absent (Checkbox)",
+      "title": "Hallucinogens - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Hallucinogens - Mild (Checkbox)",
+      "title": "Hallucinogens - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Hallucinogens - Moderate (Checkbox)",
+      "title": "Hallucinogens - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Hallucinogens - Severe (Checkbox)",
+      "title": "Hallucinogens - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Hallucinogens Mild - Year of onset",
+      "title": "Hallucinogens Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Hallucinogens - Date of last Mild Disorder - Month",
+      "title": "Hallucinogens - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Hallucinogens - Date of last Mild Disorder - Year",
+      "title": "Hallucinogens - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Hallucinogens Moderate - Year of onset",
+      "title": "Hallucinogens Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Hallucinogens - Date of last Moderate Disorder - Month",
+      "title": "Hallucinogens - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Hallucinogens - Date of last Moderate Disorder - Year",
+      "title": "Hallucinogens - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Hallucinogens Severe - Year of onset",
+      "title": "Hallucinogens Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Hallucinogens - Date of last Severe Disorder - Month",
+      "title": "Hallucinogens - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_hall_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Hallucinogens - Date of last Severe Disorder - Year",
+      "title": "Hallucinogens - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Absent (Checkbox)",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Mild (Checkbox)",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Moderate (Checkbox)",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Severe (Checkbox)",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic Mild - Year of onset",
+      "title": "Sedative-Hypnotoc-Anxiolytic Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Date of last Mild Disorder - Month",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Date of last Mild Disorder - Year",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic Moderate - Year of onset",
+      "title": "Sedative-Hypnotoc-Anxiolytic Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Date of last Moderate Disorder - Month",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Date of last Moderate Disorder - Year",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic Severe - Year of onset",
+      "title": "Sedative-Hypnotoc-Anxiolytic Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Date of last Severe Disorder - Month",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sed_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Sedative-Hypnotoc-Anxiolytic - Date of last Severe Disorder - Year",
+      "title": "Sedative-Hypnotoc-Anxiolytic - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Stimulants - Absent (Checkbox)",
+      "title": "Stimulants - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Stimulants - Mild (Checkbox)",
+      "title": "Stimulants - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Stimulants - Moderate (Checkbox)",
+      "title": "Stimulants - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Stimulants - Severe (Checkbox)",
+      "title": "Stimulants - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Stimulants Mild - Year of onset",
+      "title": "Stimulants Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Stimulants - Date of last Mild Disorder - Month",
+      "title": "Stimulants - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Stimulants - Date of last Mild Disorder - Year",
+      "title": "Stimulants - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Stimulants Moderate - Year of onset",
+      "title": "Stimulants Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Stimulants - Date of last Moderate Disorder - Month",
+      "title": "Stimulants - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Stimulants - Date of last Moderate Disorder - Year",
+      "title": "Stimulants - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Stimulants Severe - Year of onset",
+      "title": "Stimulants Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Stimulants - Date of last Severe Disorder - Month",
+      "title": "Stimulants - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_stim_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Stimulants - Date of last Severe Disorder - Year",
+      "title": "Stimulants - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Inhalants - Absent (Checkbox)",
+      "title": "Inhalants - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Inhalants - Mild (Checkbox)",
+      "title": "Inhalants - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Inhalants - Moderate (Checkbox)",
+      "title": "Inhalants - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Inhalants - Severe (Checkbox)",
+      "title": "Inhalants - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Inhalants Mild - Year of onset",
+      "title": "Inhalants Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Inhalants - Date of last Mild Disorder - Month",
+      "title": "Inhalants - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Inhalants - Date of last Mild Disorder - Year",
+      "title": "Inhalants - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Inhalants Moderate - Year of onset",
+      "title": "Inhalants Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Inhalants - Date of last Moderate Disorder - Month",
+      "title": "Inhalants - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Inhalants - Date of last Moderate Disorder - Year",
+      "title": "Inhalants - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Inhalants Severe - Year of onset",
+      "title": "Inhalants Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Inhalants - Date of last Severe Disorder - Month",
+      "title": "Inhalants - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_inh_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Inhalants - Date of last Severe Disorder - Year",
+      "title": "Inhalants - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PCP - Absent (Checkbox)",
+      "title": "PCP - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PCP - Mild (Checkbox)",
+      "title": "PCP - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PCP - Moderate (Checkbox)",
+      "title": "PCP - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "PCP - Severe (Checkbox)",
+      "title": "PCP - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "PCP Mild - Year of onset",
+      "title": "PCP Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "PCP - Date of last Mild Disorder - Month",
+      "title": "PCP - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "PCP - Date of last Mild Disorder - Year",
+      "title": "PCP - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "PCP Moderate - Year of onset",
+      "title": "PCP Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "PCP - Date of last Moderate Disorder - Month",
+      "title": "PCP - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "PCP - Date of last Moderate Disorder - Year",
+      "title": "PCP - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "PCP Severe - Year of onset",
+      "title": "PCP Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "PCP - Date of last Severe Disorder - Month",
+      "title": "PCP - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_pcp_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "PCP - Date of last Severe Disorder - Year",
+      "title": "PCP - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_0",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other / Unkonwn - Absent (Checkbox)",
+      "title": "Other / Unkonwn - Absent (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other / Unknown - Mild (Checkbox)",
+      "title": "Other / Unknown - Mild (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other / Unknown - Moderate (Checkbox)",
+      "title": "Other / Unknown - Moderate (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not checked",
+        "1": "Checked"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other / Unknown - Severe (Checkbox)",
+      "title": "Other / Unknown - Severe (Checkbox)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_1_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Other / Unknown Mild - Year of onset",
+      "title": "Other / Unknown Mild - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_1_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Other / Unknown - Date of last Mild Disorder - Month",
+      "title": "Other / Unknown - Date of last Mild Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_1_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Other / Unknown - Date of last Mild Disorder - Year",
+      "title": "Other / Unknown - Date of last Mild Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_2_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Other / Unknown Moderate - Year of onset",
+      "title": "Other / Unknown Moderate - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_2_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Other / Unknown - Date of last Moderate Disorder - Month",
+      "title": "Other / Unknown - Date of last Moderate Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_2_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Other / Unknown - Date of last Moderate Disorder - Year",
+      "title": "Other / Unknown - Date of last Moderate Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_3_onset",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Other / Unknown Severe - Year of onset",
+      "title": "Other / Unknown Severe - Year of onset",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_3_mo",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Other / Unknown - Date of last Severe Disorder - Month",
+      "title": "Other / Unknown - Date of last Severe Disorder - Month",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_3_yr",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 99
+      },
+      "description": "Other / Unknown - Date of last Severe Disorder - Year",
+      "title": "Other / Unknown - Date of last Severe Disorder - Year",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_panic_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Panic Disorder - Checkbox (check if not assessed)",
+      "title": "Panic Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_panic_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Panic Depressive Disorder - Lifetime Prevalence",
+      "title": "Panic Depressive Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_panic_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Panic Depressive Disorder - Current Diagnosis",
+      "title": "Panic Depressive Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_agora_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Agoraphobia - Checkbox (check if not assessed)",
+      "title": "Agoraphobia - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_agora_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Agoraphobia - Lifetime Prevalence",
+      "title": "Agoraphobia - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_agora_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Agoraphobia - Current Diagnosis",
+      "title": "Agoraphobia - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_social_anx_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Social Anxiety Disorder - Checkbox (check if not assessed)",
+      "title": "Social Anxiety Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_social_anx_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Social Anxiety Disorder - Lifetime Prevalence",
+      "title": "Social Anxiety Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_social_anx_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Social Anxiety Disorder - Current Diagnosis",
+      "title": "Social Anxiety Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_phobia_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia - Checkbox (check if not assessed)",
+      "title": "Specific Phobia - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_phobia_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia - Lifetime Prevalence",
+      "title": "Specific Phobia - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_phobia_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Specific Phobia - Current Diagnosis",
+      "title": "Specific Phobia - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_gen_anx_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Generalized Anxiety Disorder - Checkbox (check if not assessed)",
+      "title": "Generalized Anxiety Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_gen_anx_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Generalized Anxiety Disorder - Lifetime Prevalence",
+      "title": "Generalized Anxiety Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_gen_anx_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Generalized Anxiety Disorder - Current Diagnosis",
+      "title": "Generalized Anxiety Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_anx_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other Specified Anxiety Disorder - Checkbox (check if not assessed)",
+      "title": "Other Specified Anxiety Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_anx_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other Specified Anxiety Disorder - Lifetime Prevalence",
+      "title": "Other Specified Anxiety Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_other_anx_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other Specified Anxiety Disorder - Current Diagnosis",
+      "title": "Other Specified Anxiety Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_amc_anx_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Anxiety Disorder due to AMC - Checkbox (check if not assessed)",
+      "title": "Anxiety Disorder due to AMC - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_amc_anx_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Anxiety Disorder due to AMC - Lifetime Prevalence",
+      "title": "Anxiety Disorder due to AMC - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_amc_anx_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Anxiety Disorder due to AMC - Current Diagnosis",
+      "title": "Anxiety Disorder due to AMC - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_subst_anx_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder - Checkbox (check if not assessed)",
+      "title": "Substance-Induced Anxiety Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_subst_anx_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder - Lifetime Prevalence",
+      "title": "Substance-Induced Anxiety Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_subst_anx_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance-Induced Anxiety Disorder - Current Diagnosis",
+      "title": "Substance-Induced Anxiety Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Obsessive-Compulsive Disorder - Checkbox (check if not assessed)",
+      "title": "Obsessive-Compulsive Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Obsessive-Compulsive Disorder - Lifetime Prevalence",
+      "title": "Obsessive-Compulsive Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Obsessive-Compulsive Disorder - Current Diagnosis",
+      "title": "Obsessive-Compulsive Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_amc_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Obsessive-Compulsive  & Related Disorder due to AMC - Checkbox (check if not assessed)",
+      "title": "Obsessive-Compulsive  & Related Disorder due to AMC - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_amc_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Obsessive-Compulsive & Related Disorder due to AMC - Lifetime Prevalence",
+      "title": "Obsessive-Compulsive & Related Disorder due to AMC - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_amc_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Obsessive-Compulsive & Related Disorder due to AMC - Current Diagnosis",
+      "title": "Obsessive-Compulsive & Related Disorder due to AMC - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_subst_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance / Medication-Induced OCD & Related Disorder - Checkbox (check if not assessed)",
+      "title": "Substance / Medication-Induced OCD & Related Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_subst_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance / Medication-Induced OCD & Related Disorder - Lifetime Prevalence",
+      "title": "Substance / Medication-Induced OCD & Related Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ocd_subst_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance / Medication-Induced OCD & Related Disorder - Current Diagnosis",
+      "title": "Substance / Medication-Induced OCD & Related Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_insomnia_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Insomnia Disorder - Checkbox (check if not assessed)",
+      "title": "Insomnia Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_insomnia_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Insomnia Disorder - Current Diagnosis",
+      "title": "Insomnia Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sleep_subst_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance / Medication-Induced Sleep Disorder - Checkbox (check if not assessed)",
+      "title": "Substance / Medication-Induced Sleep Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_sleep_subst_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Substance / Medication-Induced Sleep Disorder - Current Diagnosis",
+      "title": "Substance / Medication-Induced Sleep Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ptsd_chk",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Assessed with SCID",
+        "1": "Not assessed with SCID"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Post-Traumatic Stress Disorder - Checkbox (check if not assessed)",
+      "title": "Post-Traumatic Stress Disorder - Checkbox (check if not assessed)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ptsd_lp",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Post-Traumatic Stress Disorder - Lifetime Prevalence",
+      "title": "Post-Traumatic Stress Disorder - Lifetime Prevalence",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_ptsd_cd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Absent",
+        "1": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Post-Traumatic Stress Disorder - Current Diagnosis",
+      "title": "Post-Traumatic Stress Disorder - Current Diagnosis",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_bc20",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent",
+        "3": "Present"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "Psychotic Screening - a primary psychotic symptom has been present",
+      "title": "Psychotic Screening - a primary psychotic symptom has been present",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scidv_bc21",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Psychotic mood disorder",
+        "3": "Psychotic disorder likely"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "Psychotic Screening - psychotic mood disorder or Psychotic disorder likely",
+      "title": "Psychotic Screening - psychotic mood disorder or Psychotic disorder likely",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_08",
+      "description": "(Lifetime) Psychotic Disorder Due to Another Medical Condition With Hallucinations - 1= Past History; 0= NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_life_psyhotic_hall"
+      }
+    },
+    {
+      "name": "scid_5v_09",
+      "description": "(Lifetime) Psychotic Disorder Due to Another Medical Condition Substance/Medication-Induced Psyhotic Disorder - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_life_psyhotic_aod"
+      }
+    },
+    {
+      "name": "scid_5v_10",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Other Specified/Unspecified Schizophrenia Spectrum and Other Psychotic Disorder",
+      "title": "Other Specified/Unspecified Schizophrenia Spectrum and Other Psychotic Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_11",
+      "type": "string",
+      "description": "Other Specified/Unspecified Schizophrenia Spectrum and Other Psychotic Disorder Specified or Unspecified:?",
+      "title": "Other Specified/Unspecified Schizophrenia Spectrum and Other Psychotic Disorder Specified or Unspecified:?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_12",
+      "description": "Bipolar I Disorder Current Episode Manic, Mild - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_mild_manic"
+      }
+    },
+    {
+      "name": "scid_5v_13",
+      "description": "Bipolar I Disorder Current Episode Manic, Moderate - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_moderate_manic"
+      }
+    },
+    {
+      "name": "scid_5v_14",
+      "description": "Bipolar I Disorder Current Episode Manic, Severe - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_severe_manic"
+      }
+    },
+    {
+      "name": "scid_5v_15",
+      "description": "Bipolar I Disorder Current Episode Manic, With Psychotic Features - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_manic_psych"
+      }
+    },
+    {
+      "name": "scid_5v_16",
+      "description": "Bipolar I Disorder Most Recent Episode Manic, In Partial Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_remission_manic"
+      }
+    },
+    {
+      "name": "scid_5v_17",
+      "description": "Bipolar I Disorder Most Recent Episode Manic, In Full Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_remission_manic2"
+      }
+    },
+    {
+      "name": "scid_5v_18",
+      "description": "Bipolar I Disorder Current Episode Depressed, Mild - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_mild_depr"
+      }
+    },
+    {
+      "name": "scid_5v_19",
+      "description": "Bipolar I Disorder Current Episode Depressed, Moderate - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_mod_depr"
+      }
+    },
+    {
+      "name": "scid_5v_20",
+      "description": "Bipolar I Disorder Current Episode Depressed, Severe - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_severe_depr"
+      }
+    },
+    {
+      "name": "scid_5v_21",
+      "description": "Bipolar I Disorder Most Recent Episode Depressed, In Partial Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_remission_depr"
+      }
+    },
+    {
+      "name": "scid_5v_22",
+      "description": "Bipolar I Disorder Most Recent Episode Depressed, In Full Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_remission_depr2"
+      }
+    },
+    {
+      "name": "scid_5v_23",
+      "description": "Bipolar I Disorder Current Episode Hypomanic - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_hypomanic"
+      }
+    },
+    {
+      "name": "scid_5v_24",
+      "description": "Bipolar I Disorder Most Recent Episode Hypomanic, In Partial Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_remission_hypomanic"
+      }
+    },
+    {
+      "name": "scid_5v_25",
+      "description": "Bipolar I Disorder Most Recent Episode Hypomanic, In Full Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp_remission_hypomanic2"
+      }
+    },
+    {
+      "name": "scid_5v_26",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Bipolar I Disorder, Current or Most Recent Episode Unspecified",
+      "title": "Bipolar I Disorder, Current or Most Recent Episode Unspecified",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_27",
+      "description": "Bipolar II Disorder Current Episode Hypomanic - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_current_hypo"
+      }
+    },
+    {
+      "name": "scid_5v_01",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Schizophrenia",
+      "title": "Schizophrenia",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_28",
+      "description": "Bipolar II Disorder Most Recent Episode Hypomanic, In Partial Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_remission_hypo"
+      }
+    },
+    {
+      "name": "scid_5v_29",
+      "description": "Bipolar II Disorder Most Recent Episode Hypomanic, In Full Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_remission2_hypo"
+      }
+    },
+    {
+      "name": "scid_5v_30",
+      "description": "Bipolar II Disorder Current Episode Depressed, Mild - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_depr_mild"
+      }
+    },
+    {
+      "name": "scid_5v_31",
+      "description": "Bipolar II Disorder Current Episode Depressed, Moderate - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_depr_moderate"
+      }
+    },
+    {
+      "name": "scid_5v_32",
+      "description": "Bipolar II Disorder Current Episode Depressed, Severe - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_depr_severe"
+      }
+    },
+    {
+      "name": "scid_5v_33",
+      "description": "Bipolar II Disorder Current Episode Depressed, With Psychotic Features - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_depr_psych"
+      }
+    },
+    {
+      "name": "scid_5v_34",
+      "description": "Bipolar II Disorder Most Recent Episode Depressed, In Partial Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_depr_remission"
+      }
+    },
+    {
+      "name": "scid_5v_35",
+      "description": "Bipolar II Disorder Most Recent Episode Depressed, In Full Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_depr_remission2"
+      }
+    },
+    {
+      "name": "scid_5v_36",
+      "description": "Lifetime Bipolar and Related Disorder Due to Another Medical Condition With Manic Features - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_lifetime_manic"
+      }
+    },
+    {
+      "name": "scid_5v_37",
+      "description": "Lifetime Bipolar and Related Disorder Due to Another Medical Condition With Manic- or Hypomanic-Life Episode - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_lifetime_manic_or_hypo"
+      }
+    },
+    {
+      "name": "scid_5v_02",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Schizophreniform Disorder",
+      "title": "Schizophreniform Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_38",
+      "description": "Lifetime Bipolar and Related Disorder Due to Another Medical Condition With Mixed Features - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_lifetime_mixed"
+      }
+    },
+    {
+      "name": "scid_5v_39",
+      "description": "Substance/Medication-Induced Bipolar and Related Disorder - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_aod_induced"
+      }
+    },
+    {
+      "name": "scid_5v_40",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Other Specified (BP II)",
+      "title": "Other Specified (BP II)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_41",
+      "description": "Specified or Unspecified:?",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_bp2_specified"
+      }
+    },
+    {
+      "name": "scid_5v_42",
+      "description": "Major Depressive Disorder Mild (current) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_single_mild"
+      }
+    },
+    {
+      "name": "scid_5v_43",
+      "description": "Major Depressive Disorder Moderate (current) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_single_mod"
+      }
+    },
+    {
+      "name": "scid_5v_44",
+      "description": "Major Depressive Disorder Severe (current) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_single_severe"
+      }
+    },
+    {
+      "name": "scid_5v_45",
+      "description": "Major Depressive Disorder With Psychotic Features (current) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_single_psych"
+      }
+    },
+    {
+      "name": "scid_5v_46",
+      "description": "Major Depressive Disorder In Partial Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_single_remission"
+      }
+    },
+    {
+      "name": "scid_5v_47",
+      "description": "Major Depressive Disorder In Full Remission - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_single_remission2"
+      }
+    },
+    {
+      "name": "scid_5v_03",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Schizoaffective Disorder",
+      "title": "Schizoaffective Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_48",
+      "description": "Persistent Depressive Disorder (past 2 years) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_ppd_current"
+      }
+    },
+    {
+      "name": "scid_5v_49",
+      "description": "Depressive Disorder Due to Another Medical Condition. - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_medical"
+      }
+    },
+    {
+      "name": "scid_5v_50",
+      "description": "Depressive Disorder Due to Another Medical Condition With Mixed Features - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_mdd_life_mixed"
+      }
+    },
+    {
+      "name": "scid_5v_51",
+      "description": "Depressive Disorder Due to Another Medical Condition With Depressive Features - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_pdd_depressive"
+      }
+    },
+    {
+      "name": "scid_5v_52",
+      "description": "Depressive Disorder Due to Another Medical Condition With Major Depressive-Like Episode - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_pdd_maj_depr"
+      }
+    },
+    {
+      "name": "scid_5v_53",
+      "description": "Depressive Disorder Due to Another Medical Condition Substance/Medication-Induced Depressive Disorder - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_pdd_aod"
+      }
+    },
+    {
+      "name": "scid_5v_54",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Other Specified/Unspecified Depressive Disorder",
+      "title": "Other Specified/Unspecified Depressive Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_55",
+      "type": "string",
+      "description": "Other Specified/Unspecified Depressive Disorder Specified or Unspecified:?",
+      "title": "Other Specified/Unspecified Depressive Disorder Specified or Unspecified:?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_56",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Substance Use Disorders (past 12 months) Alcohol Use Disorder",
+      "title": "Substance Use Disorders (past 12 months) Alcohol Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_57",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Substance Use Disorders (past 12 months) Sedative, Hypnotic, or Anxiolytic Use Disorder",
+      "title": "Substance Use Disorders (past 12 months) Sedative, Hypnotic, or Anxiolytic Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_04",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Delusional Disorder",
+      "title": "Delusional Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_58",
+      "type": "string",
+      "description": "Substance Use Disorders (past 12 months) Sedative, Hypnotic, or Anxiolytic Use Disorder  Specific Drug(s) Used:",
+      "title": "Substance Use Disorders (past 12 months) Sedative, Hypnotic, or Anxiolytic Use Disorder  Specific Drug(s) Used:",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_59",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Cannabis Use Disorder",
+      "title": "Cannabis Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_60",
+      "type": "string",
+      "description": "Cannabis Use Disorder  Specific Drug(s) Used:?",
+      "title": "Cannabis Use Disorder  Specific Drug(s) Used:?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_61",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Amphetamine-Type Substance Use Disorder.",
+      "title": "Amphetamine-Type Substance Use Disorder.",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_62",
+      "type": "string",
+      "description": "Amphetamine-Type Substance Use Disorder Specific Drug(s) Used:?",
+      "title": "Amphetamine-Type Substance Use Disorder Specific Drug(s) Used:?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_63",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Cocaine Use Disorder",
+      "title": "Cocaine Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_64",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Other or Unspecified Stimulant Use Disorder.",
+      "title": "Other or Unspecified Stimulant Use Disorder.",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_65",
+      "type": "string",
+      "description": "Other or Unspecified Stimulant Use Disorder Specific Drug(s) Used:",
+      "title": "Other or Unspecified Stimulant Use Disorder Specific Drug(s) Used:",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_66",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Opioid Use Disorder",
+      "title": "Opioid Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_67",
+      "type": "string",
+      "description": "Opioid Use Disorder Specific Drug(s) Used:",
+      "title": "Opioid Use Disorder Specific Drug(s) Used:",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_05",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Brief Psychotic Disorder",
+      "title": "Brief Psychotic Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_68",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Phencyclidine and Related Substance Use Disorder",
+      "title": "Phencyclidine and Related Substance Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_69",
+      "type": "string",
+      "description": "Phencyclidine and Related Substance Use Disorder Specific Drug(s) Used:",
+      "title": "Phencyclidine and Related Substance Use Disorder Specific Drug(s) Used:",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_70",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Other Hallucinogen Use Disorder",
+      "title": "Other Hallucinogen Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_71",
+      "type": "string",
+      "description": "Other Hallucinogen Use Disorder Specific Drug(s) Used:?",
+      "title": "Other Hallucinogen Use Disorder Specific Drug(s) Used:?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_72",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Inhalant Use Disorder",
+      "title": "Inhalant Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_73",
+      "type": "string",
+      "description": "Inhalant Use Disorder Specific Drug(s) Used:?",
+      "title": "Inhalant Use Disorder Specific Drug(s) Used:?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_74",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild",
+        "2": "Moderate",
+        "3": "Severe"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Other (or Unknown) Substance Use Disorder",
+      "title": "Other (or Unknown) Substance Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_75",
+      "type": "string",
+      "description": "Other (or Unknown) Substance Use Disorder Specific Drug(s) Used:?",
+      "title": "Other (or Unknown) Substance Use Disorder Specific Drug(s) Used:?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_76",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Panic Disorder",
+      "title": "Panic Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_77",
+      "description": "Agoraphobia (past 6 months) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_agoraphobia"
+      }
+    },
+    {
+      "name": "scid_5v_06",
+      "description": "(Lifetime) Psychotic Disorder Due to Another Medical Condition - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_lifetimepsychotic"
+      }
+    },
+    {
+      "name": "scid_5v_78",
+      "description": "Social Anxiety Disorder (past 6 moths) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_social_anx"
+      }
+    },
+    {
+      "name": "scid_5v_79",
+      "description": "Generalized Anxiety Disorder (past 6 months) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_gad"
+      }
+    },
+    {
+      "name": "scid_5v_80",
+      "description": "Obsessive-Compulsive Disorder (past month) - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_ocd"
+      }
+    },
+    {
+      "name": "scid_5v_81",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current",
+        "2": "Past History"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Post-traumatic Stress Disorder",
+      "title": "Post-traumatic Stress Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_82",
+      "description": "Attention-Deficit/Hyperactivity Disorder (past 6 months) Combined Presentation - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_adhd_combined"
+      }
+    },
+    {
+      "name": "scid_5v_83",
+      "description": "Attention-Deficit/Hyperactivity Disorder (past 6 months) Predominantly Inattentive Presentation - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_adhd_attn"
+      }
+    },
+    {
+      "name": "scid_5v_84",
+      "description": "Attention-Deficit/Hyperactivity Disorder (past 6 months) Predominantly Hyperactive/Impulsive Presentation - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_adhd_hyper"
+      }
+    },
+    {
+      "name": "scid_5v_85",
+      "description": "Anxiety Disorder Due to Another Medical Condition - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_life_anx_med"
+      }
+    },
+    {
+      "name": "scid_5v_86",
+      "description": "Substance/Medication-Induced Anxiety Disorder - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_life_anx_sub"
+      }
+    },
+    {
+      "name": "scid_5v_87",
+      "description": "Obsessive-Compulsive and Related Disorder Due to Another Medical Condition - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_life_ocd_med"
+      }
+    },
+    {
+      "name": "scid_5v_07",
+      "description": "(Lifetime) Psychotic Disorder Due to Another Medical Condition With Delusions - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_life_psychotic_delusions"
+      }
+    },
+    {
+      "name": "scid_5v_88",
+      "description": "Substance/Medication-Induced Obsessive-Compulsive and Related Disorder - 1= Past History; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Past History",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_other_life_ocd_sub"
+      }
+    },
+    {
+      "name": "scid_5v_89",
+      "description": "Separation Anxiety Disorder - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended",
+        "aliases": "scid5_screen_sad"
+      }
+    },
+    {
+      "name": "scid_5v_90",
+      "type": "integer",
+      "enumLabels": {
+        "1": "BD I",
+        "2": "BD II",
+        "3": "Other"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Type of BD participant has:",
+      "title": "Type of BD participant has:",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Substance Use Disorder",
+        "2": "Panic Disorder",
+        "3": "Agoraphobia",
+        "4": "Social Anxiety Disorder",
+        "5": "Generalized Anxiety Disorder",
+        "6": "OCD",
+        "7": "PTSD",
+        "8": "ADHD combined",
+        "9": "ADHD hyperactive/impulsive",
+        "10": "ADHD inattentive",
+        "11": "Separation Anxiety Disorder"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis:",
+      "title": "Other comorbid psych diagnosis:",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91h",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: ADHD combined",
+      "title": "Other comorbid psych diagnosis: ADHD combined",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91i",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: ADHD hyperactive/impulsive",
+      "title": "Other comorbid psych diagnosis: ADHD hyperactive/impulsive",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91j",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: ADHD inattentive",
+      "title": "Other comorbid psych diagnosis: ADHD inattentive",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91k",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: Separation Anxiety Disorder",
+      "title": "Other comorbid psych diagnosis: Separation Anxiety Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid5_bp_depr_psych",
+      "description": "Bipolar I Disorder Current Episode Depressed, With Psychotic Features - 1= Current; 0=NA",
+      "type": "integer",
+      "section": "scidv_rv01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Current",
+        "2": "2",
+        "0": "NA"
+      },
+      "missingValues": [
+        "0"
+      ],
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "scid_5v_91a",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: Substance Use Disorder",
+      "title": "Other comorbid psych diagnosis: Substance Use Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91b",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: Panic Disorder",
+      "title": "Other comorbid psych diagnosis: Panic Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91c",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: Agoraphobia",
+      "title": "Other comorbid psych diagnosis: Agoraphobia",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91d",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: Social Anxiety Disorder",
+      "title": "Other comorbid psych diagnosis: Social Anxiety Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91e",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: Generalized Anxiety Disorder",
+      "title": "Other comorbid psych diagnosis: Generalized Anxiety Disorder",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91f",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: OCD",
+      "title": "Other comorbid psych diagnosis: OCD",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "scid_5v_91g",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Other comorbid psych diagnosis: PTSD",
+      "title": "Other comorbid psych diagnosis: PTSD",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "currentmedtx",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes (describe type, medication, and dates):"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current non-psychiatric medical treatment (therapy/medications)? E.g. physical therapy, birth control",
+      "title": "Current non-psychiatric medical treatment (therapy/medications)? E.g. physical therapy, birth control",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "currentmedtx_text",
+      "type": "string",
+      "description": "Current non-psychiatric medical treatment (therapy/medications)? E.g. physical therapy, birth control - Yes (describe type, medication, and dates) - Text",
+      "title": "Current non-psychiatric medical treatment (therapy/medications)? E.g. physical therapy, birth control - Yes (describe type, medication, and dates) - Text",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "psyctx",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes (describe type, medication, and dates):"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Psychiatric treatment (therapy/medications) since last assessment?",
+      "title": "Psychiatric treatment (therapy/medications) since last assessment?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "psyctx_text",
+      "type": "string",
+      "description": "Psychiatric treatment (therapy/medications) since last assessment? - Yes (describe type, medication, and dates) - Text",
+      "title": "Psychiatric treatment (therapy/medications) since last assessment? - Yes (describe type, medication, and dates) - Text",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "medtx",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes (describe type, medication, and dates):"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Non-psychiatric medical treatment (therapy/medications) since last assessment? E.g. physical therapy, birth control",
+      "title": "Non-psychiatric medical treatment (therapy/medications) since last assessment? E.g. physical therapy, birth control",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "medtx_text",
+      "type": "string",
+      "description": "Non-psychiatric medical treatment (therapy/medications) since last assessment? E.g. physical therapy, birth control - Yes (describe type, medication, and dates) - Text",
+      "title": "Non-psychiatric medical treatment (therapy/medications) since last assessment? E.g. physical therapy, birth control - Yes (describe type, medication, and dates) - Text",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "interview_text",
+      "type": "string",
+      "description": "Please provide any notes from the prior interview that would be useful to refer to while completing this scoring sheet below(this includes any notes you find relevant, including lifetime trauma(s) and remission/onset dates at prior assessment, any details related to a decision made collaboratively on a case by case basis, etc. If none, please write none).",
+      "title": "Please provide any notes from the prior interview that would be useful to refer to while completing this scoring sheet below(this includes any notes you find relevant, including lifetime trauma(s) and remission/onset dates at prior assessment, any details related to a decision made collaboratively on a case by case basis, etc. If none, please write none).",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "excluded",
+      "type": "integer",
+      "constraints": {
+        "minimum": 1,
+        "maximum": 12
+      },
+      "description": "Reason for Exclusion (please select all that apply)",
+      "title": "Reason for Exclusion (please select all that apply)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "excludedbpd_text",
+      "type": "string",
+      "description": "Reason for Exclusion: Lifetime Bipolar Disorder I, Bipolar DIsorder II, Cyclothymic Disorder,  or other Bipolar Disorder (please specify): - Text",
+      "title": "Reason for Exclusion: Lifetime Bipolar Disorder I, Bipolar DIsorder II, Cyclothymic Disorder,  or other Bipolar Disorder (please specify): - Text",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "excludedpsychotic_text",
+      "type": "string",
+      "description": "Reason for Exclusion: Clinically significant Lifetime psychotic symptoms, as indexed by the modified Module BC Screener (If YES please describe): - Text",
+      "title": "Reason for Exclusion: Clinically significant Lifetime psychotic symptoms, as indexed by the modified Module BC Screener (If YES please describe): - Text",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "excluded_details",
+      "type": "string",
+      "description": "Please provide any additional notes related to inclusion/exclusion below(this includes any notes you find relevant, any details related to a decision made collaboratively on a case by case basis, etc. If none, please write none).",
+      "title": "Please provide any additional notes related to inclusion/exclusion below(this includes any notes you find relevant, any details related to a decision made collaboratively on a case by case basis, etc. If none, please write none).",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "currentpsyctx",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes (describe type, medication, and dates):"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Current psychiatric treatment (therapy/medications)?",
+      "title": "Current psychiatric treatment (therapy/medications)?",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "currentpsyctx_text",
+      "type": "string",
+      "description": "Current psychiatric treatment (therapy/medications)? - Yes (describe type, medication, and dates) - Text",
+      "title": "Current psychiatric treatment (therapy/medications)? - Yes (describe type, medication, and dates) - Text",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_sed_hyp_anx",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F13, Sedatives, hypnotics, anxiolytics use disorder (F13)",
+      "title": "ICD-10 Codes for Diagnosis: F13, Sedatives, hypnotics, anxiolytics use disorder (F13)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_cocaine",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F14, Cocaine use disorder (F14)",
+      "title": "ICD-10 Codes for Diagnosis: F14, Cocaine use disorder (F14)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_other_stim",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F15, Other stimulant use disorder (F15)",
+      "title": "ICD-10 Codes for Diagnosis: F15, Other stimulant use disorder (F15)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_hallucinogen",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F16, Hallucinogen use disorder (F16)",
+      "title": "ICD-10 Codes for Diagnosis: F16, Hallucinogen use disorder (F16)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_inhalant",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F18, Inhalant use disorder (F18)",
+      "title": "ICD-10 Codes for Diagnosis: F18, Inhalant use disorder (F18)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_psychoactive",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F19, Other psychoactive substance and multiple drug use (F19)",
+      "title": "ICD-10 Codes for Diagnosis: F19, Other psychoactive substance and multiple drug use (F19)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_panic",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F41.00, Panic Disorder (F41.00)",
+      "title": "ICD-10 Codes for Diagnosis: F41.00, Panic Disorder (F41.00)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_agoraphobia",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F40.00, Agoraphobia (F40.00)",
+      "title": "ICD-10 Codes for Diagnosis: F40.00, Agoraphobia (F40.00)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_soc_anx",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F40.10, Social Anxiety Disorder (F40.10)",
+      "title": "ICD-10 Codes for Diagnosis: F40.10, Social Anxiety Disorder (F40.10)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_spec_phob",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F40.2, Specific Phobia (F40.2)",
+      "title": "ICD-10 Codes for Diagnosis: F40.2, Specific Phobia (F40.2)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_gen_anx",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F41.10, Generalized Anxiety Disorder (F41.10)",
+      "title": "ICD-10 Codes for Diagnosis: F41.10, Generalized Anxiety Disorder (F41.10)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_ptsd",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F43.10, PTSD (F43.10)",
+      "title": "ICD-10 Codes for Diagnosis: F43.10, PTSD (F43.10)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_gambling",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F63, Gambling Disorder (F63)",
+      "title": "ICD-10 Codes for Diagnosis: F63, Gambling Disorder (F63)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_mde",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F32 Current Major Depressive Episode (F32)",
+      "title": "ICD-10 Codes for Diagnosis: F32 Current Major Depressive Episode (F32)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_manic",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F30 Current Manic Episode (F30)",
+      "title": "ICD-10 Codes for Diagnosis: F30 Current Manic Episode (F30)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_hypomanic_curr",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F31 Current Hypomanic Episode (F31)",
+      "title": "ICD-10 Codes for Diagnosis: F31 Current Hypomanic Episode (F31)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_psychotic",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F20 Psychotic Symptoms (F20)",
+      "title": "ICD-10 Codes for Diagnosis: F20 Psychotic Symptoms (F20)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_alcohol",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F10 Alcohol Use Disorder (F10)",
+      "title": "ICD-10 Codes for Diagnosis: F10 Alcohol Use Disorder (F10)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_opioid",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F11 Opioid use disorder (F11)",
+      "title": "ICD-10 Codes for Diagnosis: F11 Opioid use disorder (F11)",
+      "section": "scidv_rv01"
+    },
+    {
+      "name": "dsm5_icdcodes_cannabis",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "ICD-10 Codes for Diagnosis: F12, Cannabis use disorder (F12)",
+      "title": "ICD-10 Codes for Diagnosis: F12, Cannabis use disorder (F12)",
+      "section": "scidv_rv01"
+    }
+  ]
+}

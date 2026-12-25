@@ -1,0 +1,22 @@
+{
+  "short_name": "genomics_subject02",
+  "reviewed": true,
+  "nda_definition_hash": "76cbaa15d0513db42a717159ad408676931da1c5a8f2e8ba33cda7b79e40dd3c",
+  "nda_element_count": 45,
+  "base_study": "HDP01489",
+  "also_in_studies": [
+    "HDP00104",
+    "HDP00201"
+  ],
+  "other_versions_differ": 3,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 45,
+    "from_published": 40,
+    "from_extractor": 1,
+    "from_fix_note": 4
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

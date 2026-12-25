@@ -1,0 +1,2924 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure ache01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "ache01",
+      "custom": {
+        "required": "Required",
+        "aliases": "nimh_nda_guid"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "ache01",
+      "custom": {
+        "required": "Required",
+        "aliases": "record_id"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "ace_ageinmonths"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "ache01",
+      "custom": {
+        "required": "Required",
+        "aliases": "ace_date"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "gender,participant_sex"
+      }
+    },
+    {
+      "name": "b_ace_q1",
+      "description": "1. Did a parent or other adult in the household often... Swear at you, insult you, put you down, or humiliate you? OR Act in a way that made you afraid that you might be physically hurt?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "b_ace_q2",
+      "description": "2. Did a parent or other adult in the household often Push, grab, slap, or throw something at you? OR Ever hit you so hard that you had marks or were injured?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "b_ace_q3",
+      "description": "3. Did an adult or person at least 5 years older than you ever Touch or fondle you or have you touch their body in a sexual way? OR Try to actually have oral, anal, or vaginal sex with you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "b_ace_q4",
+      "description": "4. Did you often feel that  No one in your family loved you or thought you were important or special? OR Your family didn't look out for each other, feel close to each other, or support each other?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "b_ace_q5",
+      "description": "5. Did you often feel that You didn't have enough to eat, had to wear dirty clothes, and had no one to protect you? Or Your parents were too drunk or high to take care of you or take you to the doctor if you needed it?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tesi_s_165",
+      "description": "1.6c Have your parents ever separated or divorced?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "999",
+          "4",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Not Sure",
+        "999": "Refused/Prefer not to answer",
+        "4": "QV (questionable validity)",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "ace11,b_ace_q6"
+      }
+    },
+    {
+      "name": "b_ace_q7",
+      "description": "7. Was your mother or stepmother: Often pushed, grabbed, slapped, or had something thrown at her? or Sometimes or often kicked, bitten, hit with a fist, or hit with something hard? or Ever repeatedly hit over at least a few minutes or threatened with a gun or knife?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "b_ace_q8",
+      "description": "8. Did you live with anyone who was a problem drinker or alcoholic or who used street drugs?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "ace15"
+      }
+    },
+    {
+      "name": "b_ace_q9",
+      "description": "9. Was a household member depressed or mentally ill or did a household member attempt suicide?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "-2",
+          "-9",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "ace16"
+      }
+    },
+    {
+      "name": "ceahd15",
+      "description": "Did a household member go to prison?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "999",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "2": "No",
+        "999": "Prefer not to answer",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "ace17,b_ace_q10"
+      }
+    },
+    {
+      "name": "b_ace_totscore",
+      "description": "Adverse Experience Total Score",
+      "type": "integer",
+      "section": "ache01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "ace_score"
+      }
+    },
+    {
+      "name": "parent_depressed",
+      "description": "Either biological parent 2 week or longer period of depression (couldn't concentrate/felt worthless/felt their life was not worth living)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_manic",
+      "description": "Either biological parent several day manic episode (excited/full of energy/did dangerous or embarrassing things)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_anxattk",
+      "description": "Either biological parent anxiety attacks (suddenly felt terrified for no good reason and would shake/sweat/other physical symptoms)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_angattk",
+      "description": "Either biological parent anger attacks (suddenly lost control and \"blew up\" for no good reason/yelling/breaking things/hurting people)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_anxiety",
+      "description": "Either biological parent long periods more agitated/anxious/worried than other people so that they couldn't relax/couldn't concentrate/couldn't function normally",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_alcdrug",
+      "description": "Either biological parent significant problem with alcohol/drugs that caused problems at home/work/with friends/was out of control",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_suicide",
+      "description": "Either biological parent attempt or die by suicide",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_prison",
+      "description": "Either biological parent go to prison",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Don't know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "swore",
+      "description": "How often an adult in the house swore/insulted/acted in a way that made participant afraid they would be physically hurt",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "physpartic",
+      "description": "How often an adult in the house pushed/grabbed/slapped participant or hit so hard it left a mark",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "yelledparent",
+      "description": "How often parents or people who raised participant yelled at/insulted each other",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "physparent",
+      "description": "How often parents or people who raised participant pushed/grabbed/slapped each other or hit each other so hard that it left a mark",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "chi_support",
+      "description": "How often people in family did not look out for/support participant",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "care",
+      "description": "How often people in the family didn't worry about whether participant had adequate food/clothing/medical care",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sexual",
+      "description": "How often someone oldertouched/fondled participant in a sexual way",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q6",
+      "description": "Was a biological parent ever lost to you through divorce, abandonment, or other reason?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q11",
+      "description": "Did other kids, including brothers or sisters, often or very often hit you, threaten you, pick on you or insult you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q12",
+      "description": "Did you often or very often feel lonely, rejected or that nobody liked you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q13",
+      "description": "Did you live for 2 or more years in a neighborhood that was dangerous, or where you saw people being assaulted?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q14",
+      "description": "Was there a period of 2 or more years when your family was very poor or on public assistance?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_educ",
+      "description": "What is the highest level of either of your parents or the people who raised you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "0": "None",
+        "1": "Elementary school",
+        "2": "Secondary school",
+        "3": "Some post-secondary education",
+        "4": "University graduate",
+        "5": "Doctoral degree",
+        "6": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parntexp_1",
+      "description": "Before you were 18 years old, how often did you have each of the following experiences: One of your parents (or the people who raised you) had a serious emotional or mental health problem?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parntexp_2",
+      "description": "Before you were 18 years old, how often did you have each of the following experiences: One of your parents (or the people who raised you) had a serious alcohol or drug problem?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parntexp_3",
+      "description": "Before you were 18 years old, how often did you have each of the following experiences: One of your parents (or the people who raised you) was involved in criminal activities?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parntexp_4",
+      "description": "Before you were 18 years old, how often did you have each of the following experiences: Your parents (or the people who raised you) hit each other or were violent to each other?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "timepoint_label",
+      "description": "Timepoint/visit label - e.g., Baseline, 6-Month Follow Up, Year 2; Morning, At Bedtime",
+      "type": "string",
+      "section": "ache01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "b_ace_q7a",
+      "description": "7. Were any of your parents or other adult caregivers: Often pushed, grabbed, slapped, or had something thrown at them? OR Sometimes or often kicked, bitten, hit with a fist, or hit with something hard? OR Ever repeatedly hit over at least a few minutes or threatened with a gun or knife?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sa_ce_q1",
+      "description": "Have you witnessed a loved one or close friend being physically abused?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sa_ce_q2",
+      "description": "Have you witnessed a loved one or close friend being sexually abused?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sa_ce_q3",
+      "description": "Have you experienced homelessness, or witnessed a loved one or close friend being homeless?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sa_ce_q4",
+      "description": "Have you been in a severe accident, or witnessed a loved one or close friend in a severe accident?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sa_ce_q5",
+      "description": "Have you experienced any violence related to crime, or witnessed a loved one or close friend involved in a violent event related to crime?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sa_ce_q6",
+      "description": "Have you experienced the death of a close loved one or close friend?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_8",
+      "description": "Has your biological parent or any caregiver ever had, or currently has a problem with too much alcohol, street drugs or prescription medications use?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9",
+          "997",
+          "998"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing",
+        "997": "Do not know",
+        "998": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_9",
+      "description": "Have you ever lived with a parent/caregiver who had mental health issues? (for example, depression, schizophrenia, bipolar disorder, PTSD, or an anxiety disorder)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_10",
+      "description": "Have you ever lived with a parent/caregiver who went to jail/prison?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9",
+          "997",
+          "998"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing",
+        "997": "Do not know",
+        "998": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_11",
+      "description": "Have you ever seen, heard or been a victim of violence in your neighborhood, community, or school? (For example, targeted bullying, assault or other violent actions, war or terrorism)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_12",
+      "description": "Have you experienced discrimination? (For example, being hassled or made to feel inferior or excluded because of their race, ethnicity, gender identity, sexual orientation, religion, learning differences, or disabilities)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_13",
+      "description": "Have you ever worried that you did not have enough food to eat or that food would run out before you or a parent/caregiver could buy more?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_14",
+      "description": "Have you ever been separated from your parent or caregiver due to foster care, or immigration?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_15",
+      "description": "Have you ever lived with a parent/caregiver who had a serious physical illness or disability?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_16",
+      "description": "Have you ever experienced verbal or physical abuse or threats from a romantic partner? (For example, a boyfriend or girlfriend)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_1",
+      "description": "Has a parent/caregiver ever insulted, humiliated, or put you down?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_2",
+      "description": "Has any adult in the household often or very often pushed, grabbed, slapped or thrown something at you? Or has any adult in the household ever hit you so hard that you had marks or were injured? Or has any adult in the household ever threatened you or acted in a way that made you afraid that you might be hurt?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9",
+          "997",
+          "998"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing",
+        "997": "Do not know",
+        "998": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_3",
+      "description": "Have you ever experienced sexual abuse? (For example, has anyone touched you or asked you to touch that person in a way that was unwanted, or made you feel uncomfortable, or anyone ever attempted or actually had oral, anal, or vaginal sex with you)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_4",
+      "description": "Have you ever felt unsupported, unloved and/or unprotected?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_5",
+      "description": "Have you ever lacked appropriate care by any caregiver? (For example, not being protected from unsafe situations, or not being cared for when sick or injured even when the resources were available)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_6",
+      "description": "Have there ever been significant changes in the relationship status of your caregiver(s)? (For example, a parent/caregiver got a divorce or separated, or a romantic partner moved in or out)",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_7",
+      "description": "Have you ever seen or heard a parent/caregiver being screamed at, sworn at, insulted or humiliated by another adult? Or have you ever seen or heard a parent/caregiver being slapped, kicked, punched beaten up or hurt with a weapon?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp4_b",
+      "description": "As a child (before age 18) did you experience: A serious accident or natural disaster in which you feared for your life? If yes, how old were you when this first happened? (years) - 996=NA; 997=Do not know",
+      "type": "integer",
+      "section": "ache01",
+      "missingValues": [
+        "996",
+        "997"
+      ],
+      "enumLabels": {
+        "996": "NA",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp5_a",
+      "description": "As a child (before age 18) did you experience: Serious traumatic injury to your head (for example losing consciousness or getting diagnosed with a concussion)?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "A few times (less than 5)",
+        "3": "Many times",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp5_b_en",
+      "description": "As a child (before age 18) did you experience: Serious traumatic injury to your head (for example losing consciousness or getting diagnosed with a concussion)? If yes, how old were you when this first happened? (years) - 996=NA; 997=Do not know",
+      "type": "integer",
+      "section": "ache01",
+      "missingValues": [
+        "996",
+        "997"
+      ],
+      "enumLabels": {
+        "996": "NA",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp6_a",
+      "description": "As a child (before age 18) did you experience: Death or other loss of a primary care-giver, such as a parent?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "More than once",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp6_b_en",
+      "description": "As a child (before age 18) did you experience: Death or other loss of a primary care-giver, such as a parent? If yes, how old were you when this first happened? (years) - 996=NA; 997=Do not know",
+      "type": "integer",
+      "section": "ache01",
+      "missingValues": [
+        "996",
+        "997"
+      ],
+      "enumLabels": {
+        "996": "NA",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp7",
+      "description": "Before you were 16, did any adults, or another person older than you involve you in any unwanted incidences like: inviting or requesting you to do something sexual",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "More than once",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp8",
+      "description": "Before you were 16, did any adults, or another person older than you involve you in any unwanted incidents like: kissing or hugging you in a sexual way",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "More than once",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp9",
+      "description": "Before you were 16, did any adults, or another person older than you involve you in any unwanted incidents like: touching or fondling your private parts",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "More than once",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp10",
+      "description": "Before you were 16, did any adults, or another person older than you involve you in any unwanted incidents like: showing their genitals to you",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "More than once",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp11",
+      "description": "Before you were 16, did any adults, or another person older than you involve you in any unwanted incidents like: making you touch them in a sexual way",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "More than once",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp12",
+      "description": "Before you were 16, did any adults, or another person older than you involve you in any unwanted incidents like: attempting or having sexual intercourse",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "More than once",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp13",
+      "description": "Before you were 16, did any adults, or another person older than you involve you in any unwanted incidents: Did any of these incidents involve force or the threat of violence?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp14_a",
+      "description": "How much do you think the worst of these experiences affected you at the time?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "1": "No effect",
+        "2": "Very minimal effect",
+        "3": "Minimal effect",
+        "4": "Moderate effect",
+        "5": "Somewhat strong effect",
+        "6": "Strong effect",
+        "7": "Major impact on functioning",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp1_a",
+      "description": "As a child (before age 18) did you experience: Being beaten or intentionally physically hurt by a parent or someone else caring for you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "A few times (less than 5)",
+        "3": "Many times",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp1_b",
+      "description": "As a child (before age 18) did you experience: Being beaten or intentionally physically hurt by a parent or someone else caring for you? If yes, how old were you when this first happened? (years) - 996=NA; 997=Do not know",
+      "type": "integer",
+      "section": "ache01",
+      "missingValues": [
+        "996",
+        "997"
+      ],
+      "enumLabels": {
+        "996": "NA",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp2_a",
+      "description": "As a child (before age 18) did you experience: Being beaten or intentionally physically hurt by another adult?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "A few times (less than 5)",
+        "3": "Many times",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp2_b",
+      "description": "As a child (before age 18) did you experience: Being beaten or intentionally physically hurt by another adult? If yes, how old were you when this first happened? (years) - 996=NA; 997=Do not know",
+      "type": "integer",
+      "section": "ache01",
+      "missingValues": [
+        "996",
+        "997"
+      ],
+      "enumLabels": {
+        "996": "NA",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp3_a",
+      "description": "As a child (before age 18) did you experience: Witnessed someone being seriously injured or killed?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "A few times (less than 5)",
+        "3": "Many times",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp3_b_en",
+      "description": "As a child (before age 18) did you experience: Witnessed someone being seriously injured or killed? If yes, how old were you when this first happened? (years) - 996=NA; 997=Do not know",
+      "type": "integer",
+      "section": "ache01",
+      "missingValues": [
+        "996",
+        "997"
+      ],
+      "enumLabels": {
+        "996": "NA",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp4_a",
+      "description": "As a child (before age 18) did you experience: A serious accident or natural disaster in which you feared for your life?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "997"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Once",
+        "2": "A few times (less than 5)",
+        "3": "Many times",
+        "997": "Do not know"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace8",
+      "description": "Did you often or very often feel that your family didn't look out for each other, feel close to each other, or support each other?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace9",
+      "description": "Did you often or very often feel that you didn't have enough to eat, had to wear dirty clothes, and had no one to protect you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace10_n",
+      "description": "Did you often or very often feel that your family were too drunk or high to take care of you or take you to the doctor if you needed it?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "ace10"
+      }
+    },
+    {
+      "name": "ace12_n",
+      "description": "Was your mother or stepmother often or very often pushed, grabbed, slapped, or had something thrown at them?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "ace12"
+      }
+    },
+    {
+      "name": "ace13",
+      "description": "Was your mother or stepmother sometimes, often or very often kicked, bitten, hit with a fist, or hit with something hard?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace14",
+      "description": "Was your mother or stepmother ever repeatedly hit over at least a few minutes or threatened with a gun or knife?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace1",
+      "description": "Did a parent or other adult in the household often or very often swear at you, insult you, put you down, or humiliate you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace2",
+      "description": "Did a parent or other adult in the household often or very often act in a way that made you afraid that you might be physically hurt?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace3",
+      "description": "Did a parent or other adult in the household often or very often push, grab, slap, or throw something at you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace4",
+      "description": "Did a parent or other adult in the household often or very often ever hit you so hard that you had marks or were injured?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace5",
+      "description": "Did an adult person at least 5 years older than you ever touch or fondle you or have you touch their body in a sexual way?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace6",
+      "description": "Did an adult person at least 5 years older than you ever attempt or actually have oral, anal, or vaginal intercourse with you?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace7",
+      "description": "Did you often or very often feel that no one in your family loved you or thought you were important or special?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "-999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "-999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "child_cps_ever",
+      "description": "Has this child ever been involved with Child Protective Services?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "epical_aces_14_alt",
+      "description": "Have you ever been separated from your parent or caregiver due to foster care, or immigration, or you moved away to live with other relatives?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-2",
+          "-9",
+          "997",
+          "998"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-2": "Not collected at this time point",
+        "-9": "Missing",
+        "997": "Do not know",
+        "998": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adv_exp6_a_alt",
+      "description": "As a child (before age 18) did you experience: Death or other loss of a primary care-giver, such as a parent?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "3",
+          "997",
+          "998"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never/No",
+        "3": "Yes",
+        "997": "Do not know",
+        "998": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "stalking_acknowledgment_3",
+      "description": "Have you ever experienced stalking?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_q1",
+      "description": "I take on a lot of responsibilities at home that feel like an adult's job.",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "1": "Never True",
+        "2": "Rarely True",
+        "3": "Sometimes True",
+        "4": "Often True",
+        "5": "Always True",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "emoabuse_acknowledgment",
+      "description": "Have you ever experienced emotional abuse?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_q4",
+      "description": "I have to help my family financially (e.g., working to help pay bills).",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "1": "Never True",
+        "2": "Rarely True",
+        "3": "Sometimes True",
+        "4": "Often True",
+        "5": "Always True",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tdv_phys_acknowledgment",
+      "description": "Have you ever experienced physical dating violence?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "neglect_acknowledgment_3",
+      "description": "Have you ever experienced neglect?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "fostercare",
+      "description": "Have you ever been placed in foster care?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "I don't know",
+        "3": "Did not answer",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace__q6",
+      "description": "Have you ever been touched, or asked to touch, an adult or someone at least 5 years older sexually?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q3",
+      "description": "Did you ever live with anyone who was depressed, mentally ill or suicidal?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tdv_acknowledgment",
+      "description": "Have you ever experienced abuse or violence in a dating relationship?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q2",
+      "description": "Has your parent or anyone you ever lived with gone to prison, jail or other correctional facility?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_q2",
+      "description": "I am responsible for taking care of my siblings such as taking care of them, helping them with daily routines, and keeping them safe.",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "1": "Never True",
+        "2": "Rarely True",
+        "3": "Sometimes True",
+        "4": "Often True",
+        "5": "Always True",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "stalking2",
+      "description": "Has someone ever showed up somewhere or waited for you when you did not want that person to be there in a way that made you afraid for your personal safety.",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Missing Data"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cpa_acknowledgment",
+      "description": "Have you ever experienced physical abuse?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sa_acknowledgment_3",
+      "description": "Have you ever experienced sexual assault?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "repabuse_sa_acknowledgment_3",
+      "description": "Have you ever experienced reproductive abuse or coercion?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "stalking1",
+      "description": "Has someone ever made unwanted phone calls, sent emails, voice, text or instant messages, or posted messages, pictures or videos on social networking sites in a way that made you afraid for your personal safety.",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Missing Data"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adoption",
+      "description": "Have you ever been adopted?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "I don't know",
+        "3": "Did not answer",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tdv_sa_acknowledgment_2",
+      "description": "Have you ever experienced sexual dating violence?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bullying_acknowledgment",
+      "description": "Have you ever experienced bullying?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "parent_q3",
+      "description": "I am responsible for helping my parent(s)/caregiver(s) feel better when they are upset or stressed.",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "1": "Never True",
+        "2": "Rarely True",
+        "3": "Sometimes True",
+        "4": "Often True",
+        "5": "Always True",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "csa_acknowledgment_2",
+      "description": "Have you ever experienced sexual abuse?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-99",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-99": "I don't know",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q9",
+      "description": "Do you spend time with anyone who uses drugs or drinks too much alcohol?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q1",
+      "description": "Were your parents separated, divorced, or not living together?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adopt_fostercare",
+      "description": "Were you adopted from foster care or the child welfare system?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "I don't know",
+        "3": "Did not answer",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q8",
+      "description": "Have you ever witnessed adults in the home hitting, slapping, kicking or physical threatening each other?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "stalking3",
+      "description": "Has someone ever spied on, watched or followed you either in person or using devices or software in a way that made you afraid for your personal safety.",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "999": "Missing Data"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ace_q5",
+      "description": "Did you ever live with anyone who acted in a way that made you feel afraid?",
+      "type": "integer",
+      "section": "ache01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "-9",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "-9": "Missing",
+        "999": "Prefer not to answer"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

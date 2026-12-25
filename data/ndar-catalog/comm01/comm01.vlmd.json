@@ -1,0 +1,550 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure comm01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "comm01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "comm01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "comm01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "comm01",
+      "description": "In the past 30 days, how often have you had trouble with thinking clearly or had memory problems?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmmem"
+      }
+    },
+    {
+      "name": "comm02",
+      "description": "In the past 30 days, how often do people complain that you are not completing necessary tasks? (i.e., doing things that need to be done, such as going to class, work or appointments)",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmtsks"
+      }
+    },
+    {
+      "name": "comm03",
+      "description": "In the past 30 days, how often have you had to go to someone other than your prescribing physician to get sufficient pain relief from medications? (i.e., another doctor, the Emergency Room, friends, street sources)",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmothprsc"
+      }
+    },
+    {
+      "name": "comm04",
+      "description": "In the past 30 days, how often have you taken your medications differently from how they are prescribed?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmntasprsc"
+      }
+    },
+    {
+      "name": "comm05",
+      "description": "In the past 30 days, how often have you seriously thought about hurting yourself?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmhurt"
+      }
+    },
+    {
+      "name": "comm06",
+      "description": "In the past 30 days, how much of your time was spent thinking about opioid medications (having enough, taking them, dosing schedule, etc.)?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmthkopi"
+      }
+    },
+    {
+      "name": "comm07",
+      "description": "In the past 30 days, how often have you been in an argument?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmargu"
+      }
+    },
+    {
+      "name": "comm08",
+      "description": "In the past 30 days, how often have you had trouble controlling your anger (e.g., road rage, screaming, etc.)?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmangr"
+      }
+    },
+    {
+      "name": "comm09",
+      "description": "In the past 30 days, how often have you needed to take pain medications belonging to someone else?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmsmelsmds"
+      }
+    },
+    {
+      "name": "comm10",
+      "description": "In the past 30 days, how often have you been worried about how you're handling your medications?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmwrdhndl"
+      }
+    },
+    {
+      "name": "comm11",
+      "description": "In the past 30 days, how often have others been worried about how you're handling your medications?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmwrdoths"
+      }
+    },
+    {
+      "name": "comm12",
+      "description": "In the past 30 days, how often have you had to make an emergency phone call or show up at the clinic without an appointment?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmemrg"
+      }
+    },
+    {
+      "name": "comm13",
+      "description": "In the past 30 days, how often have you gotten angry with people?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmangroth"
+      }
+    },
+    {
+      "name": "comm14",
+      "description": "In the past 30 days, how often have you had to take more of your medication than prescribed?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmmrprsc"
+      }
+    },
+    {
+      "name": "comm15",
+      "description": "In the past 30 days, how often have you borrowed pain medication from someone else?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmbrrmds"
+      }
+    },
+    {
+      "name": "comm16",
+      "description": "In the past 30 days, how often have you used your pain medicine for symptoms other than for pain (e.g., to help you sleep, improve your mood, or relieve stress)?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmsxothpn"
+      }
+    },
+    {
+      "name": "comm17",
+      "description": "In the past 30 days, how often have you had to visit the Emergency Room?",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Never",
+        "1": "Seldom",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Very Often"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "cmervis"
+      }
+    },
+    {
+      "name": "comm_sum",
+      "description": "Current Opioid Misuse Measure Total Score",
+      "type": "integer",
+      "section": "comm01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "comm_score"
+      }
+    },
+    {
+      "name": "timepoint_label",
+      "description": "Timepoint/visit label - e.g., Baseline, 6-Month Follow Up, Year 2; Morning, At Bedtime",
+      "type": "string",
+      "section": "comm01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "comm_score_pos",
+      "description": "Positive Current Opioid Misuse Measure Score (>=9 Score)",
+      "type": "integer",
+      "section": "comm01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure basis2401",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "basis2401"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "basis2401"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "basis2401"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "basis2401"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No difficulty",
+        "1": "A little difficulty",
+        "2": "Moderate difficulty",
+        "3": "Quite a bit of difficulty",
+        "4": "Extreme difficulty"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "1. Managing your day-to-day life?",
+      "title": "1. Managing your day-to-day life?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No difficulty",
+        "1": "A little difficulty",
+        "2": "Moderate difficulty",
+        "3": "Quite a bit of difficulty",
+        "4": "Extreme difficulty"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "2. Coping with problems in your life?",
+      "title": "2. Coping with problems in your life?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No difficulty",
+        "1": "A little difficulty",
+        "2": "Moderate difficulty",
+        "3": "Quite a bit of difficulty",
+        "4": "Extreme difficulty"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "3. Concentrating?",
+      "title": "3. Concentrating?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "4. Get along with people in your family?",
+      "title": "4. Get along with people in your family?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "5. Get along with people outside your family?",
+      "title": "5. Get along with people outside your family?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "6. Get along well in social situations?",
+      "title": "6. Get along well in social situations?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis7",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "7. Feel close to another person?",
+      "title": "7. Feel close to another person?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "8. Feel like you had someone to turn to if you needed help?",
+      "title": "8. Feel like you had someone to turn to if you needed help?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "9. Feel confident in yourself?",
+      "title": "9. Feel confident in yourself?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "10. Feel sad or depressed?",
+      "title": "10. Feel sad or depressed?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis11",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "11. Think about ending your life?",
+      "title": "11. Think about ending your life?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis12",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "12. Feel nervous?",
+      "title": "12. Feel nervous?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis13",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "13. Have thoughts racing through your head?",
+      "title": "13. Have thoughts racing through your head?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis14",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "14. Think you had special powers?",
+      "title": "14. Think you had special powers?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis15",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "15. Hear voices or see things?",
+      "title": "15. Hear voices or see things?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis16",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "16. Think people are watching you?",
+      "title": "16. Think people are watching you?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis17",
+      "type": "integer",
+      "enumLabels": {
+        "0": "None of the time",
+        "1": "A little of the time",
+        "2": "Half of the time",
+        "3": "Most of the time",
+        "4": "All of the time"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "17. Think people were against you?",
+      "title": "17. Think people were against you?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis18",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "18. Have mood swings?",
+      "title": "18. Have mood swings?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis19",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "19. Feel short tempered?",
+      "title": "19. Feel short tempered?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis20",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "20. Think about hurting yourself?",
+      "title": "20. Think about hurting yourself?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis21",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "21. Have the urge to drink alcohol or take street drugs?",
+      "title": "21. Have the urge to drink alcohol or take street drugs?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis22",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "22. Did anyone talk to you about your drug use?",
+      "title": "22. Did anyone talk to you about your drug use?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis23",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "23. Did you try to hide your drinking or drug use?",
+      "title": "23. Did you try to hide your drinking or drug use?",
+      "section": "basis2401"
+    },
+    {
+      "name": "basis24",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Never",
+        "1": "Rarely",
+        "2": "Sometimes",
+        "3": "Often",
+        "4": "Always"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "description": "24. Did you have problems from your drinking or drug use?",
+      "title": "24. Did you have problems from your drinking or drug use?",
+      "section": "basis2401"
+    },
+    {
+      "name": "assessment",
+      "type": "integer",
+      "enumLabels": {
+        "0": "baseline",
+        "1": "weekly",
+        "2": "monthly"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "description": "Baseline, weekly, or monthly assessment",
+      "title": "Baseline, weekly, or monthly assessment",
+      "section": "basis2401"
+    },
+    {
+      "name": "sample",
+      "type": "integer",
+      "enumLabels": {
+        "1": "randomized",
+        "2": "training",
+        "3": "randomized-control",
+        "4": "randomized-intervention",
+        "5": "concurrent cohort-intervention"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "description": "Training or randomized case",
+      "title": "Training or randomized case",
+      "section": "basis2401"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "basis2401"
+    }
+  ]
+}

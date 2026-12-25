@@ -1,0 +1,20 @@
+{
+  "short_name": "heal_resolve_baseline01",
+  "reviewed": true,
+  "nda_definition_hash": "75ff9a71ad1f41bbd4b7d882245fe2e83dfc72c77f4a55c374021c3b7a0bd9ca",
+  "nda_element_count": 153,
+  "base_study": "HDP01489",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 153,
+    "from_published": 124,
+    "from_extractor": 29,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "changed",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099",
+  "validator_mismatch": "decimal min/max (heal-vlmd-AI-pipeline#136)"
+}

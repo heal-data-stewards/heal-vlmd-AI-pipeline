@@ -290,6 +290,7 @@ NDA's own "Data Structure Definitions" export has nine fixed columns (`ElementNa
 
 - **`vlmd_ndar.py`** writes one intermediate CSV per structure (`{form}.ndar_extracted.csv`) and, with `--run-pipeline`, converts each through `formats/ndar_intermediate.yaml` with detection skipped. Every structure gets its own title (`{title} - {form}`).
 - **`vlmd_ndar_lookup.py`** fetches structures from NDA by short name (`resolve`, `collection`, `fetch`) and converts a batch (`convert`). vlmd-app's NDAR batch tab calls the same code.
+- **`vlmd_ndar_catalog.py`** is the reuse catalog in `data/ndar-catalog/` (below). `convert` looks each fetched structure up there before converting it.
 
 ```bash
 python vlmd_ndar.py --input OriginalDataDictionaries/HDP00201/ --output-dir work/ndar --run-pipeline --hdp-id HDP00201 --appl-id 123 --title "My Study"
@@ -312,6 +313,17 @@ A `Notes` code that means "no answer" (a number whose label says NA, missing, re
 The description is the element's description, then ` - ` and any `Notes` text the choices or labels didn't use. An element NDA lists twice with identical content is written once. Names are kept as NDA gives them, including `__`: NDA has distinct elements `ace__q6` and `ace_q6`.
 
 `Notes` that doesn't label the choices (a missing-value code such as `-9=Not answered`, a scoring formula, any other text) is added to the description word for word. So `Notes` alone never defines the allowed values: a field with an empty `ValueRange` and `Notes` of `1=Yes;2=No` has no choices, and its description ends with `1=Yes;2=No`.
+
+**Reuse catalog.** `data/ndar-catalog/{short_name}/` holds a conversion of one NDA structure that a person reviewed field by field: `{short_name}.vlmd.json` and `.vlmd.csv`, and `entry.json` with the `reviewed` flag, the study the version came from, who else publishes the structure, how many fields came from the extractor and how many were corrected by hand, and a stamp, which is a hash of the NDA definition it was made from. NDA changes structures, so `convert` compares the stamp with the definition it has just fetched and reports each structure as one of:
+
+| Status | Meaning | What `convert` does | Needs approval |
+|---|---|---|---|
+| `catalog_reviewed` | A reviewed entry matches NDA's current definition | Writes the files from the entry; no conversion | no |
+| `catalog_unreviewed` | An entry matches but nobody has signed it off | Writes the files from the entry | yes |
+| `catalog_stale` | NDA's definition has changed since the entry was made | Converts afresh; the entry is not used | yes |
+| `new` | Not in the catalog | Converts | yes |
+
+The result's `catalog` key maps each short name to its status, `needs_approval` and a reason. `--no-catalog` converts everything, and `--catalog-dir` (or `$NDAR_CATALOG_DIR`) points at another catalog. An entry whose fields have a decimal `minimum` or `maximum` says so in `validator_mismatch`: `healdata_utils` rejects them and the platform schema allows them (#136), so output written from such an entry exits 2 until that is settled. Entries are added by a person with `vlmd_ndar_catalog.write_entry` after a review; nothing adds one automatically.
 
 `hdp_id` must be letters, digits, `-` or `_`, and a `short_name` letters, digits or `_`, because both become part of paths. A second batch for the same HDP ID removes the definitions the first one fetched, so they aren't converted again.
 
@@ -897,6 +909,8 @@ heal-vlmd-AI-pipeline/
 ├── vlmd_pdf.py                  PDF pre-processor — pdfplumber + LLM → generic-csv CSV
 ├── vlmd_ndar.py                 NDA data structure definitions → one intermediate CSV per structure (no LLM)
 ├── vlmd_ndar_lookup.py          Fetch NDA structures by short name and convert a batch
+├── vlmd_ndar_catalog.py         Reuse catalog of reviewed NDA structure conversions (lookup, stamp, write)
+├── data/ndar-catalog/           One folder per reviewed NDA structure: VLMD json and csv, and entry.json
 ├── vlmd_lookup.py               HEAL platform lookup — fetches APPL_ID, title, PI
 ├── vlmd_detect.py               Format detection (rule-based + LLM fallback)
 ├── vlmd_clean.py                HTML, encoding and choice-list cleanup of a CSV (no LLM)

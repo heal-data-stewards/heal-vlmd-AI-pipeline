@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_ft_thoracic01",
+  "reviewed": true,
+  "nda_definition_hash": "b080d64a7d7ca8fc0383669ff994476795475a5db7a305a4f72c63cc9a99813e",
+  "nda_element_count": 12,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 12,
+    "from_published": 9,
+    "from_extractor": 0,
+    "from_fix_note": 3
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

@@ -1,0 +1,253 @@
+schemaVersion,section,name,title,description,type,format,constraints.required,constraints.maxLength,constraints.enum,constraints.pattern,constraints.maximum,constraints.minimum,enumLabels,enumOrdered,missingValues,trueValues,falseValues,standardsMappings[0].instrument.url,standardsMappings[0].instrument.source,standardsMappings[0].instrument.title,standardsMappings[0].instrument.id,standardsMappings[0].item.url,standardsMappings[0].item.source,standardsMappings[0].item.id,relatedConcepts[0].url,relatedConcepts[0].title,relatedConcepts[0].source,custom
+0.3.2,brief_pi01,subjectkey,,The NDAR Global Unique Identifier (GUID) for research subject,string,,,,,,,,,,,,,,,,,,,,,,,required=Required
+0.3.2,brief_pi01,src_subject_id,,Subject ID how it's defined in lab/project,string,,,,,,,,,,,,,,,,,,,,,,,required=Required|aliases=subject_id
+0.3.2,brief_pi01,interview_date,,Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY,date,,,,,,,,,,,,,,,,,,,,,,,required=Required
+0.3.2,brief_pi01,interview_age,,"Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",integer,,,,,,1440,0,,,,,,,,,,,,,,,,required=Required
+0.3.2,brief_pi01,sex,,Sex of subject at birth,string,,,,M|F|O|NR,,,,M=Male|F=Female|O=Other|NR=Not reported,,,,,,,,,,,,,,,required=Required|aliases=gender
+0.3.2,brief_pi01,version_form,,"Form used/assessment name - e.g., Self-Report, Parent Form, Short Form, Revised Version, Other Informant Form",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q1,,"Throughout our lives, most of us have had pain from time to time (such as minor headaches,sprains, and toothaches). Have you had pain other than these everyday kinds of pain today?",integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi_yn
+0.3.2,brief_pi01,bpi_q2_regions,,Select all regions the subject indicated to have pain,integer,,,,1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16,,,,1=Right Head|2=Left Head|3=Right Shoulder|4=Left Shoulder|5=Right Upper Arm|6=Left Upper Arm|7=Right Lower Arm|8=Left Lower Arm|9=Right Chest|10=Left Chest|11=Right Abdomen|12=Left Abdomen|13=Right Upper Leg|14=Left Upper Leg|15=Right Lower Leg|16=Left Lower Leg,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_other,,Other regions,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,flash_pain_rateworst,,Worst Rating in last 24 hours,integer,,,,0|1|2|3|4|5|6|7|8|9|10|-5,,,,0=No Pain|1=1|2=2|3=3|4=4|5=5|6=6|7=7|8=8|9=9|10=Severe Pain|-5=SKIPPED,,,,,,,,,,,,,,,"required=Recommended|aliases=bpi_1,bpi_q3_worst"
+0.3.2,brief_pi01,bpi_q4_least,,Rate your pain at its least in the last 24 hours.,integer,,,,,,10,0,0=0 None|10=Worst,,,,,,,,,,,,,,,required=Recommended|aliases=bpi_2
+0.3.2,brief_pi01,flash_pain_rateavg,,Average Rating in last 24 hours,integer,,,,0|1|2|3|4|5|6|7|8|9|10|-5,,,,0=No Pain|1=1|2=2|3=3|4=4|5=5|6=6|7=7|8=8|9=9|10=Severe Pain|-5=SKIPPED,,,,,,,,,,,,,,,"required=Recommended|aliases=bpi_3,bpi_q5_average"
+0.3.2,brief_pi01,pssr13_17_01,,How would you rate your pain right now?,integer,,,,,,,,,,,,,,,,,,,,,,,"required=Recommended|aliases=bpi_4,bpi_q6_now"
+0.3.2,brief_pi01,bpi_q7_treatments,,What treatments or medications are you receiving for your pain?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q8_relief,,"In the last 24 hours, how much relief have pain treatments or medications provided?  Please circle the one percentage that most shows how much relief you have received.",integer,,,,0|10|20|30|40|50|60|70|80|90|100,,,,0=0%|10=10%|20=20%|30=30%|40=40%|50=50%|60=60%|70=70%|80=80%|90=90%|100=100%,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q9a_activity,,How much does your pain interfere with: General Activity,integer,,,,,,10,0,0=Does not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi5a
+0.3.2,brief_pi01,bpi_q9b_mood,,How much does your pain interfere with: Mood,integer,,,,,,10,0,0=Does not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi5b
+0.3.2,brief_pi01,bpi_q9c_walking,,How much does your pain interfere with: Walking Ability,integer,,,,,,10,0,0=Does not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi5c
+0.3.2,brief_pi01,bpi_q9d_work,,How much does your pain interfere with: Normal Work (includes both work outside the home and housework),integer,,,,,,10,0,0=Does not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi5d
+0.3.2,brief_pi01,bpi_q9e_relations,,How much does your pain interfere with: Relations with other people,integer,,,,,,10,0,0=Does not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi5e
+0.3.2,brief_pi01,bpi_q9f_sleep,,How much does your pain interfere with: Sleep,integer,,,,,,10,0,0=Does not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi5f
+0.3.2,brief_pi01,bpi_q9g_life,,How much does your pain interfere with: Enjoyment of life,integer,,,,,,10,0,0=Does not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended|aliases=bpi5g
+0.3.2,brief_pi01,time_assess,,Time of day the assessment was taken. Hour:minutes,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended|aliases=bpi_time
+0.3.2,brief_pi01,psychosis_demo3,,Marital Status: What is your current marital status?,integer,,,,1|2|3|4|5|6|7,,,,1=Presently Married (or in conjugal relationship)|2=Widowed|3=Divorced / Separated|4=Never Married/Single|5=Separated|6=Remarried|7=Unknown,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,demo_p_part_grade_comp_2,,Respondent highest grade completed:,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,degree_sp,,Specify other type of college degree,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,spc_ptcu,,Specify Occupation and Size of Business- Patient current,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,demo_partner_occupation,,Spouse/partner Occupation,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,employcur,,current employment status,integer,,,,1|2|3|4|5|6|7|8|9|10|11|12|13|-7,,,,1=Full time|2=Part time for pay|3=Homemaker|4=Incarcerated|5=Disabled|6=Leave of absence|7=Unemployed|8=Retired|9=Other|10=Student|11=Volunteer|12=Maternity leave|13=Employed Occasionally|-7=Refused,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_16,,How long has it been since you first learned your diagnosis? (in months),integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_17,,Have you ever had pain due to your present disease?,integer,,,,1|2|3,,,,1=Yes|2=No|3=Uncertain,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_18,,"When you first received your diagnosis, was pain one of your symptoms?",integer,,,,1|2|3,,,,1=Yes|2=No|3=Uncertain,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,mh_surg,,Have you recently (within last month) had surgery,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_20,,"If you have had surgery in the past month, what kind?",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_21,,Did you take pain medications in the last 7 days?,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_22,,I feel I have some form of pain now that requires medication each and every day,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_23,,"On the diagram, put an x on the area that hurts the most",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_24,,What kinds of things make your pain feel better?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_25,,What kinds of things make your pain feel worse?,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_26,,"In the last week, how much relief have pain treatments or medications provided?  Please circle the one percentage that most shows how much relief you have received.",integer,,,,0|10|20|30|40|50|60|70|80|90|100,,,,0=0%|10=10%|20=20%|30=30%|40=40%|50=50%|60=60%|70=70%|80=80%|90=90%|100=100%,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_27,,"If you take pain medication, how many hours does it take before the pain returns",integer,,,,1|2|3|4|5|6|7|8,,,,1=Pain medication doesn't help at all|2=One hour|3=Two hours|4=Three hours|5=Four Hours|6=Five to Twelve Hours|7=More than Twelve Hours|8=I do not take pain medication,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_28,,"I believe my pain is due to: The effects of treatment (for example, medication, surgery, radiation, prosthetic device).",integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_29,,I believe my pain is due to: My primary disease (meaning the disease currently being treated and evaluated),integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_30,,"I believe my pain is due to: A medical condition unrelated to my primary disease (for example, arthritis)",integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_31,,Describe medical condition unrealted to primary disease,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_32,,Type of Pain: Aching,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_33,,Type of Pain: Throbbing,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_34,,Type of Pain: Shooting,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_35,,Type of Pain: Stabbing,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_36,,Type of Pain: Gnawing,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_37,,Type of Pain: Sharp,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_38,,Type of Pain: Tender,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_39,,Type of Pain: Burning,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_40,,Type of Pain: Exhausting,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_41,,Type of Pain: Tiring,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_42,,Type of Pain: Penetrating,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_43,,Type of Pain: Nagging,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_44,,Type of Pain: Numb,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_45,,Type of Pain: Miserable,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_46,,Type of Pain: Unbearable,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_47,,I prefer to take my pain medicine,integer,,,,1|2|3,,,,1=On a regular basis|2=Only when necessary|3=Do not take pain medicine,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_48,,I take my pain medicine (in a 24 hour period):,integer,,,,1|2|3|4|5,,,,1=Not every day|2=1 to 2 times per day|3=3 to 4 times per day|4=5 to 6 times per day|5=More than 6 times per day,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_49,,Do you feel you need a stronger type of pain medication?,integer,,,,1|2|3,,,,1=Yes|2=No|3=Uncertain,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_50,,Do you feel you need to take more of the pain medication than your doctor has prescribed?,integer,,,,1|2|3,,,,1=Yes|2=No|3=Uncertain,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_51,,Are you concerned that you use too much pain medicaiton?,integer,,,,1|2|3,,,,1=Yes|2=No|3=Uncertain,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_52,,"If you are concerned, explain why",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_53,,Are you having problems with side effects from your pain medication?,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_54,,Explain side effects from pain medication,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_55,,Do you feel you need to receive further information about your pain medication,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_56,,Other methods I use to relieve my pain include: Warm Compress,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_57,,Other methods I use to relieve my pain include: Cold Compress,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_58,,Other methods I use to relieve my pain include: Distraction,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_59,,Other methods I use to relieve my pain include: Relaxation Techniques,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_60,,Other methods I use to relieve my pain include: Biofeedback,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_61,,Other methods I use to relieve my pain include: Hypnosis,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_62,,Other methods I use to relieve my pain include: Other,integer,,,,1|2,,,,1=Yes|2=No,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_63,,Specify other method used to releive pain,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_64,,Medications not prescribed by my doctor include:,string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,rateworst1wk,,Worst Rating in last 1 week (additional allowed value(s): -5),integer,,,,,,10,0,0=No Pain|10=Severe Pain|-5=SKIPPED,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q4_least1wk,,Rate your pain at its least in the Last 1 week,integer,,,,,,10,0,0=None|10=Worst,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,rateavg1wk,,Average Rating in last 1 week (additional allowed value(s): -5),integer,,,,,,10,0,0=No Pain|10=Severe Pain|-5=SKIPPED,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,c_pain1,,"What number best describes your pain, on average? - 0 = No Pain;1;2;3;4;5;6;7;8;9; 10 = Pain as bad as you can imagine; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",integer,,,,,,10,0,0=No Pain|10=Pain as bad as you can imagine|888=Don't Know|999=Refuse,,,,,,,,,,,,,,,required=Recommended|aliases=pegavgpainpastweekscl
+0.3.2,brief_pi01,c_pain2,,"During the past 7 days, what number best describes how pain has interfered with your enjoyment of life? - 0 = Does not interfere;1;2;3;4;5;6;7;8;9; 10 = Completely interferes; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",integer,,,,,,10,0,0=Does not interfere|10=Completely interferes|888=Don't Know|999=Refuse,,,,,,,,,,,,,,,required=Recommended|aliases=pegpainpastwkenjoylifescl
+0.3.2,brief_pi01,c_pain3,,"During the past 7 days, what number best describes how pain has interfered with your general activity? - 0 = Does not interfere;1;2;3;4;5;6;7;8;9; 10 = Completely interferes; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",integer,,,,,,10,0,0=Does not interfere|10=Completely interferes|888=Don't Know|999=Refuse,,,,,,,,,,,,,,,required=Recommended|aliases=pegpainpastwkgenrlactscl
+0.3.2,brief_pi01,timepoint_label,,"Timepoint/visit label - e.g., Baseline, 6-Month Follow Up, Year 2; Morning, At Bedtime",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cp_screener_1,,1. How long has pain been an ongoing problem for you?,integer,,,,1|2|3|4|5|6,,,,1=Less than 1 month|2=1-3 months|3=3-6 months|4=6 months-1 year|5=1-5 years|6=more than 5 years,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cp_screener_2,,2. How often has pain been an ongoing problem for you over past 6 months?,integer,,,,1|2|3,,,,1=Every day or nearly every  day in the past 6 months|2=At least half the days in the past 6 months|3=Less than half the days in the past 6 months,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cp_screener_threshold,,Threshold Value: Ongoing pain problem for 3-6 month or greater and at least half the day in the past 6 month or greater - (cp_screener_1 >= 3) or (cp_screener_2) <= 2),integer,,,,0|1,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pegoverallscore,,PEG - overall score,integer,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,c_pain1_3months,,"Over the PAST 3 MONTHS, on a scale of 0 - 10, with 0 representing 'no pain' and 10 representing 'pain as bad as you can imagine' what number best describes your pain, on average? - 0 = No Pain;1;2;3;4;5;6;7;8;9; 10 = Pain as bad as you can imagine; 888 = Don't Know; 999 = Refuse (additional allowed value(s): 888;999)",integer,,,,,,10,0,0=No Pain|10=Pain as bad as you can imagine|888=Don't Know|999=Refuse,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_7_2w,,In the past 2 weeks: How much does pain interfere with your household chores?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_8_2w,,In the past 2 weeks: How much does pain interfere with the things you usually do for fun?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_9_2w,,In the past 2 weeks: How much does pain interfere with your enjoyment of social activities?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_10_2w,,In the past 2 weeks: How much does pain interfere with your enjoyment of life?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_11_2w,,In the past 2 weeks: How much does pain interfere with your family life?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_0_2w,,Do you have pain?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_1_2w,,In the past 2 weeks: How intense is your pain at its worst?,integer,,,,1|2|3|4|5,,,,1=Had no pain|2=Mild|3=Moderate|4=Severe|5=Very Severe,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_2_2w,,In the past 2 weeks: How intense is your average pain?,integer,,,,1|2|3|4|5,,,,1=Had no pain|2=Mild|3=Moderate|4=Severe|5=Very Severe,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_3_2w,,In the past 2 weeks: What is your pain level at right now?,integer,,,,1|2|3|4|5,,,,1=Had no pain|2=Mild|3=Moderate|4=Severe|5=Very Severe,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_4_2w,,In the past 2 weeks: How much does pain interfere with your day to day activities?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_5_2w,,In the past 2 weeks: How much does pain interfere with work around the home?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pi_short_6_2w,,In the past 2 weeks: How much does pain interfere with your ability to participate in social activities?,integer,,,,1|2|3|4|5,,,,1=Not at all|2=A little bit|3=Somewhat|4=Quite a bit|5=Very much,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_chest_front_r,,"Select all regions the subject indicated to have pain: Chest, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_chest_front_l,,"Select all regions the subject indicated to have pain: Chest, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_shoulder_front_l,,"Select all regions the subject indicated to have pain: Shoulder, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_bicep_front_r,,"Select all regions the subject indicated to have pain: Bicep, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_bicep_front_l,,"Select all regions the subject indicated to have pain: Bicep, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_elbow_front_r,,"Select all regions the subject indicated to have pain: Elbow, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_elbow_front_l,,"Select all regions the subject indicated to have pain: Elbow, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_forearm_front_r,,"Select all regions the subject indicated to have pain: Forearm, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_abdomen_front_r,,"Select all regions the subject indicated to have pain: Abdomen, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_abdomen_front_l,,"Select all regions the subject indicated to have pain: Abdomen, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_forearm_front_l,,"Select all regions the subject indicated to have pain: Forearm, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_wrist_front_r,,"Select all regions the subject indicated to have pain: Wrist, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_hip_front_r,,"Select all regions the subject indicated to have pain: Hip, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_pubic_front_r,,"Select all regions the subject indicated to have pain: Pubic, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_pubic_front_l,,"Select all regions the subject indicated to have pain: Pubic, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_hip_front_l,,"Select all regions the subject indicated to have pain: Hip, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_wrist_front_l,,"Select all regions the subject indicated to have pain: Wrist, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_palm_r_hand,,"Select all regions the subject indicated to have pain: Palm, Right Hand",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_upper_front_r,,"Select all regions the subject indicated to have pain: Leg, Upper, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_upper_front_l,,"Select all regions the subject indicated to have pain: Leg, Upper, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_cranium_front_r,,"Select all regions the subject indicated to have pain: Cranium, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_palm_l_hand,,"Select all regions the subject indicated to have pain: Palm, Left Hand",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_knee_front_r,,"Select all regions the subject indicated to have pain: Knee, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_knee_front_l,,"Select all regions the subject indicated to have pain: Knee, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_low__front_r,,"Select all regions the subject indicated to have pain: Leg, Lower, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_low__front_l,,"Select all regions the subject indicated to have pain: Leg, Lower, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_ankle_front_r,,"Select all regions the subject indicated to have pain: Ankle, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_ankle_front_l,,"Select all regions the subject indicated to have pain: Ankle, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_foot_top_r,,"Select all regions the subject indicated to have pain: Foot, Top-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_foot_top_l,,"Select all regions the subject indicated to have pain: Foot, Top-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_cranium_back_l,,"Select all regions the subject indicated to have pain: Cranium, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_cranium_front_l,,"Select all regions the subject indicated to have pain: Cranium, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_cranium_back_r,,"Select all regions the subject indicated to have pain: Cranium, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_head_back_l,,"Select all regions the subject indicated to have pain: Head, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_head_back_r,,"Select all regions the subject indicated to have pain: Head, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_neck_back_l,,"Select all regions the subject indicated to have pain: Neck, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_neck_back_r,,"Select all regions the subject indicated to have pain: Neck, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_shoulder_back_l,,"Select all regions the subject indicated to have pain: Shoulder, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_back_upper_l,,"Select all regions the subject indicated to have pain: Back, Upper-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_back_upper_r,,"Select all regions the subject indicated to have pain: Back, Upper-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_shoulder_back_r,,"Select all regions the subject indicated to have pain: Shoulder, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_bicep_back_l,,"Select all regions the subject indicated to have pain: Bicep, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_face_front_r,,"Select all regions the subject indicated to have pain: Face, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_back_mid_l,,"Select all regions the subject indicated to have pain: Back, Middle-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_back_mid_r,,"Select all regions the subject indicated to have pain: Back, Middle-right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_bicep_back_r,,"Select all regions the subject indicated to have pain: Bicep, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_elbow_back_l,,"Select all regions the subject indicated to have pain: Elbow, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_elbow_back_r,,"Select all regions the subject indicated to have pain: Elbow, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_forearm_back_l,,"Select all regions the subject indicated to have pain: Forearm, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_back_low__l,,"Select all regions the subject indicated to have pain: Back, Lower-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_back_low__r,,"Select all regions the subject indicated to have pain: Back, Lower-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_forearm_back_r,,"Select all regions the subject indicated to have pain: Forearm, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_wrist_back_l,,"Select all regions the subject indicated to have pain: Wrist, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_face_front_l,,"Select all regions the subject indicated to have pain: Face, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_hip_back_l,,"Select all regions the subject indicated to have pain: Hip, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_buttocks_back_l,,"Select all regions the subject indicated to have pain: Buttocks, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_buttocks_back_r,,"Select all regions the subject indicated to have pain: Buttocks, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_hip_back_r,,"Select all regions the subject indicated to have pain: Hip, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_wrist_back_r,,"Select all regions the subject indicated to have pain: Wrist, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_hand_top_l,,"Select all regions the subject indicated to have pain: Hand, Top-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_upper_back_l,,"Select all regions the subject indicated to have pain: Leg, Upper, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_upper_back_r,,"Select all regions the subject indicated to have pain: Leg, Upper, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_hand_top_r,,"Select all regions the subject indicated to have pain: Hand, Top-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_knee_back_l,,"Select all regions the subject indicated to have pain: Knee, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_neck_front_r,,"Select all regions the subject indicated to have pain: Neck, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_knee_back_r,,"Select all regions the subject indicated to have pain: Knee, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_low__back_l,,"Select all regions the subject indicated to have pain: Leg, Lower, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_leg_low__back_r,,"Select all regions the subject indicated to have pain: Leg, Lower, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_ankle_back_l,,"Select all regions the subject indicated to have pain: Ankle, Back-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_ankle_back_r,,"Select all regions the subject indicated to have pain: Ankle, Back-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_foot_bttm__l,,"Select all regions the subject indicated to have pain: Foot, Bottom-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_foot_bttm__r,,"Select all regions the subject indicated to have pain: Foot, Bottom-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_neck_front_l,,"Select all regions the subject indicated to have pain: Neck, Front-Left",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_shoulder_front_r,,"Select all regions the subject indicated to have pain: Shoulder, Front-Right",integer,,,,0|1,,,,0=No/Unchecked|1=Yes/Checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_week,,Have you had any bodily pain in the last week?,integer,,,,0|1|-9,,,,0=No|1=Yes|-9=Declined,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_length,,"The pain that you experienced in the last week, how long have you had it?",number,,,,,,99,1,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_length_unit,,Units for pain experienced in last week,integer,,,,1|2|3|4,,,,1=Days|2=Weeks|3=Months|4=Years,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_pain_now,,Your pain right now,integer,,,,,,10,0,0=No Pain|10=Pain as bad as you can imagine,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_neck,,Maximum intensity of pain in the last 7 days: Neck,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_shoulders,,Maximum intensity of pain in the last 7 days: Shoulders,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_upper_back,,Maximum intensity of pain in the last 7 days: Upper back,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_chest,,Maximum intensity of pain in the last 7 days: Chest,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_lower_back,,Maximum intensity of pain in the last 7 days: Lower back,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_upper_arms,,Maximum intensity of pain in the last 7 days: Upper arms,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_elbows,,Maximum intensity of pain in the last 7 days: Elbows,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_lower_arms,,Maximum intensity of pain in the last 7 days: Lower arms,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_hands,,Maximum intensity of pain in the last 7 days: Hands,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_fingers,,Maximum intensity of pain in the last 7 days: Fingers,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_stomach,,Maximum intensity of pain in the last 7 days: Stomach,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_intestines,,Maximum intensity of pain in the last 7 days: Intestines,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_rectum,,Maximum intensity of pain in the last 7 days: Rectum,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_pelvis,,Maximum intensity of pain in the last 7 days: Pelvis,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_buttocks,,Maximum intensity of pain in the last 7 days: Buttocks,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_genitals,,Maximum intensity of pain in the last 7 days: Genitals,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_thighs,,Maximum intensity of pain in the last 7 days: Thighs,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_knees,,Maximum intensity of pain in the last 7 days: Knees,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_calves,,Maximum intensity of pain in the last 7 days: Calves,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_feet,,Maximum intensity of pain in the last 7 days: Feet,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_scalp,,Maximum intensity of pain in the last 7 days: Scalp,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_toes,,Maximum intensity of pain in the last 7 days: Toes,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,pcnt_time_in_pain,,What percentage of your total daily waking time have you typically had pain anywhere in your body in the past 7 days? (additional allowed value(s): -99),integer,,,,,,100,0,0=None of the time|100=Always have pain|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_eyes,,Maximum intensity of pain in the last 7 days: Eyes,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_ears,,Maximum intensity of pain in the last 7 days: Ears,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_nose_sinuses,,Maximum intensity of pain in the last 7 days: Nose/Sinuses,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_head_inside,,Maximum intensity of pain in the last 7 days: Head (inside),integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_face,,Maximum intensity of pain in the last 7 days: Face,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,wbps_throat,,Maximum intensity of pain in the last 7 days: Throat,integer,,,,0|1|2|3|-99,,,,0=None|1=Mild|2=Moderate|3=Severe|-99=Missing,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_8,,Select all regions the subject indicated to have pain: Left lower arm,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_9,,Select all regions the subject indicated to have pain: Right chest,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_10,,Select all regions the subject indicated to have pain: Left chest,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_11,,Select all regions the subject indicated to have pain: Right abdomen,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_12,,Select all regions the subject indicated to have pain: Left abdomen,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_13,,Select all regions the subject indicated to have pain: Right upper leg,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_14,,Select all regions the subject indicated to have pain: Left upper leg,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_15,,Select all regions the subject indicated to have pain: Right lower leg,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_16,,Select all regions the subject indicated to have pain: Left lower leg,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_1,,Select all regions the subject indicated to have pain: Right head,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_2,,Select all regions the subject indicated to have pain: Left head,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_3,,Select all regions the subject indicated to have pain: Right shoulder,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_4,,Select all regions the subject indicated to have pain: Left shoulder,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_5,,Select all regions the subject indicated to have pain: Right upper arm,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_6,,Select all regions the subject indicated to have pain: Left upper arm,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpi_q2_regions_7,,Select all regions the subject indicated to have pain: Right lower arm,integer,,,,0|1,,,,0=No/unchecked|1=Yes/checked,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_8,,My worries and fears about what pain will do to me are true.,integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_willing,,"Pain Willingness Scale - Sum of cpaq_2, cpaq_4, cpaq_7, cpaq_8",integer,,,,,,24,0,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_engagement,,"Activity Engagement Scale - Sum of cpaq_1, cpaq_3, cpaq_5, cpaq_6",integer,,,,,,24,0,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_total,,"CPAQ Total Score - Sum of cpaq_1, cpaq_2, cpaq_3, cpaq_4, cpaq_5, cpaq_6, cpaq_7, cpaq_8",integer,,,,,,48,0,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_1,,"I am getting on with the business of living, no matter what my level of pain is.",integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_2,,Keeping my pain level under control takes first priority whenever I am doing something.,integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_3,,"Although things have changed, I am living a normal life despite my chronic pain.",integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_4,,"Before I can make any serious plans, I have to get some control over my pain.",integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_5,,I lead a full life even though I have chronic pain.,integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_6,,"When my pain increases, I can still take care of my responsibilities.",integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,cpaq_7,,I avoid putting myself in situations where my pain might increase.,integer,,,,0|1|2|3|4|5|6,,,,0=Never true|1=Very rarely true|2=Seldom true|3=Sometimes true|4=Often true|5=Almost always true|6=Always true,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainintfrmoodscl,,"Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Mood",integer,,,,,,10,0,0=Does Not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainintfrwlkablscl,,"Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Walking Ability",integer,,,,,,10,0,0=Does Not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainnrmlwrkintrfrscl,,"Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Normal Work (includes both work outside the home and housework)",integer,,,,,,10,0,0=Does Not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainrelationsintrfrscl,,"Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Relations with other people",integer,,,,,,10,0,0=Does Not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainsleepintrfrscl,,"Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Sleep",integer,,,,,,10,0,0=Does Not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainenjoymntintrfrscl,,"Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: Enjoyment of life",integer,,,,,,10,0,0=Does Not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainseverityscore,,"Brief Pain Inventory (BPI) Pain Severity Subscale Score - Scored as mean of 4 severity items (bpiworstpainratingscl, bpileastpainratingscl, bpiavgpainratingscl, bpicurrentpainratingscl); blank if any item is missing",number,,,,,,10,0,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainintrfravgscore,,"Brief Pain Inventory (BPI) Pain Interference Score - Scored as mean of 7 interference items (bpipainintfrgnrlactvtyscl, bpipainintfrmoodscl, bpipainintfrwlkablscl, bpipainnrmlwrkintrfrscl, bpipainrelationsintrfrscl, bpipainsleepintrfrscl, bpipainenjoymntintrfrscl); blank if more than 3 of the 7 items are missing",number,,,,,,10,0,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,survey_language,,Language of survey,integer,,,,1|2,,,,1=English|2=Spanish,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipaintodayyn,,Have you had pain today related to your recent surgery (mastectomy)?,integer,,,,0|1,,,,0=No|1=Yes,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainanatsiteareafemaled,,"On the diagram, please note on the areas of the body where you have pain.",string,,,,,,,,,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpiworstpainratingscl,,Please rate your pain by marking the number that best describes your pain at its worst in the last 24 hours,integer,,,,,,10,0,0=No Pain|10=Pain As Bad As You Can Imagine,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpileastpainratingscl,,Please rate your pain by marking the number that best describes your pain at its least in the last 24 hours,integer,,,,,,10,0,0=No Pain|10=Pain As Bad As You Can Imagine,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpiavgpainratingscl,,Please rate your pain by marking the number that describes your pain on average in the last 24 hours,integer,,,,,,10,0,0=No Pain|10=Pain As Bad As You Can Imagine,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpicurrentpainratingscl,,Please rate your pain by marking the number that tells how much pain you have right now,integer,,,,,,10,0,0=No Pain|10=Pain As Bad As You Can Imagine,,,,,,,,,,,,,,,required=Recommended
+0.3.2,brief_pi01,bpipainintfrgnrlactvtyscl,,"Select the one number that describes how, during the past 24 hours, pain has interfered with the following activities: General Activity",integer,,,,,,10,0,0=Does Not Interfere|10=Completely Interferes,,,,,,,,,,,,,,,required=Recommended

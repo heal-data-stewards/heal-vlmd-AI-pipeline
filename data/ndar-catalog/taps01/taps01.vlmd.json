@@ -1,0 +1,1724 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure taps01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "taps01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "taps01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "taps01",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "past12mo_tobacco_use",
+      "description": "In the past 12 months, how often have you used any tobacco or any other nicotine delivery product (for example, cigarettes, e-cigarettes, cigars, pipes, or smokeless tobacco)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "1": "Daily or Almost Daily",
+        "2": "Weekly",
+        "3": "Monthly",
+        "4": "Less than Monthly",
+        "5": "Never",
+        "6": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tapstobaccoproductscl"
+      }
+    },
+    {
+      "name": "past12mo_malefemale_alc",
+      "description": "In the past 12 months, how often have you had 5 or more drinks (4 or more if female) containing alcohol in one day? One standard drink is about 1 small glass of wine (5 oz), 1 beer (12 oz), or 1 single shot of liquor.",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "1": "Daily or Almost Daily",
+        "2": "Weekly",
+        "3": "Monthly",
+        "4": "Less than Monthly",
+        "5": "Never",
+        "6": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "past12mo_drugs",
+      "description": "In the past 12 months, how often have you used any drugs including marijuana, cocaine or crack, heroin, methamphetamine (crystal meth), hallucinogens, ecstasy/MDMA?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "1": "Daily or Almost Daily",
+        "2": "Weekly",
+        "3": "Monthly",
+        "4": "Less than Monthly",
+        "5": "Never",
+        "6": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tapsdrugusescl"
+      }
+    },
+    {
+      "name": "past12mo_prescriptionmeds",
+      "description": "In the past 12 months, how often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you? Prescription medications that may be used this way include: Opiate pain relievers (for example, OxyContin, Vicodin, Percocet, Methadone). Medications for anxiety or sleeping (for example, Xanax, Ativan, Klonopin) Medications for ADHD (for example, Adderall or Ritalin)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "enumLabels": {
+        "1": "Daily or Almost Daily",
+        "2": "Weekly",
+        "3": "Monthly",
+        "4": "Less than Monthly",
+        "5": "Never",
+        "6": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tapsprescriptionmedusescl"
+      }
+    },
+    {
+      "name": "relation_to_child",
+      "description": "Select the option that best describes your relationship to your child - Biological Parent",
+      "type": "integer",
+      "section": "taps01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "use_tobacco",
+      "description": "In the past 3 months, did you smoke a cigarette containing tobacco?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2tobaccoyn,taps_use_tobacco"
+      }
+    },
+    {
+      "name": "preg_amount_smoke",
+      "description": "If you have smoked a cigarette containing tobacco in the past 3 months, did you usually smoke more than 10 cigarettes each day?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2tobaccogr10yn,taps_amount_smoke"
+      }
+    },
+    {
+      "name": "preg_smoke_waking",
+      "description": "If you have smoked a cigarette containing tobacco in the past 3 months, did you usually smoke within 30 minutes of waking?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2tobaccowakingyn,taps_smoke_waking"
+      }
+    },
+    {
+      "name": "preg_alc_use",
+      "description": "In the past 3 months, did you have a drink containing alcohol?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2alcoholyn,taps_alc_use"
+      }
+    },
+    {
+      "name": "preg_alc_amount_female",
+      "description": "If you did have a drink containing alcohol in the past 3 months, did you have 4 or more drinks containing alcohol in a day? (this question should only be answered by females)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2alcoholfem4yn,taps_alc_amount_female"
+      }
+    },
+    {
+      "name": "preg_alc_amount_male",
+      "description": "If you did have a drink containing alcohol in the past 3 months, did you have 5 or more drinks containing alcohol in a day? (this question should only be answered by males)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps_alc_amount_male"
+      }
+    },
+    {
+      "name": "preg_alc_trystop",
+      "description": "If you did have a drink containing alcohol in the past 3 months, have you tried and failed to control, cut down or stop drinking?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2alcoholfailyn,taps_alc_trystop"
+      }
+    },
+    {
+      "name": "preg_alc_concern",
+      "description": "If you did have a drink containing in the past 3 months, has anyone expressed concern about your drinking?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2alcoholconcernyn,taps_alc_concern"
+      }
+    },
+    {
+      "name": "preg_marijuana_use",
+      "description": "In the past 3 months, did you use marijuana (hash, weed)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2mjuseyn,taps_marijuana_use"
+      }
+    },
+    {
+      "name": "preg_marijuana_amount",
+      "description": "If you did use marijuana (hash, weed) in the past 3 months, have you had a strong desire or urge to use marijuana at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2mjweeklyyn,taps_marijuana_amount"
+      }
+    },
+    {
+      "name": "preg_marijuana_concern",
+      "description": "If you did use marijuana (hash, weed) in the past 3 months, has anyone expressed concern about your use of marijuana?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2mjconcernyn,taps_marijuana_concern"
+      }
+    },
+    {
+      "name": "preg_cocainemeth_use",
+      "description": "In the past 3 months, did you use cocaine, crack, or methamphetamine (crystal meth)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2stimulantyn,taps_cocainemeth_use"
+      }
+    },
+    {
+      "name": "preg_cocainemeth_amount",
+      "description": "If you did use cocaine, crack, or methamphetamine (crystal meth) in the past 3 months, did you use cocaine, crack, or methamphetamine (crystal meth) at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2stimulantweeklyyn,taps_cocainemeth_amount"
+      }
+    },
+    {
+      "name": "preg_cocainemeth_concern",
+      "description": "If you did use cocaine, crack, or methamphetamine (crystal meth) in the past 3 months, has anyone expressed concern about your use of cocaine, crack, or methamphetamine (crystal meth)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2stimulntconcernyn,taps_cocainemeth_concern"
+      }
+    },
+    {
+      "name": "preg_heroin_use",
+      "description": "In the past 3 months, did you use heroin?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2heroinyn,taps_heroin_use"
+      }
+    },
+    {
+      "name": "preg_heroin_trystop",
+      "description": "If you did use heroin in the past 3 months, have you tried and failed to control, cut down or stop using heroin?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2heroinfailyn,taps_heroin_trystop"
+      }
+    },
+    {
+      "name": "preg_heroin_concern",
+      "description": "If you did use heroin in the past 3 months, has anyone expressed concern about your use of heroin?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2heroinconcernyn,taps_heroin_concern"
+      }
+    },
+    {
+      "name": "preg_opiate_use",
+      "description": "In the past 3 months, did you use a prescription opiate pain reliever (for example, Percocet, Vicodin) not as prescribed or that was not prescribed for you?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2rxopiateyn,taps_opiate_use"
+      }
+    },
+    {
+      "name": "preg_opiate_trystop",
+      "description": "If you did use a prescription opiate pain reliever not as prescribed or that was not prescribed to you in the past 3 months, have you tried and failed to control, cut down or stop using an opiate pain reliever?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2rxopiatefailyn,taps_opiate_trystop"
+      }
+    },
+    {
+      "name": "preg_opiate_concern",
+      "description": "If you did use a prescription opiate pain reliever not as prescribed or that was not prescribed to you in the past 3 months, has anyone expressed concern about your use of an opiate pain reliever?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2rxopiateconcernyn,taps_opiate_concern"
+      }
+    },
+    {
+      "name": "preg_medsleep_use",
+      "description": "In the past 3 months, did you use a medication for anxiety or sleep (for example, Xanax, Ativan, or Klonopin) not as prescribed or that was not prescribed for you?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2anxietyslpmedyn,taps_medsleep_use"
+      }
+    },
+    {
+      "name": "preg_medsleep_amount",
+      "description": "If you did use a medication for anxiety or sleep not as prescribed or that was not prescribed to you in the past 3 months, have you has a strong desire or urge to use medications for anxiety or sleep at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2anxietyslpweeklyyn,taps_medsleep_amount"
+      }
+    },
+    {
+      "name": "preg_medsleep_concern",
+      "description": "If you did use a medication for anxiety or sleep not as prescribed or that was not prescribed to you in the past 3 months, has anyone expressed concern about your use of medication for anxiety or sleep?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2anxietyslpconcyn,taps_medsleep_concern"
+      }
+    },
+    {
+      "name": "preg_adhd_use",
+      "description": "In the past 3 months, did you use a medication for ADHD (for example, Adderall, Ritalin) not as prescribed or that was not prescribed for you?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2adhdmedyn,taps_adhd_use"
+      }
+    },
+    {
+      "name": "preg_adhd_amount",
+      "description": "If you did use a medication for ADHD not as prescribed or that was not prescribed for you in the past 3 months, did you use a medication for ADHD (for example, Adderall, Ritalin) at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2adhdmedweeklyyn,taps_adhd_amount"
+      }
+    },
+    {
+      "name": "preg_adhd_concern",
+      "description": "If you did use a medication for ADHD not as prescribed or that was not prescribed for you in the past 3 months, did you use a medication for ADHD (for example, Adderall, Ritalin) at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps_adhd_concern"
+      }
+    },
+    {
+      "name": "preg_illegal_use",
+      "description": "In the past 3 months, did you use any other illegal or recreational drug (for example, ecstasy/molly, GHB, poppers, LSD, mushrooms, special K, bath salts, synthetic marijuana ('spice'), whip-its, etc.)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2otherdrugsyn,taps_illegal_use"
+      }
+    },
+    {
+      "name": "preg_illegal_describe",
+      "description": "If you did use any other illegal or recreational drug in the past 3 months, what were the other drug(s) you used?",
+      "type": "string",
+      "section": "taps01",
+      "custom": {
+        "required": "Recommended",
+        "aliases": "taps2otherdrugstxt,taps_illegal_describe"
+      }
+    },
+    {
+      "name": "comments",
+      "description": "Comments about assessment",
+      "type": "string",
+      "section": "taps01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "timepoint_label",
+      "description": "Timepoint/visit label - e.g., Baseline, 6-Month Follow Up, Year 2; Morning, At Bedtime",
+      "type": "string",
+      "section": "taps01",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "yc_sex",
+      "description": "Sex of subject at birth",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "female",
+        "2": "male",
+        "3": "intersex",
+        "4": "none of these describe me",
+        "5": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "bia_binge",
+      "description": "In the PAST 12 MONTHS, how often have you had 5 or more drinks containing alcohol in one day? One standard drink is about 1 small glass of wine (5 oz), 1 beer (12 oz), or 1 single shot of liquor.",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "9999"
+        ]
+      },
+      "enumLabels": {
+        "0": "Daily or Almost Daily",
+        "1": "Weekly",
+        "2": "Monthly",
+        "3": "Less Than Monthly",
+        "4": "Never",
+        "9999": "Refused"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "tapsalcoholusemalescl"
+      }
+    },
+    {
+      "name": "tapsalcoholusefemalescl",
+      "description": "TAPS Alcohol Use Females (Item 2): In the past 12 months, how often have you had 4 or more drinks containing alcohol in one day?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "9999"
+        ]
+      },
+      "enumLabels": {
+        "0": "Daily or Almost Daily",
+        "1": "Weekly",
+        "2": "Monthly",
+        "3": "Less Than Monthly",
+        "4": "Never",
+        "9999": "Refused"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps",
+      "description": "Overall Part 1 TAPS indicator: possible substance use",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "current_smoking",
+      "description": "Do you smoke now?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "99"
+        ]
+      },
+      "enumLabels": {
+        "1": "Every day",
+        "2": "Some days",
+        "3": "Not at all",
+        "99": "Refused"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "past30d_malefemale_alc",
+      "description": "In the past 30 days, how often have you had 5 or more drinks (4 or more if female) containing alcohol in one day? One standard drink is about 1 small glass of wine (5 oz), 1 beer (12 oz), or 1 single shot of liquor.",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Daily or almost daily",
+        "2": "Weekly",
+        "3": "Less than weekly",
+        "4": "Never",
+        "5": "Refused"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "past30d_drugs",
+      "description": "In the past 30 days, how often have you used any drugs including marijuana, cocaine or crack, heroin, methamphetamine (crystal meth), hallucinogens, ecstasy/MDMA?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Daily or almost daily",
+        "2": "Weekly",
+        "3": "Less than weekly",
+        "4": "Never",
+        "5": "Refused"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "past30d_prescriptionmeds",
+      "description": "In the past 30 days, how often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you? Prescription medications that may be used this way include: Opiate pain relievers (for example, OxyContin, Vicodin, Percocet, Methadone), medications for anxiety or sleeping (for example, Xanax, Ativan, Klonopin) Medications for ADHD (for example, Adderall or Ritalin).",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Daily or almost daily",
+        "2": "Weekly",
+        "3": "Less than weekly",
+        "4": "Never",
+        "5": "Refused"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_5",
+      "description": "In the PAST 3 MONTHS, did you use heroin or fentanyl?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_5_1",
+      "description": "In the PAST 3 MONTHS, have you tried and failed to control, cut down or stop using heroin or fentanyl?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_5_2",
+      "description": "In the PAST 3 MONTHS, has anyone expressed concern about your use of heroin or fentanyl?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_6",
+      "description": "In the PAST 3 MONTHS, did you use a prescription opioid pain reliever (for example, oxycodone, hydrocodone, tramadol, buprenorphine, Vicodin, Percocet, etc.) not as prescribed or that was not prescribed for you?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_6_1",
+      "description": "In the PAST 3 MONTHS, have you tried and failed to control, cut down or stop using an opioid pain reliever?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_6_2",
+      "description": "In the PAST 3 MONTHS, has anyone expressed concern about your use of an opioid pain reliever?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_7",
+      "description": "In the PAST 3 MONTHS, did you use a medication for anxiety or sleep (specifically benzodiazepines or sedatives such as Xanax, Ativan, Klonopin, Ambien, or Lunesta) not as prescribed or that was not prescribed for you?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_7_1",
+      "description": "In the PAST 3 MONTHS, have you had a strong desire or urge to use medications for anxiety or sleep (specifically benzodiazepines or sedatives such as Xanax, Ativan, Klonopin, Ambien, or Lunesta) at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_7_2",
+      "description": "In the PAST 3 MONTHS, has anyone expressed concern about your use of medication for anxiety or sleep (specifically benzodiazepines or sedatives such as Xanax, Ativan, Klonopin, Ambien, or Lunesta)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_8",
+      "description": "In the PAST 3 MONTHS, did you use a stimulant medication for ADHD (for example, Adderall, Ritalin, Concerta or Vyvanse) not as prescribed or that was not prescribed for you?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_8_1",
+      "description": "In the PAST 3 MONTHS, did you use a stimulant medication for ADHD (for example, Adderall, Ritalin, Concerta or Vyvanse) at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_8_2",
+      "description": "In the PAST 3 MONTHS, has anyone expressed concern about your use of a stimulant medication for ADHD (for example, Adderall, Ritalin, Concerta or Vyvanse)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_1",
+      "description": "In the PAST 3 MONTHS, did you use any nicotine products? (e.g., cigarettes, e-cigarettes, cigarillos, cigars, chew, etc.)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_3",
+      "description": "In the PAST 3 MONTHS, did you use cannabis (also called marijuana, weed, pot, grass, hash, etc.) or cannabis products (cannabis flower, dabs, wax, shatter, oil, edibles, tinctures, cannabis skincare products)? DO NOT include products that contain CBD only.",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_3_1",
+      "description": "In the PAST 3 MONTHS, have you had a strong desire or urge to use cannabis or cannabis products (cannabis flower, dabs, wax, shatter, oil, edibles, tinctures, cannabis skincare products) at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_3_2",
+      "description": "In the PAST 3 MONTHS, has anyone expressed concern about your use of cannabis or cannabis products (cannabis flower, dabs, wax, shatter, oil, edibles, tinctures, cannabis skincare products)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_3_3",
+      "description": "In the PAST 3 MONTHS, what has been your preferred cannabis product?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "enumLabels": {
+        "1": "Cannabis flower",
+        "2": "Vape",
+        "3": "Edible",
+        "4": "Dabs",
+        "5": "Some other product"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_4_1",
+      "description": "In the PAST 3 MONTHS, did you use cocaine, crack, or methamphetamine (crystal meth) at least once a week or more often?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps_4_2",
+      "description": "In the PAST 3 MONTHS, has anyone expressed concern about your use of cocaine, crack, or methamphetamine (crystal meth)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes",
+        "2": "Prefer not to say"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2tobaccoscore",
+      "description": "TAPS part 2 Tobacco score - Number of 'yes' responses to 3 tobacco questions (use_tobacco, preg_amount_smoke, preg_smoke_waking)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2alcoholscore",
+      "description": "TAPS part 2 Alcohol score - Number of 'yes' responses to 4 alcohol questions (preg_alc_use, preg_alc_amount_female/preg_alc_amount_male, preg_alc_trystop, preg_alc_concern)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 4
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2cannabisscore",
+      "description": "TAPS part 2 Cannabis score - Number of 'yes' responses to 3 cannabis questions (preg_marijuana_use, preg_marijuana_amount, preg_marijuana_concern)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2stimulantscore",
+      "description": "TAPS part 2 Stimulant score - Number of 'yes' responses to 3 illicit stimulant questions (preg_cocainemeth_use, preg_cocainemeth_amount, preg_cocainemeth_concern)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2heroinscore",
+      "description": "TAPS part 2 Heroin score - Number of 'yes' responses to 3 heroin questions (preg_heroin_use, preg_heroin_trystop, preg_heroin_concern)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2opioidscore",
+      "description": "TAPS part 2 Opioid score - Number of 'yes' responses to 3 prescription opiate questions (preg_opiate_use, preg_opiate_trystop, preg_opiate_concern)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2sedativescore",
+      "description": "TAPS part 2 Sedative score - Number of 'yes' responses to 3 sedative questions (preg_medsleep_use, preg_medsleep_amount, preg_medsleep_concern)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tap2rxstimscore",
+      "description": "TAPS part 2 Prescription stimulant score - Number of 'yes' responses to 3 prescription stimulant questions (preg_adhd_use, preg_adhd_amount, taps2adhdmedconcernyn)",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 3
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "survey_language",
+      "description": "Language of survey",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "English",
+        "2": "Spanish"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tapstobacco_productscl",
+      "description": "TAPS Tobacco Use (Item 1): In the past 12 months, how often have you used any tobacco product?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Daily or Almost Daily",
+        "1": "Weekly",
+        "2": "Monthly",
+        "3": "Less Than Monthly",
+        "4": "Never"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tapsdruguse_scl",
+      "description": "TAPS Illicit Drug Use (Item 3): In the past 12 months, how often have you used any drugs including marijuana, cocaine or crack, heroin, methamphetamine (crystal meth), hallucinogens, ecstasy/MDMA?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Daily or Almost Daily",
+        "1": "Weekly",
+        "2": "Monthly",
+        "3": "Less Than Monthly",
+        "4": "Never"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps2adhdmedconcernyn",
+      "description": "If you did use a medication for ADHD not as prescribed or that was not prescribed for you in the past 3 months, has anyone expressed concern about your use of a medication for ADHD (for example, Adderall or Ritalin)?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tapsprescription_medusescl",
+      "description": "TAPS Prescription Drug Use (Item 4): In the past 12 months, how often have you used any prescription medications just for the feeling, more than prescribed or that were not prescribed for you?",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "enumLabels": {
+        "0": "Daily or Almost Daily",
+        "1": "Weekly",
+        "2": "Monthly",
+        "3": "Less Than Monthly",
+        "4": "Never"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps1tobaccouse",
+      "description": "TAPS part 1 tobacco use",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Negative screening",
+        "1": "Positive screening (possible substance use)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps1alcoholuse",
+      "description": "TAPS part 1 alcohol use",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Negative screening",
+        "1": "Positive screening (possible substance use)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps1druguse",
+      "description": "TAPS part 1 drug use",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Negative screening",
+        "1": "Positive screening (possible substance use)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "taps1prescriptionmeduse",
+      "description": "TAPS part 1 prescription medication use",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Negative screening",
+        "1": "Positive screening (possible substance use)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "tapsoverallyn",
+      "description": "Overall TAPS part 1 possible substance use indicator",
+      "type": "integer",
+      "section": "taps01",
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "enumLabels": {
+        "0": "Negative screening (all four items for that gender are ''Never'')",
+        "1": "Positive screening/possible substance use (any response other than ''Never'' on any of the items)"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}

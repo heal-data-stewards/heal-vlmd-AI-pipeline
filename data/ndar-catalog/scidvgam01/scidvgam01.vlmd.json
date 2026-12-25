@@ -1,0 +1,597 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure scidvgam01",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "type": "string",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "title": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "src_subject_id",
+      "type": "string",
+      "description": "Subject ID how it's defined in lab/project",
+      "title": "Subject ID how it's defined in lab/project",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "interview_age",
+      "type": "integer",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1260
+      },
+      "description": "Age in months at the time of the interview/test/sampling/imaging.",
+      "title": "Age in months at the time of the interview/test/sampling/imaging.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "interview_date",
+      "type": "date",
+      "format": "any",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "title": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "sex",
+      "type": "string",
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "description": "Sex of subject at birth",
+      "title": "Sex of subject at birth",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam1",
+      "type": "integer",
+      "enumLabels": {
+        "0": "card playing",
+        "1": "lottery",
+        "2": "horse racing",
+        "3": "sports betting",
+        "4": "casino games",
+        "5": "slot machines",
+        "6": "day trading",
+        "7": "Other"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year that may have been problematic. Check all that apply",
+      "title": "Indicate types of gambling activity in the past year that may have been problematic. Check all that apply",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam1_oth",
+      "type": "string",
+      "description": "Types of gambling. Other, Specify",
+      "title": "Types of gambling. Other, Specify",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam2",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Needs to gamble with increasing amounts of money in order to achieve the desired excitement.",
+      "title": "Needs to gamble with increasing amounts of money in order to achieve the desired excitement.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam3",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Has made repeated unsuccessful efforts to control, cut back, or stop gambling.",
+      "title": "Has made repeated unsuccessful efforts to control, cut back, or stop gambling.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam4",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Is restless or irritable when attempting to cut down or stop gambling.",
+      "title": "Is restless or irritable when attempting to cut down or stop gambling.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam5",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Is often preoccupied with gambling (e.g., having persistent thoughts of reliving past gambling experiences, handicapping or planning the next venture, thinking of ways to get money with which to gamble).",
+      "title": "Is often preoccupied with gambling (e.g., having persistent thoughts of reliving past gambling experiences, handicapping or planning the next venture, thinking of ways to get money with which to gamble).",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam6",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Often gambles when feeling distressed (e.g., helpless, guilt, anxious, depressed).",
+      "title": "Often gambles when feeling distressed (e.g., helpless, guilt, anxious, depressed).",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam7",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "After losing money gambling, often returns another day to get even (chasing ones losses).",
+      "title": "After losing money gambling, often returns another day to get even (chasing ones losses).",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam8",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Lies to conceal the extent of involvement with gambling.",
+      "title": "Lies to conceal the extent of involvement with gambling.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam9",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Has jeopardized or lost a significant relationship, job, or educational or career opportunity because of gambling.",
+      "title": "Has jeopardized or lost a significant relationship, job, or educational or career opportunity because of gambling.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam10",
+      "type": "integer",
+      "enumLabels": {
+        "0": "Not Assessed",
+        "1": "Absent or false",
+        "2": "Subthreshold",
+        "3": "Threshold",
+        "999": "Inadequate information"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "999"
+        ]
+      },
+      "description": "Relies on others to provide money to relieve desperate financial situations caused by gambling.",
+      "title": "Relies on others to provide money to relieve desperate financial situations caused by gambling.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam_dx",
+      "type": "integer",
+      "enumLabels": {
+        "3": "Present",
+        "1": "Absent",
+        "0": "Not assessed"
+      },
+      "constraints": {
+        "enum": [
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      "description": "Gambling Disorder (need 4 threshold symptoms)",
+      "title": "Gambling Disorder (need 4 threshold symptoms)",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam_nm",
+      "type": "integer",
+      "enumLabels": {
+        "3": "Present",
+        "1": "Absent",
+        "0": "Not assessed"
+      },
+      "constraints": {
+        "enum": [
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      "description": "The gambling behavior is not better accounted for by a Manic Episode. Rate threshold if no history of mania or if gambling occurred when not manic.",
+      "title": "The gambling behavior is not better accounted for by a Manic Episode. Rate threshold if no history of mania or if gambling occurred when not manic.",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam_time",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Current (last year)",
+        "2": "Past only (before last year)"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Were the symptoms present for current (last year) or in the past only?",
+      "title": "Were the symptoms present for current (last year) or in the past only?",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam_current",
+      "type": "integer",
+      "enumLabels": {
+        "3": "Present",
+        "1": "Absent",
+        "0": "Not assessed"
+      },
+      "constraints": {
+        "enum": [
+          "3",
+          "1",
+          "0"
+        ]
+      },
+      "description": "Gambling Disorder - criteria A and B coded threshold for the period of the last 12 months",
+      "title": "Gambling Disorder - criteria A and B coded threshold for the period of the last 12 months",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "scidv_gam_onset",
+      "description": "Age at onset of Gambling Disorder - 99= Unknown",
+      "type": "integer",
+      "section": "scidvgam01",
+      "missingValues": [
+        "99"
+      ],
+      "enumLabels": {
+        "99": "Unknown"
+      },
+      "custom": {
+        "required": "Recommended",
+        "aliases": "dsm5_ok39"
+      }
+    },
+    {
+      "name": "version_form",
+      "type": "string",
+      "description": "Form used/assessment name",
+      "title": "Form used/assessment name",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok22",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year  that may have been problematic: Slot Machiens or Video Poker",
+      "title": "Indicate types of gambling activity in the past year  that may have been problematic: Slot Machiens or Video Poker",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok23",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year  that may have been problematic: Other",
+      "title": "Indicate types of gambling activity in the past year  that may have been problematic: Other",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok36",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Absent or False",
+        "3": "Present or True"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "3"
+        ]
+      },
+      "description": "CRITERIA A AND B CODED 3 FOR THE PERIOD OF THE LAST 12 MONTHS",
+      "title": "CRITERIA A AND B CODED 3 FOR THE PERIOD OF THE LAST 12 MONTHS",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok37",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Mild, 4-5 criteria met",
+        "2": "Moderate, 6-7 criteria met",
+        "3": "Severe, 8-9 cirteria met"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "description": "Indicate severity of Gambling Disorder for past 12 months: (circle the appropriate number)",
+      "title": "Indicate severity of Gambling Disorder for past 12 months: (circle the appropriate number)",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok38",
+      "type": "integer",
+      "enumLabels": {
+        "1": "Episodic, meeting diagnostic criteria at more than one time point, with symptoms subsiding between periods of gambling disorder for at least several months",
+        "2": "Persistent, experiencing continuous symptoms, to meet diagnostic criteria for multiple years"
+      },
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "description": "Specify if: (circle the appropriate number)",
+      "title": "Specify if: (circle the appropriate number)",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "timepoint_label",
+      "type": "string",
+      "description": "Timepoint/visit label",
+      "title": "Timepoint/visit label",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok16",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "In the past year, since (1 YEAR AGO), have you regularly gambled or regularly bought lottery tickets?",
+      "title": "In the past year, since (1 YEAR AGO), have you regularly gambled or regularly bought lottery tickets?",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok17",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year  that may have been problematic: Card Playing",
+      "title": "Indicate types of gambling activity in the past year  that may have been problematic: Card Playing",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok18",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year  that may have been problematic: Lottery",
+      "title": "Indicate types of gambling activity in the past year  that may have been problematic: Lottery",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok19",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year  that may have been problematic: Horse Racing",
+      "title": "Indicate types of gambling activity in the past year  that may have been problematic: Horse Racing",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok20",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year  that may have been problematic: Sports Betting",
+      "title": "Indicate types of gambling activity in the past year  that may have been problematic: Sports Betting",
+      "section": "scidvgam01"
+    },
+    {
+      "name": "dsm5_ok21",
+      "type": "integer",
+      "enumLabels": {
+        "0": "No",
+        "1": "Yes"
+      },
+      "constraints": {
+        "enum": [
+          "0",
+          "1"
+        ]
+      },
+      "description": "Indicate types of gambling activity in the past year  that may have been problematic: Casino Games (Blackjack, Roulette, Craps)",
+      "title": "Indicate types of gambling activity in the past year  that may have been problematic: Casino Games (Blackjack, Roulette, Craps)",
+      "section": "scidvgam01"
+    }
+  ]
+}

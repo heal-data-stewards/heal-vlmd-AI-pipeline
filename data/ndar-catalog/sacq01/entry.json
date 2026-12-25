@@ -1,0 +1,19 @@
+{
+  "short_name": "sacq01",
+  "reviewed": true,
+  "nda_definition_hash": "c56ff0840c9afa81626d93dc9d3f8f51ec7506918ff0837b90c2277a1e20a06d",
+  "nda_element_count": 337,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 337,
+    "from_published": 328,
+    "from_extractor": 9,
+    "from_fix_note": 0
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

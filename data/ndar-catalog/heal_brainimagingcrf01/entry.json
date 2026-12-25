@@ -1,0 +1,19 @@
+{
+  "short_name": "heal_brainimagingcrf01",
+  "reviewed": true,
+  "nda_definition_hash": "2f1cb4a4bbc0277a06d8d7b9950198cffdf56202268d482f0537ee6e0db97dc8",
+  "nda_element_count": 39,
+  "base_study": "HDP01069",
+  "also_in_studies": [],
+  "other_versions_differ": null,
+  "review": {
+    "date": "2026-12-19",
+    "status_in_tool": "needs fix",
+    "fields": 39,
+    "from_published": 23,
+    "from_extractor": 1,
+    "from_fix_note": 15
+  },
+  "nda_now_vs_reviewed": "same",
+  "converted_with": "heal-vlmd-AI-pipeline d83b099"
+}

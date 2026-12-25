@@ -1,0 +1,658 @@
+{
+  "schemaVersion": "0.3.2",
+  "title": "NDA data structure genomics_subject02",
+  "description": "Converted from NDA catalog format to HEAL VLMD schema v0.3.2. Study ID: ",
+  "fields": [
+    {
+      "name": "subjectkey",
+      "description": "The NDAR Global Unique Identifier (GUID) for research subject",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "src_subject_id",
+      "description": "Subject ID how it's defined in lab/project",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_date",
+      "description": "Date on which the interview/genetic test/sampling/imaging/biospecimen was completed. MM/DD/YYYY",
+      "type": "date",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "interview_age",
+      "description": "Age in months at the time of the interview/test/sampling/imaging. - Age is rounded to chronological month. If the research participant is 15-days-old at time of interview, the appropriate value would be 0 months. If the participant is 16-days-old, the value would be 1 month.",
+      "type": "integer",
+      "section": "genomics_subject02",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 1440
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sex",
+      "description": "Sex of subject at birth",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "M",
+          "F",
+          "O",
+          "NR"
+        ]
+      },
+      "enumLabels": {
+        "M": "Male",
+        "F": "Female",
+        "O": "Other",
+        "NR": "Not reported"
+      },
+      "custom": {
+        "required": "Required",
+        "aliases": "gender"
+      }
+    },
+    {
+      "name": "race",
+      "description": "Race of study subject",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "American Indian/Alaska Native",
+          "Asian",
+          "Hawaiian or Pacific Islander",
+          "Black or African American",
+          "White",
+          "More than one race",
+          "Unknown or not reported",
+          "Other Non-White",
+          "Other",
+          "Prefer not to say"
+        ]
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "ethnic_group",
+      "description": "Ethnic group",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "phenotype",
+      "description": "Phenotype/diagnosis for the subject - e.g., Healthy, Control, Suicidal",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "phenotype_description",
+      "description": "Description of the phenotype for the subject - e.g., N/A (Healthy), Attempted suicide",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "twins_study",
+      "description": "Is this study of twins?",
+      "type": "integer",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "1",
+          "0"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "0": "No"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sibling_study",
+      "description": "Was it sibling study? Study of sibling(s) of autistic child.",
+      "type": "integer",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "1",
+          "0"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "0": "No"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "family_study",
+      "description": "Was it family study? Study of biological mother, biological father and/or sibling of proband.",
+      "type": "integer",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "1",
+          "0"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "0": "No"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "family_user_def_id",
+      "description": "Family Pedigree User-Defined ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Conditional"
+      }
+    },
+    {
+      "name": "subjectkey_mother",
+      "description": "The NDAR Global Unique Identifier (GUID) for subject's biological mother",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "subjectkey_father",
+      "description": "The NDAR Global Unique Identifier (GUID) for subject's biological father",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "subjectkey_sibling1",
+      "description": "The NDAR Global Unique Identifier (GUID) for subject's sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sibling_type1",
+      "description": "Type of Sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "FB",
+          "HMB",
+          "HFB",
+          "FS",
+          "HMS",
+          "HFS",
+          "AB",
+          "AS",
+          "Unknown"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      },
+      "enumLabels": {
+        "FB": "Full Brother",
+        "HMB": "Half Mother Brother",
+        "HFB": "Half Father Brother",
+        "FS": "Full Sister",
+        "HMS": "Half Mother Sister",
+        "HFS": "Half Father Sister",
+        "AB": "Adopted Brother",
+        "AS": "Adopted Sister"
+      }
+    },
+    {
+      "name": "subjectkey_sibling2",
+      "description": "The NDAR Global Unique Identifier (GUID) for subject's sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sibling_type2",
+      "description": "Type of Sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "FB",
+          "HMB",
+          "HFB",
+          "FS",
+          "HMS",
+          "HFS",
+          "AB",
+          "AS",
+          "Unknown"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      },
+      "enumLabels": {
+        "FB": "Full Brother",
+        "HMB": "Half Mother Brother",
+        "HFB": "Half Father Brother",
+        "FS": "Full Sister",
+        "HMS": "Half Mother Sister",
+        "HFS": "Half Father Sister",
+        "AB": "Adopted Brother",
+        "AS": "Adopted Sister"
+      }
+    },
+    {
+      "name": "subjectkey_sibling3",
+      "description": "The NDAR Global Unique Identifier (GUID) for subject's sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sibling_type3",
+      "description": "Type of Sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "FB",
+          "HMB",
+          "HFB",
+          "FS",
+          "HMS",
+          "HFS",
+          "AB",
+          "AS",
+          "Unknown"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      },
+      "enumLabels": {
+        "FB": "Full Brother",
+        "HMB": "Half Mother Brother",
+        "HFB": "Half Father Brother",
+        "FS": "Full Sister",
+        "HMS": "Half Mother Sister",
+        "HFS": "Half Father Sister",
+        "AB": "Adopted Brother",
+        "AS": "Adopted Sister"
+      }
+    },
+    {
+      "name": "subjectkey_sibling4",
+      "description": "The NDAR Global Unique Identifier (GUID) for subject's sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sibling_type4",
+      "description": "Type of Sibling",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "FB",
+          "HMB",
+          "HFB",
+          "FS",
+          "HMS",
+          "HFS",
+          "AB",
+          "AS",
+          "Unknown"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      },
+      "enumLabels": {
+        "FB": "Full Brother",
+        "HMB": "Half Mother Brother",
+        "HFB": "Half Father Brother",
+        "FS": "Full Sister",
+        "HMS": "Half Mother Sister",
+        "HFS": "Half Father Sister",
+        "AB": "Adopted Brother",
+        "AS": "Adopted Sister"
+      }
+    },
+    {
+      "name": "zygosity",
+      "description": "Zygosity",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "monozygous",
+          "dizygous",
+          "trizygotic",
+          "999"
+        ]
+      },
+      "enumLabels": {
+        "monozygous": "monozygous",
+        "dizygous": "dizygous",
+        "trizygotic": "trizygotic",
+        "999": "unknown"
+      },
+      "custom": {
+        "required": "Conditional"
+      }
+    },
+    {
+      "name": "sample_taken",
+      "description": "Was a sample taken at this interview/during this project time",
+      "type": "integer",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "1",
+          "0"
+        ]
+      },
+      "enumLabels": {
+        "1": "Yes",
+        "0": "No"
+      },
+      "custom": {
+        "required": "Required"
+      }
+    },
+    {
+      "name": "sample_id_original",
+      "description": "Original, user-defined Sample ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Conditional"
+      }
+    },
+    {
+      "name": "sample_description",
+      "description": "Sample description: tissue type, i.e. blood, saliva, brain etc.",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "whole blood",
+          "saliva",
+          "brain",
+          "urine",
+          "serum",
+          "plasma",
+          "CSF",
+          "IPS",
+          "Fibroblast",
+          "Neuronal Progenitor",
+          "skin biopsy",
+          "temporal cortex",
+          "lymphoblastoid cell line",
+          "unknown",
+          "semen",
+          "frontal cortex",
+          "parietal cortex",
+          "basal ganglia",
+          "Placenta",
+          "hair",
+          "occipital visual cortex",
+          "cerebellum",
+          "spleen",
+          "stool",
+          "muscle",
+          "kidney",
+          "liver",
+          "heart",
+          "cord blood",
+          "nasal swab",
+          "DNA",
+          "RNA",
+          "breastmilk",
+          "buccal",
+          "oral cells",
+          "rectal swab",
+          "cervicovaginal swab",
+          "red blood cells",
+          "cord blood plasma",
+          "cord blood serum",
+          "dried blood spot",
+          "pharyngeal swab"
+        ]
+      },
+      "custom": {
+        "required": "Conditional"
+      }
+    },
+    {
+      "name": "biorepository",
+      "description": "Sample provider: i.e. NIMH_Genetics; ATP; Correil",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Conditional"
+      }
+    },
+    {
+      "name": "patient_id_biorepository",
+      "description": "Biorepository Patient ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Conditional"
+      }
+    },
+    {
+      "name": "sample_id_biorepository",
+      "description": "Biorepository Sample ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Conditional"
+      }
+    },
+    {
+      "name": "cell_id_original",
+      "description": "Original, user-defined cell line ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "cell_id_biorepository",
+      "description": "Biorepository cell line ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "adi_dx",
+      "description": "ADI: Diagnosis",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ados_dx",
+      "description": "ADOS Diagnosis",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "ethnicity",
+      "description": "Ethnicity of participant",
+      "type": "string",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "Hispanic or Latino",
+          "Not Hispanic or Latino",
+          "Unknown"
+        ]
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "site",
+      "description": "Site - Study Site",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "longform_id",
+      "description": "Long form of Subject ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "visit",
+      "description": "Visit name - e.g., Baseline, 6-Month Follow Up, Year 2, Daily",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "fetal_age",
+      "description": "Age of the fetus (i.e., gestational age) in days",
+      "type": "integer",
+      "section": "genomics_subject02",
+      "constraints": {
+        "minimum": 0,
+        "maximum": 322
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "fetal_age_type",
+      "description": "Type of gestational age used for fetal_age",
+      "type": "integer",
+      "section": "genomics_subject02",
+      "constraints": {
+        "enum": [
+          "1",
+          "2"
+        ]
+      },
+      "enumLabels": {
+        "1": "Postovulatory gestational age, defined as days since the last ovulation, expected term of 266 days",
+        "2": "Postmenstrual gestational age, days since the last menstrual period, expected term of 280 days"
+      },
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sample_sent",
+      "description": "Sample sent to: i.e. NRGR",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "sample_sent_id",
+      "description": "Sample Sent ID",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "teen_subject_id",
+      "description": "Teen subject ID the parent is reporting on",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "race_other",
+      "description": "Race of Respondent Specify",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    },
+    {
+      "name": "comments_misc",
+      "description": "Miscellaneous comments on study, interview, methodology relevant to this form data",
+      "type": "string",
+      "section": "genomics_subject02",
+      "custom": {
+        "required": "Recommended"
+      }
+    }
+  ]
+}
