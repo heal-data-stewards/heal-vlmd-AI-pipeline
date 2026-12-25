@@ -48,6 +48,8 @@ TOOL_PATH_ARGS = [
     ("extract_excel_sheet", {"xlsx_path": "in.xlsx", "output_csv": "out.csv"}, "output_csv"),
     ("extract_pdf_table", {"pdf_path": "in.pdf", "output_csv": "out.csv"}, "pdf_path"),
     ("extract_pdf_table", {"pdf_path": "in.pdf", "output_csv": "out.csv"}, "output_csv"),
+    ("extract_define_xml", {"xml_path": "in.xml", "output_csv": "out.csv"}, "xml_path"),
+    ("extract_define_xml", {"xml_path": "in.xml", "output_csv": "out.csv"}, "output_csv"),
     *[
         (
             "convert_to_vlmd",
@@ -672,3 +674,36 @@ def test_mcp_allowed_hosts_lets_pages_on_those_hosts_through(monkeypatch, origin
     monkeypatch.setenv("MCP_ALLOWED_HOSTS", "mcp-server:*,localhost:*")
     middleware = TransportSecurityMiddleware(server._transport_security("0.0.0.0"))
     assert middleware._validate_origin(origin) is allowed
+
+
+# --- extract_define_xml ---
+
+
+def test_extract_define_xml_reports_what_it_read_and_what_it_did_not(data_root):
+    (data_root / "define.xml").write_text(
+        '<?xml version="1.0"?><ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" '
+        'xmlns:def="http://www.cdisc.org/ns/def/v2.1"><Study OID="S"><MetaDataVersion OID="M">'
+        '<ItemGroupDef OID="IG.DM" Name="DM"><ItemRef ItemOID="IT.A"/></ItemGroupDef>'
+        '<def:ValueListDef OID="VL"><ItemRef ItemOID="IT.A"/></def:ValueListDef>'
+        '<ItemDef OID="IT.A" Name="A" DataType="text"/>'
+        "</MetaDataVersion></Study></ODM>",
+        encoding="utf-8",
+    )
+    result = server.extract_define_xml("define.xml", "out.csv")
+    assert result["success"] is True
+    assert result["format_yaml"] == "formats/generic-csv.yaml"
+    assert result["columns"] == ["name", "description", "section", "type", "choices"]
+    assert (result["datasets"], result["variables"], result["value_level_items_not_read"]) == (
+        1,
+        1,
+        1,
+    )
+    assert (data_root / "out.csv").exists()
+
+
+def test_extract_define_xml_says_why_a_file_is_not_define_xml(data_root):
+    (data_root / "other.xml").write_text("<note>hello</note>", encoding="utf-8")
+    result = server.extract_define_xml("other.xml", "out.csv")
+    assert result["success"] is False
+    assert "isn't CDISC ODM" in result["error"]
+    assert not (data_root / "out.csv").exists()

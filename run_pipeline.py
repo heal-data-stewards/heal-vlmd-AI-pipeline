@@ -284,6 +284,24 @@ def run(
         print(f"  Excel extraction complete — continuing pipeline on: {extracted_csv}", flush=True)
         input_file = extracted_csv
 
+    # ── Step 0c: Define-XML pre-extraction ────────────────────────────────────
+    # Like PDF, the CSV always has generic-csv columns, so detection is skipped.
+    elif Path(input_file).suffix.lower() == ".xml":
+        _banner("Step 0c: Define-XML extraction")
+        from vlmd_define_xml import extract as define_xml_extract
+
+        extracted_csv = str(work_subdir / f"{Path(input_file).stem}_extracted.csv")
+        rc = define_xml_extract(input_file, extracted_csv)
+        if rc != 0:
+            return rc
+        print(
+            f"  Define-XML extraction complete — continuing pipeline on: {extracted_csv}",
+            flush=True,
+        )
+        input_file = extracted_csv
+        if not format_yaml:
+            format_yaml = str(PIPELINE_DIR / "formats" / "generic-csv.yaml")
+
     # ── Step 0: HEAL platform lookup ─────────────────────────────────────────
     if hdp_id:
         _banner("Step 0: HEAL platform lookup")
@@ -560,7 +578,11 @@ Examples:
   python run_pipeline.py --input data_dict.csv --hdp-id HDP01258 --skip-llm
 """,
     )
-    ap.add_argument("--input", required=True, help="Path to input data dictionary (CSV or .dta)")
+    ap.add_argument(
+        "--input",
+        required=True,
+        help="Path to input data dictionary (CSV, .dta, .xlsx, .pdf or Define-XML .xml)",
+    )
     ap.add_argument("--format", default=None, help="Format YAML path (skips auto-detection)")
     ap.add_argument("--hdp-id", default="", help="HEAL Data Platform project ID (e.g. HDP01258)")
     ap.add_argument(
